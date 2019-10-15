@@ -11,9 +11,9 @@ import test.admin
 def Invoke(dbConnectionInfo):
 
     # obtain path to PHP executable
-    phpPath = os.getcwd() + '\\php722\\php.exe'
+    phpPath = os.getcwd() + '\\bin\\php722\\php.exe'
 
-    basePath = 'ftp\\development\\www\\'
+    basePath = 'php\\www\\'
 
     # create test context
     context = Context(dbConnectionInfo, phpPath, basePath)
