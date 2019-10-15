@@ -77,9 +77,6 @@ function cleanupLogs()
 
   $delete = "DELETE FROM SiteRequestLog WHERE (DATE(Timestamp) < DATE_SUB(CURDATE(), INTERVAL 30 DAY)) AND (Severity = 0)";
   sqlExecute($delete);
-
-  $delete = "DELETE FROM ScriptRequestLog WHERE (DATE(Timestamp) < DATE_SUB(CURDATE(), INTERVAL 30 DAY)) AND (Severity = 0)";
-  sqlExecute($delete);
 }
 
 function cron()

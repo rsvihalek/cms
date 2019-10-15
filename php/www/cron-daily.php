@@ -9,7 +9,7 @@ include_once '../cron.php';
 scriptStart($scriptid);
 
 // validate passed key
-$key = actmonParam('key');
+$key = $environment->getParam('key');
 $cronkey = actmonGetProperty('CronKey');
 if ($key == $cronkey)
 {
