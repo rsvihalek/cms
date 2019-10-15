@@ -1,0 +1,1 @@
+select AppVersion from UpdateRequest GROUP BY AppVersion ORDER BY AppVersion ASC

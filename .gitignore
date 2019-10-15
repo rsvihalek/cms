@@ -1,0 +1,4 @@
+Makefile
+*.generated.*
+*.diff.*
+__pycache__

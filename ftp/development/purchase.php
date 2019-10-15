@@ -1,0 +1,142 @@
+<?php
+include_once 'invoice.php';
+include_once 'mail.php';
+include_once 'actkey.php';
+
+function purchasePayed($purchaseguid)
+{
+  global $environment;
+
+  // TODO: use transaction
+
+  // obtain proforma invoice guid
+  $select = "SELECT HEX(i.Guid) AS Id FROM Invoice i " .
+            "LEFT OUTER JOIN Purchase p ON i.PurchaseGuid=p.Guid " .
+            "WHERE (p.Guid=UNHEX('" . $purchaseguid . "')) AND (i.Type=1) AND (p.Payed IS NULL)";
+  $proformaguid = sqlSelectId($select);
+  if (empty($proformaguid))
+  {
+    logWarning('Purchase ' . $purchaseguid . ' not found or already marked as payed');
+    return false;    
+  }
+
+  // create invoice record
+  $invoiceguid = $environment->generateUuid();
+  $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, Type, Payed, LanguageId, IssueDate, VatDate, ExpireDate, Email, " .
+            "Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) " .
+            "SELECT UNHEX('" . $invoiceguid . "'), PurchaseGuid, Id, 2, 1, LanguageId, CURDATE(), CURDATE(), CURDATE(), Email, " .
+            "Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId " .
+            "FROM Invoice " .
+            "WHERE Guid=UNHEX('" . $proformaguid . "')";
+  sqlExecute($insert);
+
+  // create invoice record items from the proforma ones
+  $insert = "INSERT INTO InvoiceItem (InvoiceGuid, Label, Quantity, Price, Vat) " .
+            "SELECT UNHEX('" . $invoiceguid . "'), Label, Quantity, Price, Vat FROM InvoiceItem " .
+            "WHERE InvoiceGuid=UNHEX('" . $proformaguid . "')";
+  sqlExecute($insert);
+
+  // generate invoice PDF
+  $invoicepdf = new invoice($invoiceguid);
+  $attachments['faktura-' . $invoicepdf->id . '.pdf'] = $invoicepdf->updatePdf();
+
+  // process purchase items
+  $select = "SELECT pur.AccountId, pi.Quantity, ps.Subscription, ps.Months, p.Type FROM " .
+            "PurchaseItem pi LEFT OUTER JOIN Purchase pur ON pi.PurchaseGuid=pur.Guid " .
+            "LEFT OUTER JOIN ProductShop ps ON pi.ProductShopGuid=ps.Guid " .
+            "LEFT OUTER JOIN Product p ON ps.ProductId=p.Id " .
+            "WHERE PurchaseGuid=UNHEX('" . $purchaseguid . "')";
+  $result = sqlSelect($select);
+
+  $row = sqlFetchRow($result);
+  $actkey = 1;
+  while (!empty($row))
+  {
+    // obtain purchase item information
+    $accountid =    $row['AccountId'];
+    $quantity =     $row['Quantity'];
+    $subscription = $row['Subscription'];
+    $months =       $row['Months'];
+    $type =         $row['Type'];
+
+    // create purchase product
+    if ($subscription)
+    {
+      $subscriptionguid = $environment->generateUuid();
+      $insert = "INSERT INTO Subscription (Guid, PurchaseGuid, Licenses, AccountId, ValidUntil) VALUES (" .
+                "UNHEX('" . $subscriptionguid . "'), " .
+                "UNHEX('" . $purchaseguid . "'), " .
+                $quantity . ", " .
+                $accountid . ", " .
+                "DATE_ADD(CURDATE(), INTERVAL " . $months . " MONTH))";
+      sqlExecute($insert);
+    }
+    else
+    {
+      $activationkeyguid = $environment->generateUuid();
+
+      // find appropriate activation key
+      $select = "SELECT Id, Full, CustomerNo, Hash, ValidUntil, UpdateUntil FROM ActivationKeyShop " .
+                "WHERE Type='" . $type . "' AND Licenses=" . $quantity . " " .
+                "ORDER BY CustomerNo ASC " .
+                "LIMIT 1";
+      $keyresult = sqlSelect($select);
+
+      $keyrow = sqlFetchRow($keyresult);
+      if (empty($keyrow))
+      {
+        logError('No activation key is available for purchase for product '. $type . ' and ' . $quantity . 'licenses');
+        exit(400);
+      }
+
+      // obtain activation key details
+      $keyid =       $keyrow['Id'];
+      $key =         $keyrow['Full'];
+      $customerno =  $keyrow['CustomerNo'];
+      $hash =        $keyrow['Hash'];
+      $validuntil =  $keyrow['ValidUntil'];
+      $updateuntil = $keyrow['UpdateUntil'];
+      logDebug('Suitable activation key for ' . $type . ' product found: ' . $keyid . ', ' . $key);
+      sqlFreeResult($keyresult);
+
+      // store purchased activation key
+      $insert = "INSERT INTO ActivationKey (Guid, Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, AccountId, " .
+                "PurchaseGuid) VALUES(" .
+                "UNHEX('" . $activationkeyguid . "'), " .
+                "'" . $key . "', " .
+                "'" . $type . "', " .
+                $customerno . ", " .
+                $quantity . ", " .
+                sqlNull($hash) . ", " .
+                sqlNullString($validuntil) . ", " .
+                sqlNullString($updateuntil) . ", " .
+                $accountid . ", " .
+                "UNHEX('" . $purchaseguid . "'))";
+      sqlExecute($insert);
+
+      // delete activation key from the shop
+      $delete = "DELETE FROM ActivationKeyShop WHERE Id=" . $keyid;
+      sqlExecute($delete);
+
+      // generate activation key card
+      $actkeypdf = new actkey($activationkeyguid);
+      $attachments['aktivacni-klic-' . $actkey . '.pdf'] = $actkeypdf->generatePdf(); // TODO: make the file name localizable
+      $actkey += 1;
+    }
+
+    $row = sqlFetchRow($result);
+  }
+  sqlFreeResult($result);
+
+  // mark purchase as the payed one
+  $update = "UPDATE Purchase SET Payed=CURRENT_TIMESTAMP(), Canceled=NULL WHERE Guid=UNHEX('" . $purchaseguid . "')";
+  sqlExecute($update);
+
+  // send e-mail to the customer
+  $to[$invoicepdf->email] = $invoicepdf->firstname . " " . $invoicepdf->lastname;
+  $params['%EMAIL%'] = $invoicepdf->email;
+  $params['%SYMBOL%'] = $invoicepdf->id;
+  $params['%PRICE%'] = frontendPrice($pricetotal * VAT);
+  mailSendTemplate($to, 'payment', $GLOBALS['sessionlangid'], $params, $attachments);
+}
+?>

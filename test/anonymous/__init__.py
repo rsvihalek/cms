@@ -1,0 +1,46 @@
+def Invoke(context):
+
+    # anonymous user test definitions
+    sessionUuid = '473ffa69badb4980987a904c3da021a0'
+    sessionCookie = 'session=' + sessionUuid
+    testPageNotFound = {
+        'directory': 'page_not_found',
+        'uri':       'page.php',
+        'uuid':      [sessionUuid],
+    }
+    testSummary = {
+        'directory': 'summary',
+        'uri':       'summary.php',
+        'cookies':   [sessionCookie],
+    }
+    testShop = {
+        'directory': 'shop',
+        'uri':       'shop.php',
+        'cookies':   [sessionCookie],
+    }
+    testDownload = {
+        'directory': 'download',
+        'uri':       'download.php',
+        'cookies':   [sessionCookie],
+    }
+    testSupport = {
+        'directory': 'support',
+        'uri':       'support.php',
+        'cookies':   [sessionCookie],
+    }
+    testLoginForm = {
+        'directory': 'login_form',
+        'uri':       'user.php',
+        'cookies':   [sessionCookie],
+    }
+
+    tests = [
+        testPageNotFound,
+        testSummary,
+        testShop,
+        testDownload,
+        testSupport,
+        testLoginForm,
+    ]
+
+    context.InvokeTests('anonymous', tests)

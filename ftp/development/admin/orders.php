@@ -1,0 +1,391 @@
+<?php
+include_once(__DIR__ . '/page.php');
+include_once(__DIR__ . '/../invoice.php');
+include_once(__DIR__ . '/../purchase.php');
+
+class frontendAdminOrders extends frontendAdminPage
+{
+  public function __construct ()
+  {
+    parent::__construct();
+
+    $this->texts['Timestamp'] = '';
+    $this->texts['OrderCreated'] = '';
+    $this->texts['OrderPayed'] = '';
+    $this->texts['OrderInvoices'] = '';
+    $this->texts['OrderOperations'] = '';
+    $this->texts['OrderNotPayed'] = '';
+    $this->texts['Proforma'] = '';
+    $this->texts['Invoice'] = '';
+    $this->texts['DeleteTest'] = '';
+    $this->texts['MarkTest'] = '';
+    $this->texts['UpdatePdf'] = '';
+    $this->texts['CreatePurchase'] = '';
+  }
+
+  public function handleAdminAction($action)
+  {
+    global $account;
+    global $environment;
+
+    // handle "create purchase" action
+    if ($action == 'purchase')
+    {
+      // TODO: create transaction
+      // TODO: use some shared code, this is copy of shop.php
+
+      // obtain request parameters
+      $customerguid = $environment->getParam('customer');
+      $quantity =     $environment->getParam('quantity');
+
+      // obtain customer data
+      $select = "SELECT Email, Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId " .
+                "FROM AccountCustomer " .
+                "WHERE Guid=UNHEX('" . $customerguid . "')";
+      $result = sqlSelect($select);
+      $row = sqlFetchRow($result);
+      if (!empty($row))
+      {
+        $email =          $row['Email'];
+        $phone =          $row['Phone'];
+        $firstname =      $row['FirstName'];
+        $lastname =       $row['LastName'];
+        $company =        $row['Company'];
+        $street =         $row['Street'];
+        $city =           $row['City'];
+        $zip =            $row['Zip'];
+        $state =          $row['State'];
+        $country =        $row['Country'];
+        $registrationid = $row['RegistrationId'];
+        $vatid =          $row['VatId'];
+      }
+      // TODO: handle not found customer
+      sqlFreeResult($result);
+
+      // create purchase record
+      // TODO: rework purchase source concept and do not use any hardcoded values
+      $purchaseguid = actmonPurchase('Roman Švihálek', 0, $account['id']);
+
+      // obtain invoice identifier
+      $invoiceid = sqlSelectCount("SELECT MAX(Id) AS Count FROM Invoice");
+      if (empty($invoiceid))
+      {
+        $invoiceid = 10000;
+      }
+      else
+      {
+        $invoiceid += 1;
+      }
+
+      // create invoice record
+      $invoiceguid = $environment->generateUuid();
+      $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, Type, LanguageId, IssueDate, VatDate, ExpireDate, Email, Phone, FirstName, " .
+                "LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) VALUES (" .
+                "UNHEX('" . $invoiceguid . "'), " .
+                "UNHEX('" . $purchaseguid . "'), " .
+                $invoiceid . ", " .
+                "2, " . // invoice
+                $GLOBALS['sessionlangid'] . ", " .
+                "CURDATE(), " .
+                "CURDATE(), " .
+                "DATE_ADD(CURDATE(), INTERVAL 15 DAY), " .
+                sqlNullString($email) . ", " .
+                sqlNullString($phone) . ", " .
+                sqlNullString($firstname) . ", " .
+                sqlNullString($lastname) . ", " .
+                sqlNullString($company) . ", " .
+                sqlNullString($street) . ", " .
+                sqlNullString($city) . ", " .
+                sqlNullString($zip) . ", " .
+                sqlNullString($state) . ", " .
+                sqlNullString($country) . ", " .
+                sqlNullString($registrationid) . ", " .
+                sqlNullString($vatid) . ")";
+      sqlExecute($insert);
+
+      // create hardcoded invoice item
+      $label = "Altersis, programování C++";
+      $price = 1000;
+      $vat = 0.21;
+      $insert = "INSERT INTO InvoiceItem (InvoiceGuid, Label, Quantity, Price, Vat) VALUES (" .
+                "UNHEX('" . $invoiceguid . "'), " .
+                sqlNullString($label) . ", " .
+                $quantity . ", " .
+                $price . ", " .
+                $vat . ")";
+      sqlExecute($insert);
+      $pricetotalvat = $quantity * $price * (1 + $vat);
+
+      // generate invoice PDF
+      $pdfgenerator = new invoice($invoiceguid);
+      $pdf = $pdfgenerator->updatePdf();
+
+      // send e-mail to the customer
+      $to[$email] = $firstname . " " . $lastname;
+      $params['%SYMBOL%'] = $invoiceid;
+      $params['%PRICE%'] = frontendPrice($pricetotalvat);
+      $attachments[$invoiceid . '-faktura.pdf'] = $pdf;
+      mailSendTemplate($to, 'custom-invoice', $GLOBALS['sessionlangid'], $params, $attachments);
+  
+      return true;
+    }
+
+    // handle "purchase payment received" action
+    if ($action == 'payed')
+    {
+      // obtain request parameters
+      $purchaseguid = $environment->getParam('purchase');
+
+      purchasePayed($purchaseguid);
+      return true;
+    }
+
+    // handle "mark purchase as the testing one" action
+    if ($action == 'marktest')
+    {
+      // obtain request parameters
+      $purchaseguid = $environment->getParam('purchase');
+
+      $update = "UPDATE Purchase SET Test=1 WHERE Guid=UNHEX('" . $purchaseguid . "')";
+      sqlExecute($update);
+
+      return true;
+    }
+
+    // handle "delete purchase" action
+    if ($action == 'deltest')
+    {
+      // obtain request parameters
+      $purchaseguid = $environment->getParam('purchase');
+
+      // delete subscriptions
+      // TODO: implement this
+
+      // delete invoices items
+      // TODO: implement this
+
+      // delete purchase invoices
+      // TODO: implement this
+
+      // delete purchase items
+      $delete = "DELETE FROM PurchaseItem WHERE PurchaseGuid=UNHEX('" . $purchaseguid . "')";
+      sqlExecute($delete);
+
+      // delete purchase record
+      $delete = "DELETE FROM Purchase WHERE Guid=UNHEX('" . $purchaseguid . "')";
+      sqlExecute($delete);
+
+      return true;
+    }
+
+    // handle "re-generate purchase invoices" action
+    if ($action == 'updatepdf')
+    {
+      // obtain request parameters
+      $purchaseguid = $environment->getParam('purchase');
+
+      $select = "SELECT HEX(Guid) AS Guid FROM Invoice " .
+                "WHERE PurchaseGuid=UNHEX('" . $purchaseguid . "')";
+      $result = sqlSelect($select);
+
+      $row = sqlFetchRow($result);
+      while (!empty($row))
+      {
+        $invoiceguid = $row['Guid'];
+
+        $invoicepdf = new invoice($invoiceguid);
+        $invoicepdf->updatePdf();
+
+        $row = sqlFetchRow($result);
+      }
+      sqlFreeResult($result);
+
+      return true;
+    }
+
+    return parent::handleAdminAction($action);
+  }
+  
+  function title()
+  {
+    return $this->texts['Orders'];
+  }
+
+  function generateAdminBody()
+  {
+    global $account;
+
+    // call parent implementation
+    parent::generateAdminBody();
+
+    // generate form to allow create custom purchases
+    echo("<form method='post'>\n");
+    echo("<input type='hidden' id='action' name='action' value='purchase' />\n");
+
+    echo("<input type='number' id='quantity' name='quantity' value='160' />\n");
+    echo("<select id='customer' name='customer' >\n");
+    $select = "SELECT HEX(Guid) AS Guid, Email, Company, FirstName, LastName FROM AccountCustomer " .
+              "WHERE AccountId=" . $account['id'];
+    $result = sqlSelect($select);
+    $row = sqlFetchRow($result);
+    while (!empty($row))
+    {
+      $guid =      $row['Guid'];
+      $email =     $row['Email'];
+      $firstname = $row['FirstName'];
+      $lastname =  $row['LastName'];
+
+      $label = $email;
+
+      echo("<option value='" . $guid . "'>" . $label . "</option>\n");
+
+      $row = sqlFetchRow($result);
+    }
+    sqlFreeResult($result);
+    echo("</select>\n");
+
+    echo("<input type='submit' value='" . $this->texts['CreatePurchase'] . "' />\n");
+    echo("</form>\n");
+
+    // generate table with purchases
+    echo("<table>\n");
+    echo("<tr><th>" . $this->texts['Timestamp'] . "</th>\n");
+    //echo("<th>" . $this->texts['OrderPayed'] . "</th>\n");
+    echo("<th>" . $this->texts['OrderInvoices'] . "</th>\n");
+    echo("<th>" . $this->texts['OrderOperations'] . "</th></tr>\n");
+
+    $select = "SELECT HEX(Guid) AS Guid, Timestamp, Payed, Canceled, SourceId, Test FROM Purchase " .
+              "ORDER BY Timestamp DESC";
+    $result = sqlSelect($select);
+
+    $row = sqlFetchRow($result);
+    while (!empty($row))
+    {
+      // obtain purchase information
+      $purchaseguid = $row['Guid'];
+      $timestamp =    $row['Timestamp'];
+      $payed =        $row['Payed'];
+      $canceled =     $row['Canceled'];
+      $sourceid =     $row['SourceId'];
+      $test =         $row['Test'];
+
+      $cell = $this->texts['OrderCreated'] . ": " . $timestamp . "<br />";
+      if (!empty($canceled))
+      {
+        $cell = "<p><img src='https://static.activitymon.com/img/na/32.png' align='left' />" . $cell .
+                $this->texts['OrderCanceled'] . ": " . $canceled . "</p>";
+      }
+      else if (!empty($payed))
+      {
+        $cell = "<p><img src='https://static.activitymon.com/img/check/32.png' align='left' />" . $cell .
+                $this->texts['OrderPayed'] . ": " . $payed . "</p>";
+      }
+      else
+      {
+        $cell .= $this->texts['OrderNotPayed'];
+      }
+      echo("<tr><td>" . $cell . "</td><td>");
+
+      $invoiceguid = null;
+      if ($sourceid == 1) // ShareIt.com
+      {
+        echo('ShareIt.com');
+      }
+      else
+      {
+        // generate links to download invoices when available
+        $select = "SELECT HEX(Guid) AS Guid, Id, Type FROM Invoice " .
+                  "WHERE PurchaseGuid=UNHEX('" . $purchaseguid . "')";
+        $invresult = sqlSelect($select);
+        $invrow = sqlFetchRow($invresult);
+        $genspaces = 0;
+        while (!empty($invrow))
+        {
+          $invoiceguid = $invrow['Guid'];
+          $invoiceid =   $invrow['Id'];
+          $invoicetype = $invrow['Type'];
+
+          switch ($invoicetype) {
+          case 1:   $label = $this->texts['Proforma']; break;
+          case 2:   $label = $this->texts['Invoice'];  break;
+          }
+          if ($genspaces)
+          {
+            echo("&nbsp;&nbsp;");
+          }
+          echo("<a href='/generator.php?action=invoice&guid=" . $invoiceguid . "'>" . $invoiceid . "-" . $label . "</a>");
+
+          $invrow = sqlFetchRow($invresult);
+          $genspaces = 1;
+        }
+        sqlFreeResult($invresult);
+      }
+
+      echo("</td><td>\n");
+
+      // generate available actions
+      $params = array(
+        'purchase' => $purchaseguid
+      );
+      if (empty($payed))
+      {
+        $params['action'] = 'payed';
+        echo($this->generateALink('AdminOrders', $this->texts['OrderPayed'], $params) . "&nbsp;&nbsp;");
+      }
+      if ($test)
+      {
+        $params['action'] = 'deltest';
+        echo($this->generateALink('AdminOrders', $this->texts['DeleteTest'], $params) . "&nbsp;&nbsp;");
+      }
+      else
+      {
+        $params['action'] = 'marktest';
+        echo($this->generateALink('AdminOrders', $this->texts['MarkTest'], $params) . "&nbsp;&nbsp;");
+      }
+      if (isset($invoiceguid))
+      {
+        $params['action'] = 'updatepdf';
+        echo($this->generateALink('AdminOrders', $this->texts['UpdatePdf'], $params) . "&nbsp;&nbsp;");
+      }
+
+      echo("</td></tr>\n");
+
+      $row = sqlFetchRow($result);
+    }
+    sqlFreeResult($result);
+    echo("</table>\n");
+
+    // souhrnna hlaseni
+    echo("<table><caption>Souhrnné hlášení</caption>\n");
+    echo("<tr><th>Měsíc</th>\n");
+    echo("<th>Objem za měsíc</th></tr>\n");
+
+    $select = "SELECT (YEAR(i.VatDate) * 12 + MONTH(i.VatDate) - 1) AS Month, SUM(ii.Quantity * ii.Price) AS Price " .
+              "FROM InvoiceItem ii LEFT OUTER JOIN Invoice i ON ii.InvoiceGuid=i.Guid " .
+              "WHERE i.Type=2 AND ii.Vat=0 " .
+              "GROUP BY (YEAR(i.VatDate) * 12 + MONTH(i.VatDate)) " .
+              "ORDER BY Month DESC";
+    $result = sqlSelect($select);
+
+    $row = sqlFetchRow($result);
+    while (!empty($row))
+    {
+      $months = $row['Month'];
+      $price = $row['Price'];
+
+      $month = $months % 12;
+      $year = ($months - $month) / 12;
+      $month += 1;
+
+      echo("<tr><td>" . $year . "-" . $month . "</td>");
+      echo("<td>" . frontendPrice($price) . "</td></tr>\n");
+
+      $row = sqlFetchRow($result);
+    }
+    sqlFreeResult($result);
+
+    echo("</table>\n");
+  }
+}
+$page = new frontendAdminOrders();
+?>

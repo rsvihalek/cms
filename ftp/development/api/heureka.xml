@@ -1,0 +1,322 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<SHOP>
+<!-- http://sluzby.heureka.cz/napoveda/import/ -->
+  
+  <!-- ActivityMon Home -->
+  <SHOPITEM>  
+    <PRODUCT>ActivityMon Home</PRODUCT>
+    <DESCRIPTION>
+      ActivityMon Home umožňuje sledovat činnost uživatelů na jednom
+      domácím počítači a následně získaná data prohlížet a analyzovat.
+      Umožní vám tak zjistit co např. dělají děti na počítači
+      (parental control).
+
+      ActivityMon umí sledovat spouštěné a běžící procesy, jejich
+      používání uživatelem, snímat obrazovku nebo aktivní okno podle
+      zadaných kritérií, snímat stisknuté klávesy, připojená/odpojená
+      zařízení atd. Samozřejmostí je komfortní a uživatelsky přívětivý
+      prohlížeč událostí, ve kterém je možné prohlédnout, analyzovat,
+      exportovat získaná data a screenshoty. Součástí je i přehledný
+      pohled na data ve formě kalendáře jak ho znáte z aplikace
+      MS Outlook.
+
+      Zakoupená licence může být provozována navždy. Součástí licence
+      je i 5 měsíců bezplatných aktualizací!
+
+      Získaná data aplikace uchovává po určenou dobu, data jsou chráněna
+      přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
+    </DESCRIPTION>
+    <URL>http://www.activitymon.com/cs/produkty/home-family</URL>
+    <IMGURL>http://images.activitymon.com/pkg_home.png</IMGURL>
+    <PRICE>832,50</PRICE>
+    <PRICE_VAT>999</PRICE_VAT>
+    <VAT>20</VAT>
+    <MANUFACTURER>Roman Švihálek, Advanced Software</MANUFACTURER>
+    <DELIVERY_DATE>0</DELIVERY_DATE>
+    <CATEGORYTEXT>Počítače a kancelář - Software - Kancelářské aplikace</CATEGORYTEXT>
+  </SHOPITEM>
+
+  <!-- ActivityMon Family -->
+  <SHOPITEM>
+    <PRODUCT>ActivityMon Family (5 domácích počítačů)</PRODUCT>
+    <DESCRIPTION>
+      ActivityMon Family umožňuje sledovat činnost uživatelů až na
+      pěti domácích počítačích v rámci jedné rodiny, používaných pro
+      nevýdělečné účely. Získaná data je možné následně prohlížet a
+      analyzovat. Umožní vám tak zjistit co např. dělají děti na
+      počítači (parental control).
+
+      ActivityMon umí sledovat spouštěné a běžící procesy, jejich
+      používání uživatelem, snímat obrazovku nebo aktivní okno podle
+      zadaných kritérií, snímat stisknuté klávesy, připojená/odpojená
+      zařízení atd. Samozřejmostí je komfortní a uživatelsky přívětivý
+      prohlížeč událostí, ve kterém je možné prohlédnout, analyzovat,
+      exportovat získaná data a screenshoty. Součástí je i přehledný
+      pohled na data ve formě kalendáře jak ho znáte z aplikace
+      MS Outlook.
+
+      Zakoupená licence může být provozována navždy. Součástí licence
+      je i 5 měsíců bezplatných aktualizací!
+
+      Získaná data aplikace uchovává po určenou dobu, data jsou chráněna
+      přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
+    </DESCRIPTION>
+    <URL>http://www.activitymon.com/cs/produkty/family</URL>
+    <IMGURL>http://images.activitymon.com/pkg_home.png</IMGURL>
+    <PRICE>2165,83</PRICE>
+    <PRICE_VAT>2599</PRICE_VAT>
+    <VAT>20</VAT>
+    <MANUFACTURER>Roman Švihálek, Advanced Software</MANUFACTURER>
+    <DELIVERY_DATE>0</DELIVERY_DATE>
+    <CATEGORYTEXT>Počítače a kancelář - Software - Kancelářské aplikace</CATEGORYTEXT>
+  </SHOPITEM>
+
+  <!-- ActivityMon Corporate - 1 licence -->
+  <SHOPITEM>
+    <PRODUCT>ActivityMon Corporate (sledování zaměstnanců) - 1 licence navždy, 12 měsíců bezplatných aktualizací</PRODUCT>
+    <DESCRIPTION>
+      ActivityMon umožňuje sledovat činnost zaměstnanců na počítači
+      a následně získaná data prohlížet a analyzovat. Umožní vám tak
+      zjistit co dělají Vaši zaměstnanci v pracovní době, zda dělají
+      to co jim bylo zadáno a zda např. nevynášejí firemní data.
+
+      ActivityMon umí sledovat spouštěné a běžící procesy, jejich
+      používání uživatelem, snímat obrazovku nebo aktivní okno podle
+      zadaných kritérií, detekovat čas nečinnosti uživatele, snímat
+      stisknuté klávesy, připojená/odpojená zařízení, atd. Samozřejmostí
+      je komfortní a uživatelsky přívětivý prohlížeč událostí, ve kterém
+      je možné prohlédnout, analyzovat, exportovat získaná data a
+      screenshoty. Součástí je i přehledný pohled na data ve formě
+      kalendáře.
+      
+      Data ze sledovaných počítačů je možné nechat distribuovat po síti
+      LAN nebo pomocí FTP i na vzdálené servery. Následně si tak můžete
+      prohlédnout činnost zaměstnanců na jednom místě bez fyzického
+      přístupu ke sledovaným počítačům. Sledované počítače samozřejmě v
+      takovou chvíli nemusí ani běžet.
+      
+      Zakoupená licence může být provozována navždy (narozdíl od mnoha
+      konkurenčních produktů). Součástí licence je i 12 měsíců bezplatných
+      aktualizací!
+
+      Získaná data aplikace uchovává po určenou dobu, data jsou chráněna
+      přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
+    </DESCRIPTION>
+    <URL>http://www.activitymon.com/cs/produkty/corporate</URL>
+    <IMGURL>http://images.activitymon.com/pkg_corporate.png</IMGURL>
+    <PRICE>1165,83</PRICE>
+    <PRICE_VAT>1399</PRICE_VAT>
+    <VAT>20</VAT>
+    <MANUFACTURER>Roman Švihálek, Advanced Software</MANUFACTURER>
+    <DELIVERY_DATE>0</DELIVERY_DATE>
+    <CATEGORYTEXT>Počítače a kancelář - Software - Kancelářské aplikace</CATEGORYTEXT>
+  </SHOPITEM>
+
+  <!-- ActivityMon Corporate - 5 licenci -->
+  <SHOPITEM>
+    <PRODUCT>ActivityMon Corporate (sledování zaměstnanců) - 5 licencí navždy, 12 měsíců bezplatných aktualizací</PRODUCT>
+    <DESCRIPTION>
+      ActivityMon umožňuje sledovat činnost zaměstnanců na počítači
+      a následně získaná data prohlížet a analyzovat. Umožní vám tak
+      zjistit co dělají Vaši zaměstnanci v pracovní době, zda dělají
+      to co jim bylo zadáno a zda např. nevynášejí firemní data.
+
+      ActivityMon umí sledovat spouštěné a běžící procesy, jejich
+      používání uživatelem, snímat obrazovku nebo aktivní okno podle
+      zadaných kritérií, detekovat čas nečinnosti uživatele, snímat
+      stisknuté klávesy, připojená/odpojená zařízení, atd. Samozřejmostí
+      je komfortní a uživatelsky přívětivý prohlížeč událostí, ve kterém
+      je možné prohlédnout, analyzovat, exportovat získaná data a
+      screenshoty. Součástí je i přehledný pohled na data ve formě
+      kalendáře.
+
+      Data ze sledovaných počítačů je možné nechat distribuovat po síti
+      LAN nebo pomocí FTP i na vzdálené servery. Následně si tak můžete
+      prohlédnout činnost zaměstnanců na jednom místě bez fyzického
+      přístupu ke sledovaným počítačům. Sledované počítače samozřejmě v
+      takovou chvíli nemusí ani běžet.
+
+      Zakoupená licence může být provozována navždy (narozdíl od mnoha
+      konkurenčních produktů). Součástí licence je i 12 měsíců bezplatných
+      aktualizací!
+
+      Získaná data aplikace uchovává po určenou dobu, data jsou chráněna
+      přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
+    </DESCRIPTION>
+    <URL>http://www.activitymon.com/cs/produkty/corporate-5-licenci</URL>
+    <IMGURL>http://images.activitymon.com/pkg_corporate.png</IMGURL>
+    <PRICE>4879</PRICE>
+    <PRICE_VAT>5854,8</PRICE_VAT>
+    <VAT>20</VAT>
+    <MANUFACTURER>Roman Švihálek, Advanced Software</MANUFACTURER>
+    <DELIVERY_DATE>0</DELIVERY_DATE>
+    <CATEGORYTEXT>Počítače a kancelář - Software - Kancelářské aplikace</CATEGORYTEXT>
+  </SHOPITEM>
+
+  <!-- ActivityMon Corporate - 10 licenci -->
+  <SHOPITEM>
+    <PRODUCT>ActivityMon Corporate (sledování zaměstnanců) - 10 licencí navždy, 12 měsíců bezplatných aktualizací</PRODUCT>
+    <DESCRIPTION>
+      ActivityMon umožňuje sledovat činnost zaměstnanců na počítači
+      a následně získaná data prohlížet a analyzovat. Umožní vám tak
+      zjistit co dělají Vaši zaměstnanci v pracovní době, zda dělají
+      to co jim bylo zadáno a zda např. nevynášejí firemní data.
+
+      ActivityMon umí sledovat spouštěné a běžící procesy, jejich
+      používání uživatelem, snímat obrazovku nebo aktivní okno podle
+      zadaných kritérií, detekovat čas nečinnosti uživatele, snímat
+      stisknuté klávesy, připojená/odpojená zařízení, atd. Samozřejmostí
+      je komfortní a uživatelsky přívětivý prohlížeč událostí, ve kterém
+      je možné prohlédnout, analyzovat, exportovat získaná data a
+      screenshoty. Součástí je i přehledný pohled na data ve formě
+      kalendáře.
+
+      Data ze sledovaných počítačů je možné nechat distribuovat po síti
+      LAN nebo pomocí FTP i na vzdálené servery. Následně si tak můžete
+      prohlédnout činnost zaměstnanců na jednom místě bez fyzického
+      přístupu ke sledovaným počítačům. Sledované počítače samozřejmě v
+      takovou chvíli nemusí ani běžet.
+
+      Zakoupená licence může být provozována navždy (narozdíl od mnoha
+      konkurenčních produktů). Součástí licence je i 12 měsíců bezplatných
+      aktualizací!
+
+      Získaná data aplikace uchovává po určenou dobu, data jsou chráněna
+      přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
+    </DESCRIPTION>
+    <URL>http://www.activitymon.com/cs/produkty/corporate-10-licenci</URL>
+    <IMGURL>http://images.activitymon.com/pkg_corporate.png</IMGURL>
+    <PRICE>7278,7</PRICE>
+    <PRICE_VAT>6065,6</PRICE_VAT>
+    <VAT>20</VAT>
+    <MANUFACTURER>Roman Švihálek, Advanced Software</MANUFACTURER>
+    <DELIVERY_DATE>0</DELIVERY_DATE>
+    <CATEGORYTEXT>Počítače a kancelář - Software - Kancelářské aplikace</CATEGORYTEXT>
+  </SHOPITEM>
+
+  <!-- ActivityMon Corporate - 20 licenci -->
+  <SHOPITEM>
+    <PRODUCT>ActivityMon Corporate (sledování zaměstnanců) - 20 licencí navždy, 12 měsíců bezplatných aktualizací</PRODUCT>
+    <DESCRIPTION>
+      ActivityMon umožňuje sledovat činnost zaměstnanců na počítači
+      a následně získaná data prohlížet a analyzovat. Umožní vám tak
+      zjistit co dělají Vaši zaměstnanci v pracovní době, zda dělají
+      to co jim bylo zadáno a zda např. nevynášejí firemní data.
+
+      ActivityMon umí sledovat spouštěné a běžící procesy, jejich
+      používání uživatelem, snímat obrazovku nebo aktivní okno podle
+      zadaných kritérií, detekovat čas nečinnosti uživatele, snímat
+      stisknuté klávesy, připojená/odpojená zařízení, atd. Samozřejmostí
+      je komfortní a uživatelsky přívětivý prohlížeč událostí, ve kterém
+      je možné prohlédnout, analyzovat, exportovat získaná data a
+      screenshoty. Součástí je i přehledný pohled na data ve formě
+      kalendáře.
+
+      Data ze sledovaných počítačů je možné nechat distribuovat po síti
+      LAN nebo pomocí FTP i na vzdálené servery. Následně si tak můžete
+      prohlédnout činnost zaměstnanců na jednom místě bez fyzického
+      přístupu ke sledovaným počítačům. Sledované počítače samozřejmě v
+      takovou chvíli nemusí ani běžet.
+
+      Zakoupená licence může být provozována navždy (narozdíl od mnoha
+      konkurenčních produktů). Součástí licence je i 12 měsíců bezplatných
+      aktualizací!
+
+      Získaná data aplikace uchovává po určenou dobu, data jsou chráněna
+      přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
+    </DESCRIPTION>
+    <URL>http://www.activitymon.com/cs/produkty/corporate-20-licenci</URL>
+    <IMGURL>http://images.activitymon.com/pkg_corporate.png</IMGURL>
+    <PRICE>8855,8</PRICE>
+    <PRICE_VAT>10627</PRICE_VAT>
+    <VAT>20</VAT>
+    <MANUFACTURER>Roman Švihálek, Advanced Software</MANUFACTURER>
+    <DELIVERY_DATE>0</DELIVERY_DATE>
+    <CATEGORYTEXT>Počítače a kancelář - Software - Kancelářské aplikace</CATEGORYTEXT>
+  </SHOPITEM>
+
+  <!-- ActivityMon ProAudit - 5 licenci -->
+  <SHOPITEM>
+    <PRODUCT>ActivityMon ProAudit (sledování zaměstnanců) - 5 přenosných licencí navždy, 12 měsíců bezplatných aktualizací</PRODUCT>
+    <DESCRIPTION>
+      ActivityMon umožňuje sledovat činnost zaměstnanců na počítači
+      a následně získaná data prohlížet a analyzovat. Umožní vám tak
+      zjistit co dělají Vaši zaměstnanci v pracovní době, zda dělají
+      to co jim bylo zadáno a zda např. nevynášejí firemní data.
+
+      ActivityMon umí sledovat spouštěné a běžící procesy, jejich
+      používání uživatelem, snímat obrazovku nebo aktivní okno podle
+      zadaných kritérií, detekovat čas nečinnosti uživatele, snímat
+      stisknuté klávesy, připojená/odpojená zařízení, atd. Samozřejmostí
+      je komfortní a uživatelsky přívětivý prohlížeč událostí, ve kterém
+      je možné prohlédnout, analyzovat, exportovat získaná data a
+      screenshoty. Součástí je i přehledný pohled na data ve formě
+      kalendáře.
+
+      Data ze sledovaných počítačů je možné nechat distribuovat po síti
+      LAN nebo pomocí FTP i na vzdálené servery. Následně si tak můžete
+      prohlédnout činnost zaměstnanců na jednom místě bez fyzického
+      přístupu ke sledovaným počítačům. Sledované počítače samozřejmě v
+      takovou chvíli nemusí ani běžet.
+
+      Zakoupená licence může být provozována navždy (narozdíl od mnoha
+      konkurenčních produktů). Součástí licence je i 12 měsíců bezplatných
+      aktualizací!
+
+      Získaná data aplikace uchovává po určenou dobu, data jsou chráněna
+      přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
+
+      Nejnižší možný počet zakoupených licencí produktu ActivityMon
+      ProAudit je 5.
+    </DESCRIPTION>
+    <URL>http://www.activitymon.com/cs/produkty/proaudit-5-licenci</URL>
+<!--    <IMGURL>http://images.activitymon.com/pkg_auditpro.png</IMGURL> -->
+    <PRICE>9761,5</PRICE>
+    <PRICE_VAT>11713,8</PRICE_VAT>
+    <VAT>20</VAT>
+    <MANUFACTURER>Roman Švihálek, Advanced Software</MANUFACTURER>
+    <DELIVERY_DATE>0</DELIVERY_DATE>
+    <CATEGORYTEXT>Počítače a kancelář - Software - Kancelářské aplikace</CATEGORYTEXT>
+  </SHOPITEM>
+
+  <!-- ActivityMon Server -->
+  <SHOPITEM>
+    <PRODUCT>ActivityMon Server (sledování zaměstnanců)</PRODUCT>
+    <DESCRIPTION>
+      ActivityMon umožňuje sledovat činnost zaměstnanců na firemním
+      serveru a následně získaná data prohlížet a analyzovat. Umožní
+      vám tak zjistit co dělají Vaši zaměstnanci v pracovní době, zda
+      dělají to co jim bylo zadáno a zda např. nevynášejí firemní data.
+
+      ActivityMon umí sledovat spouštěné a běžící procesy, jejich
+      používání uživatelem, snímat obrazovku nebo aktivní okno podle
+      zadaných kritérií, detekovat čas nečinnosti uživatele, snímat
+      stisknuté klávesy, připojená/odpojená zařízení, atd. Samozřejmostí
+      je komfortní a uživatelsky přívětivý prohlížeč událostí, ve kterém
+      je možné prohlédnout, analyzovat, exportovat získaná data a
+      screenshoty. Součástí je i přehledný pohled na data ve formě
+      kalendáře.
+
+      Data ze sledovaných počítačů je možné nechat distribuovat po síti
+      LAN nebo pomocí FTP i na vzdálené servery. Následně si tak můžete
+      prohlédnout činnost zaměstnanců na jednom místě bez fyzického
+      přístupu ke sledovaným počítačům. Sledované počítače samozřejmě v
+      takovou chvíli nemusí ani běžet.
+
+      Zakoupená licence může být provozována navždy (narozdíl od mnoha
+      konkurenčních produktů). Součástí licence je i 12 měsíců bezplatných
+      aktualizací!
+
+      Získaná data aplikace uchovává po určenou dobu, data jsou chráněna
+      přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
+    </DESCRIPTION>
+    <URL>http://www.activitymon.com/cs/produkty/server</URL>
+    <IMGURL>http://images.activitymon.com/pkg_server.png</IMGURL>
+    <PRICE>2249,17</PRICE>
+    <PRICE_VAT>2699</PRICE_VAT>
+    <VAT>20</VAT>
+    <MANUFACTURER>Roman Švihálek, Advanced Software</MANUFACTURER>
+    <DELIVERY_DATE>0</DELIVERY_DATE>
+    <CATEGORYTEXT>Počítače a kancelář - Software - Kancelářské aplikace</CATEGORYTEXT>
+  </SHOPITEM>
+</SHOP>

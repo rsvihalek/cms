@@ -1,0 +1,376 @@
+<?php
+
+include_once(__DIR__ . '/sql.php');
+
+// configuration properties - Config table
+define('propertyBackEndAddr', 'BackEndAddr');
+
+function actmonGetProperty($property)
+{
+  $select = "SELECT Value FROM Config WHERE Property='" . $property . "'";
+  $result = sqlSelect($select);
+
+  $row = sqlFetchRow($result);
+  if (empty($row))
+  {
+    logError('Unknown property requested: '. $property);
+    exit(500);
+  }
+
+  $value = $row['Value'];
+  sqlFreeResult($result);
+
+  return $value;
+}
+
+function actmonIsBackEndAddr()
+{
+  $backendaddr = actmonGetProperty(propertyBackEndAddr);
+  $remoteaddr = $_SERVER['REMOTE_ADDR'];
+
+  return ($remoteaddr == $backendaddr) ? 1 : 0;
+}
+
+function actmonBackEndAddrOnly()
+{
+  $backendaddr = actmonGetProperty(propertyBackEndAddr);
+  $remoteaddr = $_SERVER['REMOTE_ADDR'];
+
+  if (!actmonIsBackEndAddr())
+  {
+    logWarning('Backend (IP address \'' . $backendaddr . '\') script access denied for remote address: ' . $remoteaddr);
+    exit(403);
+  }
+}
+
+function actmonRemoteAddrId()
+{
+  global $environment;
+  $addr = $environment->getRemoteAddr();
+
+  // try to find existing record
+  $select = "SELECT Id, Blacklisted FROM RemoteAddr WHERE IpAddress='" . sqlEscapeString($addr) . "'";
+  $result = sqlSelect($select);
+  $row = sqlFetchRow($result);
+  if (!empty($row))
+  {
+    $remoteaddrid = $row['Id'];
+    $blacklisted  = $row['Blacklisted'];
+
+    if ($blacklisted)
+    {
+      logWarning("IP address blacklisted: " . $addr);
+      exit(403);
+    }
+  }
+  sqlFreeResult($result);
+
+  // insert new record when not found
+  if (empty($remoteaddrid))
+  {
+    $insert = "INSERT INTO RemoteAddr (IpAddress) VALUES (" .
+              "'" . sqlEscapeString($addr) . "')";
+    sqlExecute($insert);
+
+    $remoteaddrid = sqlInsertId();
+  }
+
+  return $remoteaddrid;
+}
+
+function actmonSerializeVersion($version)
+{
+  // calculate version id
+  $major = strtok($version, '.');
+  $minor = strtok('.');
+  $update = strtok('.');
+  $build = strtok('.');
+  return ($major << 28) | ($minor << 24) | ($update << 16) | $build;
+}
+
+function actmonAppVersionId($version)
+{
+  $serialized = actmonSerializeVersion($version);
+
+  // try to find existing record
+  $select = "SELECT Id FROM SetupVersion WHERE Label='" . $version . "'";
+  $result = sqlSelect($select);
+  $row = sqlFetchRow($result);
+//  $insert = empty($row);
+  if (!empty($row))
+  {
+    $versionid = $row['Id'];
+  }
+  sqlFreeResult($result);
+
+  // insert new record when not found
+//  if ($insert)
+  if (empty($versionid))
+  {
+    $insert = "INSERT INTO SetupVersion (Label, Serialized) VALUES (" .
+//              $versionid . ", " .
+              "'" . $version . "', " .
+              $serialized . ")";
+    sqlExecute($insert);
+
+    $versionid = sqlInsertId();
+  }
+
+  return $versionid;
+}
+
+function actmonPurchase($source, $test = 0, $accountid = NULL)
+{
+  global $environment;
+
+  // obtain Id of the purchase source
+  $select = "SELECT Id FROM PurchaseSource WHERE Name='" . $source . "'";
+  $result = sqlSelect($select);
+
+  $row = sqlFetchRow($result);
+  if (empty($row))
+  {
+    logError('Purchase source not found: ' . $name . ' (' . $source . ')');
+    exit(500);
+  }
+  $sourceid = $row['Id'];
+  logDebug("'" . $source . "' purchase source has " . $sourceid . " id");
+  sqlFreeResult($result);
+
+  // obtain purchase guid
+  $purchaseguid = $environment->generateUuid();
+
+  // create purchase record
+  $insert = "INSERT INTO Purchase (Guid, RemoteAddrId, AccountId, SourceId, Test) VALUES (" .
+    "UNHEX('" . $purchaseguid . "'), " .
+    actmonRemoteAddrId() . ", " .
+    $accountid . ", " .
+    $sourceid . ", " .
+    $test . ")";
+  sqlExecute($insert);
+
+  logDebug('Purchase ' . $purchaseguid . ' created (source: ' . $source . ', test: ' . ($test ? 'true' : 'false') . ')');
+  return $purchaseguid;
+}
+
+function actmonRedirect($url)
+{
+  header('Location: ' . $url, TRUE, 307);
+}
+
+function actmonMail($to, $subject, $html, $from='noreply@ActivityMon.com')
+{
+  $headers = "From: " . $from . "\r\n" .
+             "MIME-Version: 1.0\r\n" .
+             "Content-Type: text/html; charset=utf-8\r\n";
+  mail($to, $subject, $html, $headers);
+}
+
+function actmonNotification($subject, $mail)
+{
+  actmonMail('svihalek@ActivityMon.com', $subject, $mail);
+}
+
+function actmonOSLabel($os, $architecture, $role, $major, $minor, $build)
+{
+  // obtain operating system
+  switch ($os) {
+  case 'win': $label = 'Windows'; break;
+  }
+  $label .= ' ';
+
+  // append workstation
+  switch ($major) {
+
+  case 5:
+    switch ($minor) {
+    case 1: $label .= 'XP'; break;
+    }
+    break;
+
+  case 6:
+    switch ($minor) {
+    case 0: $label .= 'Vista'; break;
+    case 1: $label .= '7';     break;
+    case 2: $label .= '8';     break;
+    case 3: $label .= '8.1';   break;
+    }
+    break;
+
+  case 10:
+    $label .= '10, build ' . $build;
+    break;
+
+  }
+
+  // append architecture
+  $label .= ' (';
+  $label .= $architecture;
+  $label .= ')';
+
+  return $label;
+}
+
+function actmonOSVersionId($os)
+{
+  // obtain operating system version
+  $mainos = strtok($os, ',');
+  $architecture = strtok(',');
+  $role = strtok(',');
+  $major = strtok(',');
+  $minor = strtok(',');
+  $build = strtok(',');
+
+  // currently just Windows
+  $osid = 1;
+
+  // obtain architecture id
+  switch ($architecture) {
+  case 'x86':     $architectureid = 1; break;
+  case 'Itanium': $architectureid = 2; break;
+  case 'x64':     $architectureid = 3; break;
+  }
+
+  // obtain role id
+  switch ($role) {
+  case 'wrk': $roleid = 1; break;
+  case 'srv': $roleid = 2; break;
+  }
+
+  $select = 'SELECT Id, CorrectId FROM OSVersion WHERE ' .
+            '(OSId=' . $osid . ') AND ' .
+            '(ArchitectureId=' . $architectureid . ') AND ' .
+            '(RoleId=' . $roleid . ') AND ' .
+            '(Major=' . $major . ') AND ' .
+            '(Minor=' . $minor . ') AND ' .
+            '(Build=' . $build . ')';
+  $result = sqlSelect($select);
+
+  $row = sqlFetchRow($result);
+  if (!empty($row))
+  {
+    $osversionid = $row['Id'];
+    $correctid = $row['CorrectId'];
+
+    if (isset($correctid))
+    {
+      $osversionid = $correctid;
+    }
+  }
+  sqlFreeResult($result);
+
+  // insert new record when not found
+  if (empty($osversionid))
+  {
+    $insert = "INSERT INTO OSVersion (Label, OSId, ArchitectureId, RoleId, Major, Minor, Build) VALUES (" .
+              "'" . actmonOSLabel($mainos, $architecture, $role, $major, $minor, $build) . "', " .
+              $osid . ", " .
+              $architectureid . ", " .
+              $roleid . ", " .
+              $major . ", " .
+              $minor . ", " .
+              $build . ")";
+    sqlExecute($insert);
+
+    $osversionid = sqlInsertId();
+  }
+
+  return $osversionid;
+}
+
+function actmonBin2Guid($bin)
+{
+  $hex = substr($bin, 0, 8);
+  $hex .= '-';
+  $hex .= substr($bin, 8, 4);
+  $hex .= '-';
+  $hex .= substr($bin, 12, 4);
+  $hex .= '-';
+  $hex .= substr($bin, 16, 4);
+  $hex .= '-';
+  $hex .= substr($bin, 20, 12);
+
+  return $hex;
+}
+
+function actmonGuid2Bin($guid)
+{
+  return str_replace("-", "", $guid);
+}
+
+function actmonReplace(&$text, $params)
+{
+  if (!empty($params))
+  {
+    foreach ($params as $param => $replace)
+    {
+      $text = str_replace($param, $replace, $text);
+    }
+  }
+}
+
+function actmonIsVatIdValid($vatid)
+{
+  switch (strtoupper(substr($vatid, 0, 2))) {
+  case 'AT': // Rakousko
+  case 'BE': // Belgie
+  case 'BG': // Bulharsko
+  case 'CY': // Kypr
+  case 'CZ': // Česká republika
+  case 'DE': // Německo
+  case 'DK': // Dánsko
+  case 'EE': // Estonsko
+  case 'EL': // Řecko
+  case 'ES': // Španělsko
+  case 'FI': // Finsko
+  case 'FR': // Francie
+  case 'GB': // Velká Británie
+  case 'HR': // Chorvatsko
+  case 'HU': // Maďarsko
+  case 'IE': // Irsko
+  case 'IT': // Itálie
+  case 'LT': // Litva
+  case 'LU': // Lucembursko
+  case 'LV': // Lotyšsko
+  case 'MT': // Malta
+  case 'NL': // Nizozemsko
+  case 'PL': // Polsko
+  case 'PT': // Portugal
+  case 'RO': // Rumunsko
+  case 'SE': // Švédsko
+  case 'SI': // Slovinsko
+  case 'SK': // Slovensko
+    return true;
+  }
+
+  return false;
+}
+
+function actmonLanguageId($lang)
+{
+  if (empty($lang))
+  {
+    $lang = "en";
+  }
+
+  switch ($lang) {
+
+  case "en": $langid = 0; break;
+
+  case "cs":
+  case "cz": $langid = 1; break;
+
+  }
+
+  return $langid;
+}
+
+function actmonGenerateGuid()
+{
+  $data = openssl_random_pseudo_bytes(16);
+  $data[6] = chr(ord($data[6]) & 0x0f | 0x40);    // set version to 0100
+  $data[8] = chr(ord($data[8]) & 0x3f | 0x80);    // set bits 6-7 to 10
+  return bin2hex($data);
+//  return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
+}
+?>

@@ -1,0 +1,34 @@
+import os
+from os import path
+import MySQLdb
+
+import test.utils
+from test.context import Context
+
+import test.anonymous
+import test.admin
+
+def Invoke(dbConnectionInfo):
+
+    # obtain path to PHP executable
+    phpPath = os.getcwd() + '\\php722\\php.exe'
+
+    basePath = 'ftp\\development\\www\\'
+
+    # create test context
+    context = Context(dbConnectionInfo, phpPath, basePath)
+
+    print("Removing previously generated files...")
+    utils.RemoveGeneratedFiles('test')
+    print()
+    
+    print("Preparing testing database...")
+    utils.ExecuteSqlScript(dbConnectionInfo, 'test', 'test\\prepare-test-db.sql')
+    print()
+    
+    print("Starting tests...")
+
+    anonymous.Invoke(context)
+    admin.Invoke(context)
+
+    print("End of tests...")
