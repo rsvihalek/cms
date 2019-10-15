@@ -31,4 +31,7 @@ def Invoke(dbConnectionInfo):
     anonymous.Invoke(context)
     admin.Invoke(context)
 
-    print("End of tests...")
+    if context.failureCount > 0:
+        print('!!! {} tests failed, {} tests succeeded'.format(context.failureCount, context.successCount))
+    else:
+        print('All tests were executed succssfully...')

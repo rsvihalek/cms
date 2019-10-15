@@ -8,10 +8,10 @@ import test.utils
 
 class PhpTest(object):
 
-    def __init__(self, name, context, scriptPath, queryString, postData, cookies, uuids, outputExtension):
+    def __init__(self, context, directory, scriptPath, queryString, postData, cookies, uuids, outputExtension):
 
-        self.name = name
         self.context = context
+        self.directory = directory
         self.scriptPath = scriptPath
         self.queryString = queryString
         self.postData = postData
@@ -19,11 +19,12 @@ class PhpTest(object):
         self.uuids = uuids
 
         self.succeeded = True
+        self.errorOutput = []
 
         # create namea of files to wotk with
-        self.outputGenerated = os.path.join(self.name, 'output.generated.' + outputExtension)
-        self.outputExpected = os.path.join(self.name, 'output.expected.' + outputExtension)
-        self.errors = os.path.join(self.name, 'errors.generated.txt')
+        self.outputGenerated = os.path.join(self.directory, 'output.generated.' + outputExtension)
+        self.outputExpected = os.path.join(self.directory, 'output.expected.' + outputExtension)
+        self.errors = os.path.join(self.directory, 'errors.generated.txt')
 
     def _AppendCmdLineArgs(self, cmdLineArgs, argName, args):
         for arg in args:
@@ -32,7 +33,7 @@ class PhpTest(object):
 
     def Run(self):
 
-        self.testPath = os.path.join(os.getcwd(), self.name)
+        self.testPath = os.path.join(os.getcwd(), self.directory)
 
         # create command line to generate PHP script output
         cmdLineArgs = [
@@ -46,9 +47,7 @@ class PhpTest(object):
         cmdLine = ' '.join(cmdLineArgs)
 
         # invoke created PHP command line
-        print(self.name)
-        #print(colored(self.name, 'yellow'))
-        print('  ' + cmdLine)
+        self.errorOutput.append('  ' + cmdLine)
         test.utils.ExecuteCmdLine(
             cmdLine,
             currentDirectory=self.context.basePath,
@@ -71,7 +70,7 @@ class PhpTest(object):
         cursor.execute(sql)
         errors = cursor.fetchall()
         if len(errors) > 0:
-            print('  !!! Database contains error records:')
+            self.errorOutput.append('  !!! Database contains error records:')
             self.succeeded = False
 
             for error in errors:
@@ -88,7 +87,7 @@ class PhpTest(object):
                     5: 'critical',
                 }
 
-                print('Request {}, {} ({}): {}'.format(
+                self.errorOutput.append('Request {}, {} ({}): {}'.format(
                     requestId, severityName[severity], severity, text
                 ))
 
@@ -99,22 +98,13 @@ class PhpTest(object):
 
         # check for the errors.txt file - for success it should be empty
         if path.exists(self.errors) and path.getsize(self.errors) > 0:
-            print('  !!! There were some errors/warnings during the script processing:')
+            self.errorOutput.append('  !!! There were some errors/warnings during the script processing:')
             with open(self.errors, "r") as file:
                 print(file.read())
             self.succeeded = False
 
         # compare generated output with the expected one
-        self.CompareGenerateFiles(self.name)
-
-        if self.succeeded:
-            print('  Success')
-            #print('  ' + colored('Success', 'green'))
-        else:
-            print('  Failure')
-            #print('  ' + colored('Failure', 'red'))
-
-        print()
+        self.CompareGenerateFiles(self.directory)
 
     def CompareGenerateFiles(self, path):
         expectedFiles = []
@@ -147,8 +137,8 @@ class PhpTest(object):
                         diffContent.append(line)
 
                     if len(diffContent) > 0:
-                        print('  !!! Text files are different: {}, {}'.format(expectedFile, generatedFile))
-                        print(''.join(diffContent))
+                        self.errorOutput.append('  !!! Text files are different: {}, {}'.format(expectedFile, generatedFile))
+                        self.errorOutput.append(''.join(diffContent))
                         self.succeeded = False
 
                         # create diff file
@@ -169,17 +159,17 @@ class PhpTest(object):
                         self.succeeded = False
 
                     if not self.succeeded:
-                        print('  !!! Binary files are different: {}, {}'.format(expectedFile, generatedFile))
+                        self.errorOutput.append('  !!! Binary files are different: {}, {}'.format(expectedFile, generatedFile))
 
                 generatedFiles.remove(generatedFile)
             else:
-                print('  !!! Generated file missing: {}'.format(generatedFile))
+                self.errorOutput.append('  !!! Generated file missing: {}'.format(generatedFile))
                 self.succeeded = False
 
         if len(generatedFiles) > 0:
             self.succeeded = False
             for generatedFile in generatedFiles:
-                print('  !!! No expected file for: {}'.format(generatedFile))
+                self.errorOutput.append('  !!! No expected file for: {}'.format(generatedFile))
 
 class Context(object):
 
@@ -196,6 +186,7 @@ class Context(object):
         )
         self.dbConnection.encoding = 'utf-8'
 
+        self.testCount = 0
         self.successCount = 0
         self.failureCount = 0
 
@@ -209,13 +200,28 @@ class Context(object):
         uuids = testDefinition['uuid'] if 'uuid' in testDefinition else []
         outputExtension = testDefinition['extension'] if 'extension' in testDefinition else 'htm'
 
+        print('{}. {}: '.format(self.testCount, directory), end='')
+        #print(colored(self.name, 'yellow'))
+
         # create test object
-        test = PhpTest(directory, self, uri, queryString, postData, cookies, uuids, outputExtension)
+        test = PhpTest(self, directory, uri, queryString, postData, cookies, uuids, outputExtension)
         test.Run()
         test.Validate()
 
+        # show test result
+        if test.succeeded:
+            self.successCount += 1
+            print('success')
+        else:
+            self.failureCount += 1
+            print('failure')
+            print('\n'.join(test.errorOutput))
+
     def InvokeTests(self, testsSubDirectory, testDefinitions):
+        print('{} tests'.format(testsSubDirectory))
 
         for testDefinition in testDefinitions:
+            self.testCount += 1
             self.InvokeTest(testDefinition, testsSubDirectory)
  
+        print()

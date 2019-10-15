@@ -2,9 +2,8 @@ import test.utils
 
 def Invoke(context):
 
-    print("Preparing testing database for admin tests...")
+    #print("Preparing testing database for admin tests...")
     test.utils.ExecuteSqlScript(context.dbConnectionInfo, 'test', 'test\\admin\\prepare-test-db.sql')
-    print()
 
     # administrator test definitions
     sessionCookie = 'session=473ffa69badb4980987a904c3da021a0'

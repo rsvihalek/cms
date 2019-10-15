@@ -42,8 +42,7 @@ def ExecuteSqlScript(databaseConn, databaseName, scriptPath):
         '-t'
     ]
     cmdLine = ' '.join(cmdLineArgs)
-    #cmdLine = 'mysql --user=' + databaseConn['user'] + ' --password=' + databaseConn['password'] + ' --database=' + databaseName + ' -t'
-    print('  ' + cmdLine)
+    #print('  ' + cmdLine)
     ExecuteCmdLine(cmdLine, inputFilePath=scriptPath
 #                   , outputFilePath='output.txt'
                    )
