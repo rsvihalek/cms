@@ -3,6 +3,8 @@ include_once 'db.php';
 include_once 'frontend.php';
 include_once 'pdf.php';
 
+define('FONT_NAME', 'freeserif');
+
 class invoice extends pdf
 {
   public $id = 0;
@@ -98,13 +100,17 @@ class invoice extends pdf
 
   public function generatePdf()
   {
+    $this->SetCreator('www.ActivityMon.com', true);
     $this->SetAuthor('Roman Švihálek, ActivityMon Software', true);
-    $this->SetTitle('Roman Švihálek, ActivityMon Software', true);
+    $this->SetTitle($this->label, true);
 
+    $this->SetMargins(PDF_MARGIN_LEFT, PDF_MARGIN_TOP + 5, PDF_MARGIN_RIGHT);
+    $this->SetHeaderMargin(PDF_MARGIN_HEADER);
+    $this->SetFooterMargin(PDF_MARGIN_FOOTER);
 //    $this->AliasNbPages();
     $this->AddPage('P', 'A4', 0);
 
-    $this->SetFont('Times', '', 12);
+    $this->SetFont(FONT_NAME, '', 12);
     $this->Cell(100, 10, pdf_string($this->texts['Provider']) , 0, 0, 'L');
     $this->Cell(100, 10, pdf_string($this->texts['Customer']) , 0, 0, 'L');
     $this->Ln();
@@ -137,11 +143,12 @@ class invoice extends pdf
     $customer .= $this->texts['InvoiceEmail'] . ": " . $this->email . "\n";
     $customer .= $this->texts['InvoicePhone'] . ": " . $this->phone . "\n";
     $this->MultiCell(90, 5, pdf_string($customer), 1, 'L', 0);
-    $this->Ln();
+//    $this->Ln();
 
     // payment information
     $x = $this->GetX();
-    $y = $this->GetY();
+    $y = $this->GetY() + $x;
+    $this->SetY($y);
     $payment = $this->texts['PaymentTransfer'] . "\n";
     $payment .= $this->texts['BankAccountCZ'] . ": " . ACCOUNT_CZ . "\n";
 //    $payment .= $this->texts['BankAccountSK'] . ": " . ACCOUNT_SK . "\n";
@@ -149,7 +156,7 @@ class invoice extends pdf
     $payment .= "BIC: " . BIC . "\n";
     $payment .= $this->texts['VariableSymbol'] . ": " . $this->id . "\n";
     $this->MultiCell(90, 5, pdf_string($payment), 1, 'L', 0);
-    $itemsy = $this->GetY();
+    $itemsy = $this->GetY() + $x;
 
     // invoice dates
     $this->SetXY($x + 100, $y);
@@ -162,13 +169,13 @@ class invoice extends pdf
     $dates .= $this->texts['ExpireDate'] . ": " . frontendDate($this->expiredate) . "\n";
     $this->MultiCell(90, 5, pdf_string($dates), 1, 'L', 0);
     $this->SetY($itemsy);
-    $this->Ln();
-    $this->Ln();
+//    $this->Ln();
+//    $this->Ln();
 
     // items table header
     $x = $this->GetX();
     $y = $this->GetY();
-    $this->SetFont('Times', 'B', 10);
+    $this->SetFont(FONT_NAME, 'B', 10);
 
     $width = 18;
     $this->MultiCell($width, 5, pdf_string("\nMnožství"), 1, 'C', 0);
@@ -204,7 +211,7 @@ class invoice extends pdf
     $this->MultiCell($width, 5, pdf_string("Cena\nvčetně DPH"), 1, 'C', 0);
 
     // obtain invoice items
-    $this->SetFont('Times', '', 10);
+    $this->SetFont(FONT_NAME, '', 10);
     $select = "SELECT Label, Quantity, Price, Vat FROM InvoiceItem " .
               "WHERE InvoiceGuid=UNHEX('" . $this->guid . "') " .
               "ORDER BY Id ASC";
@@ -247,7 +254,7 @@ class invoice extends pdf
     sqlFreeResult($result);
 
     // total price footer
-    $this->SetFont('Times', 'B', 10);
+    $this->SetFont(FONT_NAME, 'B', 10);
     $this->Cell(135, 10, "", 0, 0, "L");
     $this->Cell(32, 10, pdf_string("Celkem k úhradě"), 1, 0, "L");
 //    $this->Cell(23, 10, $this->price($pricetotal), 1, 0, "R");
@@ -259,16 +266,16 @@ class invoice extends pdf
     // no VAT information
     if (isset($this->vatid) && (strtoupper(substr($this->vatid, 0, 2)) != 'CZ'))
     {
-      $this->SetFont('Times', '', 10);
+      $this->SetFont(FONT_NAME, '', 10);
       $this->MultiCell(190, 5, pdf_string($this->texts['ForeignVat']), 0, 'L', 0);
     }
     else
     {
-      $this->SetFont('Times', 'B', 10);
+      $this->SetFont(FONT_NAME, 'B', 10);
       $this->Cell(20, 5, pdf_string("Rozpis DPH"), 0, 0, 'L');
       $this->Ln();
 
-      $this->SetFont('Times', '', 10);
+      $this->SetFont(FONT_NAME, '', 10);
       $this->Cell(20, 5, pdf_string("Sazba"), 1, 0, 'C');
       $this->Cell(30, 5, pdf_string("Základ"), 1, 0, 'C');
       $this->Cell(30, 5, pdf_string("DPH"), 1, 0, 'C');
@@ -287,11 +294,11 @@ class invoice extends pdf
 
     if (($this->type == 2) && $this->payed)
     {
-      $this->SetFont('Times', 'B', 12);
+      $this->SetFont(FONT_NAME, 'B', 12);
       $this->Cell(190, 10, pdf_string($this->texts['AlreadyPayed']), 0, 0, "L");
     }
 
-    return $this->Output('S');
+    return $this->Output('invoice.pdf', 'S');
   }
 
   public function updatePdf()
@@ -306,9 +313,7 @@ class invoice extends pdf
 
   function header()
   {
-//    $x = $this->GetX();
-//    $y = $this->GetY();
-    $this->Image(__DIR__ . '/img/header.png', null /*$x*/, null /*$y*/, 190);
+    $this->Image(__DIR__ . '/img/header.png', null /*$x*/, 15, 190);
 
     $this->label = '';
     switch ($this->type) {
@@ -316,8 +321,9 @@ class invoice extends pdf
     case 2: $this->label = $this->texts['Invoice'];         break;
     }
     $this->label .= " " . $this->id;
-  
-    $this->SetFont('Arial', 'B', 14);
+
+    $this->SetY(15 + 10);
+    $this->SetFont(FONT_NAME, 'B', 14);
     $this->Cell(190, 8, pdf_string($this->label) , 0, 0, 'R');
     $this->Ln();
   }
@@ -325,7 +331,7 @@ class invoice extends pdf
   function footer()
   {
     $this->SetY(-15);
-    $this->SetFont('Arial', '', 8);
+    $this->SetFont(FONT_NAME, '', 8);
     $this->Cell(190, 10, pdf_string($this->texts['InvoiceFooter']), 0, 0, 'C');
 //    $this->Cell(0, 10, pdf_string($this->texts['Page'] . ' ' . $this->PageNo() . '/{nb}'), 0, 0, 'C');
   }

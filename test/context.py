@@ -21,7 +21,7 @@ class PhpTest(object):
         self.succeeded = True
         self.errorOutput = []
 
-        # create namea of files to wotk with
+        # create name of files to work with
         self.outputGenerated = os.path.join(self.directory, 'output.generated.' + outputExtension)
         self.outputExpected = os.path.join(self.directory, 'output.expected.' + outputExtension)
         self.errors = os.path.join(self.directory, 'errors.generated.txt')
@@ -151,8 +151,11 @@ class PhpTest(object):
                         expectedContent = open(expectedFile, 'rb').read()
                         generatedContent = open(generatedFile, 'rb').read()
                         if extension == '.pdf':
-                            expectedContent = expectedContent[:-512]
-                            generatedContent = generatedContent[:-512]
+                            beginToIgnore = 90
+                            endToIgnore = 5700 #5360
+
+                            expectedContent = expectedContent[beginToIgnore : -endToIgnore]
+                            generatedContent = generatedContent[beginToIgnore : -endToIgnore]
                         if expectedContent != generatedContent:
                             self.succeeded = False
                     else:
