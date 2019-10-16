@@ -27,7 +27,7 @@ class invoice extends pdf
   private $registrationid = '';
   private $vatid = '';
   private $texts = array ();
-  private $title = '';
+  private $label = '';
 
   public function __construct ($invoiceguid)
   {
@@ -101,7 +101,7 @@ class invoice extends pdf
     $this->SetAuthor('Roman Švihálek, ActivityMon Software', true);
     $this->SetTitle('Roman Švihálek, ActivityMon Software', true);
 
-    $this->AliasNbPages();
+//    $this->AliasNbPages();
     $this->AddPage('P', 'A4', 0);
 
     $this->SetFont('Times', '', 12);

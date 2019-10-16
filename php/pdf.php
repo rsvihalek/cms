@@ -1,9 +1,11 @@
 <?php
-include_once(__DIR__ . '/thirdparties/fpdf/fpdf.php');
+include_once(__DIR__ . '/thirdparties/tcpdf/tcpdf.php');
+//include_once(__DIR__ . '/thirdparties/fpdf/fpdf.php');
 
 function pdf_string($str)
 {
-  $str = str_replace("|", "\n", $str);
+  return $str;
+/*  $str = str_replace("|", "\n", $str);
 
   $str = str_replace("Č", "C", $str);
   $str = str_replace("č", "c", $str);
@@ -17,15 +19,14 @@ function pdf_string($str)
   $str = str_replace("Ť", "T", $str);
   $str = str_replace("ť", "t", $str);
 
-  return iconv('UTF-8', 'windows-1252//IGNORE', $str);
-//  return iconv('UTF-8', 'ISO-8859-1', $str);
+  return iconv('UTF-8', 'windows-1252//IGNORE', $str);*/
 }
 
-class pdf extends FPDF {
+class pdf extends TCPDF {
+//class pdf extends FPDF {
   function __construct()
   {
     parent::__construct();
-//    parent::__consruct('P', 'mm', 'A4');
   }
 }
 ?>
