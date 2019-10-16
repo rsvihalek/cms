@@ -100,7 +100,7 @@ class PhpTest(object):
         if path.exists(self.errors) and path.getsize(self.errors) > 0:
             self.errorOutput.append('  !!! There were some errors/warnings during the script processing:')
             with open(self.errors, "r") as file:
-                print(file.read())
+                self.errorOutput.extend(file.read().splitlines())
             self.succeeded = False
 
         # compare generated output with the expected one
