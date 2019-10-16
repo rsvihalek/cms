@@ -1,5 +1,5 @@
 <?php
-include_once 'fpdf/fpdf.php';
+include_once(__DIR__ . '/thirdparties/fpdf/fpdf.php');
 
 function pdf_string($str)
 {
