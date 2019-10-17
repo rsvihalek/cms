@@ -102,7 +102,7 @@ def Invoke(context):
         testAdminOrdersDownloadPdfPre,
         testAdminOrdersRegeneratePdf,
         testAdminOrdersDownloadPdfPost,
-        #testAdminOrdersAltersis,
+        testAdminOrdersAltersis,
         testLogout,
     ]
 

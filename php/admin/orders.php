@@ -121,7 +121,7 @@ class frontendAdminOrders extends frontendAdminPage
       $pdf = $pdfgenerator->updatePdf();
 
       // send e-mail to the customer
-      $to[$email] = $firstname . " " . $lastname;
+      $to[$email] = (empty($firstname) && empty($lastname)) ? '' : $firstname . ' ' . $lastname;
       $params['%SYMBOL%'] = $invoiceid;
       $params['%PRICE%'] = frontendPrice($pricetotalvat);
       $attachments[$invoiceid . '-faktura.pdf'] = $pdf;

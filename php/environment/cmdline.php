@@ -11,35 +11,90 @@ $dbcredentials = array (
 
 class CmdLineMailer
 {
+  # these public members are accessed directly
   public $Subject = '';
   public $Body = '';
 
   private $number = 0;
+  private $testPath = '';
+  private $fromAddress = array();
+  private $toAddresses = array();
+  private $bccAddresses = array();
+  private $attachments = array();
 
-  public function __construct($number)
+  public function __construct($number, $testPath)
   {
     $this->number = $number;
+    $this->testPath = $testPath;
   }
 
-  public function SetFrom($email, $name=null)
+  public function SetFrom($email, $name='')
   {
+    $this->fromAddress[$email] = $name;
   }
 
-  public function AddAddress($email, $name=null)
+  public function AddAddress($email, $name='')
   {
+    $this->toAddresses[$email] = $name;
   }
 
-  public function AddBCC($email, $name=null)
+  public function AddBCC($email, $name='')
   {
+    $this->bccAddresses[$email] = $name;
   }
 
-  public function AddStringAttachment($attachment, $name)
+  public function AddStringAttachment($name, $attachment)
   {
+    $this->attachments[$attachment] = $name;
+  }
+
+  private function DumpAddresses($file, $label, $addresses)
+  {
+    $output = $label . ":\n";
+    foreach ($addresses as $address => $name)
+    {
+      if (empty($name))
+      {
+        $output .= $address;
+      }
+      else
+      {
+        $output .= $name . ' <' . $address . '>';
+      }
+      $output .= "\n";
+    }
+    $output .= "\n";
+
+    fwrite($file, $output);
   }
 
   public function Send()
   {
-    // TODO: dump mail content into the file
+    $mailPath = $this->testPath . '\\email-' . $this->number;
+
+    // dump mail header
+    $headerPath = $mailPath . '\\header.generated.txt';
+    $headerFile = fopen($headerPath, 'w');
+    $this->DumpAddresses($headerFile, 'From', $this->fromAddress);
+    $this->DumpAddresses($headerFile, 'To', $this->toAddresses);
+    $this->DumpAddresses($headerFile, 'Bcc', $this->bccAddresses);
+    fwrite($headerFile, "Subject:\n" . $this->Subject);
+    fclose($headerFile);
+
+    // dump mail content into the file
+    $bodyPath = $mailPath . '\\body.generated.htm';
+    $bodyFile = fopen($bodyPath, 'w');
+    fwrite($bodyFile, $this->Body);
+    fclose($bodyFile);
+
+    // dump e-mail attachments
+    foreach ($this->attachments as $name => $content)
+    {
+      $attachmentPath = $mailPath . '\\' . pathinfo($name, PATHINFO_FILENAME) . '.generated.' . pathinfo($name, PATHINFO_EXTENSION);
+      $attachmentFile = fopen($attachmentPath, 'wb');
+      fwrite($attachmentFile, $content);
+      fclose($attachmentFile);
+    }
   }
 }
 
@@ -186,7 +241,7 @@ class CmdLineEnvironment extends Environment
 
   public function createMailer()
   {
-    return new CmdLineMailer(++$this->mailerCount);
+    return new CmdLineMailer(++$this->mailerCount, $this->testPath);
   }
 
   public function getPathOnServer()

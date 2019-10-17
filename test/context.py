@@ -62,6 +62,10 @@ class PhpTest(object):
         sql = 'SELECT MAX(Id) FROM SiteRequest'
         cursor.execute(sql)
         requestId = cursor.fetchone()[0]
+        if requestId is None:
+            self.errorOutput.append('  !!! No request record found')
+            self.succeeded = False
+            return
 
         # obtain all error records
         sql = 'SELECT Severity, Text FROM SiteRequestLog WHERE (RequestId={}) AND (Severity>={})'.format(
@@ -93,15 +97,15 @@ class PhpTest(object):
 
     def Validate(self):
 
-        # check database logs for failures
-        self.ValidateDbLogs()
-
         # check for the errors.txt file - for success it should be empty
         if path.exists(self.errors) and path.getsize(self.errors) > 0:
             self.errorOutput.append('  !!! There were some errors/warnings during the script processing:')
             with open(self.errors, "r") as file:
                 self.errorOutput.extend(file.read().splitlines())
             self.succeeded = False
+
+        # check database logs for failures
+        self.ValidateDbLogs()
 
         # compare generated output with the expected one
         self.CompareGenerateFiles(self.directory)
