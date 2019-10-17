@@ -1,4 +1,11 @@
 <?php
+include_once(__DIR__ . '/../thirdparties/phpmailer/src/Exception.php');
+include_once(__DIR__ . '/../thirdparties/phpmailer/src/PHPMailer.php');
+include_once(__DIR__ . '/../thirdparties/phpmailer/src/SMTP.php');
+
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
 include_once(__DIR__ . '/../sql.php');
 
 class Environment

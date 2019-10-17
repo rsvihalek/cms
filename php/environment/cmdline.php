@@ -17,38 +17,47 @@ class CmdLineMailer
 
   private $number = 0;
   private $testPath = '';
-  private $fromAddress = array();
-  private $toAddresses = array();
-  private $bccAddresses = array();
-  private $attachments = array();
+  private $mailer = null;
+//  private $fromAddress = array();
+//  private $toAddresses = array();
+//  private $bccAddresses = array();
+//  private $attachments = array();
 
   public function __construct($number, $testPath)
   {
     $this->number = $number;
     $this->testPath = $testPath;
+
+    $this->mailer = new PHPMailer\PHPMailer\PHPMailer();
+    $this->mailer->CharSet = 'UTF-8';
+    $this->mailer->IsHTML(true);
   }
 
   public function SetFrom($email, $name='')
   {
-    $this->fromAddress[$email] = $name;
+    $this->mailer->SetFrom($email, $name);
+//    $this->fromAddress[$email] = $name;
   }
 
   public function AddAddress($email, $name='')
   {
-    $this->toAddresses[$email] = $name;
+    $this->mailer->AddAddress($email, $name);
+//    $this->toAddresses[$email] = $name;
   }
 
   public function AddBCC($email, $name='')
   {
-    $this->bccAddresses[$email] = $name;
+    $this->mailer->AddBCC($email, $name);
+//    $this->bccAddresses[$email] = $name;
   }
 
   public function AddStringAttachment($name, $attachment)
   {
-    $this->attachments[$attachment] = $name;
+    $this->mailer->AddStringAttachment($name, $attachment);
+//    $this->attachments[$attachment] = $name;
   }
 
-  private function DumpAddresses($file, $label, $addresses)
+/*  private function DumpAddresses($file, $label, $addresses)
   {
     $output = $label . ":\n";
     foreach ($addresses as $address => $name)
@@ -66,11 +75,21 @@ class CmdLineMailer
     $output .= "\n";
 
     fwrite($file, $output);
-  }
+  }*/
 
   public function Send()
   {
-    $mailPath = $this->testPath . '\\email-' . $this->number;
+    $this->mailer->Subject = $this->Subject;
+    $this->mailer->Body = $this->Body;
+    
+    $this->mailer->PreSend();
+    $email = $this->mailer->GetSentMIMEMessage();
+
+    $emailPath = $this->testPath . '\\email-' . $this->number . '.generated.eml';
+    $emailFile = fopen($emailPath, 'w');
+    fwrite($emailFile, $email);
+    fclose($emailFile);
+/*    $mailPath = $this->testPath . '\\email-' . $this->number;
 
     // dump mail header
     $headerPath = $mailPath . '\\header.generated.txt';
@@ -94,7 +113,7 @@ class CmdLineMailer
       $attachmentFile = fopen($attachmentPath, 'wb');
       fwrite($attachmentFile, $content);
       fclose($attachmentFile);
-    }
+    }*/
   }
 }
 
