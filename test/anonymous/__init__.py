@@ -13,6 +13,14 @@ def Invoke(context):
         'uri':       'summary.php',
         'cookies':   [sessionCookie],
     }
+    testOlderEvents = {
+        'directory': 'older_events',
+        'uri':       'page.php',
+        'get':       [
+            'path=starsi-udalosti',
+        ],
+        'cookies':   [sessionCookie],
+    }
     testShop = {
         'directory': 'shop',
         'uri':       'shop.php',
@@ -37,6 +45,7 @@ def Invoke(context):
     tests = [
         testPageNotFound,
         testSummary,
+        testOlderEvents,
         testShop,
         testDownload,
         testSupport,

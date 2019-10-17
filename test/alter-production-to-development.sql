@@ -31,3 +31,6 @@ ALTER TABLE `purchase`
 	ALTER `Timestamp` DROP DEFAULT;
 ALTER TABLE `purchase`
 	CHANGE COLUMN `Timestamp` `Timestamp` TIMESTAMP NULL AFTER `Guid`;
+
+INSERT INTO `test`.`html` (`Name`, `LanguageId`, `Content`) VALUES ('OlderEvents', '0', 'Older Events');
+INSERT INTO `test`.`html` (`Name`, `Content`) VALUES ('Older Events', 'Starší události');
