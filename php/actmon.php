@@ -141,8 +141,10 @@ function actmonPurchase($source, $test = 0, $accountid = NULL)
   $purchaseguid = $environment->generateUuid();
 
   // create purchase record
-  $insert = "INSERT INTO Purchase (Guid, RemoteAddrId, AccountId, SourceId, Test) VALUES (" .
+  $datetime = $environment->getCurrentDateTime();
+  $insert = "INSERT INTO Purchase (Guid, Timestamp, RemoteAddrId, AccountId, SourceId, Test) VALUES (" .
     "UNHEX('" . $purchaseguid . "'), " .
+    "'" . $datetime->format('Y-m-d H:i:s') . "', ".
     actmonRemoteAddrId() . ", " .
     $accountid . ", " .
     $sourceid . ", " .

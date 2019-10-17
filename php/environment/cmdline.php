@@ -18,10 +18,10 @@ class CmdLineMailer
   private $number = 0;
   private $testPath = '';
   private $mailer = null;
+  private $attachments = array();
 //  private $fromAddress = array();
 //  private $toAddresses = array();
 //  private $bccAddresses = array();
-//  private $attachments = array();
 
   public function __construct($number, $testPath)
   {
@@ -53,77 +53,54 @@ class CmdLineMailer
 
   public function AddStringAttachment($name, $attachment)
   {
-    $this->mailer->AddStringAttachment($name, $attachment);
-//    $this->attachments[$attachment] = $name;
+    $this->attachments[$attachment] = $name;
+//    $this->mailer->AddStringAttachment($name, $attachment);
   }
 
-/*  private function DumpAddresses($file, $label, $addresses)
+  private function DumpEml($outputFileName)
   {
-    $output = $label . ":\n";
-    foreach ($addresses as $address => $name)
-    {
-      if (empty($name))
-      {
-        $output .= $address;
-      }
-      else
-      {
-        $output .= $name . ' <' . $address . '>';
-      }
-      $output .= "\n";
-    }
-    $output .= "\n";
-
-    fwrite($file, $output);
-  }*/
-
-  public function Send()
-  {
-    $this->mailer->Subject = $this->Subject;
-    $this->mailer->Body = $this->Body;
-    
     $this->mailer->PreSend();
     $email = $this->mailer->GetSentMIMEMessage();
 
-    $emailPath = $this->testPath . '\\email-' . $this->number . '.generated.eml';
-    $emailFile = fopen($emailPath, 'w');
-    fwrite($emailFile, $email);
-    fclose($emailFile);
-/*    $mailPath = $this->testPath . '\\email-' . $this->number;
+    $outputFile = fopen($outputFileName, 'w');
+    fwrite($outputFile, $email);
+    fclose($outputFile);
+  }
 
-    // dump mail header
-    $headerPath = $mailPath . '\\header.generated.txt';
-    $headerFile = fopen($headerPath, 'w');
-    $this->DumpAddresses($headerFile, 'From', $this->fromAddress);
-    $this->DumpAddresses($headerFile, 'To', $this->toAddresses);
-    $this->DumpAddresses($headerFile, 'Bcc', $this->bccAddresses);
-    fwrite($headerFile, "Subject:\n" . $this->Subject);
-    fclose($headerFile);
+  public function Send()
+  {
+    $mailPath = $this->testPath . '\\email-' . $this->number;
 
-    // dump mail content into the file
-    $bodyPath = $mailPath . '\\body.generated.htm';
-    $bodyFile = fopen($bodyPath, 'w');
-    fwrite($bodyFile, $this->Body);
-    fclose($bodyFile);
+    $this->mailer->Subject = $this->Subject;
+    $this->mailer->Body = $this->Body;
+
+    $emailPath = $mailPath . '\\body.generated.eml';
+    $this->DumpEml($emailPath);
 
     // dump e-mail attachments
     foreach ($this->attachments as $name => $content)
     {
+      $this->mailer->AddStringAttachment($content, $name);
+
       $attachmentPath = $mailPath . '\\' . pathinfo($name, PATHINFO_FILENAME) . '.generated.' . pathinfo($name, PATHINFO_EXTENSION);
       $attachmentFile = fopen($attachmentPath, 'wb');
       fwrite($attachmentFile, $content);
       fclose($attachmentFile);
-    }*/
+    }
+
+    $emailPath = $mailPath . '\\email.nocompare.generated.eml';
+    $this->DumpEml($emailPath);
   }
 }
 
 class CmdLineEnvironment extends Environment
 {
-  protected $testPath =     '';
-  protected $queryString =  array();
-  protected $postData =     array();
-  protected $cookies =      array();
-  protected $uuids =        array();
+  protected $testPath =        '';
+  protected $queryString =     array();
+  protected $postData =        array();
+  protected $cookies =         array();
+  protected $uuids =           array();
+  protected $currentDateTime = null;
 
   private $mailerCount = 0;
 
@@ -151,6 +128,10 @@ class CmdLineEnvironment extends Environment
       }
     }
 
+    $this->currentDateTime = array_key_exists('curtime', $args) ?
+      DateTime::createFromFormat("Y-m-d H:i:s", $args["curtime"]) :
+      new DateTime();
+
     $this->testPath = $args['path'];
   }
 
@@ -168,7 +149,6 @@ class CmdLineEnvironment extends Environment
 
   private function buildArray($args, $argName, & $mapArray)
   {
-//    print(var_dump($args));
     if (array_key_exists($argName, $args))
     {
       $cmdLineArgs = $args[$argName];
@@ -177,7 +157,6 @@ class CmdLineEnvironment extends Environment
       {
         $pair = explode('=', $cmdLineArgs);
         $mapArray[$pair[0]] = $pair[1];
-//        print($pair[0] . ' => ' . $mapArray[$pair[0]]);
       }
       else
       {
@@ -267,11 +246,17 @@ class CmdLineEnvironment extends Environment
   {
     return 'ftp\development';
   }
+
+  public function getCurrentDateTime()
+  {
+    return $this->currentDateTime;
+  }
 }
 
 // obtain command line arguments
 $options = array(
   'path:',
+  'curtime:',
   'get:',
   'post:',
   'cookie:',

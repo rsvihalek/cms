@@ -26,3 +26,8 @@ INSERT INTO Html (`LanguageId`, Name, Content) VALUES (0, 'Statistics', 'Basic S
 INSERT INTO Html (`LanguageId`, Name, Content) VALUES (1, 'Statistics', 'Základní statistiky');
 DELETE FROM ScriptText WHERE Id=79;
 DELETE FROM ScriptText WHERE Id=80;
+
+ALTER TABLE `purchase`
+	ALTER `Timestamp` DROP DEFAULT;
+ALTER TABLE `purchase`
+	CHANGE COLUMN `Timestamp` `Timestamp` TIMESTAMP NULL AFTER `Guid`;

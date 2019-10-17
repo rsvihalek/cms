@@ -62,6 +62,11 @@ class HttpEnvironment extends Environment
   {
     return __DIR__;
   }
+
+  public function getCurrentDateTime()
+  {
+    return new DateTime();
+  }
 }
 
 $environment = new HttpEnvironment;

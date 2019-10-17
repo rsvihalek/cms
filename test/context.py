@@ -1,9 +1,9 @@
 import os
 from os import path
 import re
-import difflib
 import MySQLdb
 
+import test.comparator
 import test.utils
 
 class PhpTest(object):
@@ -38,7 +38,8 @@ class PhpTest(object):
         # create command line to generate PHP script output
         cmdLineArgs = [
             self.context.phpPath, self.scriptPath,
-            '--path', self.testPath
+            '--path', self.testPath,
+            '--curtime', '"2019-10-19 22:45:00"',
         ]
         self._AppendCmdLineArgs(cmdLineArgs, 'get', self.queryString)
         self._AppendCmdLineArgs(cmdLineArgs, 'post', self.postData)
@@ -129,50 +130,20 @@ class PhpTest(object):
             generatedFile = expectedFile.replace('.expected.', '.generated.')
             if generatedFile in generatedFiles:
 
-                # compare text files content
-                _, extension = os.path.splitext(generatedFile)
-                extension.lower()
-                if extension == '.htm' or extension == '.txt':
-                    expectedContent = open(expectedFile, 'r', encoding='utf-8').readlines()
-                    generatedContent = open(generatedFile, 'r', encoding='utf-8').readlines()
-                    unifiedDiff = difflib.unified_diff(expectedContent, generatedContent)
-                    diffContent = []
-                    for line in unifiedDiff:
-                        diffContent.append(line)
-
-                    if len(diffContent) > 0:
-                        self.errorOutput.append('  !!! Text files are different: {}, {}'.format(expectedFile, generatedFile))
-                        self.errorOutput.append(''.join(diffContent))
-                        self.succeeded = False
-
-                        # create diff file
-                        diffFile, _ = os.path.splitext(expectedFile.replace('.expected.', '.diff.'))
-                        open(diffFile + '.txt', 'w', encoding='utf-8').writelines(diffContent)
-                
-                else:
-                    # compare binary files
-                    if os.path.getsize(expectedFile) == os.path.getsize(generatedFile):
-                        expectedContent = open(expectedFile, 'rb').read()
-                        generatedContent = open(generatedFile, 'rb').read()
-                        if extension == '.pdf':
-                            expectedContent = expectedContent[:-512]
-                            generatedContent = generatedContent[:-512]
-                        if expectedContent != generatedContent:
-                            self.succeeded = False
-                    else:
-                        self.succeeded = False
-
-                    if not self.succeeded:
-                        self.errorOutput.append('  !!! Binary files are different: {}, {}'.format(expectedFile, generatedFile))
+                comparator = test.comparator.Get(expectedFile, generatedFile)
+                comparator.Compare()
+                if comparator.filesDifferent:
+                    self.succeeded = False
+                    self.errorOutput.extend(comparator.details)
 
                 generatedFiles.remove(generatedFile)
             else:
                 self.errorOutput.append('  !!! Generated file missing: {}'.format(generatedFile))
                 self.succeeded = False
 
-        if len(generatedFiles) > 0:
-            self.succeeded = False
-            for generatedFile in generatedFiles:
+        for generatedFile in generatedFiles:
+            if not re.match('.*?(.)nocompare(.).*?', item):
+                self.succeeded = False
                 self.errorOutput.append('  !!! No expected file for: {}'.format(generatedFile))
 
 class Context(object):
