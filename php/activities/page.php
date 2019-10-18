@@ -36,10 +36,12 @@ class frontendActivitiesPage extends frontendPage
 
   protected function handleActivitiesAction($action)
   {
+    global $environment;
+
     if ($action == "filter")
     {
-      $this->daterange = actmonParam('daterange');
-      $this->userid =    actmonParam('user');
+      $this->daterange = $environment->getParam('daterange');
+      $this->userid =    $environment->getParam('user');
 
       // store filter in the database
       // TODO: implement this

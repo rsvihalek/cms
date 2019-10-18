@@ -9,16 +9,16 @@ include '../inc/xml.php';
 scriptStart($scriptid);
 
 // obtain action to be performed
-$action = actmonParam('action');
+$action = $environment->getParam('action');
 
 // handle application check for the time
 if ($action == 'time')
 {
   // obtain time check parameters
-  $guid =        actmonParam('guid');
-  $fingerprint = actmonParam('fp');
-  $cn =          actmonParam('cn');
-  $akh =         actmonParam('akh');
+  $guid =        $environment->getParam('guid');
+  $fingerprint = $environment->getParam('fp');
+  $cn =          $environment->getParam('cn');
+  $akh =         $environment->getParam('akh');
   // TODO: obtain subscription
 
   
@@ -28,14 +28,14 @@ if ($action == 'time')
 else if ($action == 'activate')
 {
   // obtain activation parameters
-  $type =        actmonParam('type');
-  $fingerprint = actmonParam('fp');
-  $comp =        actmonParam('comp');
-  $guid =        actmonParam('guid');
-  $user =        actmonParam('user');
-  $product =     actmonParam('product');
-  $appver =      actmonParam('appver');
-  $lang =        actmonParam('lang');
+  $type =        $environment->getParam('type');
+  $fingerprint = $environment->getParam('fp');
+  $comp =        $environment->getParam('comp');
+  $guid =        $environment->getParam('guid');
+  $user =        $environment->getParam('user');
+  $product =     $environment->getParam('product');
+  $appver =      $environment->getParam('appver');
+  $lang =        $environment->getParam('lang');
 
   // obtain remote address id
   $remoteaddrid = actmonRemoteAddrId();
@@ -106,8 +106,8 @@ else if ($action == 'activate')
   else if ($type == "key")
   {
     // obtain activation key parameters
-    $customerno = actmonParam('cn');
-    $hash = actmonParam('akh');
+    $customerno = $environment->getParam('cn');
+    $hash = $environment->getParam('akh');
 
     // find the activation key in the database
     $blacklisted = 0;
@@ -188,8 +188,8 @@ else if ($action == 'activate')
   else if ($type == "subscription")
   {
     // obtain activation key parameters
-    $login = actmonParam('login');
-    $pswdmd5 = actmonParam('pswdmd5');
+    $login = $environment->getParam('login');
+    $pswdmd5 = $environment->getParam('pswdmd5');
 
     // obtain account and user information
     $select = "SELECT HEX(au.PasswordMd5) AS PasswordMd5, au.AccountId FROM AccountUser au " .
@@ -280,7 +280,7 @@ else if ($action == 'activate')
 else if ($action == 'deactivate')
 {
   // obtain activation parameters
-  $activationguid = actmonParam('act');
+  $activationguid = $environment->getParam('act');
 
   $update = "UPDATE Activation SET Deactivated=CURRENT_TIMESTAMP() WHERE " .
             "(Guid=UNHEX(REPLACE('" . $activationguid . "', '-', ''))) AND (TrialValidUntil IS NULL)";
@@ -293,30 +293,30 @@ else if ($action == 'deactivate')
 else if ($action == 'setup')
 {
   // obtain setup result parameters
-  $product =     actmonParam('product'); // parental|commercial|network
-  $operation =   actmonParam('oper');    // install|update|repair|uninstall
-  $result =      actmonParam('res');     // success|cancel:|noupdate|oldos|notadmin|interr
-  $type =        actmonParam('type');    // all|current|hidden
-  $os =          actmonParam('os');
-  $appver =      actmonParam('appver');
-  $lang =        actmonParam('lang');
-  $fingerprint = actmonParam('fp');
-  $guid =        actmonParam('guid');
-  $nav =         actmonParam('nav');
-  $nis =         actmonParam('nis');
-  $n360 =        actmonParam('n360');
-  $nss =         actmonParam('nss');
-  $ngc =         actmonParam('ngc');
-  $avast =       actmonParam('avast');
-  $avg =         actmonParam('avg');
-  $eset =        actmonParam('eset');
-  $sedpc =       actmonParam('sedpc');
-  $avira =       actmonParam('avira');
-  $bitd =        actmonParam('bitd');
-  $wdf =         actmonParam('wdf');
-  $ureason =     actmonParam('ureason');
-  $uemail =      actmonParam('uemail');
-  $ucomment =    actmonParam('ucomment');
+  $product =     $environment->getParam('product'); // parental|commercial|network
+  $operation =   $environment->getParam('oper');    // install|update|repair|uninstall
+  $result =      $environment->getParam('res');     // success|cancel:|noupdate|oldos|notadmin|interr
+  $type =        $environment->getParam('type');    // all|current|hidden
+  $os =          $environment->getParam('os');
+  $appver =      $environment->getParam('appver');
+  $lang =        $environment->getParam('lang');
+  $fingerprint = $environment->getParam('fp');
+  $guid =        $environment->getParam('guid');
+  $nav =         $environment->getParam('nav');
+  $nis =         $environment->getParam('nis');
+  $n360 =        $environment->getParam('n360');
+  $nss =         $environment->getParam('nss');
+  $ngc =         $environment->getParam('ngc');
+  $avast =       $environment->getParam('avast');
+  $avg =         $environment->getParam('avg');
+  $eset =        $environment->getParam('eset');
+  $sedpc =       $environment->getParam('sedpc');
+  $avira =       $environment->getParam('avira');
+  $bitd =        $environment->getParam('bitd');
+  $wdf =         $environment->getParam('wdf');
+  $ureason =     $environment->getParam('ureason');
+  $uemail =      $environment->getParam('uemail');
+  $ucomment =    $environment->getParam('ucomment');
 
   // detect internal installation
   $internal = actmonIsBackEndAddr();

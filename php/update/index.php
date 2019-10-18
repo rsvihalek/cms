@@ -47,27 +47,27 @@ if (empty($version))
 else if ($version == 1)
 {
   // load update request
-  $src =         actmonParam('src');
-  $product =     actmonParam('product');
-  $os =          actmonParam('os');
-  $appver =      actmonParam('appver');
-  $fingerprint = actmonParam('fp');
-  $guid =        actmonParam('guid');
-  $act =         actmonParam('act');
-  $cn =          actmonParam('cn');
-  $akh =         actmonParam('akh');
-  $nav =         actmonParam('nav');
-  $nis =         actmonParam('nis');
-  $n360 =        actmonParam('n360');
-  $nss =         actmonParam('nss');
-  $ngc =         actmonParam('ngc');
-  $avast =       actmonParam('avast');
-  $avg =         actmonParam('avg');
-  $eset =        actmonParam('eset');
-  $sedpc =       actmonParam('sedpc');
-  $avira =       actmonParam('avira');
-  $bitd =        actmonParam('bitd');
-  $wdf =         actmonParam('wdf');
+  $src =         $environment->getParam('src');
+  $product =     $environment->getParam('product');
+  $os =          $environment->getParam('os');
+  $appver =      $environment->getParam('appver');
+  $fingerprint = $environment->getParam('fp');
+  $guid =        $environment->getParam('guid');
+  $act =         $environment->getParam('act');
+  $cn =          $environment->getParam('cn');
+  $akh =         $environment->getParam('akh');
+  $nav =         $environment->getParam('nav');
+  $nis =         $environment->getParam('nis');
+  $n360 =        $environment->getParam('n360');
+  $nss =         $environment->getParam('nss');
+  $ngc =         $environment->getParam('ngc');
+  $avast =       $environment->getParam('avast');
+  $avg =         $environment->getParam('avg');
+  $eset =        $environment->getParam('eset');
+  $sedpc =       $environment->getParam('sedpc');
+  $avira =       $environment->getParam('avira');
+  $bitd =        $environment->getParam('bitd');
+  $wdf =         $environment->getParam('wdf');
 
   // commercial product is the default one
   if (empty($product))

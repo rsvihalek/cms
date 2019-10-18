@@ -10,8 +10,8 @@ include_once 'processing.php';
 scriptStart($scriptid);
 
 // obtain posted data
-$act = actmonParam('act');
-$xml = actmonParam('distrib');
+$act = $environment->getParam('act');
+$xml = $environment->getParam('distrib');
 
 // store obtained data to be able to debug the distribution and processing
 $insert = "INSERT INTO ActivityXml (RemoteAddrId, ActivationGuid, Xml) VALUES (" .

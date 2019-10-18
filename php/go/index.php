@@ -6,14 +6,14 @@ $scriptid = 9;
 include '../inc/notification.php';
 
 // load redirect data from the query string
-$to =     actmonParam('to');
-$lang =   actmonParam('lang');
-$src =    actmonParam('src');
-$os =     actmonParam('os');
-$appver = actmonParam('appver');
-$guid =   actmonParam('guid');
-$cn =     actmonParam('cn');
-$akh =    actmonParam('akh');
+$to =     $environment->getParam('to');
+$lang =   $environment->getParam('lang');
+$src =    $environment->getParam('src');
+$os =     $environment->getParam('os');
+$appver = $environment->getParam('appver');
+$guid =   $environment->getParam('guid');
+$cn =     $environment->getParam('cn');
+$akh =    $environment->getParam('akh');
 
 if (empty($to) && empty($lang))
 {

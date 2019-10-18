@@ -12,8 +12,10 @@ class frontendConfirmation extends frontendPage
 
   public function generateHead()
   {
+    global $environment;
+
     // obtain confirmation data
-    $confirmation = actmonParam('guid');
+    $confirmation = $environment->getParam('guid');
 
     // obtain type of confirmation
     $select = "SELECT ct.Name AS Type FROM Confirmation c LEFT OUTER JOIN ConfirmationType ct ON c.Type=ct.Id " .
