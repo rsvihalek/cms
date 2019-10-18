@@ -36,3 +36,6 @@ INSERT INTO `test`.`html` (`Name`, `LanguageId`, `Content`) VALUES ('OlderEvents
 INSERT INTO `test`.`html` (`Name`, `Content`) VALUES ('Older Events', 'Starší události');
 
 UPDATE `test`.`scripttext` SET `Text`='<p>Na e-mailovou adresu %EMAIL% byl zaslán potvrzovací e-mail. Po klepnutí na odkaz v něm obsažený Vám bude vytvořen uživatelský účet se zadaným heslem.</p>\r\n\r\n<p>Doručení potvrzovacího mailu může trvat několik minut. Pokud potvrzovací e-mail nedostanete po delší dobu zkuste si také zkontrolovat složku nevyžádané pošty.</p>' WHERE  `Id`=214;
+
+INSERT INTO `test`.`scripttext` (`ScriptId`, `LanguageId`, `Variable`, `Text`) VALUES ('13', '0', 'PageTitle', 'Confirmation');
+INSERT INTO `test`.`scripttext` (`ScriptId`, `LanguageId`, `Variable`, `Text`) VALUES ('13', '1', 'PageTitle', 'Potvrzení');

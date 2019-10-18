@@ -29,52 +29,60 @@ class frontendConfirmation extends frontendPage
     }
     sqlFreeResult($result);
 
-    // handle account confirmation
-    if ($type == 'account')
+    if (empty($type))
     {
-      if ($this->typeAccount($confirmation))
-      {
-        $url = 'https://' . $_SERVER['HTTP_HOST'] . '/summary.php';
-      }
+      // TODO: make this string localizable
+      $this->message = 'Neznámé nebo již použité potvrzení';
     }
-
-    else if ($type == 'account-shop')
-    {
-      if ($this->typeAccount($confirmation))
-      {
-        $url = 'https://' . $_SERVER['HTTP_HOST'] . '/shop.php?show=contact';
-      }
-    }
-
-    else if ($type == 'account-reset')
-    {
-      $row = $this->confirmAccountUserPswd($confirmation);
-      if (empty($row))
-      {
-        $this->message = frontendText('InvalidConfirmation');
-      }
-      else
-      {
-        // obtain confirmation e-mail and password
-        $email =   $row['Email'];
-        $pswdmd5 = $row['PasswordMd5'];
-  
-        // reset the account password
-        $update = "UPDATE AccountUser SET PasswordMd5=UNHEX('" . $pswdmd5 . "') " .
-                  "WHERE Login='" . strtolower($email) . "'";
-        sqlExecute($update);
-
-        sessionLoginMd5($email, $pswdmd5);
-
-        $this->message = frontendText('PasswordReset');
-        $url = 'https://' . $_SERVER['HTTP_HOST'] . '/summary.php';
-      }
-    }
-
-    // handle unknown confirmation type
     else
     {
+      // handle account confirmation
+      if ($type == 'account')
+      {
+        if ($this->typeAccount($confirmation))
+        {
+          $url = 'https://' . $environment->getHttpHost() . '/summary.php';
+        }
+      }
 
+      else if ($type == 'account-shop')
+      {
+        if ($this->typeAccount($confirmation))
+        {
+          $url = 'https://' . $environment->getHttpHost() . '/shop.php?show=contact';
+        }
+      }
+
+      else if ($type == 'account-reset')
+      {
+        $row = $this->confirmAccountUserPswd($confirmation);
+        if (empty($row))
+        {
+          $this->message = frontendText('InvalidConfirmation');
+        }
+        else
+        {
+          // obtain confirmation e-mail and password
+          $email =   $row['Email'];
+          $pswdmd5 = $row['PasswordMd5'];
+    
+          // reset the account password
+          $update = "UPDATE AccountUser SET PasswordMd5=UNHEX('" . $pswdmd5 . "') " .
+                    "WHERE Login='" . strtolower($email) . "'";
+          sqlExecute($update);
+
+          sessionLoginMd5($email, $pswdmd5);
+
+          $this->message = frontendText('PasswordReset');
+          $url = 'https://' . $_SERVER['HTTP_HOST'] . '/summary.php';
+        }
+      }
+
+      // handle unknown confirmation type
+      else
+      {
+
+      }
     }
 
     // call parent implementation
