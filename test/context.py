@@ -35,6 +35,16 @@ class PhpTest(object):
 
         self.testPath = os.path.join(os.getcwd(), self.directory)
 
+        # obtain request id
+        cursor = self.context.dbConnection.cursor()
+        sql = 'SELECT MAX(Id) FROM SiteRequest'
+        cursor.execute(sql)
+        self.requestId = cursor.fetchone()[0]
+        if self.requestId is None:
+            self.requestId = 1
+        else:
+            self.requestId += 1
+
         # create command line to generate PHP script output
         cmdLineArgs = [
             self.context.phpPath, self.scriptPath,
@@ -60,17 +70,19 @@ class PhpTest(object):
 
         # obtain id of the last performed request
         cursor = self.context.dbConnection.cursor()
-        sql = 'SELECT MAX(Id) FROM SiteRequest'
+        sql = 'SELECT Resource, QueryString, Post, Cookies FROM SiteRequest WHERE Id={}'.format(self.requestId)
         cursor.execute(sql)
-        requestId = cursor.fetchone()[0]
-        if requestId is None:
+        request = cursor.fetchone()
+        if request is None:
             self.errorOutput.append('  !!! No request record found')
             self.succeeded = False
             return
 
+        # TODO: validate record data
+
         # obtain all error records
         sql = 'SELECT Severity, Text FROM SiteRequestLog WHERE (RequestId={}) AND (Severity>={})'.format(
-            requestId, 3
+            self.requestId, 3
         )
         cursor.execute(sql)
         errors = cursor.fetchall()
