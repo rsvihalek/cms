@@ -4,6 +4,10 @@ UPDATE AccountUser SET PasswordMd5=UNHEX('dcd9e8f9a88f48220b1eea4773890537') WHE
 -- remove all user sessions
 DELETE FROM AccountUserSession;
 
+-- remove all pending confirmations
+DELETE FROM Confirmation;
+DELETE FROM ConfirmationAccount;
+
 -- empty log tables
 DELETE FROM SiteRequest;
 ALTER TABLE `SiteRequest`

@@ -105,7 +105,7 @@ class PhpTest(object):
                 }
 
                 self.errorOutput.append('Request {}, {} ({}): {}'.format(
-                    requestId, severityName[severity], severity, text
+                    self.requestId, severityName[severity], severity, text
                 ))
 
     def Validate(self):
@@ -154,7 +154,7 @@ class PhpTest(object):
                 self.succeeded = False
 
         for generatedFile in generatedFiles:
-            if not re.match('.*?(.)nocompare(.).*?', item):
+            if not re.match('.*?(.)nocompare(.).*?', generatedFile):
                 self.succeeded = False
                 self.errorOutput.append('  !!! No expected file for: {}'.format(generatedFile))
 

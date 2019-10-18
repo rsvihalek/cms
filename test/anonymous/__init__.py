@@ -31,6 +31,7 @@ def Invoke(context):
         'uri':       'download.php',
         'cookies':   [sessionCookie],
     }
+    # TODO: create tests for downloads per category
     testSupport = {
         'directory': 'support',
         'uri':       'support.php',

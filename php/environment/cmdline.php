@@ -164,7 +164,14 @@ class CmdLineEnvironment extends Environment
         for ($index = 0; $index < $argsCount; ++$index)
         {
           $pair = explode('=', $cmdLineArgs[$index]);
-          $mapArray[$pair[0]] = $pair[1];
+          $name = $pair[0];
+          $value = $pair[1];
+
+          if (array_key_exists($name, $mapArray))
+          {
+            trigger_error('Duplicate value specified: ' . $name, E_USER_ERROR);
+          }
+          $mapArray[$name] = $value;
         }
       }
     }

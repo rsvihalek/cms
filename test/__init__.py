@@ -6,6 +6,7 @@ import test.utils
 from test.context import Context
 
 import test.anonymous
+import test.account
 import test.admin
 import test.cron
 
@@ -30,10 +31,11 @@ def Invoke(dbConnectionInfo):
     print("Starting tests...")
 
     anonymous.Invoke(context)
+    account.Invoke(context)
     admin.Invoke(context)
     cron.Invoke(context)
 
     if context.failureCount > 0:
-        print('!!! {} tests failed, {} tests succeeded'.format(context.failureCount, context.successCount))
+        print('!!! {} test(s) failed, {} tests succeeded'.format(context.failureCount, context.successCount))
     else:
         print('All tests were executed successfully...')
