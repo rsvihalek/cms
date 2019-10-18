@@ -62,6 +62,14 @@ class frontendAdminOrders extends frontendAdminPage
       // TODO: handle not found customer
       sqlFreeResult($result);
 
+      # calculate dates
+      $issuedate = $environment->getCurrentDateTime();
+      $vatdate = clone $issuedate;
+      $day = intval($issuedate->format('d'));
+      $vatdate->sub(DateInterval::createFromDateString($day . ' day'));
+      $expiredate = clone $issuedate;
+      $expiredate->add(DateInterval::createFromDateString('15 day'));
+
       // create purchase record
       // TODO: rework purchase source concept and do not use any hardcoded values
       $purchaseguid = actmonPurchase('Roman Švihálek', 0, $account['id']);
@@ -86,9 +94,9 @@ class frontendAdminOrders extends frontendAdminPage
                 $invoiceid . ", " .
                 "2, " . // invoice
                 $GLOBALS['sessionlangid'] . ", " .
-                "CURDATE(), " .
-                "CURDATE(), " .
-                "DATE_ADD(CURDATE(), INTERVAL 15 DAY), " .
+                "'" . $issuedate->format('Y-m-d') . "', " .
+                "'" . $vatdate->format('Y-m-d') . "', " .
+                "'" . $expiredate->format('Y-m-d') . "', " .
                 sqlNullString($email) . ", " .
                 sqlNullString($phone) . ", " .
                 sqlNullString($firstname) . ", " .

@@ -39,7 +39,7 @@ class PhpTest(object):
         cmdLineArgs = [
             self.context.phpPath, self.scriptPath,
             '--path', self.testPath,
-            '--curtime', '"2019-10-19 22:45:00"',
+            '--curtime', '"2019-10-17 22:45:00"',
         ]
         self._AppendCmdLineArgs(cmdLineArgs, 'get', self.queryString)
         self._AppendCmdLineArgs(cmdLineArgs, 'post', self.postData)
