@@ -40,7 +40,7 @@ def Invoke(context):
         ]
     }
     session2Uuid = '3eca47a9dfc2462fa756c031290f3b77'
-    session2Cookie = 'session=' + session2Uuid
+    #session2Cookie = 'session=' + session2Uuid
     testConfirmation = {
         'directory': 'confirmation',
         'uri':       'confirmation.php',

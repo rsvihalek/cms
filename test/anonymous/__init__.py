@@ -21,11 +21,6 @@ def Invoke(context):
         ],
         'cookies':   [sessionCookie],
     }
-    testShop = {
-        'directory': 'shop',
-        'uri':       'shop.php',
-        'cookies':   [sessionCookie],
-    }
     testDownload = {
         'directory': 'download',
         'uri':       'download.php',
@@ -47,7 +42,6 @@ def Invoke(context):
         testPageNotFound,
         testSummary,
         testOlderEvents,
-        testShop,
         testDownload,
         testSupport,
         testLoginForm,

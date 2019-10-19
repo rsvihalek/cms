@@ -7,6 +7,7 @@ from test.context import Context
 
 import test.anonymous
 import test.account
+import test.shop
 import test.admin
 import test.cron
 
@@ -32,6 +33,7 @@ def Invoke(dbConnectionInfo):
 
     anonymous.Invoke(context)
     account.Invoke(context)
+    shop.Invoke(context)
     admin.Invoke(context)
     cron.Invoke(context)
 
