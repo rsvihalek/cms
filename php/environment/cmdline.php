@@ -230,6 +230,7 @@ class CmdLineEnvironment extends Environment
   {
     if (count($this->uuids) == 0)
     {
+      var_dump(debug_backtrace());
       trigger_error('No more UUID available', E_USER_ERROR);
     }
 

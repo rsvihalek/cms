@@ -95,7 +95,7 @@ function sessionUpdate($sessionid)
   if (empty($userid))
   {
     logInformation("Anonymous session " . $session['id'] . ": lang=" . $lang);
-    $session['userid'] = $cartitems;
+    $session['userid'] = null;
     $GLOBALS['sessionuser'] = null;
     $account['id'] = null;
     $account['administrator'] = null;

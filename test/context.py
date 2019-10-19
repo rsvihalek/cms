@@ -29,7 +29,7 @@ class PhpTest(object):
     def _AppendCmdLineArgs(self, cmdLineArgs, argName, args):
         for arg in args:
             cmdLineArgs.append('--{}'.format(argName))
-            cmdLineArgs.append(arg)
+            cmdLineArgs.append('"{}"'.format(arg))
 
     def Run(self):
 

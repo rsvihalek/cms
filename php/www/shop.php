@@ -743,7 +743,7 @@ class frontendShop extends frontendPage
 //      'VatDate'         => '',
       'ExpireDate'      => ''
     );
-    frontendLoadHtml($texts, $this->langid);
+    frontendLoadHtml($texts/*, $this->langid*/);
 
     // generate invoice header
     echo($texts['InvoiceProforma'] . " " . $invoiceid . "<br />\n");

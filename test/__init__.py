@@ -7,8 +7,8 @@ from test.context import Context
 
 import test.anonymous
 import test.account
-import test.shop
 import test.admin
+import test.shop
 import test.cron
 
 def Invoke(dbConnectionInfo):
@@ -33,8 +33,8 @@ def Invoke(dbConnectionInfo):
 
     anonymous.Invoke(context)
     account.Invoke(context)
-    shop.Invoke(context)
     admin.Invoke(context)
+    shop.Invoke(context)
     cron.Invoke(context)
 
     if context.failureCount > 0:
