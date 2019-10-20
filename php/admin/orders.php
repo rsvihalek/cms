@@ -17,7 +17,7 @@ class frontendAdminOrders extends frontendAdminPage
     $this->texts['OrderNotPayed'] = '';
     $this->texts['Proforma'] = '';
     $this->texts['Invoice'] = '';
-    $this->texts['DeleteTest'] = '';
+//    $this->texts['DeleteTest'] = '';
     $this->texts['MarkTest'] = '';
     $this->texts['UpdatePdf'] = '';
     $this->texts['CreatePurchase'] = '';
@@ -342,8 +342,8 @@ class frontendAdminOrders extends frontendAdminPage
       }
       if ($test)
       {
-        $params['action'] = 'deltest';
-        echo($this->generateALink('AdminOrders', $this->texts['DeleteTest'], $params) . "&nbsp;&nbsp;");
+//        $params['action'] = 'deltest';
+//        echo($this->generateALink('AdminOrders', $this->texts['DeleteTest'], $params) . "&nbsp;&nbsp;");
       }
       else
       {
