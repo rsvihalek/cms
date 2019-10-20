@@ -7,10 +7,13 @@ class frontendPage
   var $downloadurl = '';
 
   protected $texts = array(
+    'OlderEventsLink' => '',
     'CopyrightHeader' => '',
     'Keywords' => ''
   );
-  protected $links = array();
+  protected $links = array(
+    'OlderEvents' => ''
+  );
 
   public function __construct ()
   {
@@ -83,6 +86,7 @@ class frontendPage
     $news = "<h2>" . frontendText('News') . "</h2>\n" .
             "<div class='content'>\n" .
             frontendNews(1, $sessionlangid) . "\n" .
+            $this->generateALink('OlderEvents', $this->texts['OlderEventsLink']) . "\n" .
             "</div>\n";
     return $news;
   }
