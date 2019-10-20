@@ -105,6 +105,15 @@ def Invoke(context):
         ],
         'cookies':   [sessionCookie],
     }
+    testAdminOrdersDeleteTests = {
+        'directory': 'admin_orders_deletetests',
+        'uri':       'page.php',
+        'get':       [
+            'path=administrace/objednavky',
+            'action=deltests',
+        ],
+        'cookies':   [sessionCookie],
+    }
     testLogout = {
         'directory': 'logout',
         'uri':       'user.php',
@@ -125,6 +134,7 @@ def Invoke(context):
         testAdminOrdersAltersis,
         testAdminOrdersAltersisPayed,
         testAdminOrdersAltersisMarkTest,
+        testAdminOrdersDeleteTests,
         testLogout,
     ]
 

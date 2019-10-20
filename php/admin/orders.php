@@ -163,7 +163,7 @@ class frontendAdminOrders extends frontendAdminPage
     // handle "delete test purchases" action
     if ($action == 'deltests')
     {
-      deleteTestPurchases();
+      $this->deleteTestPurchases();
       return true;
     }
 
@@ -383,17 +383,24 @@ class frontendAdminOrders extends frontendAdminPage
 
   private function deleteTestPurchases()
   {
+    global $environment;
+
     // delete subscriptions
     // TODO: implement this
 
     // obtain expiration date
-    // TODO: calculate proper value
-    $expiration = '2018-10-01';
+    $expiration = $environment->getCurrentDateTime();
+    $expiration->add(DateInterval::createFromDateString('1 month'));
+    $day = intval($expiration->format('d')) - 1;
+    if ($day > 0)
+    {
+      $expiration->sub(DateInterval::createFromDateString($day . ' day'));
+    }
 
     // copy test purchases activation keys back into the shop
     $insert = "INSERT INTO ActivationKeyShop (Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, Expiration) " .
-              "SELECT Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, '" . $expiration . "' FROM ActivationKey " .
-              "WHERE PurchaseId IN (SELECT Id FROM Purchase WHERE NOT Test=0)";
+              "SELECT Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, '" . $expiration->format('Y-m-d') . "' FROM ActivationKey " .
+              "WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)";
     sqlExecute($insert);
 
     // delete invoices items
@@ -401,14 +408,15 @@ class frontendAdminOrders extends frontendAdminPage
     sqlExecute($delete);
 
     // delete purchase invoices
-    // TODO: implement this
+    $delete = 'DELETE FROM Invoice WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
+    sqlExecute($delete);
 
     // delete test purchases activation keys
-    $delete = 'DELETE FROM ActivationKey WHERE PurchaseId IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
+    $delete = 'DELETE FROM ActivationKey WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
     sqlExecute($delete);
 
     // delete ShareIt test purchases
-    $delete = 'DELETE FROM PurchaseShareIt WHERE PurchaseId IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
+    $delete = 'DELETE FROM PurchaseShareIt WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
     sqlExecute($delete);
 
     // delete purchase items
