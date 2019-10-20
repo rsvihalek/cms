@@ -97,8 +97,17 @@ def Invoke(context):
             'add7bf73fc46499899a63b4368eef000', # invoice
         ],
     }
+    testLogout = {
+        'directory': 'logout',
+        'uri':       'user.php',
+        'get':       [
+            'action=logout',
+        ],
+        'cookies':   [sessionCookie],
+    }
 
     tests = [
+        # order ActivityMon Parentel Control
         testMain,
         testAddToCart,
         testAccount,
@@ -107,6 +116,10 @@ def Invoke(context):
         testContact,
         testTerms,
         #testOrder,
+        testLogout,
+
+        # mark purchase as payed under the administrator account
+        # TODO: implement this
     ]
 
     context.InvokeTests('shop', tests)

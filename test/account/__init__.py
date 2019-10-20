@@ -40,7 +40,7 @@ def Invoke(context):
         ]
     }
     session2Uuid = '3eca47a9dfc2462fa756c031290f3b77'
-    #session2Cookie = 'session=' + session2Uuid
+    session2Cookie = 'session=' + session2Uuid
     testConfirmation = {
         'directory': 'confirmation',
         'uri':       'confirmation.php',
@@ -57,6 +57,14 @@ def Invoke(context):
         ],
         'uuid':      ['feaa97e971624de6923ff40ca954346a'],
     }
+    testLogout = {
+        'directory': 'logout',
+        'uri':       'user.php',
+        'get':       [
+            'action=logout',
+        ],
+        'cookies':   [session2Cookie],
+    }
 
     tests = [
         testRegistrationForm,
@@ -64,6 +72,7 @@ def Invoke(context):
         testRegistration,
         testConfirmation,
         testConfirmationAlreadyRegistered,
+        testLogout
     ]
 
     context.InvokeTests('account', tests)

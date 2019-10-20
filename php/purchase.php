@@ -10,14 +10,50 @@ function purchasePayed($purchaseguid)
   // TODO: use transaction
 
   // obtain proforma invoice guid
-  $select = "SELECT HEX(i.Guid) AS Id FROM Invoice i " .
+  $select = "SELECT HEX(i.Guid) AS Id, i.Type, i.Payed FROM Invoice i " .
             "LEFT OUTER JOIN Purchase p ON i.PurchaseGuid=p.Guid " .
-            "WHERE (p.Guid=UNHEX('" . $purchaseguid . "')) AND (i.Type=1) AND (p.Payed IS NULL)";
-  $proformaguid = sqlSelectId($select);
-  if (empty($proformaguid))
+            "WHERE (p.Guid=UNHEX('" . $purchaseguid . "')) AND (p.Payed IS NULL) " .
+            "ORDER BY i.Type ASC";
+  $result = sqlSelect($select);
+  $row = sqlFetchRow($result);
+  if (!empty($row))
+  {
+    $type =  $row['Type'];
+//    $payed = $row['Payed'];
+
+    switch ($type)
+    {
+    case 1:
+      $proformaguid = $row['Id'];
+      // TODO: failed for proforma marked as "payed"
+      break;
+
+    case 2:
+/*      if ($payed != 0)
+      {
+        logWarning('Purchase ' . $purchaseguid . ' already marked as payed');
+      }*/
+
+      $paymentdate = $environment->getCurrentDateTime();
+      $update = "UPDATE Purchase SET Payed='" . $paymentdate->format('Y-m-d H:i:s') . "' WHERE Guid=UNHEX('" . $purchaseguid . "')";
+      sqlExecute($update);
+      break;
+
+    default:
+      // TODO: handle unknown invoice type
+
+    }
+
+  }
+  else
   {
     logWarning('Purchase ' . $purchaseguid . ' not found or already marked as payed');
-    return false;    
+  }
+  sqlFreeResult($result);
+
+  if (empty($proformaguid))
+  {
+    return;
   }
 
   // create invoice record

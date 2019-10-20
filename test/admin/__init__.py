@@ -85,8 +85,18 @@ def Invoke(context):
             'a5a89e4f84594aabbbf7c5193f696582', # invoice
         ],
     }
-    testAdminOrdersMarkTest = {
-        'directory': 'admin_orders_marktest',
+    testAdminOrdersAltersisPayed = {
+        'directory': 'admin_orders_altersispayed',
+        'uri':       'page.php',
+        'get':       [
+            'path=administrace/objednavky',
+            'action=payed',
+            'purchase=ac4eb8cc68ad44e186b6b9992570ea22',
+        ],
+        'cookies':   [sessionCookie],
+    }
+    testAdminOrdersAltersisMarkTest = {
+        'directory': 'admin_orders_altersismarktest',
         'uri':       'page.php',
         'get':       [
             'path=administrace/objednavky',
@@ -113,7 +123,8 @@ def Invoke(context):
         testAdminOrdersRegeneratePdf,
         testAdminOrdersDownloadPdfPost,
         testAdminOrdersAltersis,
-        testAdminOrdersMarkTest,
+        testAdminOrdersAltersisPayed,
+        testAdminOrdersAltersisMarkTest,
         testLogout,
     ]
 

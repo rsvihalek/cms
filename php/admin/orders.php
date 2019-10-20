@@ -17,7 +17,7 @@ class frontendAdminOrders extends frontendAdminPage
     $this->texts['OrderNotPayed'] = '';
     $this->texts['Proforma'] = '';
     $this->texts['Invoice'] = '';
-//    $this->texts['DeleteTest'] = '';
+    $this->texts['DeleteTests'] = '';
     $this->texts['MarkTest'] = '';
     $this->texts['UpdatePdf'] = '';
     $this->texts['CreatePurchase'] = '';
@@ -160,29 +160,10 @@ class frontendAdminOrders extends frontendAdminPage
       return true;
     }
 
-    // handle "delete purchase" action
-    if ($action == 'deltest')
+    // handle "delete test purchases" action
+    if ($action == 'deltests')
     {
-      // obtain request parameters
-      $purchaseguid = $environment->getParam('purchase');
-
-      // delete subscriptions
-      // TODO: implement this
-
-      // delete invoices items
-      // TODO: implement this
-
-      // delete purchase invoices
-      // TODO: implement this
-
-      // delete purchase items
-      $delete = "DELETE FROM PurchaseItem WHERE PurchaseGuid=UNHEX('" . $purchaseguid . "')";
-      sqlExecute($delete);
-
-      // delete purchase record
-      $delete = "DELETE FROM Purchase WHERE Guid=UNHEX('" . $purchaseguid . "')";
-      sqlExecute($delete);
-
+      deleteTestPurchases();
       return true;
     }
 
@@ -362,9 +343,14 @@ class frontendAdminOrders extends frontendAdminPage
     }
     sqlFreeResult($result);
     echo("</table>\n");
-
+?>
+<form action="<?php echo($this->linkUrl('AdminOrders')); ?>" method="post">
+  <input type='hidden' id='action' name='action' value='deltests' />
+  <input type='submit' value='<?php echo($this->texts['DeleteTests']); ?>' />
+</form>
+<?php
     // souhrnna hlaseni
-    echo("<table><caption>Souhrnné hlášení</caption>\n");
+/*    echo("<table><caption>Souhrnné hlášení</caption>\n");
     echo("<tr><th>Měsíc</th>\n");
     echo("<th>Objem za měsíc</th></tr>\n");
 
@@ -392,7 +378,46 @@ class frontendAdminOrders extends frontendAdminPage
     }
     sqlFreeResult($result);
 
-    echo("</table>\n");
+    echo("</table>\n");*/
+  }
+
+  private function deleteTestPurchases()
+  {
+    // delete subscriptions
+    // TODO: implement this
+
+    // obtain expiration date
+    // TODO: calculate proper value
+    $expiration = '2018-10-01';
+
+    // copy test purchases activation keys back into the shop
+    $insert = "INSERT INTO ActivationKeyShop (Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, Expiration) " .
+              "SELECT Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, '" . $expiration . "' FROM ActivationKey " .
+              "WHERE PurchaseId IN (SELECT Id FROM Purchase WHERE NOT Test=0)";
+    sqlExecute($insert);
+
+    // delete invoices items
+    $delete = 'DELETE FROM InvoiceItem WHERE InvoiceGuid IN (SELECT Guid FROM Invoice WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0))';
+    sqlExecute($delete);
+
+    // delete purchase invoices
+    // TODO: implement this
+
+    // delete test purchases activation keys
+    $delete = 'DELETE FROM ActivationKey WHERE PurchaseId IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
+    sqlExecute($delete);
+
+    // delete ShareIt test purchases
+    $delete = 'DELETE FROM PurchaseShareIt WHERE PurchaseId IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
+    sqlExecute($delete);
+
+    // delete purchase items
+    $delete = "DELETE FROM PurchaseItem WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)";
+    sqlExecute($delete);
+
+    // delete test purchases
+    $delete = 'DELETE FROM Purchase WHERE NOT Test=0';
+    sqlExecute($delete);
   }
 }
 $page = new frontendAdminOrders();

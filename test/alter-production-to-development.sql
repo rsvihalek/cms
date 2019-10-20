@@ -42,3 +42,6 @@ UPDATE `test`.`scripttext` SET `Text`='<p>Na e-mailovou adresu %EMAIL% byl zasl√
 
 INSERT INTO `test`.`scripttext` (`ScriptId`, `LanguageId`, `Variable`, `Text`) VALUES ('13', '0', 'PageTitle', 'Confirmation');
 INSERT INTO `test`.`scripttext` (`ScriptId`, `LanguageId`, `Variable`, `Text`) VALUES ('13', '1', 'PageTitle', 'Potvrzen√≠');
+
+UPDATE `test`.`html` SET `Name`='DeleteTests', `Content`='Delete test(s)' WHERE  `Id`=87;
+UPDATE `test`.`html` SET `Name`='DeleteTests', `Content`='Smazat test(y)' WHERE  `Id`=88;

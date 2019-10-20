@@ -122,12 +122,10 @@
 <tr><td><p><img src='https://static.activitymon.com/img/check/32.png' align='left' />Vytvořeno: 2018-04-24 00:00:00<br />Zaplaceno: 2018-04-24 00:00:00</p></td><td></td><td>
 <a href="/page.php?path=administrace/objednavky&purchase=CB80F74A135A4F989311551D46D8CE36&action=marktest">Označit jako test</a>&nbsp;&nbsp;</td></tr>
 </table>
-<table><caption>Souhrnné hlášení</caption>
-<tr><th>Měsíc</th>
-<th>Objem za měsíc</th></tr>
-<tr><td>2019-5</td><td>4 281,60 Kč</td></tr>
-<tr><td>2019-1</td><td>1 569,42 Kč</td></tr>
-</table>
+<form action="/page.php?path=administrace/objednavky" method="post">
+  <input type='hidden' id='action' name='action' value='deltests' />
+  <input type='submit' value='Smazat test(y)' />
+</form>
                       </div>
                     </div>
                   </div>
