@@ -45,3 +45,8 @@ INSERT INTO `test`.`scripttext` (`ScriptId`, `LanguageId`, `Variable`, `Text`) V
 
 UPDATE `test`.`html` SET `Name`='DeleteTests', `Content`='Delete test(s)' WHERE  `Id`=87;
 UPDATE `test`.`html` SET `Name`='DeleteTests', `Content`='Smazat test(y)' WHERE  `Id`=88;
+
+-- some scripts were removed
+DELETE FROM `test`.`script` WHERE  `Id`=1;
+DELETE FROM `test`.`script` WHERE  `Id`=7;
+DELETE FROM `test`.`script` WHERE  `Id`=14;
