@@ -32,6 +32,11 @@ def Invoke(context):
         'uri':       'support.php',
         'cookies':   [sessionCookie],
     }
+    testSettings = {
+        'directory': 'settings',
+        'uri':       'settings.php',
+        'cookies':   [sessionCookie],
+    }
     testLoginForm = {
         'directory': 'login_form',
         'uri':       'user.php',
@@ -44,6 +49,7 @@ def Invoke(context):
         testOlderEvents,
         testDownload,
         testSupport,
+        testSettings,
         testLoginForm,
     ]
 

@@ -57,6 +57,12 @@ def Invoke(context):
         ],
         'uuid':      ['feaa97e971624de6923ff40ca954346a'],
     }
+    testSettings = {
+        'directory': 'settings',
+        'uri':       'settings.php',
+        'cookies':   [session2Cookie],
+    }
+    # TODO: create tests for contact information update and password change
     testLogout = {
         'directory': 'logout',
         'uri':       'user.php',
@@ -72,6 +78,7 @@ def Invoke(context):
         testRegistration,
         testConfirmation,
         testConfirmationAlreadyRegistered,
+        testSettings,
         testLogout
     ]
 
