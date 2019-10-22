@@ -22,6 +22,78 @@
             ]
         },
         {
+            "name": "account Tests",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/tests.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--nodbsetup",
+                "--group",
+                "account"
+            ]
+        },
+        {
+            "name": "admin Tests",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/tests.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--nodbsetup",
+                "--group",
+                "admin"
+            ]
+        },
+        {
+            "name": "anonymous Tests",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/tests.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--nodbsetup",
+                "--group",
+                "anonymous"
+            ]
+        },
+        {
+            "name": "cron Tests",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/tests.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--nodbsetup",
+                "--group",
+                "cron"
+            ]
+        },
+        {
+            "name": "shareit Tests",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/tests.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--nodbsetup",
+                "--group",
+                "shareit"
+            ]
+        },
+        {
+            "name": "shop Tests",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/tests.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--nodbsetup",
+                "--group",
+                "shop"
+            ]
+        },
+        {
             "name": "Setup Test Database",
             "type": "python",
             "request": "launch",

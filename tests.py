@@ -13,12 +13,14 @@ dbConnectionInfo = {
 parser = argparse.ArgumentParser(description='ActivityMon website test suite')
 parser.add_argument('--nodbsetup', dest='dbsetup', action='store_false', required=False,
                     help='supress the testing database setup steps')
+parser.add_argument('--group', dest='tests', action='append', required=False,
+                    help='group of tests to be launched')
 args = parser.parse_args()
 
 # setup database if allowed
-if 'dbsetup' in args and args.dbsetup:
+if args.dbsetup:
     test.utils.SetupDb(dbConnectionInfo)
 
 # invoke tests
-test.Invoke(dbConnectionInfo)
+test.Invoke(dbConnectionInfo, args.tests)
 #Test()

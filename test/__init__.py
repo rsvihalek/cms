@@ -1,18 +1,12 @@
 import os
 from os import path
+from importlib import import_module
 import MySQLdb
 
 import test.utils
 from test.context import Context
 
-import test.anonymous
-import test.account
-import test.admin
-import test.shop
-import test.cron
-import test.shareit
-
-def Invoke(dbConnectionInfo):
+def Invoke(dbConnectionInfo, tests):
 
     # obtain path to PHP executable
     phpPath = os.getcwd() + '\\bin\\php722\\php.exe'
@@ -30,14 +24,23 @@ def Invoke(dbConnectionInfo):
     utils.ExecuteSqlScript(dbConnectionInfo, 'test', 'test\\prepare-test-db.sql')
     print()
     
+    testGroups = [
+        'anonymous',
+        'account',
+        'admin',
+        'shop',
+        'cron',
+        #'shareit',
+    ]
+    if tests is None:
+        tests = testGroups
+
     print("Starting tests...")
 
-    anonymous.Invoke(context)
-    account.Invoke(context)
-    admin.Invoke(context)
-    shop.Invoke(context)
-    cron.Invoke(context)
-    #shareit.Invoke(context)
+    for group in testGroups:
+        if group in tests:
+            testModule = import_module('test.' + group)
+            testModule.Invoke(context)
 
     if context.failureCount > 0:
         print('!!! {} test(s) failed, {} tests succeeded'.format(context.failureCount, context.successCount))
