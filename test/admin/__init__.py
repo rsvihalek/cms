@@ -6,7 +6,8 @@ def Invoke(context):
     test.utils.ExecuteSqlScript(context.dbConnectionInfo, 'test', 'test\\admin\\prepare-test-db.sql')
 
     # administrator test definitions
-    sessionCookie = 'session=473ffa69badb4980987a904c3da021a0'
+    sessionUuid = '5e0499094a4944cc8573effc5a16d145'
+    sessionCookie = 'session=' + sessionUuid
     testLogin = {
         'directory': 'login',
         'uri':       'user.php',
@@ -15,7 +16,7 @@ def Invoke(context):
             'user=info@activitymon.com',
             'password=info@activitymon.com',
         ],
-        'cookies':   [sessionCookie],
+        'uuid':      [sessionUuid],
     }
     testSummary = {
         'directory': 'summary',

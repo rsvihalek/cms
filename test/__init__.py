@@ -10,6 +10,7 @@ import test.account
 import test.admin
 import test.shop
 import test.cron
+import test.shareit
 
 def Invoke(dbConnectionInfo):
 
@@ -36,6 +37,7 @@ def Invoke(dbConnectionInfo):
     admin.Invoke(context)
     shop.Invoke(context)
     cron.Invoke(context)
+    #shareit.Invoke(context)
 
     if context.failureCount > 0:
         print('!!! {} test(s) failed, {} tests succeeded'.format(context.failureCount, context.successCount))
