@@ -206,7 +206,7 @@ function scriptStart($scriptid)
               "'" . $environment->getPhpSelf() . "', " .
               sqlNull($useragentid) . ", " .
               sqlNullString($environment->getQueryString()) . ", " .
-              sqlNullString(sqlEscapeString(file_get_contents("php://input"))) . ", " .
+              sqlNullString(sqlEscapeString($environment->getPostData())) . ", " .
               sqlNullString(sqlEscapeString($environment->getCookies())) . ")";
     mysqli_query(sqlConnection(), $insert);
 //    sqlExecute($insert);

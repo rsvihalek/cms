@@ -11,10 +11,8 @@ def Invoke(dbConnectionInfo, tests):
     # obtain path to PHP executable
     phpPath = os.getcwd() + '\\bin\\php722\\php.exe'
 
-    basePath = 'php\\www\\'
-
     # create test context
-    context = Context(dbConnectionInfo, phpPath, basePath)
+    context = Context(dbConnectionInfo, phpPath)
 
     print("Removing previously generated files...")
     utils.RemoveGeneratedFiles('test')
@@ -30,7 +28,7 @@ def Invoke(dbConnectionInfo, tests):
         'admin',
         'shop',
         'cron',
-        #'shareit',
+        'shareit',
     ]
     if tests is None:
         tests = testGroups

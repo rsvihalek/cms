@@ -50,3 +50,6 @@ UPDATE `test`.`html` SET `Name`='DeleteTests', `Content`='Smazat test(y)' WHERE 
 DELETE FROM `test`.`script` WHERE  `Id`=1;
 DELETE FROM `test`.`script` WHERE  `Id`=7;
 DELETE FROM `test`.`script` WHERE  `Id`=14;
+
+ALTER TABLE ActivationKey
+	DROP COLUMN Id;

@@ -16,6 +16,7 @@ class Environment
   protected $https         = 1;
   protected $requestMethod = '';
   protected $httpUserAgent = 'unknown';
+  protected $authUser      = '';
 //  protected $allHeaders    = array();
 
   public function getHttpHost()
@@ -46,6 +47,11 @@ class Environment
   public function getHttpUserAgent()
   {
     return $this->httpUserAgent;
+  }
+
+  public function getAuthUser()
+  {
+    return $this->authUser;
   }
 
 /*  public function getAllHeaders()

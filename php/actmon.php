@@ -25,19 +25,23 @@ function actmonGetProperty($property)
 
 function actmonIsBackEndAddr()
 {
+  global $environment;
+
   $backendaddr = actmonGetProperty(propertyBackEndAddr);
-  $remoteaddr = $_SERVER['REMOTE_ADDR'];
+  $remoteaddr = $environment->getAuthUser();
 
   return ($remoteaddr == $backendaddr) ? 1 : 0;
 }
 
 function actmonBackEndAddrOnly()
 {
-  $backendaddr = actmonGetProperty(propertyBackEndAddr);
-  $remoteaddr = $_SERVER['REMOTE_ADDR'];
+  global $environment;
 
   if (!actmonIsBackEndAddr())
   {
+    $backendaddr = actmonGetProperty(propertyBackEndAddr);
+    $remoteaddr = $environment->getRemoteAddr();
+  
     logWarning('Backend (IP address \'' . $backendaddr . '\') script access denied for remote address: ' . $remoteaddr);
     exit(403);
   }
@@ -119,7 +123,7 @@ function actmonAppVersionId($version)
   return $versionid;
 }
 
-function actmonPurchase($source, $test = 0, $accountid = NULL)
+function actmonPurchase($source, $test = 0, $accountid = null)
 {
   global $environment;
 
@@ -146,7 +150,7 @@ function actmonPurchase($source, $test = 0, $accountid = NULL)
     "UNHEX('" . $purchaseguid . "'), " .
     "'" . $datetime->format('Y-m-d H:i:s') . "', ".
     actmonRemoteAddrId() . ", " .
-    $accountid . ", " .
+    sqlNull($accountid) . ", " .
     $sourceid . ", " .
     $test . ")";
   sqlExecute($insert);
@@ -158,19 +162,6 @@ function actmonPurchase($source, $test = 0, $accountid = NULL)
 function actmonRedirect($url)
 {
   header('Location: ' . $url, TRUE, 307);
-}
-
-function actmonMail($to, $subject, $html, $from='noreply@ActivityMon.com')
-{
-  $headers = "From: " . $from . "\r\n" .
-             "MIME-Version: 1.0\r\n" .
-             "Content-Type: text/html; charset=utf-8\r\n";
-  mail($to, $subject, $html, $headers);
-}
-
-function actmonNotification($subject, $mail)
-{
-  actmonMail('svihalek@ActivityMon.com', $subject, $mail);
 }
 
 function actmonOSLabel($os, $architecture, $role, $major, $minor, $build)

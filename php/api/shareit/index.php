@@ -3,56 +3,58 @@
 // api.activitymon.com/shareit/index.php
 $scriptid = 6;
 
-include '../../inc/notification.php';
+include(__DIR__ . '/../../environment.php');
+include(__DIR__ . '/../../actmon.php');
+include(__DIR__ . '/../../notification.php');
 
 // TODO: use transaction!!!
 
 // load purchase data from the POST
-$PURCHASE_ID = $_POST['PURCHASE_ID'];
-$RUNNING_NO = $_POST['RUNNING_NO'];
-$PURCHASE_DATE = $_POST['PURCHASE_DATE'];
-$PRODUCT_NAME = $_POST['PRODUCT_NAME'];
-$PRODUCT_ID = $_POST['PRODUCT_ID'];
-$QUANTITY = $_POST['QUANTITY'];
-$REG_NAME = $_POST['REG_NAME'];
-$ADDITIONAL1 = $_POST['ADDITIONAL1'];
-$ADDITIONAL2 = $_POST['ADDITIONAL2'];
-$RESELLER = $_POST['RESELLER'];
-$LASTNAME = $_POST['LASTNAME'];
-$FIRSTNAME = $_POST['FIRSTNAME'];
-$COMPANY = $_POST['COMPANY'];
-$EMAIL = $_POST['EMAIL'];
-$PHONE = $_POST['PHONE'];
-$FAX = $_POST['FAX'];
-$STREET = $_POST['STREET'];
-$CITY = $_POST['CITY'];
-$ZIP = $_POST['ZIP'];
-$STATE = $_POST['STATE'];
-$COUNTRY = $_POST['COUNTRY'];
-$ENCODING = $_POST['ENCODING'];
-$LANGUAGE_ID = $_POST['LANGUAGE_ID'];
-$PROMOTION_NAME = $_POST['PROMOTION_NAME'];
-$PROMOTION_COUPON_CODE = $_POST['PROMOTION_COUPON_CODE'];
-$IS_TEST = $_POST['IS_TEST'];
-$NLALLOW = $_POST['NLALLOW'];
+$PURCHASE_ID =           $environment->getParam('PURCHASE_ID');
+$RUNNING_NO =            $environment->getParam('RUNNING_NO');
+$PURCHASE_DATE =         $environment->getParam('PURCHASE_DATE');
+$PRODUCT_NAME =          $environment->getParam('PRODUCT_NAME');
+$PRODUCT_ID =            $environment->getParam('PRODUCT_ID');
+$QUANTITY =              $environment->getParam('QUANTITY');
+$REG_NAME =              $environment->getParam('REG_NAME');
+$ADDITIONAL1 =           $environment->getParam('ADDITIONAL1');
+$ADDITIONAL2 =           $environment->getParam('ADDITIONAL2');
+$RESELLER =              $environment->getParam('RESELLER');
+$LASTNAME =              $environment->getParam('LASTNAME');
+$FIRSTNAME =             $environment->getParam('FIRSTNAME');
+$COMPANY =               $environment->getParam('COMPANY');
+$EMAIL =                 $environment->getParam('EMAIL');
+$PHONE =                 $environment->getParam('PHONE');
+$FAX =                   $environment->getParam('FAX');
+$STREET =                $environment->getParam('STREET');
+$CITY =                  $environment->getParam('CITY');
+$ZIP =                   $environment->getParam('ZIP');
+$STATE =                 $environment->getParam('STATE');
+$COUNTRY =               $environment->getParam('COUNTRY');
+$ENCODING =              $environment->getParam('ENCODING');
+$LANGUAGE_ID =           $environment->getParam('LANGUAGE_ID');
+$PROMOTION_NAME =        $environment->getParam('PROMOTION_NAME');
+$PROMOTION_COUPON_CODE = $environment->getParam('PROMOTION_COUPON_CODE');
+$IS_TEST =               $environment->getParam('IS_TEST');
+$NLALLOW =               $environment->getParam('NLALLOW');
 
 $test = empty($IS_TEST) ? 0 : 1;
 
 scriptStart($scriptid);
-$authuser = $_SERVER['PHP_AUTH_USER'];
-logDebug('Authentcated user: ' . $authuser);
+$authuser = $environment->getAuthUser();
+logDebug('Authenticated user: ' . $authuser);
 
 // TODO: check IP of the request sender, it has to be 217.65.128.x for ShareIt.de requests
 
 // only secured connection are allowed
-if (!$_SERVER['HTTPS'])
+if (!$environment->isHttps())
 {
   logWarning('Only secured connections are allowed');
   exit(401);
 }
 
 // for testing purposes accept connections just from the backend
-if (($authuser != 'keygen') && !actmonIsBackEnd())
+if (($authuser != 'keygen') && !actmonIsBackEndAddr())
 {
   logWarning('User ' . $authuser . ' is allowed to connect just from the backend');
   exit(401);
@@ -198,7 +200,9 @@ if (empty($purchaseguid))
   sqlExecute($insert);
 
   // store purchased activation key
-  $insert = "INSERT INTO ActivationKey (Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, PurchaseGuid) VALUES(" .
+  $actkeyguid = $environment->generateUuid();
+  $insert = "INSERT INTO ActivationKey (Guid, Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, PurchaseGuid) VALUES(" .
+    "UNHEX('" . $actkeyguid . "'), " .
     "'" . $key . "', " .
     "'" . $type . "', " .
     $customerno . ", " .
@@ -271,7 +275,7 @@ notificationHtmlTableRow('Additional Information 2', $ADDITIONAL2);
 notificationHtmlTableRow('Promotion Name', $PROMOTION_NAME);
 notificationHtmlTableRow('Promotion Coupon Code', $PROMOTION_COUPON_CODE);
 notificationHtmlTableRow('Testing Purchase', $IS_TEST);
-notificationHtmlTableRow('Remote IP address', $_SERVER["REMOTE_ADDR"]);
+notificationHtmlTableRow('Remote IP address', $environment->getRemoteAddr());
 notificationHtmlTableRow('POST data', file_get_contents("php://input"));
 notificationHtmlTableRow('Internal Request Id', $requestid);
 notificationHtmlTableEnd();

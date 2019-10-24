@@ -112,6 +112,7 @@ class CmdLineEnvironment extends Environment
     $this->https =         true;
     $this->requestMethod = 'GET';
     $this->httpUserAgent = 'cmdline';
+    $this->authUser =      array_key_exists('authuser', $args) ? $args['authuser'] : '';
 
     $this->buildArray($args, 'get', $this->queryString);
     $this->buildArray($args, 'post', $this->postData);
@@ -210,6 +211,11 @@ class CmdLineEnvironment extends Environment
     return $this->buildStringFromArray($this->queryString);
   }
 
+  public function getPostData()
+  {
+    return $this->buildStringFromArray($this->postData);
+  }
+
   public function getCookies()
   {
     return $this->buildStringFromArray($this->cookies);
@@ -265,6 +271,7 @@ class CmdLineEnvironment extends Environment
 $options = array(
   'path:',
   'curtime:',
+  'authuser:',
   'get:',
   'post:',
   'cookie:',

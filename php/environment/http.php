@@ -12,6 +12,7 @@ class HttpEnvironment extends Environment
     $this->https =         empty($_SERVER['HTTPS']) ? false : true;
     $this->requestMethod = $_SERVER['REQUEST_METHOD'];
     $this->httpUserAgent = $_SERVER['HTTP_USER_AGENT'];
+    $this->authUser =      $_SERVER['PHP_AUTH_USER'];
 //    $this->allHeaders =    getallheaders();
   }
 
@@ -28,6 +29,11 @@ class HttpEnvironment extends Environment
   public function getQueryString()
   {
     return $_SERVER['QUERY_STRING'];
+  }
+
+  public function getPostData()
+  {
+    return file_get_contents("php://input");
   }
 
   public function getCookies()

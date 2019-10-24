@@ -8,15 +8,19 @@ import test.utils
 
 class PhpTest(object):
 
-    def __init__(self, context, directory, scriptPath, queryString, postData, cookies, uuids, outputExtension):
+    def __init__(self, context, directory, basePath, scriptPath, queryString, postData, cookies, uuids,
+        outputExtension, dateTime, authUser):
 
         self.context = context
         self.directory = directory
+        self.basePath = basePath
         self.scriptPath = scriptPath
         self.queryString = queryString
         self.postData = postData
         self.cookies = cookies
         self.uuids = uuids
+        self.dateTime = dateTime
+        self.authUser = authUser
 
         self.succeeded = True
         self.errorOutput = []
@@ -49,19 +53,23 @@ class PhpTest(object):
         cmdLineArgs = [
             self.context.phpPath, self.scriptPath,
             '--path', self.testPath,
-            '--curtime', '"2019-10-17 22:45:00"',
+            '--curtime', '"{}"'.format(self.dateTime),
         ]
         self._AppendCmdLineArgs(cmdLineArgs, 'get', self.queryString)
         self._AppendCmdLineArgs(cmdLineArgs, 'post', self.postData)
         self._AppendCmdLineArgs(cmdLineArgs, 'cookie', self.cookies)
         self._AppendCmdLineArgs(cmdLineArgs, 'uuid', self.uuids)
+        if self.authUser is not None:
+            cmdLineArgs.extend([
+                '--authuser', self.authUser
+            ])
         cmdLine = ' '.join(cmdLineArgs)
 
         # invoke created PHP command line
         self.errorOutput.append('  ' + cmdLine)
         test.utils.ExecuteCmdLine(
             cmdLine,
-            currentDirectory=self.context.basePath,
+            currentDirectory=self.basePath,
             outputFilePath=self.outputGenerated,
             errorsFilePath=self.errors
         )
@@ -160,9 +168,8 @@ class PhpTest(object):
 
 class Context(object):
 
-    def __init__(self, dbConnectionInfo, phpPath, basePath):
+    def __init__(self, dbConnectionInfo, phpPath):
         self.phpPath = phpPath
-        self.basePath = basePath
 
         # create database connection
         self.dbConnectionInfo = dbConnectionInfo
@@ -173,25 +180,42 @@ class Context(object):
         )
         self.dbConnection.encoding = 'utf-8'
 
+        # global definitions
+        self.definition = {
+            'hostpath': 'php\\www\\',
+            'datetime': '2019-10-17 22:45:00',
+        }
+
         self.testCount = 0
         self.successCount = 0
         self.failureCount = 0
 
-    def InvokeTest(self, testDefinition, testsSubDirectory):
+    def InvokeTest(self, testDefinition):
 
-        directory = 'test\\{}\\{}'.format(testsSubDirectory, testDefinition['directory'])
-        uri = testDefinition['uri']
+        directory = 'test\\{}\\{}'.format(testDefinition['name'], testDefinition['directory'])
         queryString = testDefinition['get'] if 'get' in testDefinition else []
         postData = testDefinition['post'] if 'post' in testDefinition else []
         cookies = testDefinition['cookies'] if 'cookies' in testDefinition else []
         uuids = testDefinition['uuid'] if 'uuid' in testDefinition else []
         outputExtension = testDefinition['extension'] if 'extension' in testDefinition else 'htm'
+        authUser = testDefinition['authuser'] if 'authuser' in testDefinition else None
 
         print('{}. {}: '.format(self.testCount, directory), end='')
         #print(colored(self.name, 'yellow'))
 
         # create test object
-        test = PhpTest(self, directory, uri, queryString, postData, cookies, uuids, outputExtension)
+        test = PhpTest(
+            self, directory,
+            basePath=testDefinition['hostpath'],
+            scriptPath=testDefinition['uri'],
+            queryString=queryString,
+            postData=postData,
+            cookies=cookies,
+            uuids=uuids,
+            outputExtension=outputExtension,
+            dateTime=testDefinition['datetime'],
+            authUser=authUser
+        )
         test.Run()
         test.Validate()
 
@@ -204,11 +228,22 @@ class Context(object):
             print('failure')
             print('\n'.join(test.errorOutput))
 
-    def InvokeTests(self, testsSubDirectory, testDefinitions):
-        print('{} tests'.format(testsSubDirectory))
+    def _ApplyDefinition(self, destination, source):
+        for name in source.keys():
+            destination[name] = source[name]
+
+    def InvokeTests(self, testGroupDefinition, testDefinitions):
+
+        print('{} tests'.format(testGroupDefinition['name']))
 
         for testDefinition in testDefinitions:
             self.testCount += 1
-            self.InvokeTest(testDefinition, testsSubDirectory)
+
+            definition = {}
+            self._ApplyDefinition(definition, self.definition)
+            self._ApplyDefinition(definition, testGroupDefinition)
+            self._ApplyDefinition(definition, testDefinition)
+
+            self.InvokeTest(definition)
  
         print()
