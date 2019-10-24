@@ -1,5 +1,9 @@
 def Invoke(context):
 
+    testGroup = {
+        'name': 'cron',
+    }
+
     # cron test definitions
     # TODO: set timestamp, it is crucial to the cron
     testDaily = {
@@ -15,4 +19,4 @@ def Invoke(context):
         testDaily,
     ]
 
-    context.InvokeTests('cron', tests)
+    context.InvokeTests(testGroup, tests)

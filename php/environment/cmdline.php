@@ -265,6 +265,11 @@ class CmdLineEnvironment extends Environment
   {
     return $this->currentDateTime;
   }
+
+  public function getRequestId()
+  {
+    return 1;
+  }
 }
 
 // obtain command line arguments

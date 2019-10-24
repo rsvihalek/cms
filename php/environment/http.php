@@ -73,6 +73,12 @@ class HttpEnvironment extends Environment
   {
     return new DateTime();
   }
+
+  public function getRequestId()
+  {
+    global $requestid;
+    return $requestid;
+  }
 }
 
 $environment = new HttpEnvironment;

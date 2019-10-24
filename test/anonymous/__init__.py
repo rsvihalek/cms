@@ -1,5 +1,9 @@
 def Invoke(context):
 
+    testGroup = {
+        'name': 'anonymous',
+    }
+
     # anonymous user test definitions
     sessionUuid = '473ffa69badb4980987a904c3da021a0'
     sessionCookie = 'session=' + sessionUuid
@@ -53,4 +57,4 @@ def Invoke(context):
         testLoginForm,
     ]
 
-    context.InvokeTests('anonymous', tests)
+    context.InvokeTests(testGroup, tests)

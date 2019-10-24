@@ -276,8 +276,8 @@ notificationHtmlTableRow('Promotion Name', $PROMOTION_NAME);
 notificationHtmlTableRow('Promotion Coupon Code', $PROMOTION_COUPON_CODE);
 notificationHtmlTableRow('Testing Purchase', $IS_TEST);
 notificationHtmlTableRow('Remote IP address', $environment->getRemoteAddr());
-notificationHtmlTableRow('POST data', file_get_contents("php://input"));
-notificationHtmlTableRow('Internal Request Id', $requestid);
+notificationHtmlTableRow('POST data', htmlentities($environment->getPostData()));
+notificationHtmlTableRow('Internal Request Id', $environment->getRequestId());
 notificationHtmlTableEnd();
 
 $html .= "Generated activation key: " . $key . "<br />\n";

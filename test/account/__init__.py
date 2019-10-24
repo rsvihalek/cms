@@ -5,6 +5,10 @@ def Invoke(context):
     #print("Preparing testing database for admin tests...")
     test.utils.ExecuteSqlScript(context.dbConnectionInfo, 'test', 'test\\account\\prepare-test-db.sql')
 
+    testGroup = {
+        'name': 'account',
+    }
+
     # anonymous user test definitions
     session1Uuid = '8376ab91733e4a69a3f059b4c1483850'
     session1Cookie = 'session=' + session1Uuid
@@ -82,4 +86,4 @@ def Invoke(context):
         testLogout
     ]
 
-    context.InvokeTests('account', tests)
+    context.InvokeTests(testGroup, tests)

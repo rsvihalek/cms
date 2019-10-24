@@ -54,6 +54,8 @@ def Invoke(context):
 
     tests = [
         testParentalControl,
+
+        # cleanup: reverted performed purchases
     ]
 
     context.InvokeTests(testGroup, tests)
