@@ -105,6 +105,43 @@ def Invoke(context):
         ],
         'cookies':   [sessionCookie],
     }
+    testAdminLogin = {
+        'directory': 'admin_login',
+        'uri':       'user.php',
+        'post':      [
+            'action=login',
+            'user=info@activitymon.com',
+            'password=info@activitymon.com',
+        ],
+        'cookies':   [sessionCookie],
+    }
+    testAdminParentalControlMarkTest = {
+        'directory': 'admin_parentalcontrol_marktest',
+        'uri':       'page.php',
+        'get':       [
+            'path=administrace/objednavky',
+            'action=marktest',
+            'purchase=c61a2cb47b0348b89f639441df4d7a62',
+        ],
+        'cookies':   [sessionCookie],
+    }
+    testAdminDeleteTests = {
+        'directory': 'admin_deletetests',
+        'uri':       'page.php',
+        'get':       [
+            'path=administrace/objednavky',
+            'action=deltests',
+        ],
+        'cookies':   [sessionCookie],
+    }
+    testAdminLogout = {
+        'directory': 'admin_logout',
+        'uri':       'user.php',
+        'get':       [
+            'action=logout',
+        ],
+        'cookies':   [sessionCookie],
+    }
 
     tests = [
         # order ActivityMon Parentel Control
@@ -115,11 +152,14 @@ def Invoke(context):
         testConfirmation,
         testContact,
         testTerms,
-        #testOrder,
+        testOrder,
         testLogout,
 
         # mark purchase as payed under the administrator account
-        # TODO: implement this
+        testAdminLogin,
+        testAdminParentalControlMarkTest,
+        testAdminDeleteTests,
+        testAdminLogout,
     ]
 
     context.InvokeTests('shop', tests)
