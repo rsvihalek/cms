@@ -1,4 +1,7 @@
 import test.utils
+from test.shareit.ShareItTest import ShareItTest
+
+tests = ShareItTest()
 
 def Invoke(context):
 
@@ -13,7 +16,8 @@ def Invoke(context):
     }
 
     # administrator test definitions
-    #sessionCookie = 'session=473ffa69badb4980987a904c3da021a0'
+    sessionUuid = '0ae1da348ed94269abff7f9777cebcab'
+    sessionCookie = 'session=' + sessionUuid
     testParentalControl = {
         'directory': 'parental_control',
         'uri':       'shareit/index.php',
@@ -51,11 +55,53 @@ def Invoke(context):
             '6832a494bed643278e7f01f715e137c0', # activation key
         ],
     }
+    # TODO: add tests for other products
+    testAdminLogin = {
+        'directory': 'admin_login',
+        'uri':       'user.php',
+        'post':      [
+            'action=login',
+            'user=info@activitymon.com',
+            'password=info@activitymon.com',
+        ],
+        'uuid':      [sessionUuid],
+    }
+    testAdminParentalControlMarkTest = {
+        'directory': 'admin_parentalcontrol_marktest',
+        'uri':       'page.php',
+        'get':       [
+            'path=administrace/objednavky',
+            'action=marktest',
+            'purchase=c61a2cb47b0348b89f639441df4d7a62',
+        ],
+        'cookies':   [sessionCookie],
+    }
+    testAdminDeleteTests = {
+        'directory': 'admin_deletetests',
+        'uri':       'page.php',
+        'get':       [
+            'path=administrace/objednavky',
+            'action=deltests',
+        ],
+        'cookies':   [sessionCookie],
+    }
+    testAdminLogout = {
+        'directory': 'admin_logout',
+        'uri':       'user.php',
+        'get':       [
+            'action=logout',
+        ],
+        'cookies':   [sessionCookie],
+    }
 
     tests = [
         testParentalControl,
 
-        # cleanup: reverted performed purchases
+        # cleanup: revert performed purchases
+        testAdminLogin,
+        #testAdminParentalControlMarkTest,
+        testAdminDeleteTests,
+        testAdminLogout,
     ]
 
     context.InvokeTests(testGroup, tests)

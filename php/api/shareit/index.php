@@ -78,7 +78,7 @@ $date = substr($PURCHASE_DATE, 6, 4) . '/' . substr($PURCHASE_DATE, 3, 2) . '/' 
 header("Content-type: text/plain");
 
 // check existing ShareIt purchases for the sent one
-$select = 'SELECT HEX(PurchaseGuid), IS_TEST, PURCHASE_DATE, PRODUCT_NAME, PRODUCT_ID, QUANTITY, REG_NAME, ' .
+$select = 'SELECT HEX(PurchaseGuid) AS PurchaseGuid, IS_TEST, PURCHASE_DATE, PRODUCT_NAME, PRODUCT_ID, QUANTITY, REG_NAME, ' .
           'EMAIL FROM PurchaseShareIt WHERE PURCHASE_ID=' . $PURCHASE_ID;
 $result = sqlSelect($select);
 $row = sqlFetchRow($result);
