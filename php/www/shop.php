@@ -253,6 +253,11 @@ class frontendShop extends frontendPage
         $invoiceid += 1;
       }
 
+      # calculate dates
+      $issuedate = $environment->getCurrentDateTime();
+      $expiredate = clone $issuedate;
+      $expiredate->add(DateInterval::createFromDateString('14 day'));
+      
       // create proforma invoice record
       $this->invoiceguid = $environment->generateUuid();
       $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, Type, LanguageId, IssueDate, ExpireDate, Email, Phone, FirstName, " .
@@ -262,8 +267,8 @@ class frontendShop extends frontendPage
                 $invoiceid . ", " .
                 "1, " . // proforma
                 $GLOBALS['sessionlangid'] . ", " .
-                "CURDATE(), " .
-                "DATE_ADD(CURDATE(), INTERVAL 14 DAY), " .
+                "'" . $issuedate->format('Y-m-d') . "', " .
+                "'" . $expiredate->format('Y-m-d') . "', " .
                 sqlNullString($email) . ", " .
                 sqlNullString($phone) . ", " .
                 sqlNullString($firstname) . ", " .
