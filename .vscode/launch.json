@@ -100,5 +100,12 @@
             "program": "${workspaceFolder}/setup-test-db.py",
             "console": "integratedTerminal",
         }
+        {
+            "name": "Generated Files To Expected",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/generated-to-expected.py",
+            "console": "integratedTerminal",
+        }
     ]
 }
