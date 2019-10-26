@@ -99,4 +99,16 @@ class AdminTest(PhpTest):
 
         self.MarkPurchaseAsTest('ac4eb8cc68ad44e186b6b9992570ea22', 'admin_orders_altersismarktest')
         self.DeleteTestPurchases()
+
+        testAdminOrdersCancel = {
+            'directory': 'admin_orders_cancel',
+            'uri':       'page.php',
+            'get':       [
+                'path=administrace/objednavky',
+                'action=cancel',
+                'purchase=0A9A2754B5F711E992D6E353F5D54CFA',
+            ],
+        }
+        self.InvokePhpTest(testAdminOrdersCancel)
+
         self.Logout()

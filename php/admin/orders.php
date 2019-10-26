@@ -12,6 +12,8 @@ class frontendAdminOrders extends frontendAdminPage
     $this->texts['Timestamp'] = '';
     $this->texts['OrderCreated'] = '';
     $this->texts['OrderPayed'] = '';
+    $this->texts['OrderCanceled'] = '';
+    $this->texts['OrderCancel'] = '';
     $this->texts['OrderInvoices'] = '';
     $this->texts['OrderOperations'] = '';
     $this->texts['OrderNotPayed'] = '';
@@ -145,6 +147,16 @@ class frontendAdminOrders extends frontendAdminPage
       $purchaseguid = $environment->getParam('purchase');
 
       purchasePayed($purchaseguid);
+      return true;
+    }
+
+    // handle "cancel purchase" action
+    if ($action == 'cancel')
+    {
+      // obtain request parameters
+      $purchaseguid = $environment->getParam('purchase');
+
+      purchaseCancel($purchaseguid);
       return true;
     }
 
@@ -316,10 +328,13 @@ class frontendAdminOrders extends frontendAdminPage
       $params = array(
         'purchase' => $purchaseguid
       );
-      if (empty($payed))
+      if (empty($payed) && empty($canceled))
       {
         $params['action'] = 'payed';
         echo($this->generateALink('AdminOrders', $this->texts['OrderPayed'], $params) . "&nbsp;&nbsp;");
+
+        $params['action'] = 'cancel';
+        echo($this->generateALink('AdminOrders', $this->texts['OrderCancel'], $params) . "&nbsp;&nbsp;");
       }
       if ($test)
       {

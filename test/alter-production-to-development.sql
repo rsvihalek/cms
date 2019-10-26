@@ -53,3 +53,6 @@ DELETE FROM `test`.`script` WHERE  `Id`=14;
 
 ALTER TABLE ActivationKey
 	DROP COLUMN Id;
+
+INSERT INTO `test`.`html` (`Name`, `LanguageId`, `Content`) VALUES ('OrderCancel', '0', 'Cancel');
+INSERT INTO `test`.`html` (`Name`, `LanguageId`, `Content`) VALUES ('OrderCancel', '1', 'Zrušit');
