@@ -29,6 +29,7 @@ def Invoke(dbConnectionInfo, tests):
         'shop',
         'cron',
         'shareit',
+        'api',
         'go',
         'update',
     ]
