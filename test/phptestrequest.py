@@ -2,6 +2,7 @@ import os
 from os import path
 import re
 
+import test.comparator
 import test.utils
 
 class PhpTestRequest(object):

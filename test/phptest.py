@@ -1,3 +1,7 @@
+import os
+from os import path
+
+import test.utils
 from test.phptestrequest import PhpTestRequest
 
 class PhpTest(object):
@@ -11,16 +15,18 @@ class PhpTest(object):
         }
 
         self.sessionUuid = None
+        self.sessionUuidAfterTest = None
         self.uuids = None
 
     def Invoke(self, context):
 
         self.context = context
 
-        # TODO: execute following script when available
-        #print("Preparing testing database for shareit tests...")
-        #test.utils.ExecuteSqlScript(context.dbConnectionInfo, 'test', 'test\\shareit\\prepare-test-db.sql')
-        pass
+        name = self.groupDefinition['name']
+        prepareDbSql = 'test\\{}\\prepare-test-db.sql'.format(name)
+        if path.exists(prepareDbSql):
+            print("Preparing testing database...")
+            test.utils.ExecuteSqlScript(context.dbConnectionInfo, 'test', prepareDbSql)
 
     def _ApplyDefinition(self, destination, source):
         for name in source.keys():
@@ -49,6 +55,7 @@ class PhpTest(object):
         outputExtension = definition['extension'] if 'extension' in definition else 'htm'
         authUser = definition['authuser'] if 'authuser' in definition else None
 
+        self.context.testCount += 1
         print('{}. {}: '.format(self.context.testCount, directory), end='')
         #print(colored(self.name, 'yellow'))
 
@@ -66,7 +73,6 @@ class PhpTest(object):
             authUser=authUser
         )
         # TODO: the rest of method should be probably on the context
-        self.context.testCount += 1
         test.Run()
         test.Validate()
 
@@ -76,16 +82,24 @@ class PhpTest(object):
             print('success')
         else:
             self.context.failureCount += 1
+            self.context.failedTests.append(directory)
             print('failure')
             print('\n'.join(test.errorOutput))
 
         # test cleanup
+        if self.sessionUuidAfterTest is not None:
+            self.sessionUuid = self.sessionUuidAfterTest
+            self.sessionUuidAfterTest = None
         self.uuids = None
 
     def PrepareUuids(self, uuids):
         if self.uuids is None:
             self.uuids = []
         self.uuids.extend(uuids)
+
+    def PrepareSessionUuid(self, sessionUuid):
+        self.sessionUuidAfterTest = sessionUuid
+        self.PrepareUuids([sessionUuid])
 
     def SessionUuid(self, sessionUuid):
         self.sessionUuid = sessionUuid
@@ -118,7 +132,19 @@ class PhpTest(object):
         }
         self.InvokePhpTest(definition)
 
-    def DeleteTestPurchases(self, subDirectory='admin_deletetests'):
+    def MarkPurchaseAsTest(self, purchaseUuid, subDirectory):
+        definition = {
+            'directory': subDirectory,
+            'uri':       'page.php',
+            'get':       [
+                'path=administrace/objednavky',
+                'action=marktest',
+                'purchase=' + purchaseUuid,
+            ],
+        }
+        self.InvokePhpTest(definition)
+
+    def DeleteTestPurchases(self, subDirectory='admin_orders_deletetests'):
         definition = {
             'directory': subDirectory,
             'hostpath': 'php\\www\\',

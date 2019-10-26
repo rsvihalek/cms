@@ -20,12 +20,9 @@ class ShareItTest(PhpTest):
 
         # cleanup: login as administrator and delete testing purchases
         sessionUuid = '0ae1da348ed94269abff7f9777cebcab'
-        self.PrepareUuids([
-            sessionUuid
-        ])
+        self.PrepareSessionUuid(sessionUuid)
         self.LoginAsAdmin()
 
-        self.SessionUuid(sessionUuid)
         self.DeleteTestPurchases()
         self.Logout('admin_logout')
 

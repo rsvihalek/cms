@@ -37,10 +37,15 @@ def Invoke(dbConnectionInfo, tests):
 
     for group in testGroups:
         if group in tests:
+            print('{} tests'.format(group))
+
             testModule = import_module('test.' + group)
             testModule.tests.Invoke(context)
+            
+            print()
 
     if context.failureCount > 0:
         print('!!! {} test(s) failed, {} tests succeeded'.format(context.failureCount, context.successCount))
+        print('\n'.join(context.failedTests))
     else:
         print('All tests were executed successfully...')

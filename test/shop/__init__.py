@@ -1,4 +1,6 @@
-import test.utils
+from test.shop.ShopTest import ShopTest
+
+tests = ShopTest()
 
 def Invoke(context):
 
