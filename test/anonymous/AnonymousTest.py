@@ -4,8 +4,7 @@ class AnonymousTest(PhpTest):
     def __init__(self):
         super(AnonymousTest, self).__init__('anonymous')
 
-    def Invoke(self, context):
-        super(AnonymousTest, self).Invoke(context)
+    def _Invoke(self, context):
 
         sessionUuid = '473ffa69badb4980987a904c3da021a0'
         self.PrepareSessionUuid(sessionUuid)

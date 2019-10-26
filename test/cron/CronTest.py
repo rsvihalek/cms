@@ -4,8 +4,7 @@ class CronTest(PhpTest):
     def __init__(self):
         super(CronTest, self).__init__('cron')
 
-    def Invoke(self, context):
-        super(CronTest, self).Invoke(context)
+    def _Invoke(self, context):
 
         testDaily = {
             'directory': 'daily',

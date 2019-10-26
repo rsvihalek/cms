@@ -4,8 +4,7 @@ class ShareItTest(PhpTest):
     def __init__(self):
         super(ShareItTest, self).__init__('shareit')
 
-    def Invoke(self, context):
-        super(ShareItTest, self).Invoke(context)
+    def _Invoke(self, context):
 
         # ActivityMon Parental Control
         self.Purchase(

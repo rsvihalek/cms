@@ -4,8 +4,7 @@ class AccountTest(PhpTest):
     def __init__(self):
         super(AccountTest, self).__init__('account')
 
-    def Invoke(self, context):
-        super(AccountTest, self).Invoke(context)
+    def _Invoke(self, context):
 
         session1Uuid = '8376ab91733e4a69a3f059b4c1483850'
         testRegistrationForm = {

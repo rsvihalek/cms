@@ -4,8 +4,7 @@ class AdminTest(PhpTest):
     def __init__(self):
         super(AdminTest, self).__init__('admin')
 
-    def Invoke(self, context):
-        super(AdminTest, self).Invoke(context)
+    def _Invoke(self, context):
 
         sessionUuid = '5e0499094a4944cc8573effc5a16d145'
         self.PrepareSessionUuid(sessionUuid)
