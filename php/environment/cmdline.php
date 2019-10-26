@@ -138,14 +138,17 @@ class CmdLineEnvironment extends Environment
 
   public function __destruct()
   {
-    // dump generated headers to the file
-    $headersFileName = $this->testPath . '\\headers.generated.txt';
-    $headersFile = fopen($headersFileName, "w");
-
     $cookies = $this->getCookies();
-    fwrite($headersFile, 'Set-Cookie: ' . $cookies);
+    if (strlen($cookies) > 0)
+    {
+      // dump generated headers to the file
+      $headersFileName = $this->testPath . '\\headers.generated.txt';
+      $headersFile = fopen($headersFileName, "w");
 
-    fclose($headersFile);
+      fwrite($headersFile, 'Set-Cookie: ' . $cookies);
+
+      fclose($headersFile);
+    }
   }
 
   private function buildArray($args, $argName, & $mapArray)

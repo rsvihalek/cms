@@ -3,7 +3,8 @@
 // go.activitymon.com/index.php
 $scriptid = 9;
 
-include '../inc/notification.php';
+include(__DIR__ . '/../environment.php');
+include(__DIR__ . '/../notification.php');
 
 // load redirect data from the query string
 $to =     $environment->getParam('to');
@@ -84,11 +85,10 @@ scriptStop();
 ?>
 <html>
 <head>
-<?
-echo("<META http-equiv=\"Refresh\" content=\"0;URL=" . $url . "\">");
-?></head>
+<?php echo("<META http-equiv=\"Refresh\" content=\"0;URL=" . $url . "\">"); ?>
+</head>
 </html>
-<?
+<?php
 
 // send notification e-mail for human client
 /*if (!$requestbot)
