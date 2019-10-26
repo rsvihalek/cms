@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<Setup version="1">
+ <Language id="1033">SetupParental0409.dll</Language>
+ <Application>
+  <Name>ActivityMon</Name>
+  <Product>parental</Product>
+  <Company>ActivityMon Software</Company>
+  <WebSite>www.ActivityMon.com</WebSite>
+  <RegistryRoot>Software\Advanced Software\ActivityMon</RegistryRoot>
+  <Build day="7" month="3" version="2.1.0.172" year="2019">v2.1</Build>
+  <MinimalOperatingSystem build="0" major="5" minor="0" />
+  <ServiceName>ActivityMon2</ServiceName>
+  <ServiceLabel>ActivityMon</ServiceLabel>
+  <ServiceDescription>Monitors and logs all the user activity on the computer</ServiceDescription>
+  <ServiceExecutable>svchost.exe</ServiceExecutable>
+  <Execute>Viewer32.exe</Execute>
+ </Application>
+ <Uninstall>
+  <Key>ActivityMon</Key>
+  <Icon>Viewer32.exe</Icon>
+  <HelpPhone>+420 725 365 757</HelpPhone>
+ </Uninstall>
+ <Install>
+  <Shortcut>
+   <ShortcutName>Activities Viewer</ShortcutName>
+   <Target>Viewer32.exe</Target>
+   <Description>Viewer of the activities detected and stored by the ActivityMon</Description>
+  </Shortcut>
+  <Shortcut>
+   <ShortcutName>Settings</ShortcutName>
+   <Target>Elevated32.exe</Target>
+   <Arguments>/settings</Arguments>
+   <Description>Shows settings of the ActivityMon and allows to change them</Description>
+  </Shortcut>
+  <Package base="Setup" name="setup-parental" size="4723135" version="2.1.0.171">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_171/setup-parental.cab</UpdateUrl>
+  </Package>
+  <Package name="boost" size="89021" version="2.1.0.166">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_166/boost.cab</UpdateUrl>
+  </Package>
+  <Package name="libcurl" size="180888" version="2.1.0.166">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_166/libcurl.cab</UpdateUrl>
+  </Package>
+  <Package name="mfc" size="4943769" version="2.1.0.166">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_166/mfc.cab</UpdateUrl>
+  </Package>
+  <Package name="parental-cloud-config" size="0" version="2.1.0.172">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_172/parental-cloud-config.cab</UpdateUrl>
+  </Package>
+  <Package name="parental-config-cz" size="2536" version="2.1.0.172">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_172/parental-config-cz.cab</UpdateUrl>
+  </Package>
+  <Package name="parental-config-en" size="2454" version="2.1.0.172">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_172/parental-config-en.cab</UpdateUrl>
+  </Package>
+  <Package name="parental-czech" size="931164" version="2.1.0.172">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_172/parental-czech.cab</UpdateUrl>
+  </Package>
+  <Package name="parental-english" size="804413" version="2.1.0.172">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_172/parental-english.cab</UpdateUrl>
+  </Package>
+  <Package installation="all|current" name="parental-session-ui" size="42146" version="2.1.0.172">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_172/parental-session-ui.cab</UpdateUrl>
+  </Package>
+  <Package name="parental-ui" size="1499112" version="2.1.0.172">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_172/parental-ui.cab</UpdateUrl>
+  </Package>
+  <Package name="runtime" size="1036401" version="2.1.0.166">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_166/runtime.cab</UpdateUrl>
+  </Package>
+  <Package name="shared" size="269725" version="2.1.0.172">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_172/shared.cab</UpdateUrl>
+  </Package>
+  <Package name="thirdparties" size="1680689" version="2.1.0.166">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_166/thirdparties.cab</UpdateUrl>
+  </Package>
+  <Package name="x86-core" size="918505" version="2.1.0.172">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_172/x86-core.cab</UpdateUrl>
+  </Package>
+  <Package name="x86-core-hooks" size="285592" version="2.1.0.172">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_172/x86-core-hooks.cab</UpdateUrl>
+  </Package>
+  <Package name="xtreme" size="5505275" version="2.1.0.166">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_166/xtreme.cab</UpdateUrl>
+  </Package>
+  <Feature name="runtime" optional="0" visible="0">
+   <Use>boost</Use>
+   <Use>libcurl</Use>
+   <Use>mfc</Use>
+   <Use>parental-config-en</Use>
+   <Use>runtime</Use>
+   <Use>setup-parental</Use>
+   <Use>shared</Use>
+   <Use>thirdparties</Use>
+   <Use>xtreme</Use>
+  </Feature>
+  <Feature name="user_interface" optional="1" visible="1">
+   <Label>User Interface</Label>
+   <DescFeature>User interface of ActivityMon will be installed: Activities Viewer to view activities performed on monitored computers, settings module to modify applications settings and Screenshots Explorer to browse captured screenshots.</DescFeature>
+   <Use>parental-english</Use>
+   <Use>parental-ui</Use>
+  </Feature>
+  <Feature name="monitoring_service" optional="0" visible="1">
+   <Label>Monitoring Service</Label>
+   <DescFeature>Main monitoring service will be installed. It is necessary to install monitoring service to monitor user activities.</DescFeature>
+   <Use>parental-english</Use>
+   <Use>parental-session-ui</Use>
+   <Use>x86-core</Use>
+   <Use>x86-core-hooks</Use>
+  </Feature>
+ </Install>
+ <Signature>1B19261A081340F001A068335AA4AF0D1E5F45671FDE2A5585738748124EF0575620C68D8E848D2C7CD6E92E8DAC3C21AE14B38C87B69F9E482DE727E3D77D9065C092E9B75D724AD88E67171AB997F003E7CAD425BB4D020C708B1B6743694C</Signature>
+</Setup>

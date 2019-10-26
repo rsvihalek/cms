@@ -9,7 +9,14 @@ class UpdateTest(PhpTest):
     def Invoke(self, context):
         super(UpdateTest, self).Invoke(context)
 
-        self.UpdateRequest('parental', 'cz', 'parental_cz')
+        products = [
+            'parental',
+            'commercial',
+            'network',
+        ]
+        for product in products:
+            self.UpdateRequest(product, 'cz', product + '_cz')
+            self.UpdateRequest(product, 'en', product + '_en')
 
     def UpdateRequest(self, product, lang, subDirectory):
         definition = {
