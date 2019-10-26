@@ -23,10 +23,17 @@ class PhpTest(object):
         self.context = context
 
         name = self.groupDefinition['name']
-        prepareDbSql = 'test\\{}\\prepare-test-db.sql'.format(name)
-        if path.exists(prepareDbSql):
+        undoDbSql = 'test\\{}\\undo-test-db.sql'.format(name)
+        scriptExists = path.exists(undoDbSql)
+        if scriptExists:
             print("Preparing testing database...")
-            test.utils.ExecuteSqlScript(context.dbConnectionInfo, 'test', prepareDbSql)
+            test.utils.ExecuteSqlScript(context.dbConnectionInfo, 'test', undoDbSql)
+
+        self._Invoke(context)
+
+        if scriptExists:
+            print("Cleaning testing database...")
+            test.utils.ExecuteSqlScript(context.dbConnectionInfo, 'test', undoDbSql)
 
     def _ApplyDefinition(self, destination, source):
         for name in source.keys():

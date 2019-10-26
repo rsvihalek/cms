@@ -4,8 +4,7 @@ class ShopTest(PhpTest):
     def __init__(self):
         super(ShopTest, self).__init__('shop')
 
-    def Invoke(self, context):
-        super(ShopTest, self).Invoke(context)
+    def _Invoke(self, context):
 
         sessionUuid = '32fcb30f78df4241b768f6507cd2db82'
         self.PrepareSessionUuid(sessionUuid)

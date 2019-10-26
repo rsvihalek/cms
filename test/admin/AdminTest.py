@@ -4,8 +4,7 @@ class AdminTest(PhpTest):
     def __init__(self):
         super(AdminTest, self).__init__('admin')
 
-    def Invoke(self, context):
-        super(AdminTest, self).Invoke(context)
+    def _Invoke(self, context):
 
         sessionUuid = '5e0499094a4944cc8573effc5a16d145'
         self.PrepareSessionUuid(sessionUuid)
@@ -99,4 +98,16 @@ class AdminTest(PhpTest):
 
         self.MarkPurchaseAsTest('ac4eb8cc68ad44e186b6b9992570ea22', 'admin_orders_altersismarktest')
         self.DeleteTestPurchases()
+
+        testAdminOrdersCancel = {
+            'directory': 'admin_orders_cancel',
+            'uri':       'page.php',
+            'get':       [
+                'path=administrace/objednavky',
+                'action=cancel',
+                'purchase=0A9A2754B5F711E992D6E353F5D54CFA',
+            ],
+        }
+        self.InvokePhpTest(testAdminOrdersCancel)
+
         self.Logout()

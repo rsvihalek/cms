@@ -35,7 +35,7 @@ function purchasePayed($purchaseguid)
       }*/
 
       $paymentdate = $environment->getCurrentDateTime();
-      $update = "UPDATE Purchase SET Payed='" . $paymentdate->format('Y-m-d H:i:s') . "' WHERE Guid=UNHEX('" . $purchaseguid . "')";
+      $update = "UPDATE Purchase SET Payed='" . $paymentdate->format('Y-m-d H:i:s') . "', Canceled=NULL WHERE Guid=UNHEX('" . $purchaseguid . "')";
       sqlExecute($update);
       break;
 
@@ -165,6 +165,7 @@ function purchasePayed($purchaseguid)
   sqlFreeResult($result);
 
   // mark purchase as the payed one
+  // TODO: use timestamp from the environment
   $update = "UPDATE Purchase SET Payed=CURRENT_TIMESTAMP(), Canceled=NULL WHERE Guid=UNHEX('" . $purchaseguid . "')";
   sqlExecute($update);
 
@@ -174,5 +175,14 @@ function purchasePayed($purchaseguid)
   $params['%SYMBOL%'] = $invoicepdf->id;
   $params['%PRICE%'] = frontendPrice($pricetotal * VAT);
   mailSendTemplate($to, 'payment', $GLOBALS['sessionlangid'], $params, $attachments);
+}
+
+function purchaseCancel($purchaseguid)
+{
+  global $environment;
+
+  $paymentdate = $environment->getCurrentDateTime();
+  $update = "UPDATE Purchase SET Canceled='" . $paymentdate->format('Y-m-d H:i:s') . "' WHERE Guid=UNHEX('" . $purchaseguid . "') AND Canceled IS NULL AND Payed IS NULL";
+  sqlExecute($update);
 }
 ?>
