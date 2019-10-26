@@ -30,6 +30,7 @@ def Invoke(dbConnectionInfo, tests):
         'cron',
         'shareit',
         'go',
+        'update',
     ]
     if tests is None:
         tests = testGroups

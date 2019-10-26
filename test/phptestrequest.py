@@ -8,7 +8,7 @@ import test.utils
 class PhpTestRequest(object):
 
     def __init__(self, context, directory, basePath, scriptPath, queryString, postData, cookies, uuids,
-        outputExtension, dateTime, authUser):
+        outputExtension, dateTime, authUser, userAgent):
 
         self.context = context
         self.directory = directory
@@ -20,6 +20,7 @@ class PhpTestRequest(object):
         self.uuids = uuids
         self.dateTime = dateTime
         self.authUser = authUser
+        self.userAgent = userAgent
 
         self.succeeded = True
         self.errorOutput = []
@@ -58,10 +59,16 @@ class PhpTestRequest(object):
         self._AppendCmdLineArgs(cmdLineArgs, 'post', self.postData)
         self._AppendCmdLineArgs(cmdLineArgs, 'cookie', self.cookies)
         self._AppendCmdLineArgs(cmdLineArgs, 'uuid', self.uuids)
+
         if self.authUser is not None:
             cmdLineArgs.extend([
                 '--authuser', self.authUser
             ])
+        if self.userAgent is not None:
+            cmdLineArgs.extend([
+                '--useragent', self.userAgent
+            ])
+
         cmdLine = ' '.join(cmdLineArgs)
 
         # invoke created PHP command line

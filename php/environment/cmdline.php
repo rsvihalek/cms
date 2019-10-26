@@ -36,25 +36,21 @@ class CmdLineMailer
   public function SetFrom($email, $name='')
   {
     $this->mailer->SetFrom($email, $name);
-//    $this->fromAddress[$email] = $name;
   }
 
   public function AddAddress($email, $name='')
   {
     $this->mailer->AddAddress($email, $name);
-//    $this->toAddresses[$email] = $name;
   }
 
   public function AddBCC($email, $name='')
   {
     $this->mailer->AddBCC($email, $name);
-//    $this->bccAddresses[$email] = $name;
   }
 
   public function AddStringAttachment($name, $attachment)
   {
     $this->attachments[$attachment] = $name;
-//    $this->mailer->AddStringAttachment($name, $attachment);
   }
 
   private function DumpEml($outputFileName)
@@ -101,6 +97,7 @@ class CmdLineEnvironment extends Environment
   protected $cookies =         array();
   protected $uuids =           array();
   protected $currentDateTime = null;
+  protected $responseHeaders = array();
 
   private $mailerCount = 0;
 
@@ -129,6 +126,11 @@ class CmdLineEnvironment extends Environment
       }
     }
 
+    if (array_key_exists('useragent', $args))
+    {
+      $this->httpUserAgent = $args['useragent'];
+    }
+
     $this->currentDateTime = array_key_exists('curtime', $args) ?
       DateTime::createFromFormat("Y-m-d H:i:s", $args["curtime"]) :
       new DateTime();
@@ -139,13 +141,21 @@ class CmdLineEnvironment extends Environment
   public function __destruct()
   {
     $cookies = $this->getCookies();
-    if (strlen($cookies) > 0)
+    if (!empty($cookies) || (count($this->responseHeaders) > 0))
     {
       // dump generated headers to the file
       $headersFileName = $this->testPath . '\\headers.generated.txt';
       $headersFile = fopen($headersFileName, "w");
 
-      fwrite($headersFile, 'Set-Cookie: ' . $cookies);
+      foreach($this->responseHeaders as $index => $header)
+      {
+        fwrite($headersFile, $header);
+      }
+
+      if (!empty($cookies))
+      {
+        fwrite($headersFile, 'Set-Cookie: ' . $cookies);
+      }
 
       fclose($headersFile);
     }
@@ -192,7 +202,7 @@ class CmdLineEnvironment extends Environment
       return $this->postData[$param];
     }
 
-    return '';
+    return null;
   }
 
   private function buildStringFromArray($array)
@@ -273,6 +283,14 @@ class CmdLineEnvironment extends Environment
   {
     return 1;
   }
+
+  public function setHeader($header)
+  {
+    parent::setHeader($header);
+
+    $index = count($this->responseHeaders);
+    $this->responseHeaders[$index] = $header;
+  }
 }
 
 // obtain command line arguments
@@ -280,6 +298,7 @@ $options = array(
   'path:',
   'curtime:',
   'authuser:',
+  'useragent:',
   'get:',
   'post:',
   'cookie:',

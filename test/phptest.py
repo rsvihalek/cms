@@ -54,6 +54,7 @@ class PhpTest(object):
         uuids = [] if self.uuids is None else self.uuids
         outputExtension = definition['extension'] if 'extension' in definition else 'htm'
         authUser = definition['authuser'] if 'authuser' in definition else None
+        userAgent = definition['useragent'] if 'useragent' in definition else None
 
         self.context.testCount += 1
         print('{}. {}: '.format(self.context.testCount, directory), end='')
@@ -70,7 +71,8 @@ class PhpTest(object):
             uuids=uuids,
             outputExtension=outputExtension,
             dateTime=definition['datetime'],
-            authUser=authUser
+            authUser=authUser,
+            userAgent=userAgent
         )
         # TODO: the rest of method should be probably on the context
         test.Run()

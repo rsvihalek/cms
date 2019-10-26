@@ -76,7 +76,7 @@ def Get(firstFile, secondFile):
     assert extension == secondExtension
     extension = extension[1:]
 
-    if extension == 'htm' or extension == 'txt':
+    if extension == 'htm' or extension == 'txt' or extension == 'xml':
         comparator = TextComparator(firstFile, secondFile)
 
     elif extension == 'eml':

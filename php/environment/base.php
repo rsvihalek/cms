@@ -54,6 +54,10 @@ class Environment
     return $this->authUser;
   }
 
+  public function setHeader($header)
+  {
+    header($header);
+  }
 /*  public function getAllHeaders()
   {
     return $this->allHeaders;

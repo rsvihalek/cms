@@ -106,12 +106,24 @@
             ]
         },
         {
+            "name": "update Tests",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/tests.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--nodbsetup",
+                "--group",
+                "update"
+            ]
+        },
+        {
             "name": "Setup Test Database",
             "type": "python",
             "request": "launch",
             "program": "${workspaceFolder}/setup-test-db.py",
             "console": "integratedTerminal",
-        }
+        },
         {
             "name": "Generated Files To Expected",
             "type": "python",

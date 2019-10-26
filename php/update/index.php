@@ -1,15 +1,16 @@
-﻿<?php
+<?php
 
 // update.activitymon.com/index.php
 $scriptid = 10;
 
-include_once '../inc/notification.php';
-include_once '../inc/sql.php';
+include_once(__DIR__ . '/../environment.php');
+include_once(__DIR__ . '/../notification.php');
+include_once(__DIR__ . '/../sql.php');
 
 scriptStart($scriptid);
 
 // allow access just for 
-$useragent = $_SERVER['HTTP_USER_AGENT'];
+$useragent = $environment->getHttpUserAgent();
 if ($useragent != 'ActivityMon')
 {
   logWarning('Access denied, user agent is not ActivityMon: ' . $useragent);
@@ -17,10 +18,10 @@ if ($useragent != 'ActivityMon')
 }
 
 // load update version info from the query string
-$version = $_GET['version'];
-$lang = $_GET['lang'];
+$version = $environment->getParam('version');
+$lang =    $environment->getParam('lang');
 
-header('Content-type: application/xml');
+$environment->setHeader('Content-type: application/xml');
 
 // handle obsolete versions, there was no version specification in the query string
 if (empty($version))
