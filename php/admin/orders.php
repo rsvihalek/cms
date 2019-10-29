@@ -156,7 +156,7 @@ class frontendAdminOrders extends frontendAdminPage
       // obtain request parameters
       $purchaseguid = $environment->getParam('purchase');
 
-      purchaseCancel($purchaseguid);
+      purchaseCancel($purchaseguid, true);
       return true;
     }
 
