@@ -1,0 +1,43 @@
+Date: Tue, 29 Oct 2019 22:30:01 +0000
+From: ActivityMon Software <info@ActivityMon.com>
+Bcc: svihalek@activitymon.com
+Message-ID: <d2IziFqT44xDAIhqCvmiZRQ6WDFXVEFFuRa3JQAAoek@Contractor>
+X-Mailer: PHPMailer 6.0.6 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+To: =?UTF-8?Q?Petr_Michal=C4=8D=C3=ADk?= <phetronius@seznam.cz>
+Subject: =?UTF-8?Q?Zru=C5=A1en=C3=AD_objedn=C3=A1vky_v_obchod=C4=9B_d?=
+ =?UTF-8?Q?ev.activitymon.com?=
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený zákazníku,</p>
+
+  <p>vzhledem k tomu, že jsme dosud neobdrželi Vaši platbu za objednávku na našem online obchodě
+  <a href="https://dev.activitymon.com">dev.activitymon.com</a>, byla tato objednávka zrušena.</p>
+
+  <p>Variabilní symbol zrušené objednávky: 10009<br />
+  Celková částka zrušené objednávky: 3 418,20 Kč</p>
+  
+  <p>V příloze tohoto mailu naleznete proforma fakturu zrušené objednávky.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>

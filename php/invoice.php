@@ -9,12 +9,12 @@ class invoice extends pdf
   public $email = '';
   public $firstname = '';
   public $lastname = '';
+  public $langid = 1;
   public $pricetotal = 0.0;
   public $pricetotalvat = 0.0;
 
   private $guid = '';
   private $type = 0;
-  private $langid = 1;
   private $issuedate = '';
   private $vatdate = '';
   private $expiredate = '';

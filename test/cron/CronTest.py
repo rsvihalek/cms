@@ -1,3 +1,5 @@
+import datetime
+
 from test.phptest import PhpTest
 
 class CronTest(PhpTest):
@@ -6,13 +8,30 @@ class CronTest(PhpTest):
 
     def _Invoke(self, context):
 
-        testDaily = {
-            'directory': 'daily',
-            'uri':       'cron-daily.php',
-            'get':       [
-                'key=8963hdqIH99js',
-            ],
-        }
-        self.InvokePhpTest(testDaily)
+        # before the proforma invoices expire, no e-mail should be sent
+        dateTime = datetime.datetime(2019, 8, 10, 16, 0, 25)
+        self.SetCurrentTime(dateTime)
+        self.Daily('daily_pre')
+
+        # two orders should be canceled
+        dateTime = datetime.datetime(2019, 8, 21, 4, 0, 0)
+        self.SetCurrentTime(dateTime)
+        self.Daily('daily_cancel')
+        # TODO: verify database
+
+        # no e-mail should be sent
+        dateTime = datetime.datetime(2019, 8, 22, 4, 0, 0)
+        self.SetCurrentTime(dateTime)
+        self.Daily('daily_post')
 
         # TODO: create test for invalid key
+
+    def Daily(self, subDirectory, key='8963hdqIH99js'):
+        definition = {
+            'directory': subDirectory,
+            'uri':       'cron-daily.php',
+            'get':       [
+                'key=' + key,
+            ],
+        }
+        self.InvokePhpTest(definition)

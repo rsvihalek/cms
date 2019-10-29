@@ -204,8 +204,8 @@ function purchaseCancel($purchaseguid, $sendmail)
       $to[$invoicepdf->email] = $invoicepdf->firstname . " " . $invoicepdf->lastname;
       $params['%EMAIL%'] = $invoicepdf->email;
       $params['%SYMBOL%'] = $invoicepdf->id;
-      $params['%PRICE%'] = frontendPrice($invoicepdf->pricetotalvat);
-      mailSendTemplate($to, 'order-cancel', $GLOBALS['sessionlangid'], $params, $attachments);
+      $params['%PRICE%'] = frontendPrice($invoicepdf->pricetotalvat, $invoicepdf->langid);
+      mailSendTemplate($to, 'order-cancel', $invoicepdf->langid, $params, $attachments);
     }
     sqlFreeResult($result);
   }
