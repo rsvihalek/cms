@@ -1,5 +1,6 @@
 import os
 from os import path
+import datetime
 
 import test.utils
 from test.phptestrequest import PhpTestRequest
@@ -113,8 +114,18 @@ class PhpTest(object):
     def SessionUuid(self, sessionUuid):
         self.sessionUuid = sessionUuid
 
+    def SetCurrentTime(self, dateTime):
+        self.groupDefinition['datetime'] = dateTime.strftime('%Y-%m-%d %H:%M:%S')
+
     def HostPath(self, hostPath):
         self.groupDefinition['hostpath'] = hostPath
+
+    def Home(self, subDirectory='home'):
+        definition = {
+            'directory': subDirectory,
+            'uri':       'summary.php',
+        }
+        self.InvokePhpTest(definition)
 
     def LoginAsAdmin(self, subDirectory='admin_login'):
 

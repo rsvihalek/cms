@@ -165,24 +165,49 @@ function purchasePayed($purchaseguid)
   sqlFreeResult($result);
 
   // mark purchase as the payed one
-  // TODO: use timestamp from the environment
-  $update = "UPDATE Purchase SET Payed=CURRENT_TIMESTAMP(), Canceled=NULL WHERE Guid=UNHEX('" . $purchaseguid . "')";
+  $paymentdate = $environment->getCurrentDateTime();
+  $update = "UPDATE Purchase SET Payed='" . $paymentdate->format('Y-m-d H:i:s') . "', Canceled=NULL WHERE Guid=UNHEX('" . $purchaseguid . "')";
   sqlExecute($update);
 
   // send e-mail to the customer
   $to[$invoicepdf->email] = $invoicepdf->firstname . " " . $invoicepdf->lastname;
   $params['%EMAIL%'] = $invoicepdf->email;
   $params['%SYMBOL%'] = $invoicepdf->id;
-  $params['%PRICE%'] = frontendPrice($pricetotal * VAT);
+  $params['%PRICE%'] = frontendPrice($this->pricetotalvat);
   mailSendTemplate($to, 'payment', $GLOBALS['sessionlangid'], $params, $attachments);
 }
 
-function purchaseCancel($purchaseguid)
+function purchaseCancel($purchaseguid, $sendmail)
 {
   global $environment;
 
-  $paymentdate = $environment->getCurrentDateTime();
-  $update = "UPDATE Purchase SET Canceled='" . $paymentdate->format('Y-m-d H:i:s') . "' WHERE Guid=UNHEX('" . $purchaseguid . "') AND Canceled IS NULL AND Payed IS NULL";
+  $canceldate = $environment->getCurrentDateTime();
+  $update = "UPDATE Purchase SET Canceled='" . $canceldate->format('Y-m-d H:i:s') . "' WHERE Guid=UNHEX('" . $purchaseguid . "') AND Canceled IS NULL AND Payed IS NULL";
   sqlExecute($update);
+
+  // send e-mail to the customer if requested
+  if ($sendmail)
+  {
+    $select = "SELECT HEX(Guid) AS Guid, Pdf FROM Invoice WHERE PurchaseGuid=0x" . $purchaseguid . " AND Type=1";
+    $result = sqlSelect($select);
+
+    $row = sqlFetchRow($result);
+    if (!empty($row))
+    {
+      // load invoice
+      $invoiceguid = $row['Guid'];
+      $pdf =         $row['Pdf'];
+      $invoicepdf = new invoice($invoiceguid);
+
+      $attachments['proforma-' . $invoicepdf->id . '.pdf'] = $pdf;
+
+      $to[$invoicepdf->email] = $invoicepdf->firstname . " " . $invoicepdf->lastname;
+      $params['%EMAIL%'] = $invoicepdf->email;
+      $params['%SYMBOL%'] = $invoicepdf->id;
+      $params['%PRICE%'] = frontendPrice($invoicepdf->pricetotalvat, $invoicepdf->langid);
+      mailSendTemplate($to, 'order-cancel', $invoicepdf->langid, $params, $attachments);
+    }
+    sqlFreeResult($result);
+  }
 }
 ?>

@@ -110,6 +110,18 @@ class ShopTest(PhpTest):
         ])
         self.InvokePhpTest(testOrder)
 
+        # cancel the order from the home page
+        self.Home()
+        testHomeCancel = {
+            'directory': 'home_cancel',
+            'uri':       'summary.php',
+            'get':       [
+                'action=cancelorder',
+                'purchase=c61a2cb47b0348b89f639441df4d7a62',
+            ],
+        }
+        self.InvokePhpTest(testHomeCancel)
+
         self.Logout()
 
         self.LoginAsAdmin()

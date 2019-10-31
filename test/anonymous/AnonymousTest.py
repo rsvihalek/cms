@@ -15,11 +15,7 @@ class AnonymousTest(PhpTest):
         }
         self.InvokePhpTest(testPageNotFound)
 
-        testSummary = {
-            'directory': 'summary',
-            'uri':       'summary.php',
-        }
-        self.InvokePhpTest(testSummary)
+        self.Home()
 
         testOlderEvents = {
             'directory': 'older_events',

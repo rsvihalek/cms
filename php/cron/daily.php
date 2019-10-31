@@ -1,6 +1,7 @@
 <?php
-include_once 'actmon.php';
-include_once 'sql.php';
+include_once(__DIR__ . '/../actmon.php');
+include_once(__DIR__ . '/../sql.php');
+include_once(__DIR__ . '/../purchase.php');
 
 /*function updateOSLabels()
 {
@@ -55,6 +56,7 @@ include_once 'sql.php';
 function cleanupActivities()
 {
   // delete processed older activities XML
+  // TODO: take current time from the $environment
   $delete = "DELETE FROM ActivityXml WHERE (Received<DATE_SUB(CURDATE(), INTERVAL 7 DAY)) AND (Processed=1)";
   sqlExecute($delete);
 }
@@ -62,21 +64,48 @@ function cleanupActivities()
 function cleanupSessions()
 {
   // delete session records
+  // TODO: take current time from the $environment
   $delete = "DELETE FROM AccountUserSession WHERE LastAccess < CURDATE()";
   sqlExecute($delete);
 
   // delete cart items of deleted sessions
+  // TODO: take current time from the $environment
   $delete = "DELETE FROM CartItem WHERE NOT UserSessionGuid IN (SELECT Guid FROM AccountUserSession)";
   sqlExecute($delete);
 }
 
 function cleanupLogs()
 {
+  // TODO: take current time from the $environment
   $delete = "DELETE FROM Log WHERE (DATE(Timestamp) < DATE_SUB(CURDATE(), INTERVAL 30 DAY)) AND (Severity = 0)";
   sqlExecute($delete);
 
+  // TODO: take current time from the $environment
   $delete = "DELETE FROM SiteRequestLog WHERE (DATE(Timestamp) < DATE_SUB(CURDATE(), INTERVAL 30 DAY)) AND (Severity = 0)";
   sqlExecute($delete);
+}
+
+function cancelOrders()
+{
+  global $environment;
+
+  $curdatetime = $environment->getCurrentDateTime();
+  $select = "SELECT HEX(i.PurchaseGuid) AS PurchaseGuid " .
+            "FROM Invoice i LEFT OUTER JOIN Purchase p ON i.PurchaseGuid=p.Guid " .
+            "WHERE (i.Type=1) AND (p.Payed IS NULL) AND (p.Canceled IS NULL) AND (i.ExpireDate < '" . $curdatetime->format('Y-m-d') . "')";
+  $result = sqlSelect($select);
+
+  $row = sqlFetchRow($result);
+  while (!empty($row))
+  {
+    $purchaseguid = $row['PurchaseGuid'];
+
+    logInformation('Canceling ' . $purchaseguid . ' purchase...');
+    purchaseCancel($purchaseguid, true);
+
+    $row = sqlFetchRow($result);
+  }
+  sqlFreeResult($result);
 }
 
 function cron()
@@ -89,6 +118,8 @@ function cron()
   cleanupActivities();
   cleanupLogs();
   cleanupSessions();
+
+  cancelOrders();
 
   logInformation('Cron actions successfully finished...');
 }
