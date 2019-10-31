@@ -118,6 +118,13 @@ class PhpTest(object):
     def HostPath(self, hostPath):
         self.groupDefinition['hostpath'] = hostPath
 
+    def Home(self, subDirectory='home'):
+        definition = {
+            'directory': subDirectory,
+            'uri':       'summary.php',
+        }
+        self.InvokePhpTest(definition)
+
     def LoginAsAdmin(self, subDirectory='admin_login'):
 
         definition = {

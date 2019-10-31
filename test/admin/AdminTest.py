@@ -10,11 +10,7 @@ class AdminTest(PhpTest):
         self.PrepareSessionUuid(sessionUuid)
         self.LoginAsAdmin('login')
 
-        testSummary = {
-            'directory': 'summary',
-            'uri':       'summary.php',
-        }
-        self.InvokePhpTest(testSummary)
+        self.Home()
 
         testAdminSummary = {
             'directory': 'admin_summary',
