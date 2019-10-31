@@ -4,8 +4,7 @@ class GoTest(PhpTest):
     def __init__(self):
         super(GoTest, self).__init__('go')
 
-    def Invoke(self, context):
-        super(GoTest, self).Invoke(context)
+    def _Invoke(self, context):
 
         self.Go('buynow', 'cz', 'buynow_cz')
         self.Go('buynow', 'en', 'buynow_en')

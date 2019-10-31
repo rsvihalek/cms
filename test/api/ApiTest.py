@@ -6,8 +6,7 @@ class ApiTest(PhpTest):
 
         self.groupDefinition['hostpath'] = 'php\\api\\'
 
-    def Invoke(self, context):
-        super(ApiTest, self).Invoke(context)
+    def _Invoke(self, context):
 
         testActivationTrial = {
             'directory': 'activation_trial',

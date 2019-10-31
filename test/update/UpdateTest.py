@@ -6,8 +6,7 @@ class UpdateTest(PhpTest):
 
         self.groupDefinition['useragent'] = 'ActivityMon'
 
-    def Invoke(self, context):
-        super(UpdateTest, self).Invoke(context)
+    def _Invoke(self, context):
 
         products = [
             'parental',
