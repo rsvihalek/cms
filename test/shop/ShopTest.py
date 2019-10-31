@@ -110,6 +110,8 @@ class ShopTest(PhpTest):
         ])
         self.InvokePhpTest(testOrder)
 
+        self.Home()
+
         self.Logout()
 
         self.LoginAsAdmin()
