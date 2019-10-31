@@ -66,15 +66,27 @@
                       <div class="field-item even" property="content:encoded">
                         <h1>Produkty ActivityMon - investice do úspor a bezpečí</h1>
 <p>Vítáme vás na stránkách rodiny produktů ActivityMon, produktů které si kladou za cíl snížit vaše náklady, informovat vás o provedených činnostech na počítači a zvýšit tak efektivitu zpracování vašich dat, jejich bezpečí, popř. bezpečí osob vám blízkých.</p>
+<script>
+function cancelOrder(orderguid)
+{
+  if (confirm("Opravdu chcete zrušit objednávku?"))
+  {
+    //window.location.pathname = '/summary.php';
+    window.location.search = 'action=cancelorder&purchase=' + orderguid;
+  }
+}
+</script>
 <table><caption>Dosud neuhrazené objednávky</caption>
-<tr><th width="10">Detaily</th>
-<th width="10">Objednáno</th>
+<tr><th width="8">Detaily</th>
+<th width="7">Objednáno</th>
 <th width="70">Produkt(y)</th>
-<th width="10">Částka</th></tr>
+<th width="10">Částka</th>
+<th width="5"></th></tr>
 <tr><td><a href='/generator.php?action=invoice&guid=ADD7BF73FC46499899A63B4368EEF000'><img src='https://static.activitymon.com/img/pdf/64.png' width='32' />10014</a></td>
 <td>17.10. 2019</td>
 <td>ActivityMon Parental Control, aktivační klíč</td>
-<td>1 499,00 Kč</td></tr>
+<td>1 499,00 Kč</td>
+<td><button type='button' onclick="cancelOrder('C61A2CB47B0348B89F639441DF4D7A62')">Zrušit</button></td></tr>
 </table>
 <h2>Rodičovská kontrola</h2>
 <center><a href="https://www.activitymon.com/cs/rodicovska-kontrola"><img alt="ActivityMon Parental Control" src="https://static.activitymon.com/img/boxes/parental/300.png" width="200" border="0" />
