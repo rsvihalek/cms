@@ -352,7 +352,7 @@ class frontendShop extends frontendPage
       // send e-mail to the customer
       $to[$email] = $firstname . " " . $lastname;
       $params['%SYMBOL%'] = $invoiceid;
-      $params['%PRICE%'] = frontendPrice($pricetotalvat);
+      $params['%PRICE%'] = frontendMoney($pricetotalvat);
       $attachments['proforma-' . $invoiceid . '.pdf'] = $pdf;
       mailSendTemplate($to, 'order', $GLOBALS['sessionlangid'], $params, $attachments);
   
@@ -408,8 +408,8 @@ class frontendShop extends frontendPage
   private function generateprice($price, $langid)
   {
     $pricevat = round($price * (1 + VAT), 2, PHP_ROUND_HALF_UP);
-    return "<td>" . frontendPrice($pricevat, $langid) . " " . frontendText('WithVat') . "<br />" .
-    frontendPrice($price, $langid) . " " . frontendText('WithoutVat') . "</td>";
+    return "<td>" . frontendMoney($pricevat, $langid) . " " . frontendText('WithVat') . "<br />" .
+    frontendMoney($price, $langid) . " " . frontendText('WithoutVat') . "</td>";
   }
   
   private function productCategory($category)
@@ -562,8 +562,8 @@ class frontendShop extends frontendPage
     }
     else
     {
-      echo("<h3>" . frontendPrice($GLOBALS['session']['carttotal'] * (1 + VAT)) . " " . frontendText('WithVat') . "<br />" .
-           frontendPrice($GLOBALS['session']['carttotal']) . " " . frontendText('WithoutVat') . "</h3><br />\n");
+      echo("<h3>" . frontendMoney($GLOBALS['session']['carttotal'] * (1 + VAT)) . " " . frontendText('WithVat') . "<br />" .
+      frontendMoney($GLOBALS['session']['carttotal']) . " " . frontendText('WithoutVat') . "</h3><br />\n");
 
       echo("<div class='cart'><table class='cart'>\n");
 
@@ -584,7 +584,7 @@ class frontendShop extends frontendPage
   
         $pricerow = $quantity * $price;
         $pricevat = $pricerow * (1 + VAT);
-        echo("<td>" . frontendPrice($price) . "</td><td>" . frontendPrice($pricerow) . "</td><td>" . frontendPrice($pricevat) . "</td></tr>\n");
+        echo("<td>" . frontendMoney($price) . "</td><td>" . frontendMoney($pricerow) . "</td><td>" . frontendMoney($pricevat) . "</td></tr>\n");
   
         $pricetotal += $pricerow;
         $pricetotalvat += $pricevat;
@@ -822,7 +822,7 @@ class frontendShop extends frontendPage
       $vat =      $row['Vat'];
 
       $pricerow = $quantity * $price;
-      echo($label . " " . $quantity . " " . frontendPrice($price) . "<br />\n");
+      echo($label . " " . frontendQuantity($quantity) . " " . frontendMoney($price) . "<br />\n");
 
       $pricetotal += $pricerow;
       $pricetotalvat += $pricerow * (1 + $vat);
@@ -831,7 +831,7 @@ class frontendShop extends frontendPage
     }
     sqlFreeResult($result);
 
-    echo(frontendPrice($pricetotal) . " " . frontendPrice($pricetotalvat) . "<br />\n");
+    echo(frontendMoney($pricetotal) . " " . frontendMoney($pricetotalvat) . "<br />\n");
 
     $url = '/generator.php?action=invoice&guid=' . $this->invoiceguid;
     echo("<a href='" . $url . "'>" . frontendText('DownloadPdf') . "</a>");

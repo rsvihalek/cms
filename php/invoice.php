@@ -133,7 +133,12 @@ class invoice extends pdf
 
   private function price($price)
   {
-    return pdf_string(frontendPrice($price, $this->langid));
+    return pdf_string(frontendMoney($price, $this->langid));
+  }
+
+  private function quantity($quantity)
+  {
+    return frontendQuantity($quantity, $this->langid);
   }
 
   public function generatePdf()
@@ -257,7 +262,7 @@ class invoice extends pdf
       $rowvat = $rowprice * $vat;
       $rowpricevat = $rowprice + $rowvat;
 
-      $this->Cell(18, 10, pdf_string($quantity), 1, 0, "C");
+      $this->Cell(18, 10, $this->quantity($quantity), 1, 0, "C");
       $this->Cell(72, 10, pdf_string($label), 1, 0, "L");
       $this->Cell(20, 10, $this->price($price), 1, 0, "R");
       $this->Cell(12, 10, ($vat * 100) . "%", 1, 0, "C");

@@ -332,7 +332,7 @@ function frontendNews($visibility, $langid)
   return $block;
 }
 
-function frontendPrice($price, $langid = NULL)
+function frontendMoney($money, $langid = null)
 {
   if (!isset($langid))
   {
@@ -341,10 +341,27 @@ function frontendPrice($price, $langid = NULL)
 
   switch ($langid) {
 
-  case 0: return number_format($price, 2, '.', ',');
+  case 0: return number_format($money, 2, '.', ',');
 
   default:
-  case 0: return number_format($price, 2, ',', ' ') . " Kč";
+  case 0: return number_format($money, 2, ',', ' ') . " Kč";
+
+  }
+}
+
+function frontendQuantity($quantity, $langid = null)
+{
+  if (!isset($langid))
+  {
+    $langid = $GLOBALS['sessionlangid'];
+  }
+
+  switch ($langid) {
+
+  case 0: return number_format($quantity, 0, '.', ',');
+
+  default:
+  case 0: return number_format($quantity, 0, ',', ' ');
 
   }
 }

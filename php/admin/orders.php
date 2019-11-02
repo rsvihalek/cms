@@ -133,7 +133,7 @@ class frontendAdminOrders extends frontendAdminPage
       // send e-mail to the customer
       $to[$email] = (empty($firstname) && empty($lastname)) ? '' : $firstname . ' ' . $lastname;
       $params['%SYMBOL%'] = $invoiceid;
-      $params['%PRICE%'] = frontendPrice($pricetotalvat);
+      $params['%PRICE%'] = frontendMoney($pricetotalvat);
       $attachments[$invoiceid . '-faktura.pdf'] = $pdf;
       mailSendTemplate($to, 'custom-invoice', $GLOBALS['sessionlangid'], $params, $attachments);
   
@@ -387,7 +387,7 @@ class frontendAdminOrders extends frontendAdminPage
       $month += 1;
 
       echo("<tr><td>" . $year . "-" . $month . "</td>");
-      echo("<td>" . frontendPrice($price) . "</td></tr>\n");
+      echo("<td>" . frontendMoney($price) . "</td></tr>\n");
 
       $row = sqlFetchRow($result);
     }
