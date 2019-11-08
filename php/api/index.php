@@ -30,7 +30,7 @@ if ($action == 'time')
 // handle activation request
 else if ($action == 'activate')
 {
-  $activationkeyid = null;
+  $activationkeyguid = null;
 
   // obtain activation parameters
   $type =        $environment->getParam('type');
@@ -117,17 +117,17 @@ else if ($action == 'activate')
 
     // find the activation key in the database
     $blacklisted = 0;
-    $select = "SELECT Id, Blacklisted, Licenses, ValidUntil, UpdateUntil FROM ActivationKey WHERE " .
+    $select = "SELECT HEX(Guid) AS Guid, Blacklisted, Licenses, ValidUntil, UpdateUntil FROM ActivationKey WHERE " .
               "(CustomerNo=" . $customerno . ") AND (Hash=" . $hash . ")";
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
     if (!empty($row))
     {
-      $activationkeyid = $row['Id'];
-      $blacklisted = $row['Blacklisted'];
-      $licenses = $row['Licenses'];
-      $validuntil = $row['ValidUntil'];
-      $updateuntil = $row['UpdateUntil'];
+      $activationkeyguid = $row['Guid'];
+      $blacklisted =       $row['Blacklisted'];
+      $licenses =          $row['Licenses'];
+      $validuntil =        $row['ValidUntil'];
+      $updateuntil =       $row['UpdateUntil'];
     }
     sqlFreeResult($result);
 
@@ -140,7 +140,7 @@ else if ($action == 'activate')
       exit(400);
     }
 
-    if (empty($activationkeyid))
+    if (empty($activationkeyguid))
     {
       // TODO: send warning e-mail
       logInformation("Activation key not found: " . $customerno . ", " . $hash);
@@ -150,7 +150,7 @@ else if ($action == 'activate')
     // TODO: check for existing activation for the same computer and reuse it when exists
 
     // deactivate activations over the license count
-    $select = "SELECT HEX(Guid) AS Guid FROM Activation WHERE (ActivationKeyId=" . $activationkeyid . ") AND (Deactivated IS NULL) " .
+    $select = "SELECT HEX(Guid) AS Guid FROM Activation WHERE (ActivationKeyGuid=UNHEX('" . $activationkeyguid . "')) AND (Deactivated IS NULL) " .
               "ORDER BY Activated DESC LIMIT 1000 OFFSET " . ($licenses - 1); // - 1 because new record is not inserted yet
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
@@ -158,7 +158,7 @@ else if ($action == 'activate')
     {
       $deactivateguid = $row['Guid'];
 
-      logInformation("Licenses count exceeded for " . $activationkeyid . " activation key, deactivating " . $deactivateguid);
+      logInformation("Licenses count exceeded for " . $activationkeyguid . " activation key, deactivating " . $deactivateguid);
       $update = "UPDATE Activation SET Deactivated=CURRENT_TIMESTAMP() WHERE Guid=UNHEX('" . $deactivateguid . "')";
       sqlExecute($update);
 
@@ -262,7 +262,7 @@ else if ($action == 'activate')
 
     // create activation record
     $insert = "INSERT INTO Activation (Guid, RemoteAddrId, ComputerFingerprint, ComputerName, UserName, Product, " .
-              "InstallationGuid, TrialValidUntil, ActivationKeyId, SubscriptionGuid, ActivationXML) VALUES (" .
+              "InstallationGuid, TrialValidUntil, ActivationKeyGuid, SubscriptionGuid, ActivationXML) VALUES (" .
               "UNHEX(REPLACE('" . $activationguid . "', '-', '')), " .
               $remoteaddrid . ", " .
               "UNHEX('" . $fingerprint . "'), " .
@@ -271,7 +271,7 @@ else if ($action == 'activate')
               "'" . sqlEscapeString($product) . "', " .
               "UNHEX(REPLACE('" . $guid . "', '-', '')), " .
               (($trialvaliduntil == null) ? "NULL" : ("'" . $trialvaliduntil->format('Y-m-d')) . "'") . ", " .
-              sqlNull($activationkeyid) . ", " .
+              (empty($activationkeyguid) ? "NULL" : ("UNHEX('" . $activationkeyguid . "')")) . ", " .
               (empty($subscriptionguid) ? "NULL" : ("UNHEX('" . $subscriptionguid . "')")) . ", " .
               "'" . sqlEscapeString($xml) . "')";
     sqlExecute($insert);

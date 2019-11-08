@@ -32,27 +32,24 @@ ALTER TABLE `purchase`
 ALTER TABLE `purchase`
 	CHANGE COLUMN `Timestamp` `Timestamp` TIMESTAMP NULL AFTER `Guid`;
 
-INSERT INTO `test`.`html` (`Name`, LanguageId, `Content`) VALUES ('OlderEvents', 0, 'Older Events');
-INSERT INTO `test`.`html` (`Name`, LanguageId, `Content`) VALUES ('OlderEvents', 1, 'Starší události');
+INSERT INTO Html (`Name`, LanguageId, `Content`) VALUES ('OlderEvents', 0, 'Older Events');
+INSERT INTO Html (`Name`, LanguageId, `Content`) VALUES ('OlderEvents', 1, 'Starší události');
 
 INSERT INTO Html (`Name`, LanguageId, `Content`) VALUES ('OlderEventsLink', 0, 'Older events...');
 INSERT INTO Html (`Name`, LanguageId, `Content`) VALUES ('OlderEventsLink', 1, 'Starší události...');
 
-UPDATE `test`.`scripttext` SET `Text`='<p>Na e-mailovou adresu %EMAIL% byl zaslán potvrzovací e-mail. Po klepnutí na odkaz v něm obsažený Vám bude vytvořen uživatelský účet se zadaným heslem.</p>\r\n\r\n<p>Doručení potvrzovacího mailu může trvat několik minut. Pokud potvrzovací e-mail nedostanete po delší dobu zkuste si také zkontrolovat složku nevyžádané pošty.</p>' WHERE  `Id`=214;
+UPDATE ScriptText SET `Text`='<p>Na e-mailovou adresu %EMAIL% byl zaslán potvrzovací e-mail. Po klepnutí na odkaz v něm obsažený Vám bude vytvořen uživatelský účet se zadaným heslem.</p>\r\n\r\n<p>Doručení potvrzovacího mailu může trvat několik minut. Pokud potvrzovací e-mail nedostanete po delší dobu zkuste si také zkontrolovat složku nevyžádané pošty.</p>' WHERE  `Id`=214;
 
-INSERT INTO `test`.`scripttext` (`ScriptId`, `LanguageId`, `Variable`, `Text`) VALUES ('13', '0', 'PageTitle', 'Confirmation');
-INSERT INTO `test`.`scripttext` (`ScriptId`, `LanguageId`, `Variable`, `Text`) VALUES ('13', '1', 'PageTitle', 'Potvrzení');
+INSERT INTO ScriptText (`ScriptId`, `LanguageId`, `Variable`, `Text`) VALUES ('13', '0', 'PageTitle', 'Confirmation');
+INSERT INTO ScriptText (`ScriptId`, `LanguageId`, `Variable`, `Text`) VALUES ('13', '1', 'PageTitle', 'Potvrzení');
 
-UPDATE `test`.`html` SET `Name`='DeleteTests', `Content`='Delete test(s)' WHERE  `Id`=87;
-UPDATE `test`.`html` SET `Name`='DeleteTests', `Content`='Smazat test(y)' WHERE  `Id`=88;
+UPDATE Html SET `Name`='DeleteTests', `Content`='Delete test(s)' WHERE  `Id`=87;
+UPDATE Html SET `Name`='DeleteTests', `Content`='Smazat test(y)' WHERE  `Id`=88;
 
 -- some scripts were removed
-DELETE FROM `test`.`script` WHERE  `Id`=1;
-DELETE FROM `test`.`script` WHERE  `Id`=7;
-DELETE FROM `test`.`script` WHERE  `Id`=14;
-
-ALTER TABLE ActivationKey
-	DROP COLUMN Id;
+DELETE FROM Script WHERE Id=1;
+DELETE FROM Script WHERE Id=7;
+DELETE FROM Script WHERE Id=14;
 
 INSERT INTO Html (Name, LanguageId, Content) VALUES ('OrderCancel', '0', 'Cancel');
 INSERT INTO Html (Name, LanguageId, Content) VALUES ('OrderCancel', '1', 'Zrušit');
@@ -60,3 +57,13 @@ INSERT INTO Html (Name, LanguageId, Content) VALUES ('OrderCancel', '1', 'Zruši
 INSERT INTO Mail (Name) VALUES ('order-cancel');
 INSERT INTO MailTemplate (MailId, LanguageId, Subject, Html) VALUES (7, 0, 'Zrušení objednávky v obchodě %SITE%', '<!doctype html>\r\n<html>\r\n<head>\r\n  <meta charset="UTF-8" />\r\n  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">\r\n</head>\r\n\r\n<body>\r\n\r\n  <p>Vážený zákazníku,</p>\r\n\r\n  <p>vzhledem k tomu, že jsme dosud neobdrželi Vaši platbu za objednávku na našem online obchodě\r\n  <a href="https://%SITE%">%SITE%</a>, byla tato objednávka zrušena.</p>\r\n\r\n  <p>Variabilní symbol zrušené objednávky: %SYMBOL%<br />\r\n  Celková částka zrušené objednávky: %PRICE%</p>\r\n  \r\n  <p>V příloze tohoto mailu naleznete proforma fakturu zrušené objednávky.</p>\r\n\r\n  <table><tr>\r\n    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>\r\n    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>\r\n    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>\r\n    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>\r\n  </tr></table>\r\n\r\n  <p>S pozdravem a přáním hezkého dne<br />\r\n  ActivityMon Software tým</p>\r\n\r\n</body>\r\n</html>\r\n');
 INSERT INTO MailTemplate (MailId, LanguageId, Subject, Html) VALUES (7, 1, 'Zrušení objednávky v obchodě %SITE%', '<!doctype html>\r\n<html>\r\n<head>\r\n  <meta charset="UTF-8" />\r\n  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">\r\n</head>\r\n\r\n<body>\r\n\r\n  <p>Vážený zákazníku,</p>\r\n\r\n  <p>vzhledem k tomu, že jsme dosud neobdrželi Vaši platbu za objednávku na našem online obchodě\r\n  <a href="https://%SITE%">%SITE%</a>, byla tato objednávka zrušena.</p>\r\n\r\n  <p>Variabilní symbol zrušené objednávky: %SYMBOL%<br />\r\n  Celková částka zrušené objednávky: %PRICE%</p>\r\n  \r\n  <p>V příloze tohoto mailu naleznete proforma fakturu zrušené objednávky.</p>\r\n\r\n  <table><tr>\r\n    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>\r\n    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>\r\n    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>\r\n    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>\r\n  </tr></table>\r\n\r\n  <p>S pozdravem a přáním hezkého dne<br />\r\n  ActivityMon Software tým</p>\r\n\r\n</body>\r\n</html>\r\n');
+
+-- replace ActivationKeyId with ActivationGuid
+ALTER TABLE Activation
+	ADD COLUMN ActivationKeyGuid BINARY(16) NULL DEFAULT NULL AFTER ActivationKeyId;
+UPDATE Activation a SET ActivationKeyGuid=(SELECT Guid FROM ActivationKey ak WHERE ak.Id=a.ActivationKeyId) WHERE NOT ActivationKeyId IS NULL;
+ALTER TABLE Activation
+	DROP COLUMN ActivationKeyId;
+
+ALTER TABLE ActivationKey
+	DROP COLUMN Id;
