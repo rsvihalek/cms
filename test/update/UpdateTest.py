@@ -30,7 +30,7 @@ class UpdateTest(PhpTest):
                 'appver=2.0.0.0',
                 'os=win,x64,wrk,6,1,7601',
                 'src=setup',
-                'act=bd975a03a3fc4cc8b40746c3cd233867',
+                'act=b4a93e3dbb9d4077b8a10a9dd9b880ec',
                 'guid=32c64e33c2f04a0d86654ebf9921b28e',
                 'nav=0',
                 'nis=0',
