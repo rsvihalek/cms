@@ -45,9 +45,6 @@ else if ($action == 'activate')
   // obtain remote address id
   $remoteaddrid = actmonRemoteAddrId();
 
-  // generate activation guid
-  $activationguid = $environment->generateUuid();
-
   // prepare stuff for the activation XML
   $domtree = new DOMDocument('1.0', 'UTF-8');
   $activationtag = $domtree->createElement('Activation');
@@ -89,6 +86,9 @@ else if ($action == 'activate')
 
     if (empty($xml))
     {
+      // generate activation guid
+      $activationguid = $environment->generateUuid();
+
       // generate activation XML
       $guidtag = $domtree->createElement('Guid', actmonBin2Guid($activationguid));
       $activationtag->appendChild($guidtag);
