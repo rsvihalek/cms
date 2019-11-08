@@ -1,0 +1,1 @@
+DELETE FROM Activation WHERE ComputerFingerprint=0x77771a14206e37d1be2164018a92c86356eb2caf;

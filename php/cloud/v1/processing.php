@@ -500,7 +500,7 @@ class xmlDatabase extends dbactprocessing
                 $size . ", " .
                 sqlNullString($prodver) . ", " .
                 sqlNullString($filever) . ", " .
-                "'" . mysql_real_escape_string($description, $this->dbconn) . "')";
+                "'" . sqlEscapeString($description, $this->dbconn) . "')";
       logDebug2($insert);
       if (!mysql_query($insert, $this->dbconn))
       {

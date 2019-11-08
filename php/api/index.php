@@ -12,6 +12,8 @@ scriptStart($scriptid);
 // obtain action to be performed
 $action = $environment->getParam('action');
 
+$currentdatetime = $environment->getCurrentDateTime();
+
 // handle application check for the time
 if ($action == 'time')
 {
@@ -28,6 +30,8 @@ if ($action == 'time')
 // handle activation request
 else if ($action == 'activate')
 {
+  $activationkeyid = null;
+
   // obtain activation parameters
   $type =        $environment->getParam('type');
   $fingerprint = $environment->getParam('fp');
@@ -56,7 +60,8 @@ else if ($action == 'activate')
   if ($type == "trial")
   {
     // generate trial valid until timestamp
-    $trialvaliduntil = date('Y-m-d', time() + (8 * 24 * 60 * 60));
+    $trialvaliduntil = clone $currentdatetime;
+    $trialvaliduntil->add(DateInterval::createFromDateString('8 day'));
 
     // check for previous activations from the computer with same fingerprint
     $select = "SELECT Guid, TrialValidUntil, ActivationXml, (CURDATE() < TrialValidUntil) AS Valid FROM Activation WHERE " .
@@ -88,7 +93,7 @@ else if ($action == 'activate')
       $guidtag = $domtree->createElement('Guid', actmonBin2Guid($activationguid));
       $activationtag->appendChild($guidtag);
 
-      $validuntiltag = $domtree->createElement('ValidUntil', $trialvaliduntil);
+      $validuntiltag = $domtree->createElement('ValidUntil', $trialvaliduntil->format('Y-m-d'));
       $activationtag->appendChild($validuntiltag);
 
       $typetag = $domtree->createElement('Type', 'trial');
@@ -261,19 +266,19 @@ else if ($action == 'activate')
               "UNHEX(REPLACE('" . $activationguid . "', '-', '')), " .
               $remoteaddrid . ", " .
               "UNHEX('" . $fingerprint . "'), " .
-              "'" .   ($comp) . "', " .
-              "'" . mysql_real_escape_string($user) . "', " .
-              "'" . mysql_real_escape_string($product) . "', " .
+              "'" . sqlEscapeString($comp) . "', " .
+              "'" . sqlEscapeString($user) . "', " .
+              "'" . sqlEscapeString($product) . "', " .
               "UNHEX(REPLACE('" . $guid . "', '-', '')), " .
-              sqlNullString($trialvaliduntil) . ", " .
+              (($trialvaliduntil == null) ? "NULL" : ("'" . $trialvaliduntil->format('Y-m-d')) . "'") . ", " .
               sqlNull($activationkeyid) . ", " .
               (empty($subscriptionguid) ? "NULL" : ("UNHEX('" . $subscriptionguid . "')")) . ", " .
-              "'" . mysql_real_escape_string($xml) . "')";
+              "'" . sqlEscapeString($xml) . "')";
     sqlExecute($insert);
   }
 
   // generate output for the client
-  header('Content-type: application/xml');
+  $environment->setHeader('Content-type: application/xml');
   echo($xml);
 }
 

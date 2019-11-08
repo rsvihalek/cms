@@ -98,4 +98,58 @@ class xmlParser
     $tag->appendValue($data);
   }
 }
+
+function xmlData($node)
+{
+  $data = $node->nodeName;
+
+  $appendvalue = 1;
+  $childnodes = $node->childNodes;
+  for ($i = 0; $i < $childnodes->length; ++$i)
+  {
+    $item = $childnodes->item($i);
+    if ($item->nodeType == XML_ELEMENT_NODE)
+    {
+      $data .= xmlData($item);
+      $appendvalue = 0;
+    }
+  }
+
+  if ($appendvalue)
+  {
+    $data .= $node->nodeValue;
+  }
+
+  return $data;
+}
+
+function xmlSign($doc, $root)
+{
+  // obtain data to sign
+  $data = xmlData($root);
+//  logDebug2($data);
+
+  // prepare private key
+  $privatekey = "-----BEGIN RSA PRIVATE KEY-----\n" .
+                "MIIBygIBAAJhANNNtLZSohNhmIfRw6N53Zcmd9ui8wf23uNtehptCWueHmCaXqXg\n" .
+                "zPyOOplbwt72iJiB56wfNsmB8DW34vQcT+MwUCCjIPYgClCJ60wnQ2/n2sG+LySn\n" .
+                "nzh7d8Jtx3rB4wIDAQABAmAlPUah80I5JDQbi65s+ydAYjkxbjBisPFrJ3ojeh/0\n" .
+                "5XL5F3uixFGcGPze1jsrzErIaqc/wwaTThq5cCdBUBKDutfDTy9pvNCceZhNxqen\n" .
+                "5KBCHDpasWpkLJdKlJ8dRtECMQD15EqcYfEEtAANbuzdRAtkcgm5xgF1kEUEUuiK\n" .
+                "c/Hf4meIfjgqHmZl8ROZFGyzTYUCMQDb/Wp5DxityFodI5OaHi2gLnujOAac+LCR\n" .
+                "RmAr+uwrhWyw4hDNU1aThv1hhAzZ2kcCMQDK3UblEDTdkXe9nXeT8VCI1UDK4N5R\n" .
+                "VO5r687oc1HpSQvr416I+T23+xYVJHGt2FUCME6xGKwTNV28pFd2CW+AygtZdUqO\n" .
+                "WPc/klF1HiO9T0vGH3oqc54u6HI/QFXomXw4MwIwHiDBzsYmDuxL4AeguXaXNCuY\n" .
+                "cp5/j/fxQTxmw63Dn1o3It5WS5txE4tf8LX5nME3\n" .
+                "-----END RSA PRIVATE KEY-----";
+
+  // sign the data
+  openssl_sign($data, $signature, $privatekey, OPENSSL_ALGO_SHA256);
+
+  // add node with the signature
+  $signaturetag = $doc->createElement('Signature', bin2hex($signature));
+  $root->appendChild($signaturetag);
+
+  return $data;
+}
 ?>
