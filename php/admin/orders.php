@@ -296,7 +296,8 @@ class frontendAdminOrders extends frontendAdminPage
       {
         // generate links to download invoices when available
         $select = "SELECT HEX(Guid) AS Guid, Id, Type FROM Invoice " .
-                  "WHERE PurchaseGuid=UNHEX('" . $purchaseguid . "')";
+                  "WHERE PurchaseGuid=UNHEX('" . $purchaseguid . "') " .
+                  "ORDER BY Type ASC";
         $invresult = sqlSelect($select);
         $invrow = sqlFetchRow($invresult);
         $genspaces = 0;

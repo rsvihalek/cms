@@ -1,3 +1,5 @@
+import datetime
+
 from test.phptest import PhpTest
 
 class ShopTest(PhpTest):
@@ -5,6 +7,8 @@ class ShopTest(PhpTest):
         super(ShopTest, self).__init__('shop')
 
     def _Invoke(self, context):
+
+        parentalControlKeyProductUuid = 'C111B4F7AA9343429E5F7220CC63DBD7'
 
         sessionUuid = '32fcb30f78df4241b768f6507cd2db82'
         self.PrepareSessionUuid(sessionUuid)
@@ -14,28 +18,12 @@ class ShopTest(PhpTest):
         }
         self.InvokePhpTest(testMain)
 
-        testAddToCart = {
-            'directory': 'add_to_cart',
-            'uri':       'shop.php',
-            'post':      [
-                'action=tocart',
-                'product=C111B4F7AA9343429E5F7220CC63DBD7',
-                'quantity=1',
-            ],
-        }
-        self.PrepareUuids([
-            '880ef8355c8d4914a53e1f0120e4b927', # cart item
-        ])
-        self.InvokePhpTest(testAddToCart)
-
-        testAccount = {
-            'directory': 'account',
-            'uri':       'shop.php',
-            'get':       [
-                'action=account',
-            ],
-        }
-        self.InvokePhpTest(testAccount)
+        self.AddToCart(
+            productUuid=parentalControlKeyProductUuid,
+            cartItemUuid='880ef8355c8d4914a53e1f0120e4b927',
+            subDirectory='cancel_tocart'
+        )
+        self.Account('account')
 
         # TODO: try different password
         testRegister = {
@@ -82,33 +70,12 @@ class ShopTest(PhpTest):
         self.InvokePhpTest(testTerms)
 
         # TODO: test to not post all needed data
-        testOrder = {
-            'directory': 'order',
-            'uri':       'shop.php',
-            'get':       [
-                'action=invoice',
-            ],
-            'post':      [
-                'email=invoice@shop.act',
-                'phone=602123456',
-                'firstname=First',
-                'lastname=Last',
-                'company=',
-                'street=Street 35',
-                'city=City',
-                'zip=123 00',
-                'state=',
-                'country=Ceska Republika',
-                'registrationid=',
-                'vatid=',
-                'terms=agree',
-            ],
-        }
-        self.PrepareUuids([
-            'c61a2cb47b0348b89f639441df4d7a62', # purchase
-            'add7bf73fc46499899a63b4368eef000', # invoice
-        ])
-        self.InvokePhpTest(testOrder)
+
+        self.Order(
+            purchaseUuid='c61a2cb47b0348b89f639441df4d7a62',
+            proformaUuid='add7bf73fc46499899a63b4368eef000',
+            subDirectory='order'
+        )
 
         # cancel the order from the home page
         self.Home()
@@ -122,9 +89,89 @@ class ShopTest(PhpTest):
         }
         self.InvokePhpTest(testHomeCancel)
 
+        # test successfull ActivityMon Parental Control activation key purchase
+        dateTime = datetime.datetime(2019, 10, 18, 9, 31, 28)
+        self.SetCurrentTime(dateTime)
+        parentalControlKeyPurchaseUuid='ce1a12bfc5d1493eba29ebf5c6102024'
+        parentalControlKeyProformaUuid='847b6bdb402448929180e24ed4da99af'
+        parentalControlKeyInvoiceUuid='f645891cb33a4ff6be738a39170c3c5d'
+        self.AddToCart(
+            productUuid=parentalControlKeyProductUuid,
+            cartItemUuid='8dd4531b98334a8ebe3b09b1db30de21',
+            subDirectory='parentalkey_tocart'
+        )
+        self.Account('parentalkey_account')
+        self.Order(
+            purchaseUuid=parentalControlKeyPurchaseUuid,
+            proformaUuid=parentalControlKeyProformaUuid,
+            subDirectory='parentalkey_order'
+        )
         self.Logout()
 
         self.LoginAsAdmin()
-        self.MarkPurchaseAsTest('c61a2cb47b0348b89f639441df4d7a62', 'admin_parentalcontrol_marktest')
+        self.PrepareUuids([
+            parentalControlKeyInvoiceUuid,      # invoice
+            '84009cbc2f8640ba828d626771d81384', # activation key
+        ])
+        self.MarkPurchaseAsPayed(parentalControlKeyPurchaseUuid, 'admin_parentalkey_payed')
+
+        self.MarkPurchaseAsTest('c61a2cb47b0348b89f639441df4d7a62', 'admin_cancel_marktest')
+        self.MarkPurchaseAsTest('ce1a12bfc5d1493eba29ebf5c6102024', 'admin_parentalkey_marktest')
         self.DeleteTestPurchases()
-        self.Logout()
+        self.Logout('admin_logout')
+
+    def AddToCart(self, productUuid, cartItemUuid, subDirectory, quantity=1):
+        definition = {
+            'directory': subDirectory,
+            'uri':       'shop.php',
+            'post':      [
+                'action=tocart',
+                'product=' + productUuid,
+                'quantity=' + str(quantity),
+            ],
+        }
+        self.PrepareUuids([
+            cartItemUuid, # cart item
+        ])
+        self.InvokePhpTest(definition)
+
+    def Account(self, subDirectory):
+        definition = {
+            'directory': subDirectory,
+            'uri':       'shop.php',
+            'get':       [
+                'action=account',
+            ],
+        }
+        self.InvokePhpTest(definition)
+
+    def Order(self, purchaseUuid, proformaUuid, subDirectory, email='invoice@shop.act', phone='602123456',
+        firstName='First', lastName='Last', company='', street='Street 35', city='City', zip='123 00', state='',
+        country='Ceska Republika', registrationId='', vatId='', terms='agree'):
+        definition = {
+            'directory': subDirectory,
+            'uri':       'shop.php',
+            'get':       [
+                'action=invoice',
+            ],
+            'post':      [
+                'email=' + email,
+                'phone=' + phone,
+                'firstname=' + firstName,
+                'lastname=' + lastName,
+                'company=' + company,
+                'street=' + street,
+                'city=' + city,
+                'zip=' + zip,
+                'state=' + state,
+                'country=' + country,
+                'registrationid=' + registrationId,
+                'vatid=' + vatId,
+                'terms=' + terms,
+            ],
+        }
+        self.PrepareUuids([
+            purchaseUuid, # purchase
+            proformaUuid, # proforma invoice
+        ])
+        self.InvokePhpTest(definition)

@@ -1,0 +1,48 @@
+Date: Sat, 9 Nov 2019 07:23:41 +0000
+From: ActivityMon Software <info@ActivityMon.com>
+Bcc: svihalek@activitymon.com
+Message-ID: <BOqSnuxRqYivhmVLfH96YERG3MfpA9atY8ykfVFJPp0@Contractor>
+X-Mailer: PHPMailer 6.0.6 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+To: First Last <invoice@shop.act>
+Subject: =?UTF-8?Q?Objedn=C3=A1vka_v_obchod=C4=9B_dev.activitymon.com?=
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený zákazníku,</p>
+
+  <p>děkujeme Vám za objednávku na našem online obchodě <a href="https://dev.activitymon.com">dev.activitymon.com</a> a zasíláme Vám
+  platební údaje pro úhradu zmíněné objednávky:</p>
+
+  <p>Bankovní spojení<br />
+    pro platby v rámci České republiky: 2300390425/2010<br />
+  IBAN: CZ20 2010 0000 0023 0039 0425<br />
+  BIC: FIOBCZPPXXX</p>
+
+  <p>Variabilní symbol platby: 10015<br />
+  Částka celkem: 1 499,00 Kč</p>
+
+  <p>V příloze tohoto mailu naleznete proforma fakturu s podrobnostmi objednávky. Po uhrazení, a připsaní částky na náš
+  bankovní účet, Vám bude zaslána výsledná faktura - daňový doklad, a k Vašemu účtu budou přiřazeny zakoupené produkty.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>

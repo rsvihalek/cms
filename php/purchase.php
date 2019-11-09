@@ -173,7 +173,7 @@ function purchasePayed($purchaseguid)
   $to[$invoicepdf->email] = $invoicepdf->firstname . " " . $invoicepdf->lastname;
   $params['%EMAIL%'] = $invoicepdf->email;
   $params['%SYMBOL%'] = $invoicepdf->id;
-  $params['%PRICE%'] = frontendPrice($this->pricetotalvat);
+  $params['%PRICE%'] = frontendPrice($invoicepdf->pricetotalvat);
   mailSendTemplate($to, 'payment', $GLOBALS['sessionlangid'], $params, $attachments);
 }
 

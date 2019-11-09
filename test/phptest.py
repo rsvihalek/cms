@@ -164,6 +164,18 @@ class PhpTest(object):
         }
         self.InvokePhpTest(definition)
 
+    def MarkPurchaseAsPayed(self, purchaseUuid, subDirectory):
+        definition = {
+            'directory': subDirectory,
+            'uri':       'page.php',
+            'get':       [
+                'path=administrace/objednavky',
+                'action=payed',
+                'purchase=' + purchaseUuid,
+            ],
+        }
+        self.InvokePhpTest(definition)
+
     def DeleteTestPurchases(self, subDirectory='admin_orders_deletetests'):
         definition = {
             'directory': subDirectory,
