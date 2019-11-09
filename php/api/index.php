@@ -31,6 +31,7 @@ if ($action == 'time')
 else if ($action == 'activate')
 {
   $activationkeyguid = null;
+  $trialvaliduntil = null;
 
   // obtain activation parameters
   $type =        $environment->getParam('type');
@@ -148,6 +149,9 @@ else if ($action == 'activate')
     }
 
     // TODO: check for existing activation for the same computer and reuse it when exists
+
+    // generate activation guid
+    $activationguid = $environment->generateUuid();
 
     // deactivate activations over the license count
     $select = "SELECT HEX(Guid) AS Guid FROM Activation WHERE (ActivationKeyGuid=UNHEX('" . $activationkeyguid . "')) AND (Deactivated IS NULL) " .

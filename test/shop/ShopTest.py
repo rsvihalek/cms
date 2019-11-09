@@ -109,11 +109,17 @@ class ShopTest(PhpTest):
         self.Logout()
 
         self.LoginAsAdmin()
+
         self.PrepareUuids([
             parentalControlKeyInvoiceUuid,      # invoice
             '84009cbc2f8640ba828d626771d81384', # activation key
         ])
         self.MarkPurchaseAsPayed(parentalControlKeyPurchaseUuid, 'admin_parentalkey_payed')
+
+        self.PrepareUuids([
+            '609e8421078547ae8dfb62fe4ac2f5eb', # activation
+        ])
+        self.ActivateKey(10062, 18600190685, 'parentalkey_activation')
 
         self.MarkPurchaseAsTest('c61a2cb47b0348b89f639441df4d7a62', 'admin_cancel_marktest')
         self.MarkPurchaseAsTest('ce1a12bfc5d1493eba29ebf5c6102024', 'admin_parentalkey_marktest')

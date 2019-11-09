@@ -149,12 +149,12 @@ class CmdLineEnvironment extends Environment
 
       foreach($this->responseHeaders as $index => $header)
       {
-        fwrite($headersFile, $header);
+        fwrite($headersFile, $header . "\r\n");
       }
 
       if (!empty($cookies))
       {
-        fwrite($headersFile, 'Set-Cookie: ' . $cookies);
+        fwrite($headersFile, 'Set-Cookie: ' . $cookies . "\r\n");
       }
 
       fclose($headersFile);
