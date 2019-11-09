@@ -173,7 +173,7 @@ function purchasePayed($purchaseguid)
   $to[$invoicepdf->email] = $invoicepdf->firstname . " " . $invoicepdf->lastname;
   $params['%EMAIL%'] = $invoicepdf->email;
   $params['%SYMBOL%'] = $invoicepdf->id;
-  $params['%PRICE%'] = frontendPrice($invoicepdf->pricetotalvat);
+  $params['%PRICE%'] = frontendMoney($invoicepdf->pricetotalvat);
   mailSendTemplate($to, 'payment', $GLOBALS['sessionlangid'], $params, $attachments);
 }
 
@@ -204,7 +204,7 @@ function purchaseCancel($purchaseguid, $sendmail)
       $to[$invoicepdf->email] = $invoicepdf->firstname . " " . $invoicepdf->lastname;
       $params['%EMAIL%'] = $invoicepdf->email;
       $params['%SYMBOL%'] = $invoicepdf->id;
-      $params['%PRICE%'] = frontendPrice($invoicepdf->pricetotalvat, $invoicepdf->langid);
+      $params['%PRICE%'] = frontendMoney($invoicepdf->pricetotalvat, $invoicepdf->langid);
       mailSendTemplate($to, 'order-cancel', $invoicepdf->langid, $params, $attachments);
     }
     sqlFreeResult($result);

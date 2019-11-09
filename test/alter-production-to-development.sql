@@ -4,7 +4,7 @@
 /*!40101 SET NAMES utf8mb4 */;
 
 -- place database changes after this line
-ALTER TABLE `AccountUserSession`
+ALTER TABLE AccountUserSession
 	CHANGE COLUMN `CartItems` `CartItems` TINYINT(4) NOT NULL DEFAULT 0 AFTER `LanguageId`;
 
 -- /download.php script needs it
@@ -27,9 +27,9 @@ INSERT INTO Html (`LanguageId`, Name, Content) VALUES (1, 'Statistics', 'Základ
 DELETE FROM ScriptText WHERE Id=79;
 DELETE FROM ScriptText WHERE Id=80;
 
-ALTER TABLE `purchase`
+ALTER TABLE Purchase
 	ALTER `Timestamp` DROP DEFAULT;
-ALTER TABLE `purchase`
+ALTER TABLE Purchase
 	CHANGE COLUMN `Timestamp` `Timestamp` TIMESTAMP NULL AFTER `Guid`;
 
 INSERT INTO Html (`Name`, LanguageId, `Content`) VALUES ('OlderEvents', 0, 'Older Events');
@@ -67,3 +67,16 @@ ALTER TABLE Activation
 
 ALTER TABLE ActivationKey
 	DROP COLUMN Id;
+	
+-- DECIMAL(10,3) for money
+ALTER TABLE AccountUserSession
+	CHANGE COLUMN CartTotal CartTotal DECIMAL(10,3) NOT NULL DEFAULT 0 AFTER CartItems;
+ALTER TABLE InvoiceItem
+	CHANGE COLUMN Quantity Quantity DECIMAL(5,2) NOT NULL DEFAULT 0 AFTER Label;
+ALTER TABLE InvoiceItem
+	CHANGE COLUMN Price Price DECIMAL(10,3) NOT NULL DEFAULT 0 AFTER Quantity,
+	CHANGE COLUMN Vat Vat DECIMAL(10,3) NOT NULL DEFAULT 0.21 AFTER Price;
+ALTER TABLE Productprice
+	CHANGE COLUMN Price Price DECIMAL(10,3) NOT NULL DEFAULT 0 COMMENT 'Price without the VAT' AFTER MaxLicenses;
+ALTER TABLE BankAccountStatus
+	CHANGE COLUMN Status Status DECIMAL(10,3) NOT NULL DEFAULT 0.00 AFTER Month;

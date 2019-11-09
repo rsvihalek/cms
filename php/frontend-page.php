@@ -57,7 +57,7 @@ else
 }
 ?>    <br /><br />
       <a href='/shop.php?show=cart'><img src='https://static.activitymon.com/img/cart/48.png' align='right' width='40' />
-      <?php echo(frontendPrice($session['carttotal'] * (1 + VAT)) . " " . frontendText('WithVat') . "<br />" . frontendPrice($session['carttotal']) . " " . frontendText('WithoutVat')); ?>
+      <?php echo(frontendMoney($session['carttotal'] * (1 + VAT)) . " " . frontendText('WithVat') . "<br />" . frontendMoney($session['carttotal']) . " " . frontendText('WithoutVat')); ?>
       </a>
       </td></tr></table>
 <!--      <div class="clear"></div> -->

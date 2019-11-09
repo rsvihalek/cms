@@ -105,7 +105,7 @@ function cancelOrder(orderguid)
           echo("<tr><td><a href='/generator.php?action=invoice&guid=" . $invoiceguid . "'><img src='https://static.activitymon.com/img/pdf/64.png' width='32' />" . $invoiceid . "</a></td>\n" .
                "<td>" . frontendDate($ordered) . "</td>\n" .
                "<td>" . $products . "</td>\n" .
-               "<td>" . frontendPrice($pricetotalvat) . "</td>\n" .
+               "<td>" . frontendMoney($pricetotalvat) . "</td>\n" .
                "<td><button type='button' onclick=\"cancelOrder('" . $purchaseguid . "')\">" . $this->texts['OrderCancel'] . "</button></td></tr>\n");
 
           $row = sqlFetchRow($result);
