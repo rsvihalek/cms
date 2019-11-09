@@ -50,26 +50,26 @@ logDebug('Authenticated user: ' . $authuser);
 if (!$environment->isHttps())
 {
   logWarning('Only secured connections are allowed');
-  exit(401);
+  $environment->exit(401);
 }
 
 // for testing purposes accept connections just from the backend
 if (($authuser != 'keygen') && !actmonIsBackEndAddr())
 {
   logWarning('User ' . $authuser . ' is allowed to connect just from the backend');
-  exit(401);
+  $environment->exit(401);
 }
 
 // validate obtained data
 if (empty($PRODUCT_ID))
 {
   logError('No product specified, PRODUCT_ID is empty');
-  exit(400);
+  $environment->exit(400);
 }
 if (strlen($PURCHASE_DATE) != 10)
 {
   logError('Invalid purchase date length (10 characters expected): ' . $PURCHASE_DATE);
-  exit(400);
+  $environment->exit(400);
 }
 $date = substr($PURCHASE_DATE, 6, 4) . '/' . substr($PURCHASE_DATE, 3, 2) . '/' . substr($PURCHASE_DATE, 0, 2);
 // TODO: perform more validations
@@ -103,7 +103,7 @@ if (empty($purchaseguid))
   if (empty($row))
   {
     logError('Unknown product, PRODUCT_ID has not been found in ProductShareIt table: ' . $PRODUCT_ID);
-    exit(400);
+    $environment->exit(400);
   }
 
   // obtain activation key specification
@@ -120,14 +120,14 @@ if (empty($purchaseguid))
   if (!$enabled)
   {
     logWarning($PRODUCT_ID . ' ShareIt product is disabled, request processing stoped');
-    exit(400);
+    $environment->exit(400);
   }
 
   // validate quantity
   if (($QUANTITY < $minquantity) || ($QUANTITY > $maxquantity))
   {
     logError('Invalid quantity for ' . $PRODUCT_ID . ' product, QUANTITY is not within the defined range: ' . $QUANTITY . ' (' . $minquantity . ' - ' . $maxquantity . ')');
-    exit(400);
+    $environment->exit(400);
   }
 
   // find activation key for the ShareIt product
@@ -147,7 +147,7 @@ if (empty($purchaseguid))
   if (empty($row))
   {
     logError('No activation key is available for purchase for product '. $name . ' (' . $PRODUCT_ID . ')');
-    exit(400);
+    $environment->exit(400);
   }
 
   // obtain activation key
@@ -232,7 +232,7 @@ else
   if (empty($row))
   {
     logCritical('No activation key found for ' . $purchaseguid . ' purchase, ' . $PURCHASE_ID . 'ShareIt\'s PURCHASE_ID');
-    exit(500);
+    $environment->exit(500);
   }
 
   $key = $row['Full'];

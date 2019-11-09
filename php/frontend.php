@@ -262,13 +262,15 @@ download("Setup.exe","<?php echo($this->downloadurl); ?>");
 
 function frontendRedirect($title, $redirecturl)
 {
+  global $environment;
+  
   $head = '<meta http-equiv="Refresh" content="0; url=' . $redirecturl . '" />\n';
   frontendHeader($title);
 
   echo('<p>Please follow <a href="' . $redirecturl . '">this link</a>.</p>');
 
   frontendFooter();
-  exit(307);
+  $environment->exit(307);
 }
 
 function frontendText($variable, $params = null)

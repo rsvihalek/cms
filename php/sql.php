@@ -5,6 +5,7 @@ include_once(__DIR__ . '/log.php');
 function sqlConnect()
 {
   global $dbcredentials;
+  global $environment;
 
   // create connection
   $connection = mysqli_connect($dbcredentials['host'],
@@ -13,7 +14,7 @@ function sqlConnect()
   if (empty($connection))
   {
     echo('no db connection');
-    exit(500);
+    $environment->exit(500);
   }
 
   $GLOBALS['db'] = $connection;
@@ -38,10 +39,12 @@ function sqlEscapeString($str)
 
 function sqlFailed($sql)
 {
+  global $environment;
+  
   $error = 'Error (' . mysqli_errno(sqlConnection()) . "): " . mysqli_error(sqlConnection());
   logCritical('SQL statement execution failed: ' . $sql);
   logCritical($error);
-  exit(500);
+  $environment->exit(500);
 }
 
 function sqlExecute($sql)
@@ -146,7 +149,7 @@ function scriptStart($scriptid)
     {
       logCritical("Unknown site: " . $host);
 //      $insert = "INSERT INTO ";
-      exit(500);
+      $environment->exit(500);
     }
     else
     {

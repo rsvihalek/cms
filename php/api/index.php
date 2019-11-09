@@ -77,7 +77,7 @@ else if ($action == 'activate')
       if (!$valid)
       {
         logInformation("Trial activation rejected for computer " . $fingerprint);
-        exit(400);
+        $environment->exit(400);
       }
 
       // reuse previously generated activation XML
@@ -138,14 +138,14 @@ else if ($action == 'activate')
     {
       // TODO: send warning e-mail
       logInformation("Activation key blacklisted: " . $customerno . ", " . $hash);
-      exit(400);
+      $environment->exit(400);
     }
 
     if (empty($activationkeyguid))
     {
       // TODO: send warning e-mail
       logInformation("Activation key not found: " . $customerno . ", " . $hash);
-      exit(400);
+      $environment->exit(400);
     }
 
     // TODO: check for existing activation for the same computer and reuse it when exists
@@ -210,7 +210,7 @@ else if ($action == 'activate')
     if (empty($row) || (strtolower($pswdmd5) != strtolower($row['PasswordMd5'])))
     {
       logWarning("Invalid password for '" . $login . "' account");
-      exit(400);
+      $environment->exit(400);
     }
     $accountid = $row['AccountId'];
 
@@ -224,7 +224,7 @@ else if ($action == 'activate')
     if (empty($row))
     {
       logWarning("No subscription for '" . $login . "', account " . $accountid);
-      exit(400);
+      $environment->exit(400);
     }
     $subscriptionguid = $row['Guid'];
     $licenses = $row['Licenses'];
@@ -253,7 +253,7 @@ else if ($action == 'activate')
   else
   {
     // TODO: send warning e-mail
-    exit(400);
+    $environment->exit(400);
   }
 
   if (empty($xml))

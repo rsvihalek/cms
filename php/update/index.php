@@ -14,7 +14,7 @@ $useragent = $environment->getHttpUserAgent();
 if ($useragent != 'ActivityMon')
 {
   logWarning('Access denied, user agent is not ActivityMon: ' . $useragent);
-  exit(401);
+  $environment->exit(401);
 }
 
 // load update version info from the query string
@@ -113,7 +113,7 @@ else if ($version == 1)
   {
     logWarning("Update for unknown product requested: " . $product);
     // TODO: send warning e-mail
-    exit(400);
+    $environment->exit(400);
   }
 
   // obtain XML for the update
@@ -135,7 +135,7 @@ else if ($version == 1)
   {
     logWarning("No released update available for requested valid product: " . $product);
     // TODO: send warning e-mail
-    exit(400);
+    $environment->exit(400);
   }
 
   // store update information

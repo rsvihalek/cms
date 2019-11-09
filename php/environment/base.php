@@ -58,9 +58,10 @@ class Environment
   {
     header($header);
   }
-/*  public function getAllHeaders()
+
+  public function exit($status)
   {
-    return $this->allHeaders;
-  }*/
+    exit($status);
+  }
 }
 ?>

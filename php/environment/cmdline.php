@@ -98,6 +98,7 @@ class CmdLineEnvironment extends Environment
   protected $uuids =           array();
   protected $currentDateTime = null;
   protected $responseHeaders = array();
+  protected $responseStatus =  200;
 
   private $mailerCount = 0;
 
@@ -140,25 +141,24 @@ class CmdLineEnvironment extends Environment
 
   public function __destruct()
   {
-    $cookies = $this->getCookies();
-    if (!empty($cookies) || (count($this->responseHeaders) > 0))
+    // dump generated headers to the file
+    $headersFileName = $this->testPath . '\\headers.generated.txt';
+    $headersFile = fopen($headersFileName, "w");
+
+    fwrite($headersFile, $this->responseStatus . "\r\n");
+
+    foreach($this->responseHeaders as $index => $header)
     {
-      // dump generated headers to the file
-      $headersFileName = $this->testPath . '\\headers.generated.txt';
-      $headersFile = fopen($headersFileName, "w");
-
-      foreach($this->responseHeaders as $index => $header)
-      {
-        fwrite($headersFile, $header . "\r\n");
-      }
-
-      if (!empty($cookies))
-      {
-        fwrite($headersFile, 'Set-Cookie: ' . $cookies . "\r\n");
-      }
-
-      fclose($headersFile);
+      fwrite($headersFile, $header . "\r\n");
     }
+
+    $cookies = $this->getCookies();
+    if (!empty($cookies))
+    {
+      fwrite($headersFile, 'Set-Cookie: ' . $cookies . "\r\n");
+    }
+
+    fclose($headersFile);
   }
 
   private function buildArray($args, $argName, & $mapArray)
@@ -290,6 +290,14 @@ class CmdLineEnvironment extends Environment
 
     $index = count($this->responseHeaders);
     $this->responseHeaders[$index] = $header;
+  }
+
+  public function exit($status)
+  {
+    $this->responseStatus = $status;
+
+    // call parent implementation
+    parent::exit($status);
   }
 }
 
