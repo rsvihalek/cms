@@ -197,8 +197,11 @@ else if ($action == 'activate')
   // handle subscription activation request
   else if ($type == "subscription")
   {
+    // generate activation guid
+    $activationguid = $environment->generateUuid();
+
     // obtain activation key parameters
-    $login = $environment->getParam('login');
+    $login =   $environment->getParam('login');
     $pswdmd5 = $environment->getParam('pswdmd5');
 
     // obtain account and user information

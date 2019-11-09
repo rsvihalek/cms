@@ -152,7 +152,7 @@ class ShopTest(PhpTest):
         self.PrepareUuids([
             'ffe0e83600744aacacab8175b7d726ee', # activation
         ])
-        #self.ActivateKey(10062, 18600190685, 'parentalkey_activation')
+        self.ActivateSubscription(user, password, 'parental1month_activation')
         self.Logout()
 
         # perform final cleanup, remove testing purchases

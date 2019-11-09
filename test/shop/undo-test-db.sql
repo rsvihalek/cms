@@ -15,7 +15,7 @@ DELETE FROM Invoice WHERE Guid=UNHEX('f645891cb33a4ff6be738a39170c3c5d');
 DELETE FROM Purchase WHERE Guid=UNHEX('ce1a12bfc5d1493eba29ebf5c6102024');
 
 -- ActivityMon Parental Control 1 month subscription
-DELETE FROM Activation WHERE Guid=UNHEX('609e8421078547ae8dfb62fe4ac2f5eb');
+DELETE FROM Activation WHERE Guid=UNHEX('ffe0e83600744aacacab8175b7d726ee');
 DELETE FROM Subscription WHERE Guid=UNHEX('0dbf0671407844769a958f1cff332c7d');
 DELETE FROM InvoiceItem WHERE InvoiceGuid=UNHEX('3cf1af345a6b4880bdcaca39cc5b2bf3');
 DELETE FROM Invoice WHERE Guid=UNHEX('3cf1af345a6b4880bdcaca39cc5b2bf3');

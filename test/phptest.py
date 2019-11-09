@@ -1,6 +1,7 @@
 import os
 from os import path
 import datetime
+import hashlib
 
 import test.utils
 from test.phptestrequest import PhpTestRequest
@@ -178,6 +179,35 @@ class PhpTest(object):
                 'user=COMPUTER\\User',
                 'cn=' + str(customerNumber),
                 'akh=' + str(activationKeyHash),
+            ],
+            'extension': 'xml',
+        }
+        self.InvokePhpTest(definition)
+
+    def ActivateSubscription(self, user, password, subDirectory,
+        year=2019, month=11, day=8, hour=16, minute=0, second=25):
+
+        m = hashlib.md5()
+        m.update(password.encode('utf-8'))
+        passwordMd5 = m.hexdigest()
+
+        dateTime = datetime.datetime(year, month, day, hour, minute, second)
+        self.SetCurrentTime(dateTime)
+        definition = {
+            'directory': subDirectory,
+            'uri':       'index.php',
+            'hostpath':  'php\\api\\',
+            'get':      [
+                'action=activate',
+                'type=subscription',
+                'product=parental',
+                'fp=77771a14206e37d1be2164018a92c86356eb2caf',
+                'appver=2.0.0.0',
+                'comp=WORKGROUP\\COMPUTER',
+                'guid=32c64e33c2f04a0d86654ebf9921b28e',
+                'user=COMPUTER\\User',
+                'login=' + user,
+                'pswdmd5=' + passwordMd5,
             ],
             'extension': 'xml',
         }
