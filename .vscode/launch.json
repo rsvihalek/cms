@@ -70,6 +70,18 @@
             ]
         },
         {
+            "name": "cloud Tests",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/tests.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--nodbsetup",
+                "--group",
+                "cloud"
+            ]
+        },
+        {
             "name": "cron Tests",
             "type": "python",
             "request": "launch",

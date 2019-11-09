@@ -30,6 +30,7 @@ def Invoke(dbConnectionInfo, tests):
         'cron',
         'shareit',
         'api',
+        'cloud',
         'go',
         'update',
     ]
