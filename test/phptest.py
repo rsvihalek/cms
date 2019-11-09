@@ -127,19 +127,25 @@ class PhpTest(object):
         }
         self.InvokePhpTest(definition)
 
-    def LoginAsAdmin(self, subDirectory='admin_login'):
-
+    def Login(self, user, password, subDirectory):
         definition = {
             'directory': subDirectory,
             'hostpath': 'php\\www\\',
             'uri':       'user.php',
             'post':      [
                 'action=login',
-                'user=info@activitymon.com',
-                'password=info@activitymon.com',
+                'user=' + user,
+                'password=' + password,
             ],
         }
         self.InvokePhpTest(definition)
+
+    def LoginAsAdmin(self, subDirectory='admin_login'):
+        self.Login(
+            user='info@activitymon.com',
+            password='info@activitymon.com',
+            subDirectory=subDirectory
+        )
 
     def Logout(self, subDirectory='logout'):
         definition = {

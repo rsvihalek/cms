@@ -8,7 +8,8 @@ class ShopTest(PhpTest):
 
     def _Invoke(self, context):
 
-        parentalControlKeyProductUuid = 'C111B4F7AA9343429E5F7220CC63DBD7'
+        parentalControlKeyProductUuid =    'C111B4F7AA9343429E5F7220CC63DBD7'
+        parentalControl1MonthProductUuid = '8db4f56f92ed4b1a9cd426668cd42e8a'
 
         sessionUuid = '32fcb30f78df4241b768f6507cd2db82'
         self.PrepareSessionUuid(sessionUuid)
@@ -26,14 +27,16 @@ class ShopTest(PhpTest):
         self.Account('account')
 
         # TODO: try different password
+        user = 'parental@shop.act'
+        password = 'kukurice'
         testRegister = {
             'directory': 'register',
             'uri':       'shop.php',
             'post':      [
                 'action=register',
-                'user=parental@shop.act',
-                'password=kukurice',
-                'password2=kukurice',
+                'user=' + user,
+                'password=' + password,
+                'password2=' + password,
             ],
         }
         self.PrepareUuids([
@@ -115,14 +118,48 @@ class ShopTest(PhpTest):
             '84009cbc2f8640ba828d626771d81384', # activation key
         ])
         self.MarkPurchaseAsPayed(parentalControlKeyPurchaseUuid, 'admin_parentalkey_payed')
-
         self.PrepareUuids([
             '609e8421078547ae8dfb62fe4ac2f5eb', # activation
         ])
         self.ActivateKey(10062, 18600190685, 'parentalkey_activation')
+        self.Logout()
 
+        # test successfull ActivityMon Parental Control 1 month subscription purchase
+        self.Login(user, password, 'parental1month_login')
+        parentalControl1MonthPurchaseUuid='52f9aa66e339461e8aafb7dd4be8c281'
+        parentalControl1MonthProformaUuid='3cf1af345a6b4880bdcaca39cc5b2bf3'
+        parentalControl1MonthInvoiceUuid='92f00e587b5d41e985af7662fe4f97ea'
+        self.AddToCart(
+            productUuid=parentalControl1MonthProductUuid,
+            cartItemUuid='d93da6b8be2b4d1f99a96516db2f77e9',
+            subDirectory='parental1month_tocart'
+        )
+        self.Account('parental1month_account')
+        self.Order(
+            purchaseUuid=parentalControl1MonthPurchaseUuid,
+            proformaUuid=parentalControl1MonthProformaUuid,
+            subDirectory='parental1month_order'
+        )
+        self.Logout()
+
+        self.LoginAsAdmin()
+
+        self.PrepareUuids([
+            parentalControl1MonthInvoiceUuid,   # invoice
+            '0dbf0671407844769a958f1cff332c7d', # subscription
+        ])
+        self.MarkPurchaseAsPayed(parentalControl1MonthPurchaseUuid, 'admin_parental1month_payed')
+        self.PrepareUuids([
+            'ffe0e83600744aacacab8175b7d726ee', # activation
+        ])
+        #self.ActivateKey(10062, 18600190685, 'parentalkey_activation')
+        self.Logout()
+
+        # perform final cleanup, remove testing purchases
+        self.LoginAsAdmin()
         self.MarkPurchaseAsTest('c61a2cb47b0348b89f639441df4d7a62', 'admin_cancel_marktest')
-        self.MarkPurchaseAsTest('ce1a12bfc5d1493eba29ebf5c6102024', 'admin_parentalkey_marktest')
+        self.MarkPurchaseAsTest(parentalControlKeyPurchaseUuid, 'admin_parentalkey_marktest')
+        self.MarkPurchaseAsTest(parentalControl1MonthPurchaseUuid, 'admin_parental1month_marktest')
         self.DeleteTestPurchases()
         self.Logout('admin_logout')
 
