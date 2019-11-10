@@ -31,7 +31,7 @@ class ApiTest(PhpTest):
         definition = {
             'directory': subDirectory,
             'uri':       'index.php',
-            'get':      [
+            'get':       [
                 'action=activate',
                 'type=trial',
                 'product=parental',

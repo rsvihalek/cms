@@ -73,7 +73,7 @@ def GeneratedFilesToExpected(path):
 
 def EmptyDatabase(databaseConn, databaseName):
 
-    dbconn = MySQLdb.connect(host=databaseConn['host'], user=databaseConn['user'], password=databaseConn['password'], database='test')
+    dbconn = MySQLdb.connect(host=databaseConn['host'], user=databaseConn['user'], password=databaseConn['password'], database=databaseName)
     dbconn.encoding = 'utf-8'
     dbconn.autocommit = False
 
@@ -84,22 +84,48 @@ def EmptyDatabase(databaseConn, databaseName):
 
     for table in tables:
         sql = 'DROP TABLE ' + table[0]
+        #print('  ' + sql)
+        cursor.execute(sql)
+
+    sql = 'SELECT name FROM mysql.proc WHERE db = \'' +  databaseName + '\' AND type = \'PROCEDURE\';'
+    cursor.execute(sql)
+    procedures = cursor.fetchall()
+    for procedure in procedures:
+        sql = 'DROP PROCEDURE ' + procedure[0]
         print('  ' + sql)
         cursor.execute(sql)
+
+    sql = 'SELECT name FROM mysql.proc WHERE db = \'' +  databaseName + '\' AND type = \'FUNCTION\';'
+    cursor.execute(sql)
+    procedures = cursor.fetchall()
+    for procedure in procedures:
+        sql = 'DROP FUNCTION ' + procedure[0]
+        print('  ' + sql)
+        cursor.execute(sql)
+
     dbconn.commit()
 
 def SetupDb(dbConnectionInfo):
-    # cleanup previous database
-    print('Cleaning testing database...')
-    EmptyDatabase(dbConnectionInfo, 'test')
-    print()
 
-    # setup production database
-    print('Setting up testing database with production data...')
-    ExecuteSqlScript(dbConnectionInfo, 'test', 'test\\production-db.sql')
-    print()
+    databases = {
+        'actmon':      'test',
+        'actmoncloud': 'testcloud',
+    }
 
-    # apply development database changes
-    print("Applying development database changes...")
-    ExecuteSqlScript(dbConnectionInfo, 'test', 'test\\alter-production-to-development.sql')
-    print()
+    for database in databases:
+        testingDb = databases[database]
+
+        # cleanup previous database
+        print('Seting up database {} ({})...'.format(testingDb, database))
+        print('  Removing previous database content...')
+        EmptyDatabase(dbConnectionInfo, testingDb)
+
+        # setup production database
+        print('  Setting up production data...')
+        ExecuteSqlScript(dbConnectionInfo, testingDb, 'test\\databases\\{}\\production.sql'.format(database))
+
+        # apply development database changes
+        print('  Applying development database changes...')
+        ExecuteSqlScript(dbConnectionInfo, testingDb, 'test\\databases\\{}\\to-development.sql'.format(database))
+
+        print()

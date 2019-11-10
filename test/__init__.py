@@ -18,7 +18,8 @@ def Invoke(dbConnectionInfo, tests):
     utils.RemoveGeneratedFiles('test')
     print()
     
-    print("Preparing testing database...")
+    print("Preparing testing databases...")
+    # TODO: share the list of databases with database setup
     utils.ExecuteSqlScript(dbConnectionInfo, 'test', 'test\\prepare-test-db.sql')
     print()
     
