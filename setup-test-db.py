@@ -4,7 +4,7 @@ from os import path
 import subprocess
 #from termcolor import colored, cprint
 
-import test.utils
+import test.databases
 
 # TODO: move the database connection info into some shared file
 dbConnectionInfo = {
@@ -14,4 +14,4 @@ dbConnectionInfo = {
     #'database': 'test',
 }
 
-test.utils.SetupDb(dbConnectionInfo)
+test.databases.SetupDevelopmentDb(dbConnectionInfo)

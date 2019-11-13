@@ -1,9 +1,9 @@
 import os
 from os import path
 from importlib import import_module
-import MySQLdb
 
 import test.utils
+import test.databases
 from test.context import Context
 
 def Invoke(dbConnectionInfo, tests):
@@ -18,10 +18,7 @@ def Invoke(dbConnectionInfo, tests):
     utils.RemoveGeneratedFiles('test')
     print()
     
-    print("Preparing testing databases...")
-    # TODO: share the list of databases with database setup
-    utils.ExecuteSqlScript(dbConnectionInfo, 'test', 'test\\prepare-test-db.sql')
-    print()
+    test.databases.PrepareTestDb(dbConnectionInfo)
     
     testGroups = [
         'anonymous',

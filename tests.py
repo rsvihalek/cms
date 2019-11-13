@@ -19,7 +19,7 @@ args = parser.parse_args()
 
 # setup database if allowed
 if args.dbsetup:
-    test.utils.SetupDb(dbConnectionInfo)
+    test.databases.SetupDevelopmentDb(dbConnectionInfo)
 
 # invoke tests
 test.Invoke(dbConnectionInfo, args.tests)

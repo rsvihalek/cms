@@ -9,7 +9,8 @@ class CloudTest(PhpTest):
 
     def _Invoke(self, context):
 
-        self.ProcessActivityXml('activity_001')
+        pass
+        #self.ProcessActivityXml('activity_001')
         #self.PrepareUuids([
         #    'e8af243ef7c44fa9b19be7d3c58bf6b8', # activation
         #])

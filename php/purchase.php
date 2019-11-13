@@ -58,10 +58,14 @@ function purchasePayed($purchaseguid)
 
   // create invoice record
   $invoiceguid = $environment->generateUuid();
+  $currentdatetime = $environment->getCurrentDateTime();
   $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, Type, Payed, LanguageId, IssueDate, VatDate, ExpireDate, Email, " .
             "Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) " .
-            "SELECT UNHEX('" . $invoiceguid . "'), PurchaseGuid, Id, 2, 1, LanguageId, CURDATE(), CURDATE(), CURDATE(), Email, " .
-            "Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId " .
+            "SELECT UNHEX('" . $invoiceguid . "'), PurchaseGuid, Id, 2, 1, LanguageId, " .
+            "'" . $currentdatetime->format('Y-m-d') . "', " .
+            "'" . $currentdatetime->format('Y-m-d') . "', " .
+            "'" . $currentdatetime->format('Y-m-d') . "', " .
+            "Email, Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId " .
             "FROM Invoice " .
             "WHERE Guid=UNHEX('" . $proformaguid . "')";
   sqlExecute($insert);
