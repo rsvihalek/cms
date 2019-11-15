@@ -32,3 +32,5 @@ INSERT INTO Announcement (Visible, Created, LanguageId, Text) VALUES ('2', '2019
 INSERT INTO Announcement (Visible, Created, LanguageId, Text) VALUES ('2', '2019-01-01', '1', 'Starší česká událost');
 INSERT INTO Announcement (Visible, Created, LanguageId, Text) VALUES ('0', '2019-10-20', '0', 'Unpublished english announcement');
 INSERT INTO Announcement (Visible, Created, LanguageId, Text) VALUES ('0', '2019-10-20', '1', 'Nepublikovaná česká událost');
+
+UPDATE ActivityDatabase SET Name='testcloud', Password='actmontest' WHERE Id=1;

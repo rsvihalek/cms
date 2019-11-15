@@ -3,10 +3,8 @@ include_once(__DIR__ . '/base.php');
 
 // TODO: will be better to store this directly in the environment
 $dbcredentials = array (
-  'host'     => 'localhost',
-  'user'     => 'actmontest',
-  'password' => 'actmontest',
   'database' => 'test',
+  'password' => 'actmontest',
 );
 
 class CmdLineMailer
@@ -161,6 +159,30 @@ class CmdLineEnvironment extends Environment
     fclose($headersFile);
   }
 
+  private function nameValueToArray($value, & $array)
+  {
+    $pair = explode('=', $value);
+    $name =  $pair[0];
+    $value = $pair[1];
+
+    if (array_key_exists($name, $array))
+    {
+      trigger_error('Duplicate value specified: ' . $name, E_USER_ERROR);
+    }
+
+    // check for file path
+    if (substr($value, 0, 7) == "file://")
+    {
+      $filePath = substr($value, 7);
+
+      $valueFile = fopen($filePath, "r");
+      $value = fread($valueFile, filesize($filePath));
+      fclose($valueFile);
+    }
+
+    $array[$name] = $value;
+  }
+
   private function buildArray($args, $argName, & $mapArray)
   {
     if (array_key_exists($argName, $args))
@@ -169,23 +191,14 @@ class CmdLineEnvironment extends Environment
 
       if (is_string($cmdLineArgs))
       {
-        $pair = explode('=', $cmdLineArgs);
-        $mapArray[$pair[0]] = $pair[1];
+        $this->nameValueToArray($cmdLineArgs, $mapArray);
       }
       else
       {
         $argsCount = count($cmdLineArgs);
         for ($index = 0; $index < $argsCount; ++$index)
         {
-          $pair = explode('=', $cmdLineArgs[$index]);
-          $name = $pair[0];
-          $value = $pair[1];
-
-          if (array_key_exists($name, $mapArray))
-          {
-            trigger_error('Duplicate value specified: ' . $name, E_USER_ERROR);
-          }
-          $mapArray[$name] = $value;
+          $this->nameValueToArray($cmdLineArgs[$index], $mapArray);
         }
       }
     }
@@ -298,6 +311,15 @@ class CmdLineEnvironment extends Environment
 
     // call parent implementation
     parent::exit($status);
+  }
+
+  public function createDatabaseCredentials($database, $password)
+  {
+    // call parent implementaion
+    $dbCredentials = parent::createDatabaseCredentials($database, $password);
+
+    $dbCredentials['user'] = 'actmontest';
+    return $dbCredentials;
   }
 }
 

@@ -27,6 +27,8 @@ class xmlDatabase extends dbactprocessing
 
   public function __construct($act)
   {
+    global $environment;
+
     $select = "SELECT HEX(a.Guid) AS ActivationGuid, HEX(s.Guid) AS SubscriptionGuid, s.AccountId, ad.Name, ad.Password " .
               "FROM Activation a " .
               "LEFT OUTER JOIN Subscription s ON a.SubscriptionGuid=s.Guid " .
@@ -39,13 +41,14 @@ class xmlDatabase extends dbactprocessing
 
     if (!empty($row))
     {
-      $name =     $row['Name'];
+      $database = $row['Name'];
       $password = $row['Password'];
 
-      if (isset($name) && isset($password))
+      if (isset($database) && isset($password))
       {
         // create database connection
-        $this->createConnection($name, $password);
+        $dbCredentials = $environment->createDatabaseCredentials($database, $password);
+        $this->createConnection($dbCredentials);
 
         if (isset($this->dbconn))
         {
@@ -252,7 +255,7 @@ class xmlDatabase extends dbactprocessing
     }
     else
     {
-      $deviceid = $row['id'];
+      $deviceid = $row['Id'];
     }
   }
 
@@ -432,9 +435,9 @@ class xmlDatabase extends dbactprocessing
     // check if the hash exists
     $select = "SELECT HEX(Hash) FROM Path WHERE Hash=UNHEX('" . $hash . "')";
     logDebug2($select);
-    $result = mysql_query($select, $this->dbconn);
-    $row = mysql_fetch_assoc($result);
-    mysql_free_result($result);
+    $result = $this->select($select);
+    $row = $this->fetchRow($result);
+    $this->freeResult($result);
 
     // store the path when not exists
     if (empty($row))
@@ -442,7 +445,7 @@ class xmlDatabase extends dbactprocessing
       $insert = "INSERT INTO Path (Hash, Full) VALUES (" .
                 "UNHEX('" . $hash . "'), " .
                 "'" . $this->escapeString($path) . "')";
-      mysql_query($insert, $this->dbconn);
+      $this->execute($insert);
     }
 
     return $hash;
@@ -485,13 +488,13 @@ class xmlDatabase extends dbactprocessing
               "WHERE (PathHash=UNHEX('" . $pathhash . "')) AND (Size=" . $size . ") AND " .
               "(ProductVersion='" . $prodver . "') AND (FileVersion='" . $filever . "')";
     logDebug2($select);
-    $result = mysql_query($select, $this->dbconn);
+    $result = $this->select($select);
     if (!$result)
     {
       return false;
     }
-    $row = mysql_fetch_assoc($result);
-    mysql_free_result($result);
+    $row = $this->fetchRow($result);
+    $this->freeResult($result);
 
     if (empty($row))
     {
@@ -502,11 +505,11 @@ class xmlDatabase extends dbactprocessing
                 sqlNullString($filever) . ", " .
                 "'" . sqlEscapeString($description, $this->dbconn) . "')";
       logDebug2($insert);
-      if (!mysql_query($insert, $this->dbconn))
+      if (!$this->execute($insert))
       {
         return false;
       }
-      $moduleid = mysql_insert_id($this->dbconn);
+      $moduleid = $this->insertId();
     }
     else
     {
@@ -571,7 +574,7 @@ class xmlDatabase extends dbactprocessing
                 $stopevent . ", " .
                 "'" . $stopped . "')";
       logDebug2($insert);
-      if (!mysql_query($insert, $this->dbconn))
+      if (!$this->execute($insert))
       {
         $result = false;
       }
@@ -611,7 +614,7 @@ class xmlDatabase extends dbactprocessing
                 $stopevent . ", " .
                 "'" . $stopped . "')";
       logDebug2($insert);
-      if (!mysql_query($insert, $this->dbconn))
+      if (!$this->execute($insert))
       {
         $result = false;
       }
@@ -670,9 +673,9 @@ class xmlDatabase extends dbactprocessing
     // check if the hash exists
     $select = "SELECT HEX(Hash) AS Hash FROM Caption WHERE Hash=UNHEX('" . $hash . "')";
     logDebug2($select);
-    $result = mysql_query($select, $this->dbconn);
-    $row = mysql_fetch_assoc($result);
-    mysql_free_result($result);
+    $result = $this->select($select);
+    $row = $this->fetchRow($result);
+    $this->freeResult($result);
 
     // store the path when not exists
     if (empty($row))

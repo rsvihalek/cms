@@ -79,6 +79,15 @@ class HttpEnvironment extends Environment
     global $requestid;
     return $requestid;
   }
+
+  public function createDatabaseCredentials($database, $password)
+  {
+    // call parent implementaion
+    $dbCredentials = parent::createDatabaseCredentials($database, password);
+
+    $dbCredentials['user'] = $database;
+    return $dbCredentials;
+  }
 }
 
 $environment = new HttpEnvironment;

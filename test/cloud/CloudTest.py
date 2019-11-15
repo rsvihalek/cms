@@ -1,5 +1,6 @@
 from test.phptest import PhpTest
 import datetime
+import os
 
 class CloudTest(PhpTest):
     def __init__(self):
@@ -9,26 +10,24 @@ class CloudTest(PhpTest):
 
     def _Invoke(self, context):
 
-        pass
-        #self.ProcessActivityXml('activity_001')
+        activationUuid = '7ac75d3c14ed11e998ef87561d8b6351'
+
+        self.ProcessActivityXml(activationUuid, 'activity_001')
         #self.PrepareUuids([
         #    'e8af243ef7c44fa9b19be7d3c58bf6b8', # activation
         #])
         #self.ActivateTrial('activation_trial_first')
 
-    def ProcessActivityXml(self, xmlFile):
+    def ProcessActivityXml(self, activationUuid, xmlFile):
+
+        xmlFilePath = os.path.join(os.getcwd(), 'test\\cloud\\{}.xml'.format(xmlFile))
+
         definition = {
             'directory': xmlFile,
-            'uri':       'index.php',
+            'uri':       'v1/index.php',
             'post':      [
-                'action=activate',
-                'type=trial',
-                'product=parental',
-                'fp=77771a14206e37d1be2164018a92c86356eb2caf',
-                'appver=2.0.0.0',
-                'comp=WORKGROUP\\COMPUTER',
-                'guid=32c64e33c2f04a0d86654ebf9921b28e',
-                'user=COMPUTER\\User',
+                'act=' + activationUuid,
+                'distrib=file://' + xmlFilePath,
             ],
             'extension': 'xml',
         }

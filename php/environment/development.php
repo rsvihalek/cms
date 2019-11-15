@@ -1,8 +1,8 @@
 <?php
 $dbcredentials = array (
-//  'login'    => 'actmondev',
+//  'database' => 'actmondev',
 //  'password' => 'nkd87r92o'
-  'login'    => 'actmondev2',
+  'database' => 'actmondev2',
   'password' => 'maky019e=P0U'
 );
 

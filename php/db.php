@@ -24,13 +24,16 @@ class dbconn
 
   protected function createConnection($dbcredentials)
   {
+    $host =     $dbcredentials['host'];
+    $user =     $dbcredentials['user'];
+    $password = $dbcredentials['password'];
+    $database = $dbcredentials['database'];
+
     // create database connection
-    $this->dbconn = mysqli_connect($dbcredentials['host'],
-                                   $dbcredentials['user'], $dbcredentials['password'],
-                                   $dbcredentials['database']);
-    if (empty($this->dbconn))
+    $this->dbconn = mysqli_connect($host, $user, $password, $database);
+    if (!$this->dbconn)
     {
-      logError('Unable to create database connection');
+      logError('Unable to create database connection (host=' . $host . ', user=' . $user . ', password=' . $password . ', database=' . $database . ')');
       return;
     }
 

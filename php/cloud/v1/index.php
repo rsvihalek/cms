@@ -4,8 +4,8 @@
 $scriptid = 20;
 $loglevel = 0;
 
-include_once '../../db.php';
-include_once 'processing.php';
+include_once(__DIR__ . '/../../environment.php');
+include_once(__DIR__ . '/processing.php');
 
 scriptStart($scriptid);
 

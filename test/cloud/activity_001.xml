@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<Activities version="0">
+ <Device fp="B3134C1ECEBF08AF3CECAA3C373352D617AE2B31" type="computer">
+  <Cpu number="0">
+   <Name>         Intel(R) Atom(TM) CPU N270   @ 1.60GHz</Name>
+   <Identifier>x86 Family 6 Model 28 Stepping 2</Identifier>
+  </Cpu>
+  <Cpu number="1">
+   <Name>         Intel(R) Atom(TM) CPU N270   @ 1.60GHz</Name>
+   <Identifier>x86 Family 6 Model 28 Stepping 2</Identifier>
+  </Cpu>
+ </Device>
+ <Service computer="ATOMXP" domain="WORKGROUP" fp="B3134C1ECEBF08AF3CECAA3C373352D617AE2B31" guid="d31979a71b924a1ba9858ca6a3c4d724" installation="70529a3b416246d490993f824c8e030f" os="win,x86,wrk,5,1,2600" version="2.1.0.171" />
+ <Service computer="ATOMXP" domain="WORKGROUP" fp="B3134C1ECEBF08AF3CECAA3C373352D617AE2B31" guid="7a2ecdb1f04c4fec8dcdaf4d712ad790" installation="70529a3b416246d490993f824c8e030f" os="win,x86,wrk,5,1,2600" version="2.1.0.171" />
+ <Service computer="ATOMXP" domain="WORKGROUP" fp="B3134C1ECEBF08AF3CECAA3C373352D617AE2B31" guid="c1ac0578badd42a5b6f8a3a28775f70d" installation="70529a3b416246d490993f824c8e030f" os="win,x86,wrk,5,1,2600" version="2.1.0.171" />
+ <ServiceBlock guid="00e96b60c3364c24a6a802f66d28b6db" service="d31979a71b924a1ba9858ca6a3c4d724" started="2019-01-30 17:16:34.671" startevnt="7" stopevnt="2" stopped="2019-01-30 21:08:49.250" />
+ <ServiceBlock guid="64064122f7d34e9fbf29328f9ab5c0f2" service="7a2ecdb1f04c4fec8dcdaf4d712ad790" started="2019-01-30 21:09:03.625" startevnt="1" stopevnt="5" stopped="2019-01-30 21:09:34.484" />
+ <ServiceBlock guid="aa854474ffa549b39bb23c064507972e" service="c1ac0578badd42a5b6f8a3a28775f70d" started="2019-01-30 21:10:59.062" startevnt="1" stopevnt="0" stopped="2019-01-30 21:20:58.859" />
+ <Session domain="ATOMXP" guid="183356ba231b43ca85cf63f90481c7a5" id="0" service="d31979a71b924a1ba9858ca6a3c4d724" user="svihalek" />
+ <Session domain="ATOMXP" guid="59dcf0c6197b4f5e9b834255fe886737" id="0" service="7a2ecdb1f04c4fec8dcdaf4d712ad790" user="svihalek" />
+ <Session domain="ATOMXP" guid="cdc07db921204623903e065e96945f05" id="0" service="c1ac0578badd42a5b6f8a3a28775f70d" user="svihalek" />
+ <SessionBlock guid="c02a0c6fae224cb8b7bd7fe030b2ecf1" session="183356ba231b43ca85cf63f90481c7a5" started="2019-01-30 17:18:13.296" startevnt="17" stopevnt="2" stopped="2019-01-30 21:08:49.250" />
+ <SessionBlock guid="09870525050745a79255c8e0b78d1945" session="59dcf0c6197b4f5e9b834255fe886737" started="2019-01-30 21:09:00.718" startevnt="1" stopevnt="13" stopped="2019-01-30 21:09:32.406" />
+ <SessionBlock guid="c818065da58349da8e97aa96ea4f3c54" session="cdc07db921204623903e065e96945f05" started="2019-01-30 21:11:16.609" startevnt="12" stopevnt="0" stopped="2019-01-30 21:20:58.859" />
+ <Module filever="2.1.2.1" guid="00000000000000001c02000000000000" prodver="2.1.0.171" size="24065976">
+  <Path>C:\Install\ActivityMon\2.1.0.171\ActivityMonParentalControlCZ.exe</Path>
+  <Description>ActivityMon Self-Extracting Setup</Description>
+ </Module>
+ <Process guid="4243a8e6494f4ea2a61f7266b907979d" id="2656" module="00000000000000001c02000000000000" service="d31979a71b924a1ba9858ca6a3c4d724" session="183356ba231b43ca85cf63f90481c7a5" started="2019-01-30 21:08:29.796" startevnt="1" stopevnt="3" stopped="2019-01-30 21:08:51.656" />
+ <Window guid="f49080d7d8b24e15983c732050b1f9b7" hwnd="721446" process="4243a8e6494f4ea2a61f7266b907979d" started="2019-01-30 21:08:30.031" startevnt="0" stopevnt="2" stopped="2019-01-30 21:08:34.406" />
+ <Caption timestamp="2019-01-30 21:08:30.031" window="f49080d7d8b24e15983c732050b1f9b7">ActivityMon</Caption>
+ <Module filever="2.1.2.1" guid="00000000000000001d02000000000000" prodver="2.1.0.171" size="8424504">
+  <Path>C:\DOCUME~1\svihalek\LOCALS~1\Temp\act303.tmp\Setup.exe</Path>
+  <Description>ActivityMon Setup Wizard</Description>
+ </Module>
+ <Process guid="4c2942bd377a4210988ceae79773c0ed" id="2408" module="00000000000000001d02000000000000" service="d31979a71b924a1ba9858ca6a3c4d724" session="183356ba231b43ca85cf63f90481c7a5" started="2019-01-30 21:08:37.796" startevnt="1" stopevnt="3" stopped="2019-01-30 21:08:51.656" />
+ <Window guid="a57d80008c8c4a5b9cc5d01ed37a89b0" hwnd="590366" process="4c2942bd377a4210988ceae79773c0ed" started="2019-01-30 21:08:40.921" startevnt="0" stopevnt="3" stopped="2019-01-30 21:08:51.656" />
+ <Caption timestamp="2019-01-30 21:08:40.921" window="a57d80008c8c4a5b9cc5d01ed37a89b0">ActivityMon Průvodce Instalací</Caption>
+ <Process guid="63ad843698224822afcd558081f4b465" id="2408" module="00000000000000001d02000000000000" service="7a2ecdb1f04c4fec8dcdaf4d712ad790" session="59dcf0c6197b4f5e9b834255fe886737" started="2019-01-30 21:09:00.718" startevnt="1" stopevnt="2" stopped="2019-01-30 21:09:05.718" />
+ <Window guid="42f58a82eb3f4c92be675b5a89761edd" hwnd="590366" process="63ad843698224822afcd558081f4b465" started="2019-01-30 21:09:03.125" startevnt="0" stopevnt="2" stopped="2019-01-30 21:09:05.062" />
+ <Caption timestamp="2019-01-30 21:09:03.125" window="42f58a82eb3f4c92be675b5a89761edd">ActivityMon Průvodce Instalací</Caption>
+ <Window guid="7c722cf51ae94c1bb77eeda42eedba2e" hwnd="196938" process="63ad843698224822afcd558081f4b465" started="2019-01-30 21:09:03.328" startevnt="0" stopevnt="2" stopped="2019-01-30 21:09:05.062" />
+ <Caption timestamp="2019-01-30 21:09:03.328" window="7c722cf51ae94c1bb77eeda42eedba2e">ActivityMon Průvodce Instalací</Caption>
+ <Process guid="e08fb09609bd410587e5c8aa99971b61" id="4294967295" moderr="87" service="7a2ecdb1f04c4fec8dcdaf4d712ad790" started="2019-01-30 21:09:06.125" startevnt="0" stopevnt="2" stopped="2019-01-30 21:09:06.734" />
+ <Window guid="78207372a72c4817979fa250d8a5b83b" hwnd="0" process="e08fb09609bd410587e5c8aa99971b61" started="2019-01-30 21:09:06.125" startevnt="0" stopevnt="3" stopped="2019-01-30 21:09:35.093" />
+ <Caption timestamp="2019-01-30 21:09:06.125" window="78207372a72c4817979fa250d8a5b83b" />
+ <Module filever="5.1.5.1" guid="00000000000000009d01000000000000" prodver="5.1.2600.5512" size="33280">
+  <Path>C:\WINDOWS\system32\rundll32.exe</Path>
+  <Description>Run a DLL as an App</Description>
+ </Module>
+ <Process guid="17303ad072314515934fc65c0beb2266" id="268" module="00000000000000009d01000000000000" service="7a2ecdb1f04c4fec8dcdaf4d712ad790" session="59dcf0c6197b4f5e9b834255fe886737" started="2019-01-30 21:09:00.718" startevnt="1" stopevnt="2" stopped="2019-01-30 21:09:06.734" />
+ <Window guid="eb6e59863d0e423d94e520fd0c07ca92" hwnd="65738" process="17303ad072314515934fc65c0beb2266" started="2019-01-30 21:09:06.531" startevnt="0" stopevnt="3" stopped="2019-01-30 21:09:35.093" />
+ <Caption timestamp="2019-01-30 21:09:06.531" window="eb6e59863d0e423d94e520fd0c07ca92" />
+ <Module filever="9.0.9.0" guid="00000000000000009e01000000000000" prodver="9.0.2.0" size="815104">
+  <Path>C:\Program Files\Synaptics\SynTP\SynTPEnh.exe</Path>
+  <Description>Synaptics TouchPad Enhancements</Description>
+ </Module>
+ <Process guid="c6fa37ae87e04d65a042c8a2a29386a1" id="2016" module="00000000000000009e01000000000000" service="7a2ecdb1f04c4fec8dcdaf4d712ad790" session="59dcf0c6197b4f5e9b834255fe886737" started="2019-01-30 21:09:00.718" startevnt="1" stopevnt="2" stopped="2019-01-30 21:09:06.734" />
+ <Window guid="83369ee10f37441f850fb51fc4383346" hwnd="65756" process="c6fa37ae87e04d65a042c8a2a29386a1" started="2019-01-30 21:09:06.546" startevnt="0" stopevnt="3" stopped="2019-01-30 21:09:35.093" />
+ <Caption timestamp="2019-01-30 21:09:06.546" window="83369ee10f37441f850fb51fc4383346" />
+ <Module filever="5.1.5.1" guid="0000000000000000a101000000000000" prodver="5.1.2600.5512" size="13824">
+  <Path>C:\WINDOWS\system32\wscntfy.exe</Path>
+  <Description>Windows Security Center Notification App</Description>
+ </Module>
+ <Process guid="fc68b8fe9aef4a5e876c0466374db6ab" id="2076" module="0000000000000000a101000000000000" service="7a2ecdb1f04c4fec8dcdaf4d712ad790" session="59dcf0c6197b4f5e9b834255fe886737" started="2019-01-30 21:09:00.718" startevnt="1" stopevnt="2" stopped="2019-01-30 21:09:06.734" />
+ <Window guid="ae51b43bbcc149d38e77fc523fe7ffb5" hwnd="131346" process="fc68b8fe9aef4a5e876c0466374db6ab" started="2019-01-30 21:09:06.562" startevnt="0" stopevnt="3" stopped="2019-01-30 21:09:35.093" />
+ <Caption timestamp="2019-01-30 21:09:06.562" window="ae51b43bbcc149d38e77fc523fe7ffb5" />
+ <Process guid="9104ff7af6464aafac3d641b02f42bd3" id="2272" module="00000000000000009d01000000000000" service="7a2ecdb1f04c4fec8dcdaf4d712ad790" session="59dcf0c6197b4f5e9b834255fe886737" started="2019-01-30 21:09:00.718" startevnt="1" stopevnt="2" stopped="2019-01-30 21:09:06.734" />
+ <Window guid="d8d6ffc2606941599e8224d8cd4d5847" hwnd="131252" process="9104ff7af6464aafac3d641b02f42bd3" started="2019-01-30 21:09:06.671" startevnt="0" stopevnt="3" stopped="2019-01-30 21:09:35.093" />
+ <Caption timestamp="2019-01-30 21:09:06.671" window="d8d6ffc2606941599e8224d8cd4d5847">Found New Hardware Wizard</Caption>
+ <Process guid="6ed190cc11ac43beb515dc81b362cf54" id="2272" moderr="87" service="7a2ecdb1f04c4fec8dcdaf4d712ad790" started="2019-01-30 21:09:06.703" startevnt="0" stopevnt="2" stopped="2019-01-30 21:09:07.718" />
+ <Window guid="6642e308b9b743c6bb00e84dca2da5a2" hwnd="65880" process="6ed190cc11ac43beb515dc81b362cf54" started="2019-01-30 21:09:06.765" startevnt="0" stopevnt="3" stopped="2019-01-30 21:09:35.093" />
+ <Caption timestamp="2019-01-30 21:09:06.765" window="6642e308b9b743c6bb00e84dca2da5a2" />
+ <Module filever="52.9.52.9" guid="0000000000000000a501000000000000" prodver="52.9.0.0" size="517072">
+  <Path>C:\Program Files\Mozilla Firefox\firefox.exe</Path>
+  <Description>Firefox</Description>
+ </Module>
+ <Process guid="82e3ea5a7ba446cab0b343068a0e45c3" id="3044" module="0000000000000000a501000000000000" service="7a2ecdb1f04c4fec8dcdaf4d712ad790" session="59dcf0c6197b4f5e9b834255fe886737" started="2019-01-30 21:09:00.718" startevnt="1" stopevnt="2" stopped="2019-01-30 21:09:28.718" />
+ <Window guid="577241604bcf4b38aa61ca45ec3a6261" hwnd="852524" process="82e3ea5a7ba446cab0b343068a0e45c3" started="2019-01-30 21:09:06.875" startevnt="0" stopevnt="3" stopped="2019-01-30 21:09:35.093" />
+ <Caption timestamp="2019-01-30 21:09:06.875" window="577241604bcf4b38aa61ca45ec3a6261" />
+ <Module filever="5.1.5.1" guid="00000000000000009501000000000000" prodver="5.1.2600.5512" size="6144">
+  <Path>C:\WINDOWS\system32\csrss.exe</Path>
+  <Description>Client Server Runtime Process</Description>
+ </Module>
+ <Process guid="87b6fb93a919447b9b1373c3d2a51f8a" id="616" module="00000000000000009501000000000000" service="7a2ecdb1f04c4fec8dcdaf4d712ad790" session="59dcf0c6197b4f5e9b834255fe886737" started="2019-01-30 21:09:00.718" startevnt="1" stopevnt="3" stopped="2019-01-30 21:09:35.093" />
+ <Window guid="f61a46b0a5624ae782c2ca164873ba28" hwnd="524558" process="87b6fb93a919447b9b1373c3d2a51f8a" started="2019-01-30 21:09:12.125" startevnt="0" stopevnt="3" stopped="2019-01-30 21:09:35.093" />
+ <Caption timestamp="2019-01-30 21:09:12.125" window="f61a46b0a5624ae782c2ca164873ba28">End Program - firefox.exe</Caption>
+ <Module filever="6.0.6.0" guid="00000000000000009c01000000000000" prodver="6.0.2900.5512" size="1033728">
+  <Path>C:\WINDOWS\explorer.exe</Path>
+  <Description>Windows Explorer</Description>
+ </Module>
+ <Process guid="5c353359553f476096056fe994cef635" id="1940" module="00000000000000009c01000000000000" service="c1ac0578badd42a5b6f8a3a28775f70d" started="2019-01-30 21:10:58.421" startevnt="1" stopevnt="0" stopped="2019-01-30 21:20:58.859" />
+ <Window guid="b8bbabff302d45569cd9d7264e635758" hwnd="196682" process="5c353359553f476096056fe994cef635" started="2019-01-30 21:11:18.265" startevnt="0" stopevnt="0" stopped="2019-01-30 21:20:58.859" />
+ <Caption timestamp="2019-01-30 21:11:18.265" window="b8bbabff302d45569cd9d7264e635758" />
+ <Window guid="c3f4c923a22a4898b2ba606d15772d06" hwnd="65676" process="5c353359553f476096056fe994cef635" started="2019-01-30 21:12:18.031" startevnt="0" stopevnt="0" stopped="2019-01-30 21:20:58.859" />
+ <Caption timestamp="2019-01-30 21:12:18.031" window="c3f4c923a22a4898b2ba606d15772d06">Start Menu</Caption>
+ <Caption timestamp="2019-01-30 21:12:19.906" window="b8bbabff302d45569cd9d7264e635758" />
+ <Module filever="3.0.3.0" guid="0000000000000000a201000000000000" prodver="3.0.5254.0" size="4225536">
+  <Path>C:\Program Files\Far Manager\Far.exe</Path>
+  <Description>File and archive manager</Description>
+ </Module>
+ <Process guid="535828c7c117441da09663b2758082cf" id="2612" module="0000000000000000a201000000000000" service="c1ac0578badd42a5b6f8a3a28775f70d" session="cdc07db921204623903e065e96945f05" started="2019-01-30 21:12:20.234" startevnt="0" stopevnt="0" stopped="2019-01-30 21:20:58.859" />
+ <Window guid="f96b8a37ea3f446eaf64bcf1f0aed236" hwnd="196830" process="535828c7c117441da09663b2758082cf" started="2019-01-30 21:12:20.234" startevnt="0" stopevnt="0" stopped="2019-01-30 21:20:58.859" />
+ <Caption timestamp="2019-01-30 21:12:20.234" window="f96b8a37ea3f446eaf64bcf1f0aed236">Far Manager 3</Caption>
+ <Process guid="754dbdbe064149259bc327c357743372" id="1008" module="0000000000000000a201000000000000" service="d31979a71b924a1ba9858ca6a3c4d724" session="183356ba231b43ca85cf63f90481c7a5" started="2019-01-30 20:11:58.750" startevnt="1" stopevnt="3" stopped="2019-01-30 21:08:51.656" />
+ <Window guid="380729048b4c4d91a669fd2ade9eed3d" hwnd="655918" process="754dbdbe064149259bc327c357743372" started="2019-01-30 20:11:59.750" startevnt="0" stopevnt="3" stopped="2019-01-30 21:08:51.656" />
+ <Focus guid="272d02acf5424a58b3efaea3256fbda1" started="2019-01-30 20:31:33.765" stopped="2019-01-30 21:08:30.031" window="380729048b4c4d91a669fd2ade9eed3d" />
+ <Focus guid="4bdbf3c09e0e4715baaec2f6a7c0080f" started="2019-01-30 21:08:30.031" stopped="2019-01-30 21:08:34.796" window="f49080d7d8b24e15983c732050b1f9b7" />
+ <Focus guid="11d4cd9ca9e44c6ea704b656fb5174f9" started="2019-01-30 21:08:34.796" stopped="2019-01-30 21:08:40.921" window="380729048b4c4d91a669fd2ade9eed3d" />
+ <Focus guid="f24a0bdc68414eaabd54d60ebadb4856" started="2019-01-30 21:09:03.125" stopped="2019-01-30 21:09:03.328" window="42f58a82eb3f4c92be675b5a89761edd" />
+ <Focus guid="3a68973739ca4a23b09e4d2cb1900afb" started="2019-01-30 21:09:03.328" stopped="2019-01-30 21:09:05.062" window="7c722cf51ae94c1bb77eeda42eedba2e" />
+ <Focus guid="a4b57877a56f4024855c4bf431e14039" started="2019-01-30 21:09:05.062" stopped="2019-01-30 21:09:06.531" window="42f58a82eb3f4c92be675b5a89761edd" />
+ <Focus guid="e87a5b6943a545d8a896fbb7262c192e" started="2019-01-30 21:09:06.531" stopped="2019-01-30 21:09:06.546" window="eb6e59863d0e423d94e520fd0c07ca92" />
+ <Focus guid="ecc3e1443e8c4ab3a72e211638468f00" started="2019-01-30 21:09:06.546" stopped="2019-01-30 21:09:06.578" window="83369ee10f37441f850fb51fc4383346" />
+ <Focus guid="68eeae06a43e45ae85d6a6ac2a745a9f" started="2019-01-30 21:09:06.578" stopped="2019-01-30 21:09:06.703" window="ae51b43bbcc149d38e77fc523fe7ffb5" />
+ <Focus guid="91c07a983b9b4629b324fd916454ec81" started="2019-01-30 21:09:06.703" stopped="2019-01-30 21:09:06.828" window="d8d6ffc2606941599e8224d8cd4d5847" />
+ <Focus guid="7f568e01a9c54562b8c4d7b783d745e5" started="2019-01-30 21:09:06.828" stopped="2019-01-30 21:09:07.218" window="6642e308b9b743c6bb00e84dca2da5a2" />
+ <Focus guid="63125acdd27741bea988faa2768288c0" started="2019-01-30 21:09:07.218" stopped="2019-01-30 21:09:12.125" window="577241604bcf4b38aa61ca45ec3a6261" />
+ <Focus guid="25fc0dd3797a415487b2a5349a78d3bb" started="2019-01-30 21:11:18.265" stopped="2019-01-30 21:12:18.046" window="b8bbabff302d45569cd9d7264e635758" />
+ <Focus guid="f5cc9ab37e8b4aa5a081afba761591e7" started="2019-01-30 21:12:18.046" stopped="2019-01-30 21:12:19.906" window="c3f4c923a22a4898b2ba606d15772d06" />
+ <Focus guid="91f960cec7f14e009bd1f94e22caf185" started="2019-01-30 21:12:19.906" stopped="2019-01-30 21:12:20.250" window="b8bbabff302d45569cd9d7264e635758" />
+</Activities>

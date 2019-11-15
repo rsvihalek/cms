@@ -1,6 +1,6 @@
 <?php
 $dbcredentials = array (
-  'login'    => 'actmon',
+  'database' => 'actmon',
   'password' => 'klsdyut94w'
 );
   

@@ -63,5 +63,15 @@ class Environment
   {
     exit($status);
   }
+
+  public function createDatabaseCredentials($database, $password)
+  {
+    $dbCredentials = array(
+      'host' =>     'localhost',
+      'database' => $database,
+      'password' => $password,
+    );
+    return $dbCredentials;
+  }
 }
 ?>
