@@ -53,7 +53,7 @@ class HttpEnvironment extends Environment
 
   public function generateUuid()
   {
-    return actmonGenerateGuid();
+    return actmonGenerateUuid();
   }
 
   public function createMailer()

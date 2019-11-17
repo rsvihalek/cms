@@ -538,21 +538,18 @@ class xmlDatabase extends dbactprocessing
     {
       $result = true;
 
-      $serviceguid = actmonGuid2Bin($processtag->attributes['service']);
-      $sessionguid = actmonGuid2Bin($processtag->attributes['session']);
-      $module =      actmonGuid2Bin($processtag->attributes['module']);
+      $serviceguid = actmonGuid2Bin(actmonGetArrayValue($processtag->attributes, 'service'));
+      $sessionguid = actmonGuid2Bin(actmonGetArrayValue($processtag->attributes, 'session'));
+      $module =      actmonGuid2Bin(actmonGetArrayValue($processtag->attributes, 'module'));
 
-      $pid =        $processtag->attributes['id'];
-      $moduleerr =  $processtag->attributes['moderr'];
-      $startevent = $processtag->attributes['startevnt'];
-      $started =    $processtag->attributes['started'];
-      $stopevent =  $processtag->attributes['stopevnt'];
-      $stopped =    $processtag->attributes['stopped'];
+      $pid =        actmonGetArrayValue($processtag->attributes, 'id');
+      $moduleerr =  actmonGetArrayValue($processtag->attributes, 'moderr');
+      $startevent = actmonGetArrayValue($processtag->attributes, 'startevnt');
+      $started =    actmonGetArrayValue($processtag->attributes, 'started');
+      $stopevent =  actmonGetArrayValue($processtag->attributes, 'stopevnt');
+      $stopped =    actmonGetArrayValue($processtag->attributes, 'stopped');
 
-      if (!empty($module))
-      {
-        $moduleid = $this->modules[$module];
-      }
+      $moduleid = empty($module) ? null : $this->modules[$module];
 
       // session GUID has to be provided as we receive processes with the window only
       if (empty($sessionguid))

@@ -102,13 +102,16 @@ function purchasePayed($purchaseguid)
     // create purchase product
     if ($subscription)
     {
+      $validuntil = $environment->getCurrentDateTime();
+      $validuntil->add(DateInterval::createFromDateString($months . ' month'));
+
       $subscriptionguid = $environment->generateUuid();
       $insert = "INSERT INTO Subscription (Guid, PurchaseGuid, Licenses, AccountId, ValidUntil) VALUES (" .
                 "UNHEX('" . $subscriptionguid . "'), " .
                 "UNHEX('" . $purchaseguid . "'), " .
                 $quantity . ", " .
                 $accountid . ", " .
-                "DATE_ADD(CURDATE(), INTERVAL " . $months . " MONTH))";
+                "'" . $validuntil->format('Y-m-d') . "')";
       sqlExecute($insert);
     }
     else

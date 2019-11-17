@@ -289,7 +289,7 @@ class CmdLineEnvironment extends Environment
 
   public function getCurrentDateTime()
   {
-    return $this->currentDateTime;
+    return clone $this->currentDateTime;
   }
 
   public function getRequestId()
