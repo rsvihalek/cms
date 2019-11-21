@@ -5,10 +5,12 @@ class frontendAdminImportSites extends frontendAdminPage
 {
   public function handleAdminAction($action)
   {
+    global $environment;
+
     if ($action == 'import')
     {
-      $categoryid = actmonParam('category');
-      $sites =      actmonParam('sites');
+      $categoryid = $environment->getParam('category');
+      $sites =      $environment->getParam('sites');
 
       $site = strtok($sites, "\n");
       while (!empty($site))

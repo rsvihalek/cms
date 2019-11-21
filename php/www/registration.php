@@ -20,11 +20,13 @@ class frontendRegistration extends frontendPage
 
   public function handleAction($action)
   {
+    global $environment;
+
     if ($action == 'register')
     {
-      $user =      actmonParam('user');
-      $password =  actmonParam('password');
-      $password2 = actmonParam('password2');
+      $user =      $environment->getParam('user');
+      $password =  $environment->getParam('password');
+      $password2 = $environment->getParam('password2');
   
       // check for posted data
       if ($password == $password2)

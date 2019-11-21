@@ -4,6 +4,7 @@ include_once 'mail.php';
 function confirmAccount($user, $password, $type, $mailtemplate)
 {
   global $environment;
+  global $session;
 
   $confirmation = $environment->generateUuid();
 
@@ -14,8 +15,8 @@ function confirmAccount($user, $password, $type, $mailtemplate)
   // prepare e-mail parameters
   $params['%1'] =                 $confirmation; // TODO: remove when e-mail templates do not use it
   $params['%CONFIRMATIONGUID%'] = $confirmation;
-  $params['%2'] =                 $GLOBALS['sessionid']; // TODO: remove when e-mail templates do not use it
-  $params['%SESSIONGUID%'] =      $GLOBALS['sessionid'];
+  $params['%2'] =                 $session['id']; // TODO: remove when e-mail templates do not use it
+  $params['%SESSIONGUID%'] =      $session['id'];
   $params['%EMAIL%'] =            $user;
 
   // send e-mail to the user

@@ -7,12 +7,14 @@ define('COOKIE_SESSION', 'session');
 
 function sessionHandleInvalid($error)
 {
+  global $environment;
+  
   $redirect = '/user.php';
   logInformation($error . ', generating redirect to ' . $redirect);
 
   // generate redirect to login.php
   actmonRedirect($redirect);
-  exit(307);
+  $environment->exit(307);
 }
 
 function sessionCreate()
@@ -95,7 +97,7 @@ function sessionUpdate($sessionid)
   if (empty($userid))
   {
     logInformation("Anonymous session " . $session['id'] . ": lang=" . $lang);
-    $session['userid'] = $cartitems;
+    $session['userid'] = null;
     $GLOBALS['sessionuser'] = null;
     $account['id'] = null;
     $account['administrator'] = null;

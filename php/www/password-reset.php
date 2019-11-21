@@ -36,12 +36,14 @@ class frontendPasswordReset extends frontendPage
 
   public function handleAction($action)
   {
+    global $environment;
+    
     if ($action == 'resetpwd')
     {
       // obtain password reset information
-      $user =      actmonParam('user');
-      $password =  actmonParam('password');
-      $password2 = actmonParam('password2');
+      $user =      $environment->getParam('user');
+      $password =  $environment->getParam('password');
+      $password2 = $environment->getParam('password2');
 
       // check for the same password
       if ($password != $password2)

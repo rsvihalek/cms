@@ -17,10 +17,12 @@ class frontendSupport extends frontendPage
 
   public function handleAction($action)
   {
+    global $environment;
+
     if ($action == "send")
     {
-      $subject = actmonParam('subject');
-      $message = actmonParam('message');
+      $subject = $environment->getParam('subject');
+      $message = $environment->getParam('message');
 
       return;
     }

@@ -3,13 +3,13 @@
 // account.activitymon.com/cron-daily.php
 $scriptid = 15;
 
-include_once '../db.php';
-include_once '../cron.php';
+include_once(__DIR__ . '/../db.php');
+include_once(__DIR__ . '/../cron/daily.php');
 
 scriptStart($scriptid);
 
 // validate passed key
-$key = actmonParam('key');
+$key = $environment->getParam('key');
 $cronkey = actmonGetProperty('CronKey');
 if ($key == $cronkey)
 {

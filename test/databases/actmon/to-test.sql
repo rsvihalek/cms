@@ -1,0 +1,36 @@
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+-- set accounts' passwords
+UPDATE AccountUser SET PasswordMd5=UNHEX('dcd9e8f9a88f48220b1eea4773890537') WHERE Login='info@activitymon.com';
+
+-- remove all user sessions
+DELETE FROM AccountUserSession;
+DELETE FROM CartItem;
+
+-- remove all pending confirmations
+DELETE FROM Confirmation;
+DELETE FROM ConfirmationAccount;
+
+-- empty log tables
+DELETE FROM SiteRequest;
+ALTER TABLE `SiteRequest`
+	AUTO_INCREMENT=1;
+DELETE FROM SiteRequestLog;
+ALTER TABLE `SiteRequestLog`
+	AUTO_INCREMENT=1;
+
+-- prepare news
+DELETE FROM Announcement;
+ALTER TABLE Announcement
+	AUTO_INCREMENT=1;
+INSERT INTO Announcement (Visible, Created, LanguageId, Text) VALUES ('1', '2019-10-01', '0', 'Pane english announcement');
+INSERT INTO Announcement (Visible, Created, LanguageId, Text) VALUES ('1', '2019-10-01', '1', 'Česká událost ve sloupci');
+INSERT INTO Announcement (Visible, Created, LanguageId, Text) VALUES ('2', '2019-01-01', '0', 'Older english announcement');
+INSERT INTO Announcement (Visible, Created, LanguageId, Text) VALUES ('2', '2019-01-01', '1', 'Starší česká událost');
+INSERT INTO Announcement (Visible, Created, LanguageId, Text) VALUES ('0', '2019-10-20', '0', 'Unpublished english announcement');
+INSERT INTO Announcement (Visible, Created, LanguageId, Text) VALUES ('0', '2019-10-20', '1', 'Nepublikovaná česká událost');
+
+UPDATE ActivityDatabase SET Name='testcloud', Password='actmontest' WHERE Id=1;

@@ -3,13 +3,34 @@
 // account.activitymon.com/summary.php
 $scriptid = 2;
 
-include_once '../frontend.php';
+include_once(__DIR__ . '/../frontend.php');
+include_once(__DIR__ . '/../purchase.php');
 
 class frontendSummary extends frontendPage
 {
+  public function __construct()
+  {
+    $this->texts['OrderCancel'] = '';
+  }
+
   function title()
   {
     return frontendText('Summary');
+  }
+
+  public function handleAction($action)
+  {
+    global $environment;
+
+    if ($action == 'cancelorder')
+    {
+      $purchaseguid = $environment->getParam('purchase');
+      purchaseCancel($purchaseguid, false);
+      return;
+    }
+
+    // call parent implementation
+    parent::handleAction($action);
   }
 
   function generateBody()
@@ -31,11 +52,22 @@ class frontendSummary extends frontendPage
       if (!empty($row))
       {
 ?>
+<script>
+function cancelOrder(orderguid)
+{
+  if (confirm("Opravdu chcete zrušit objednávku?"))
+  {
+    //window.location.pathname = '/summary.php';
+    window.location.search = 'action=cancelorder&purchase=' + orderguid;
+  }
+}
+</script>
 <table><caption><?php frontendEchoText('OrdersNoPayment'); ?></caption>
-<tr><th width="10"><?php frontendEchoText('Details'); ?></th>
-<th width="10"><?php frontendEchoText('Ordered'); ?></th>
+<tr><th width="8"><?php frontendEchoText('Details'); ?></th>
+<th width="7"><?php frontendEchoText('Ordered'); ?></th>
 <th width="70"><?php frontendEchoText('Products'); ?></th>
-<th width="10"><?php frontendEchoText('Price'); ?></th></tr>
+<th width="10"><?php frontendEchoText('Price'); ?></th>
+<th width="5"><?php /*frontendEchoText('Ordered');*/ ?></th></tr>
 <?php
         do {
           // obtain orders information
@@ -73,7 +105,8 @@ class frontendSummary extends frontendPage
           echo("<tr><td><a href='/generator.php?action=invoice&guid=" . $invoiceguid . "'><img src='https://static.activitymon.com/img/pdf/64.png' width='32' />" . $invoiceid . "</a></td>\n" .
                "<td>" . frontendDate($ordered) . "</td>\n" .
                "<td>" . $products . "</td>\n" .
-               "<td>" . frontendPrice($pricetotalvat) . "</td></tr>\n");
+               "<td>" . frontendMoney($pricetotalvat) . "</td>\n" .
+               "<td><button type='button' onclick=\"cancelOrder('" . $purchaseguid . "')\">" . $this->texts['OrderCancel'] . "</button></td></tr>\n");
 
           $row = sqlFetchRow($result);
         } while (!empty($row));

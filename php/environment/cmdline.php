@@ -3,53 +3,100 @@ include_once(__DIR__ . '/base.php');
 
 // TODO: will be better to store this directly in the environment
 $dbcredentials = array (
-  'host'     => 'localhost',
-  'user'     => 'actmontest',
-  'password' => 'actmontest',
   'database' => 'test',
+  'password' => 'actmontest',
 );
 
 class CmdLineMailer
 {
+  # these public members are accessed directly
   public $Subject = '';
   public $Body = '';
 
   private $number = 0;
+  private $testPath = '';
+  private $mailer = null;
+  private $attachments = array();
+//  private $fromAddress = array();
+//  private $toAddresses = array();
+//  private $bccAddresses = array();
 
-  public function __construct($number)
+  public function __construct($number, $testPath)
   {
     $this->number = $number;
+    $this->testPath = $testPath;
+
+    $this->mailer = new PHPMailer\PHPMailer\PHPMailer();
+    $this->mailer->CharSet = 'UTF-8';
+    $this->mailer->IsHTML(true);
   }
 
-  public function SetFrom($email, $name=null)
+  public function SetFrom($email, $name='')
   {
+    $this->mailer->SetFrom($email, $name);
   }
 
-  public function AddAddress($email, $name=null)
+  public function AddAddress($email, $name='')
   {
+    $this->mailer->AddAddress($email, $name);
   }
 
-  public function AddBCC($email, $name=null)
+  public function AddBCC($email, $name='')
   {
+    $this->mailer->AddBCC($email, $name);
   }
 
-  public function AddStringAttachment($attachment, $name)
+  public function AddStringAttachment($name, $attachment)
   {
+    $this->attachments[$attachment] = $name;
+  }
+
+  private function DumpEml($outputFileName)
+  {
+    $this->mailer->PreSend();
+    $email = $this->mailer->GetSentMIMEMessage();
+
+    $outputFile = fopen($outputFileName, 'w');
+    fwrite($outputFile, $email);
+    fclose($outputFile);
   }
 
   public function Send()
   {
-    // TODO: dump mail content into the file
+    $mailPath = $this->testPath . '\\email-' . $this->number;
+
+    $this->mailer->Subject = $this->Subject;
+    $this->mailer->Body = $this->Body;
+
+    $emailPath = $mailPath . '\\body.generated.eml';
+    $this->DumpEml($emailPath);
+
+    // dump e-mail attachments
+    foreach ($this->attachments as $name => $content)
+    {
+      $this->mailer->AddStringAttachment($content, $name);
+
+      $attachmentPath = $mailPath . '\\' . pathinfo($name, PATHINFO_FILENAME) . '.generated.' . pathinfo($name, PATHINFO_EXTENSION);
+      $attachmentFile = fopen($attachmentPath, 'wb');
+      fwrite($attachmentFile, $content);
+      fclose($attachmentFile);
+    }
+
+    $emailPath = $mailPath . '\\email.nocompare.generated.eml';
+    $this->DumpEml($emailPath);
   }
 }
 
 class CmdLineEnvironment extends Environment
 {
-  protected $testPath =     '';
-  protected $queryString =  array();
-  protected $postData =     array();
-  protected $cookies =      array();
-  protected $uuids =        array();
+  protected $testPath =        '';
+  protected $queryString =     array();
+  protected $postData =        array();
+  protected $cookies =         array();
+  protected $uuids =           array();
+  protected $currentDateTime = null;
+  protected $responseHeaders = array();
+  protected $responseStatus =  200;
 
   private $mailerCount = 0;
 
@@ -61,6 +108,7 @@ class CmdLineEnvironment extends Environment
     $this->https =         true;
     $this->requestMethod = 'GET';
     $this->httpUserAgent = 'cmdline';
+    $this->authUser =      array_key_exists('authuser', $args) ? $args['authuser'] : '';
 
     $this->buildArray($args, 'get', $this->queryString);
     $this->buildArray($args, 'post', $this->postData);
@@ -77,6 +125,15 @@ class CmdLineEnvironment extends Environment
       }
     }
 
+    if (array_key_exists('useragent', $args))
+    {
+      $this->httpUserAgent = $args['useragent'];
+    }
+
+    $this->currentDateTime = array_key_exists('curtime', $args) ?
+      DateTime::createFromFormat("Y-m-d H:i:s", $args["curtime"]) :
+      new DateTime();
+
     $this->testPath = $args['path'];
   }
 
@@ -86,32 +143,62 @@ class CmdLineEnvironment extends Environment
     $headersFileName = $this->testPath . '\\headers.generated.txt';
     $headersFile = fopen($headersFileName, "w");
 
+    fwrite($headersFile, $this->responseStatus . "\r\n");
+
+    foreach($this->responseHeaders as $index => $header)
+    {
+      fwrite($headersFile, $header . "\r\n");
+    }
+
     $cookies = $this->getCookies();
-    fwrite($headersFile, 'Set-Cookie: ' . $cookies);
+    if (!empty($cookies))
+    {
+      fwrite($headersFile, 'Set-Cookie: ' . $cookies . "\r\n");
+    }
 
     fclose($headersFile);
   }
 
+  private function nameValueToArray($value, & $array)
+  {
+    $pair = explode('=', $value);
+    $name =  $pair[0];
+    $value = $pair[1];
+
+    if (array_key_exists($name, $array))
+    {
+      trigger_error('Duplicate value specified: ' . $name, E_USER_ERROR);
+    }
+
+    // check for file path
+    if (substr($value, 0, 7) == "file://")
+    {
+      $filePath = substr($value, 7);
+
+      $valueFile = fopen($filePath, "r");
+      $value = fread($valueFile, filesize($filePath));
+      fclose($valueFile);
+    }
+
+    $array[$name] = $value;
+  }
+
   private function buildArray($args, $argName, & $mapArray)
   {
-//    print(var_dump($args));
     if (array_key_exists($argName, $args))
     {
       $cmdLineArgs = $args[$argName];
 
       if (is_string($cmdLineArgs))
       {
-        $pair = explode('=', $cmdLineArgs);
-        $mapArray[$pair[0]] = $pair[1];
-//        print($pair[0] . ' => ' . $mapArray[$pair[0]]);
+        $this->nameValueToArray($cmdLineArgs, $mapArray);
       }
       else
       {
         $argsCount = count($cmdLineArgs);
         for ($index = 0; $index < $argsCount; ++$index)
         {
-          $pair = explode('=', $cmdLineArgs[$index]);
-          $mapArray[$pair[0]] = $pair[1];
+          $this->nameValueToArray($cmdLineArgs[$index], $mapArray);
         }
       }
     }
@@ -128,7 +215,7 @@ class CmdLineEnvironment extends Environment
       return $this->postData[$param];
     }
 
-    return '';
+    return null;
   }
 
   private function buildStringFromArray($array)
@@ -148,6 +235,11 @@ class CmdLineEnvironment extends Environment
   public function getQueryString()
   {
     return $this->buildStringFromArray($this->queryString);
+  }
+
+  public function getPostData()
+  {
+    return $this->buildStringFromArray($this->postData);
   }
 
   public function getCookies()
@@ -170,6 +262,7 @@ class CmdLineEnvironment extends Environment
   {
     if (count($this->uuids) == 0)
     {
+      var_dump(debug_backtrace());
       trigger_error('No more UUID available', E_USER_ERROR);
     }
 
@@ -186,18 +279,56 @@ class CmdLineEnvironment extends Environment
 
   public function createMailer()
   {
-    return new CmdLineMailer(++$this->mailerCount);
+    return new CmdLineMailer(++$this->mailerCount, $this->testPath);
   }
 
   public function getPathOnServer()
   {
     return 'ftp\development';
   }
+
+  public function getCurrentDateTime()
+  {
+    return clone $this->currentDateTime;
+  }
+
+  public function getRequestId()
+  {
+    return 1;
+  }
+
+  public function setHeader($header)
+  {
+    parent::setHeader($header);
+
+    $index = count($this->responseHeaders);
+    $this->responseHeaders[$index] = $header;
+  }
+
+  public function exit($status)
+  {
+    $this->responseStatus = $status;
+
+    // call parent implementation
+    parent::exit($status);
+  }
+
+  public function createDatabaseCredentials($database, $password)
+  {
+    // call parent implementaion
+    $dbCredentials = parent::createDatabaseCredentials($database, $password);
+
+    $dbCredentials['user'] = 'actmontest';
+    return $dbCredentials;
+  }
 }
 
 // obtain command line arguments
 $options = array(
   'path:',
+  'curtime:',
+  'authuser:',
+  'useragent:',
   'get:',
   'post:',
   'cookie:',

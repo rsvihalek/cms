@@ -11,20 +11,20 @@ scriptStart($scriptid);
 actmonBackEndAddrOnly();
 
 // obtain action to be perofmed
-$action = actmonParam('action');
+$action = $environment->getParam('action');
 
 if ($action == 'updatekeys')
 {
   // load activation key data from the POST
-  $keyid =       actmonParam('KeyId');
-  $key =         actmonParam('Full');
-  $type =        actmonParam('Type');
-  $customerno =  actmonParam('CustomerNo');
-  $licenses =    actmonParam('Licenses');
-  $hash =        actmonParam('Hash');
-  $validuntil =  actmonParam('ValidUntil');
-  $updateuntil = actmonParam('UpdateUntil');
-  $expiration =  actmonParam('Expiration');
+  $keyid =       $environment->getParam('KeyId');
+  $key =         $environment->getParam('Full');
+  $type =        $environment->getParam('Type');
+  $customerno =  $environment->getParam('CustomerNo');
+  $licenses =    $environment->getParam('Licenses');
+  $hash =        $environment->getParam('Hash');
+  $validuntil =  $environment->getParam('ValidUntil');
+  $updateuntil = $environment->getParam('UpdateUntil');
+  $expiration =  $environment->getParam('Expiration');
 
   // check for received activation key
   if (!empty($key))

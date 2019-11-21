@@ -10,22 +10,62 @@ function purchasePayed($purchaseguid)
   // TODO: use transaction
 
   // obtain proforma invoice guid
-  $select = "SELECT HEX(i.Guid) AS Id FROM Invoice i " .
+  $select = "SELECT HEX(i.Guid) AS Id, i.Type, i.Payed FROM Invoice i " .
             "LEFT OUTER JOIN Purchase p ON i.PurchaseGuid=p.Guid " .
-            "WHERE (p.Guid=UNHEX('" . $purchaseguid . "')) AND (i.Type=1) AND (p.Payed IS NULL)";
-  $proformaguid = sqlSelectId($select);
-  if (empty($proformaguid))
+            "WHERE (p.Guid=UNHEX('" . $purchaseguid . "')) AND (p.Payed IS NULL) " .
+            "ORDER BY i.Type ASC";
+  $result = sqlSelect($select);
+  $row = sqlFetchRow($result);
+  if (!empty($row))
+  {
+    $type =  $row['Type'];
+//    $payed = $row['Payed'];
+
+    switch ($type)
+    {
+    case 1:
+      $proformaguid = $row['Id'];
+      // TODO: failed for proforma marked as "payed"
+      break;
+
+    case 2:
+/*      if ($payed != 0)
+      {
+        logWarning('Purchase ' . $purchaseguid . ' already marked as payed');
+      }*/
+
+      $paymentdate = $environment->getCurrentDateTime();
+      $update = "UPDATE Purchase SET Payed='" . $paymentdate->format('Y-m-d H:i:s') . "', Canceled=NULL WHERE Guid=UNHEX('" . $purchaseguid . "')";
+      sqlExecute($update);
+      break;
+
+    default:
+      // TODO: handle unknown invoice type
+
+    }
+
+  }
+  else
   {
     logWarning('Purchase ' . $purchaseguid . ' not found or already marked as payed');
-    return false;    
+  }
+  sqlFreeResult($result);
+
+  if (empty($proformaguid))
+  {
+    return;
   }
 
   // create invoice record
   $invoiceguid = $environment->generateUuid();
+  $currentdatetime = $environment->getCurrentDateTime();
   $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, Type, Payed, LanguageId, IssueDate, VatDate, ExpireDate, Email, " .
             "Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) " .
-            "SELECT UNHEX('" . $invoiceguid . "'), PurchaseGuid, Id, 2, 1, LanguageId, CURDATE(), CURDATE(), CURDATE(), Email, " .
-            "Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId " .
+            "SELECT UNHEX('" . $invoiceguid . "'), PurchaseGuid, Id, 2, 1, LanguageId, " .
+            "'" . $currentdatetime->format('Y-m-d') . "', " .
+            "'" . $currentdatetime->format('Y-m-d') . "', " .
+            "'" . $currentdatetime->format('Y-m-d') . "', " .
+            "Email, Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId " .
             "FROM Invoice " .
             "WHERE Guid=UNHEX('" . $proformaguid . "')";
   sqlExecute($insert);
@@ -62,13 +102,16 @@ function purchasePayed($purchaseguid)
     // create purchase product
     if ($subscription)
     {
+      $validuntil = $environment->getCurrentDateTime();
+      $validuntil->add(DateInterval::createFromDateString($months . ' month'));
+
       $subscriptionguid = $environment->generateUuid();
       $insert = "INSERT INTO Subscription (Guid, PurchaseGuid, Licenses, AccountId, ValidUntil) VALUES (" .
                 "UNHEX('" . $subscriptionguid . "'), " .
                 "UNHEX('" . $purchaseguid . "'), " .
                 $quantity . ", " .
                 $accountid . ", " .
-                "DATE_ADD(CURDATE(), INTERVAL " . $months . " MONTH))";
+                "'" . $validuntil->format('Y-m-d') . "')";
       sqlExecute($insert);
     }
     else
@@ -86,7 +129,7 @@ function purchasePayed($purchaseguid)
       if (empty($keyrow))
       {
         logError('No activation key is available for purchase for product '. $type . ' and ' . $quantity . 'licenses');
-        exit(400);
+        $environment->exit(400);
       }
 
       // obtain activation key details
@@ -129,14 +172,49 @@ function purchasePayed($purchaseguid)
   sqlFreeResult($result);
 
   // mark purchase as the payed one
-  $update = "UPDATE Purchase SET Payed=CURRENT_TIMESTAMP(), Canceled=NULL WHERE Guid=UNHEX('" . $purchaseguid . "')";
+  $paymentdate = $environment->getCurrentDateTime();
+  $update = "UPDATE Purchase SET Payed='" . $paymentdate->format('Y-m-d H:i:s') . "', Canceled=NULL WHERE Guid=UNHEX('" . $purchaseguid . "')";
   sqlExecute($update);
 
   // send e-mail to the customer
   $to[$invoicepdf->email] = $invoicepdf->firstname . " " . $invoicepdf->lastname;
   $params['%EMAIL%'] = $invoicepdf->email;
   $params['%SYMBOL%'] = $invoicepdf->id;
-  $params['%PRICE%'] = frontendPrice($pricetotal * VAT);
+  $params['%PRICE%'] = frontendMoney($invoicepdf->pricetotalvat);
   mailSendTemplate($to, 'payment', $GLOBALS['sessionlangid'], $params, $attachments);
+}
+
+function purchaseCancel($purchaseguid, $sendmail)
+{
+  global $environment;
+
+  $canceldate = $environment->getCurrentDateTime();
+  $update = "UPDATE Purchase SET Canceled='" . $canceldate->format('Y-m-d H:i:s') . "' WHERE Guid=UNHEX('" . $purchaseguid . "') AND Canceled IS NULL AND Payed IS NULL";
+  sqlExecute($update);
+
+  // send e-mail to the customer if requested
+  if ($sendmail)
+  {
+    $select = "SELECT HEX(Guid) AS Guid, Pdf FROM Invoice WHERE PurchaseGuid=0x" . $purchaseguid . " AND Type=1";
+    $result = sqlSelect($select);
+
+    $row = sqlFetchRow($result);
+    if (!empty($row))
+    {
+      // load invoice
+      $invoiceguid = $row['Guid'];
+      $pdf =         $row['Pdf'];
+      $invoicepdf = new invoice($invoiceguid);
+
+      $attachments['proforma-' . $invoicepdf->id . '.pdf'] = $pdf;
+
+      $to[$invoicepdf->email] = $invoicepdf->firstname . " " . $invoicepdf->lastname;
+      $params['%EMAIL%'] = $invoicepdf->email;
+      $params['%SYMBOL%'] = $invoicepdf->id;
+      $params['%PRICE%'] = frontendMoney($invoicepdf->pricetotalvat, $invoicepdf->langid);
+      mailSendTemplate($to, 'order-cancel', $invoicepdf->langid, $params, $attachments);
+    }
+    sqlFreeResult($result);
+  }
 }
 ?>

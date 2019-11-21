@@ -1,37 +1,53 @@
 import os
 from os import path
-import MySQLdb
+from importlib import import_module
 
 import test.utils
+import test.databases
 from test.context import Context
 
-import test.anonymous
-import test.admin
-
-def Invoke(dbConnectionInfo):
+def Invoke(dbConnectionInfo, tests):
 
     # obtain path to PHP executable
     phpPath = os.getcwd() + '\\bin\\php722\\php.exe'
 
-    basePath = 'php\\www\\'
-
     # create test context
-    context = Context(dbConnectionInfo, phpPath, basePath)
+    context = Context(dbConnectionInfo, phpPath)
 
     print("Removing previously generated files...")
     utils.RemoveGeneratedFiles('test')
     print()
     
-    print("Preparing testing database...")
-    utils.ExecuteSqlScript(dbConnectionInfo, 'test', 'test\\prepare-test-db.sql')
-    print()
+    test.databases.PrepareTestDb(dbConnectionInfo)
     
+    testGroups = [
+        'anonymous',
+        'account',
+        'admin',
+        'shop',
+        'cron',
+        'shareit',
+        'api',
+        'cloud',
+        'go',
+        'update',
+    ]
+    if tests is None:
+        tests = testGroups
+
     print("Starting tests...")
 
-    anonymous.Invoke(context)
-    admin.Invoke(context)
+    for group in testGroups:
+        if group in tests:
+            print('{} tests'.format(group))
+
+            testModule = import_module('test.' + group)
+            testModule.tests.Invoke(context)
+            
+            print()
 
     if context.failureCount > 0:
-        print('!!! {} tests failed, {} tests succeeded'.format(context.failureCount, context.successCount))
+        print('!!! {} test(s) failed, {} tests succeeded'.format(context.failureCount, context.successCount))
+        print('\n'.join(context.failedTests))
     else:
-        print('All tests were executed succssfully...')
+        print('All tests were executed successfully...')

@@ -12,14 +12,15 @@ class frontendSettings extends frontendPage
   public function handleAction($action)
   {
     global $session;
+    global $environment;
 
     // handle "change password" action
     if ($action == 'changepwd')
     {
       // obtain request parameters
-      $oldpassword = actmonParam('password');
-      $newpassword1 = actmonParam('newpassword1');
-      $newpassword2 = actmonParam('newpassword2');
+      $oldpassword = $environment->getParam('password');
+      $newpassword1 = $environment->getParam('newpassword1');
+      $newpassword2 = $environment->getParam('newpassword2');
 
       // check for same password specification
       if ($newpassword1 != $newpassword2)
@@ -53,18 +54,18 @@ class frontendSettings extends frontendPage
     if ($action == 'updatecontact')
     {
       // obtain invoicing information
-      $email = actmonParam('email');
-      $phone = actmonParam('phone');
-      $firstname = actmonParam('firstname');
-      $lastname = actmonParam('lastname');
-      $company = actmonParam('company');
-      $street = actmonParam('street');
-      $city = actmonParam('city');
-      $zip = actmonParam('zip');
-      $state = actmonParam('state');
-      $country = actmonParam('country');
-      $registrationid = actmonParam('registrationid');
-      $vatid = actmonParam('vatid');
+      $email = $environment->getParam('email');
+      $phone = $environment->getParam('phone');
+      $firstname = $environment->getParam('firstname');
+      $lastname = $environment->getParam('lastname');
+      $company = $environment->getParam('company');
+      $street = $environment->getParam('street');
+      $city = $environment->getParam('city');
+      $zip = $environment->getParam('zip');
+      $state = $environment->getParam('state');
+      $country = $environment->getParam('country');
+      $registrationid = $environment->getParam('registrationid');
+      $vatid = $environment->getParam('vatid');
 
       $valid = true;
 

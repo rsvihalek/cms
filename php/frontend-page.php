@@ -57,7 +57,7 @@ else
 }
 ?>    <br /><br />
       <a href='/shop.php?show=cart'><img src='https://static.activitymon.com/img/cart/48.png' align='right' width='40' />
-      <?php echo(frontendPrice($session['carttotal'] * (1 + VAT)) . " " . frontendText('WithVat') . "<br />" . frontendPrice($session['carttotal']) . " " . frontendText('WithoutVat')); ?>
+      <?php echo(frontendMoney($session['carttotal'] * (1 + VAT)) . " " . frontendText('WithVat') . "<br />" . frontendMoney($session['carttotal']) . " " . frontendText('WithoutVat')); ?>
       </a>
       </td></tr></table>
 <!--      <div class="clear"></div> -->
@@ -68,11 +68,11 @@ else
         <a class="nav-toggle" href="#">Menu</a>
         <div class="menu-navigation-container">
           <ul class="menu">
-            <li class="first leaf"><a href="/summary.php" title="Shows the home page of www.ActivityMon.com..."><?php frontendEchoText('Summary'); ?></a></li>
-            <li class="leaf"><a href="/page.php?path=aktivity" title=""><?php frontendEchoText('Activities'); ?></a></li>
-            <li class="leaf"><a href="/shop.php" title="Visit our online shop and buy our products..."><?php frontendEchoText('Shop'); ?></a></li>
-            <li class="leaf"><a href="/download.php" title=""><?php frontendEchoText('Download'); ?></a></li>
-            <li class="leaf"><a href="/support.php" title=""><?php frontendEchoText('Support'); ?></a></li>
+            <li class="first leaf"><a href="/summary.php" title="<?php frontendEchoText('SummaryDesc'); ?>"><?php frontendEchoText('Summary'); ?></a></li>
+            <li class="leaf"><a href="/page.php?path=aktivity" title="<?php frontendEchoText('ActivitiesDesc'); ?>"><?php frontendEchoText('Activities'); ?></a></li>
+            <li class="leaf"><a href="/shop.php" title="<?php frontendEchoText('ShopDesc'); ?>"><?php frontendEchoText('Shop'); ?></a></li>
+            <li class="leaf"><a href="/download.php" title="<?php frontendEchoText('DownloadDesc'); ?>"><?php frontendEchoText('Download'); ?></a></li>
+            <li class="leaf"><a href="/support.php" title="<?php frontendEchoText('SupportDesc'); ?>"><?php frontendEchoText('Support'); ?></a></li>
 <?php
 
 // generate administrator links

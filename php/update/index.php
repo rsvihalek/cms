@@ -1,26 +1,27 @@
-﻿<?php
+<?php
 
 // update.activitymon.com/index.php
 $scriptid = 10;
 
-include_once '../inc/notification.php';
-include_once '../inc/sql.php';
+include_once(__DIR__ . '/../environment.php');
+include_once(__DIR__ . '/../notification.php');
+include_once(__DIR__ . '/../sql.php');
 
 scriptStart($scriptid);
 
 // allow access just for 
-$useragent = $_SERVER['HTTP_USER_AGENT'];
+$useragent = $environment->getHttpUserAgent();
 if ($useragent != 'ActivityMon')
 {
   logWarning('Access denied, user agent is not ActivityMon: ' . $useragent);
-  exit(401);
+  $environment->exit(401);
 }
 
 // load update version info from the query string
-$version = $_GET['version'];
-$lang = $_GET['lang'];
+$version = $environment->getParam('version');
+$lang =    $environment->getParam('lang');
 
-header('Content-type: application/xml');
+$environment->setHeader('Content-type: application/xml');
 
 // handle obsolete versions, there was no version specification in the query string
 if (empty($version))
@@ -47,27 +48,27 @@ if (empty($version))
 else if ($version == 1)
 {
   // load update request
-  $src =         actmonParam('src');
-  $product =     actmonParam('product');
-  $os =          actmonParam('os');
-  $appver =      actmonParam('appver');
-  $fingerprint = actmonParam('fp');
-  $guid =        actmonParam('guid');
-  $act =         actmonParam('act');
-  $cn =          actmonParam('cn');
-  $akh =         actmonParam('akh');
-  $nav =         actmonParam('nav');
-  $nis =         actmonParam('nis');
-  $n360 =        actmonParam('n360');
-  $nss =         actmonParam('nss');
-  $ngc =         actmonParam('ngc');
-  $avast =       actmonParam('avast');
-  $avg =         actmonParam('avg');
-  $eset =        actmonParam('eset');
-  $sedpc =       actmonParam('sedpc');
-  $avira =       actmonParam('avira');
-  $bitd =        actmonParam('bitd');
-  $wdf =         actmonParam('wdf');
+  $src =         $environment->getParam('src');
+  $product =     $environment->getParam('product');
+  $os =          $environment->getParam('os');
+  $appver =      $environment->getParam('appver');
+  $fingerprint = $environment->getParam('fp');
+  $guid =        $environment->getParam('guid');
+  $act =         $environment->getParam('act');
+  $cn =          $environment->getParam('cn');
+  $akh =         $environment->getParam('akh');
+  $nav =         $environment->getParam('nav');
+  $nis =         $environment->getParam('nis');
+  $n360 =        $environment->getParam('n360');
+  $nss =         $environment->getParam('nss');
+  $ngc =         $environment->getParam('ngc');
+  $avast =       $environment->getParam('avast');
+  $avg =         $environment->getParam('avg');
+  $eset =        $environment->getParam('eset');
+  $sedpc =       $environment->getParam('sedpc');
+  $avira =       $environment->getParam('avira');
+  $bitd =        $environment->getParam('bitd');
+  $wdf =         $environment->getParam('wdf');
 
   // commercial product is the default one
   if (empty($product))
@@ -112,7 +113,7 @@ else if ($version == 1)
   {
     logWarning("Update for unknown product requested: " . $product);
     // TODO: send warning e-mail
-    exit(400);
+    $environment->exit(400);
   }
 
   // obtain XML for the update
@@ -134,7 +135,7 @@ else if ($version == 1)
   {
     logWarning("No released update available for requested valid product: " . $product);
     // TODO: send warning e-mail
-    exit(400);
+    $environment->exit(400);
   }
 
   // store update information

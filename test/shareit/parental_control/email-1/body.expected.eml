@@ -1,0 +1,40 @@
+Date: Thu, 21 Nov 2019 21:09:29 +0000
+From: ActivityMon Software <info@ActivityMon.com>
+Message-ID: <gFEhcE8P5PsJJyHuoRWBvwSAgzsNdHtXDnEdTA0TC4@Contractor>
+X-Mailer: PHPMailer 6.0.6 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+To: svihalek@ActivityMon.com
+Subject: ShareIt notification
+
+<!DOCTYPE html>
+<html>
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /></head>
+<body>
+<table>
+<tr><td>ShareIt Purchase Id:</td><td>300323950</td></tr>
+<tr><td>Request Retry:</td><td>1</td></tr>
+<tr><td>Purchase Date:</td><td>22/10/2019</td></tr>
+<tr><td>Product Name:</td><td>ActivityMon Parental Control</td></tr>
+<tr><td>Product It:</td><td>300323950</td></tr>
+<tr><td>Quantity:</td><td>1</td></tr>
+<tr><td>Registration Name:</td><td>Lojza Podružák</td></tr>
+<tr><td>First Name:</td><td>Lojza</td></tr>
+<tr><td>Last Name:</td><td>Podružák</td></tr>
+<tr><td>Company:</td><td>Lojzovic společnost</td></tr>
+<tr><td>E-mail:</td><td>lojza@company.cz</td></tr>
+<tr><td>Phone:</td><td>123 456 789</td></tr>
+<tr><td>Street:</td><td>Ulice 98/7</td></tr>
+<tr><td>City:</td><td>Mesto 8 - U křížku</td></tr>
+<tr><td>Zip:</td><td>123 45</td></tr>
+<tr><td>State:</td><td>Střední Morava</td></tr>
+<tr><td>Country:</td><td>Czech Republic</td></tr>
+<tr><td>Testing Purchase:</td><td>yes</td></tr>
+<tr><td>Remote IP address:</td><td>1.2.3.4</td></tr>
+<tr><td>POST data:</td><td>PURCHASE_ID=300323950&amp;RUNNING_NO=1&amp;PURCHASE_DATE=22%2F10%2F2019&amp;PRODUCT_NAME=ActivityMon+Parental+Control&amp;PRODUCT_ID=300323950&amp;QUANTITY=1&amp;REG_NAME=Lojza+Podru%C5%BE%C3%A1k&amp;ADDITIONAL1=&amp;ADDITIONAL2=&amp;RESELLER=&amp;LASTNAME=Podru%C5%BE%C3%A1k&amp;FIRSTNAME=Lojza&amp;COMPANY=Lojzovic+spole%C4%8Dnost&amp;EMAIL=lojza%40company.cz&amp;PHONE=123+456+789&amp;FAX=&amp;STREET=Ulice+98%2F7&amp;CITY=Mesto+8+-+U+k%C5%99%C3%AD%C5%BEku&amp;ZIP=123+45&amp;STATE=St%C5%99edn%C3%AD+Morava&amp;COUNTRY=Czech+Republic&amp;ENCODING=&amp;LANGUAGE_ID=1&amp;IS_TEST=yes&amp;NLALLOW=YES&amp;PROMOTION_NAME=&amp;PROMOTION_COUPON_CODE=</td></tr>
+<tr><td>Internal Request Id:</td><td>1</td></tr>
+</table>
+Generated activation key: WHSFU-M9G3D-5SXZY-YDYWV-TLUNP<br />
+</body>
+</html>
