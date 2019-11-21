@@ -6,6 +6,9 @@ class ShopTest(PhpTest):
     def __init__(self):
         super(ShopTest, self).__init__('shop')
 
+        self._user =     'parental@shop.act'
+        self._password = 'kukurice'
+
     def _Invoke(self, context):
 
         parentalControlKeyProductUuid =    'C111B4F7AA9343429E5F7220CC63DBD7'
@@ -27,16 +30,14 @@ class ShopTest(PhpTest):
         self.Account('account')
 
         # TODO: try different password
-        user = 'parental@shop.act'
-        password = 'kukurice'
         testRegister = {
             'directory': 'register',
             'uri':       'shop.php',
             'post':      [
                 'action=register',
-                'user=' + user,
-                'password=' + password,
-                'password2=' + password,
+                'user=' + self._user,
+                'password=' + self._password,
+                'password2=' + self._password,
             ],
         }
         self.PrepareUuids([
@@ -125,7 +126,7 @@ class ShopTest(PhpTest):
         self.Logout()
 
         # test successfull ActivityMon Parental Control 1 month subscription purchase
-        self.Login(user, password, 'parental1month_login')
+        self.Login(self._user, self._password, 'parental1month_login')
         parentalControl1MonthPurchaseUuid='52f9aa66e339461e8aafb7dd4be8c281'
         parentalControl1MonthProformaUuid='3cf1af345a6b4880bdcaca39cc5b2bf3'
         parentalControl1MonthInvoiceUuid='92f00e587b5d41e985af7662fe4f97ea'
@@ -152,16 +153,72 @@ class ShopTest(PhpTest):
         self.PrepareUuids([
             'ffe0e83600744aacacab8175b7d726ee', # activation
         ])
-        self.ActivateSubscription(user, password, 'parental1month_activation')
+        self.ActivateSubscription(self._user, self._password, 'parental1month_activation')
         self.Logout()
+
+        # test successfull ActivityMon Workstation activation key purchase
+        workstationKeyPurchaseUuid='ba1f73f0c10d4cfca0dd40cf5a312c4c'
+        self.LoginAndPurchaseActivationKey(
+            subDirectoryPrefix='workstationkey',
+            productUuid='6ea884bebf5e4b69912dd642f4b58d66', # ActivityMon Workstation
+            customerNumber=10127,
+            activationKeyHash=7279649326,
+            cartItemUuid='93aa9e24539343fd9746cccdff278809', # generated
+            purchaseUuid=workstationKeyPurchaseUuid,
+            proformaUuid='a35e19c15b3341bca60b530cd3e321bc', # generated
+            invoiceUuid='e7e8c2c0e5614e289ca0dd5d15853181', # generated
+            activationKeyUuid='bf818a1208194675a9a5113adb397937', # generated
+            activationUuid='ebc75cc059c349fb8255b9d47a3f685f', # generated
+        )
 
         # perform final cleanup, remove testing purchases
         self.LoginAsAdmin()
         self.MarkPurchaseAsTest('c61a2cb47b0348b89f639441df4d7a62', 'admin_cancel_marktest')
         self.MarkPurchaseAsTest(parentalControlKeyPurchaseUuid, 'admin_parentalkey_marktest')
         self.MarkPurchaseAsTest(parentalControl1MonthPurchaseUuid, 'admin_parental1month_marktest')
+        self.MarkPurchaseAsTest(workstationKeyPurchaseUuid, 'admin_workstationkey_marktest')
         self.DeleteTestPurchases()
         self.Logout('admin_logout')
+
+    def LoginAndPurchaseActivationKey(self, subDirectoryPrefix, productUuid, customerNumber, activationKeyHash, cartItemUuid,
+        purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid):
+
+        self.Login(self._user, self._password, subDirectoryPrefix + '_login')
+
+        self.PurchaseActivationKey(subDirectoryPrefix, productUuid, customerNumber, activationKeyHash, cartItemUuid,
+            purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid)
+
+    def PurchaseActivationKey(self, subDirectoryPrefix, productUuid, customerNumber, activationKeyHash, cartItemUuid,
+        purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid):
+        subDirectoryPrefix += '_'
+
+        self.AddToCart(
+            productUuid=productUuid,
+            cartItemUuid=cartItemUuid,
+            subDirectory=subDirectoryPrefix + 'tocart'
+        )
+
+        self.Account(subDirectoryPrefix + 'account')
+
+        self.Order(
+            purchaseUuid=purchaseUuid,
+            proformaUuid=proformaUuid,
+            subDirectory=subDirectoryPrefix + 'order'
+        )
+        self.Logout()
+
+        self.LoginAsAdmin()
+
+        self.PrepareUuids([
+            invoiceUuid,       # invoice
+            activationKeyUuid, # activation key
+        ])
+        self.MarkPurchaseAsPayed(purchaseUuid, 'admin_{}payed'.format(subDirectoryPrefix))
+        self.PrepareUuids([
+            activationUuid, # activation
+        ])
+        self.ActivateKey(customerNumber, activationKeyHash, subDirectoryPrefix + 'activation')
+        self.Logout()
 
     def AddToCart(self, productUuid, cartItemUuid, subDirectory, quantity=1):
         definition = {
