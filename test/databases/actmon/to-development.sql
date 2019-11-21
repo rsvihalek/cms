@@ -84,3 +84,14 @@ ALTER TABLE BankAccountStatus
 ALTER TABLE UrlUnknown
 	ADD COLUMN Processed BIT NOT NULL DEFAULT 0 AFTER String,
 	ADD COLUMN SiteHash BINARY(20) NOT NULL AFTER Processed;
+
+INSERT INTO ScriptText (`LanguageId`, `Variable`, `Text`) VALUES ('0', 'SummaryDesc', 'Shows the home page of www.ActivityMon.com...');
+INSERT INTO ScriptText (`LanguageId`, `Variable`, `Text`) VALUES ('1', 'SummaryDesc', 'Zobrazí domovskou stránku www.AcivityMon.com...');
+INSERT INTO ScriptText (`LanguageId`, `Variable`, `Text`) VALUES ('0', 'ActivitiesDesc', 'Shows recorded activities...');
+INSERT INTO ScriptText (`LanguageId`, `Variable`, `Text`) VALUES ('1', 'ActivitiesDesc', 'Zobrazí zaznamenané aktivity...');
+INSERT INTO ScriptText (`LanguageId`, `Variable`, `Text`) VALUES ('0', 'ShopDesc', 'Shows online shop and allows to purchase our products...');
+INSERT INTO ScriptText (`LanguageId`, `Variable`, `Text`) VALUES ('1', 'ShopDesc', 'Zobrazí online obchod a umožní nákup našich produktů...');
+INSERT INTO ScriptText (`LanguageId`, `Variable`, `Text`) VALUES ('0', 'DownloadDesc', 'Allows to download installation packages of our products...');
+INSERT INTO ScriptText (`LanguageId`, `Variable`, `Text`) VALUES ('1', 'DownloadDesc', 'Umožní stáhnout instalační balíky našich produktů...');
+INSERT INTO ScriptText (`LanguageId`, `Variable`, `Text`) VALUES ('0', 'SupportDesc', 'Shows support contact information...');
+INSERT INTO ScriptText (`LanguageId`, `Variable`, `Text`) VALUES ('1', 'SupportDesc', 'Zobrazí informace o kontaktování naší podpory...');
