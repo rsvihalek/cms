@@ -159,11 +159,8 @@ class PhpTest(object):
         }
         self.InvokePhpTest(definition)
 
-    def ActivateKey(self, customerNumber, activationKeyHash, subDirectory,
-        year=2019, month=11, day=8, hour=16, minute=0, second=25):
+    def ActivateKey(self, customerNumber, activationKeyHash, subDirectory):
 
-        dateTime = datetime.datetime(year, month, day, hour, minute, second)
-        self.SetCurrentTime(dateTime)
         definition = {
             'directory': subDirectory,
             'uri':       'index.php',

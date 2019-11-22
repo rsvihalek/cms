@@ -7,6 +7,7 @@ DELETE FROM InvoiceItem WHERE InvoiceGuid=UNHEX('add7bf73fc46499899a63b4368eef00
 DELETE FROM Invoice WHERE Guid=UNHEX('add7bf73fc46499899a63b4368eef000');
 DELETE FROM Purchase WHERE Guid=UNHEX('c61a2cb47b0348b89f639441df4d7a62');
 
+-- ActivityMon Parental Control activation key
 DELETE FROM Activation WHERE Guid=UNHEX('609e8421078547ae8dfb62fe4ac2f5eb');
 DELETE FROM InvoiceItem WHERE InvoiceGuid=UNHEX('847b6bdb402448929180e24ed4da99af');
 DELETE FROM Invoice WHERE Guid=UNHEX('847b6bdb402448929180e24ed4da99af');
@@ -22,3 +23,11 @@ DELETE FROM Invoice WHERE Guid=UNHEX('3cf1af345a6b4880bdcaca39cc5b2bf3');
 DELETE FROM InvoiceItem WHERE InvoiceGuid=UNHEX('92f00e587b5d41e985af7662fe4f97ea');
 DELETE FROM Invoice WHERE Guid=UNHEX('92f00e587b5d41e985af7662fe4f97ea');
 DELETE FROM Purchase WHERE Guid=UNHEX('52f9aa66e339461e8aafb7dd4be8c281');
+
+-- ActivityMon Workstation activation key
+DELETE FROM Activation WHERE Guid=UNHEX('ebc75cc059c349fb8255b9d47a3f685f');
+DELETE FROM InvoiceItem WHERE InvoiceGuid=UNHEX('e7e8c2c0e5614e289ca0dd5d15853181');
+DELETE FROM Invoice WHERE Guid=UNHEX('e7e8c2c0e5614e289ca0dd5d15853181');
+DELETE FROM InvoiceItem WHERE InvoiceGuid=UNHEX('a35e19c15b3341bca60b530cd3e321bc');
+DELETE FROM Invoice WHERE Guid=UNHEX('a35e19c15b3341bca60b530cd3e321bc');
+DELETE FROM Purchase WHERE Guid=UNHEX('ba1f73f0c10d4cfca0dd40cf5a312c4c');

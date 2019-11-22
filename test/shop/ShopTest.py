@@ -126,6 +126,8 @@ class ShopTest(PhpTest):
         self.Logout()
 
         # test successfull ActivityMon Parental Control 1 month subscription purchase
+        dateTime = datetime.datetime(2019, 11, 8, 16, 0, 25)
+        self.SetCurrentTime(dateTime)
         self.Login(self._user, self._password, 'parental1month_login')
         parentalControl1MonthPurchaseUuid='52f9aa66e339461e8aafb7dd4be8c281'
         parentalControl1MonthProformaUuid='3cf1af345a6b4880bdcaca39cc5b2bf3'
@@ -158,8 +160,10 @@ class ShopTest(PhpTest):
 
         # test successfull ActivityMon Workstation activation key purchase
         workstationKeyPurchaseUuid='ba1f73f0c10d4cfca0dd40cf5a312c4c'
+        dateTime = datetime.datetime(2019, 11, 9, 16, 0, 25)
         self.LoginAndPurchaseActivationKey(
             subDirectoryPrefix='workstationkey',
+            dateTime=dateTime,
             productUuid='6ea884bebf5e4b69912dd642f4b58d66', # ActivityMon Workstation
             customerNumber=10127,
             activationKeyHash=7279649326,
@@ -180,18 +184,20 @@ class ShopTest(PhpTest):
         self.DeleteTestPurchases()
         self.Logout('admin_logout')
 
-    def LoginAndPurchaseActivationKey(self, subDirectoryPrefix, productUuid, customerNumber, activationKeyHash, cartItemUuid,
-        purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid):
+    def LoginAndPurchaseActivationKey(self, subDirectoryPrefix, dateTime, productUuid, customerNumber,
+        activationKeyHash, cartItemUuid, purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid):
 
         self.Login(self._user, self._password, subDirectoryPrefix + '_login')
 
-        self.PurchaseActivationKey(subDirectoryPrefix, productUuid, customerNumber, activationKeyHash, cartItemUuid,
-            purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid)
+        self.PurchaseActivationKey(subDirectoryPrefix, dateTime, productUuid, customerNumber, activationKeyHash,
+            cartItemUuid, purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid)
 
-    def PurchaseActivationKey(self, subDirectoryPrefix, productUuid, customerNumber, activationKeyHash, cartItemUuid,
-        purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid):
+    def PurchaseActivationKey(self, subDirectoryPrefix, dateTime, productUuid, customerNumber, activationKeyHash,
+        cartItemUuid, purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid):
         subDirectoryPrefix += '_'
 
+        self.SetCurrentTime(dateTime)
+        
         self.AddToCart(
             productUuid=productUuid,
             cartItemUuid=cartItemUuid,
