@@ -11,7 +11,7 @@ class ShopTest(PhpTest):
 
     def _Invoke(self, context):
 
-        parentalControlKeyProductUuid =    'C111B4F7AA9343429E5F7220CC63DBD7'
+        parentalKeyProductUuid =    'C111B4F7AA9343429E5F7220CC63DBD7'
         parentalControl1MonthProductUuid = '8db4f56f92ed4b1a9cd426668cd42e8a'
 
         sessionUuid = '32fcb30f78df4241b768f6507cd2db82'
@@ -23,7 +23,7 @@ class ShopTest(PhpTest):
         self.InvokePhpTest(testMain)
 
         self.AddToCart(
-            productUuid=parentalControlKeyProductUuid,
+            productUuid=parentalKeyProductUuid,
             cartItemUuid='880ef8355c8d4914a53e1f0120e4b927',
             subDirectory='cancel_tocart'
         )
@@ -94,36 +94,21 @@ class ShopTest(PhpTest):
         self.InvokePhpTest(testHomeCancel)
 
         # test successfull ActivityMon Parental Control activation key purchase
+        parentalKeyPurchaseUuid='ce1a12bfc5d1493eba29ebf5c6102024'
         dateTime = datetime.datetime(2019, 10, 18, 9, 31, 28)
-        self.SetCurrentTime(dateTime)
-        parentalControlKeyPurchaseUuid='ce1a12bfc5d1493eba29ebf5c6102024'
-        parentalControlKeyProformaUuid='847b6bdb402448929180e24ed4da99af'
-        parentalControlKeyInvoiceUuid='f645891cb33a4ff6be738a39170c3c5d'
-        self.AddToCart(
-            productUuid=parentalControlKeyProductUuid,
-            cartItemUuid='8dd4531b98334a8ebe3b09b1db30de21',
-            subDirectory='parentalkey_tocart'
+        self.PurchaseActivationKey(
+            subDirectoryPrefix='parentalkey',
+            dateTime=dateTime,
+            productUuid=parentalKeyProductUuid, # ActivityMon Parental Control
+            customerNumber=10062,
+            activationKeyHash=18600190685,
+            cartItemUuid='8dd4531b98334a8ebe3b09b1db30de21', # generated
+            purchaseUuid=parentalKeyPurchaseUuid,
+            proformaUuid='847b6bdb402448929180e24ed4da99af', # generated
+            invoiceUuid='f645891cb33a4ff6be738a39170c3c5d', # generated
+            activationKeyUuid='84009cbc2f8640ba828d626771d81384', # generated
+            activationUuid='609e8421078547ae8dfb62fe4ac2f5eb', # generated
         )
-        self.Account('parentalkey_account')
-        self.Order(
-            purchaseUuid=parentalControlKeyPurchaseUuid,
-            proformaUuid=parentalControlKeyProformaUuid,
-            subDirectory='parentalkey_order'
-        )
-        self.Logout()
-
-        self.LoginAsAdmin()
-
-        self.PrepareUuids([
-            parentalControlKeyInvoiceUuid,      # invoice
-            '84009cbc2f8640ba828d626771d81384', # activation key
-        ])
-        self.MarkPurchaseAsPayed(parentalControlKeyPurchaseUuid, 'admin_parentalkey_payed')
-        self.PrepareUuids([
-            '609e8421078547ae8dfb62fe4ac2f5eb', # activation
-        ])
-        self.ActivateKey(10062, 18600190685, 'parentalkey_activation')
-        self.Logout()
 
         # test successfull ActivityMon Parental Control 1 month subscription purchase
         dateTime = datetime.datetime(2019, 11, 8, 16, 0, 25)
@@ -175,12 +160,30 @@ class ShopTest(PhpTest):
             activationUuid='ebc75cc059c349fb8255b9d47a3f685f', # generated
         )
 
+        # test successfull ActivityMon Server activation key purchase
+        serverKeyPurchaseUuid='3f5ebd226efa40edbe3d6d0098c236b0'
+        dateTime = datetime.datetime(2019, 11, 10, 11, 35, 14)
+        self.LoginAndPurchaseActivationKey(
+            subDirectoryPrefix='serverkey',
+            dateTime=dateTime,
+            productUuid='78a96eb6b1f14ef89fdf309b1c120011', # ActivityMon Server
+            customerNumber=10127,
+            activationKeyHash=7279649326,
+            cartItemUuid='ef00b94a4d2c42aeb0872e99beb32922', # generated
+            purchaseUuid=serverKeyPurchaseUuid,
+            proformaUuid='0f0effc0d40d46cdb20369486f068620', # generated
+            invoiceUuid='826d7540b6334d4cbf4a7bbef67eb9ba', # generated
+            activationKeyUuid='b0a29b1cb38e45cdbfb27b6a9ee39f64', # generated
+            activationUuid='024b90e5deda4d488e764dff977f2a13', # generated
+        )
+
         # perform final cleanup, remove testing purchases
         self.LoginAsAdmin()
         self.MarkPurchaseAsTest('c61a2cb47b0348b89f639441df4d7a62', 'admin_cancel_marktest')
-        self.MarkPurchaseAsTest(parentalControlKeyPurchaseUuid, 'admin_parentalkey_marktest')
+        self.MarkPurchaseAsTest(parentalKeyPurchaseUuid, 'admin_parentalkey_marktest')
         self.MarkPurchaseAsTest(parentalControl1MonthPurchaseUuid, 'admin_parental1month_marktest')
         self.MarkPurchaseAsTest(workstationKeyPurchaseUuid, 'admin_workstationkey_marktest')
+        self.MarkPurchaseAsTest(serverKeyPurchaseUuid, 'admin_serverkey_marktest')
         self.DeleteTestPurchases()
         self.Logout('admin_logout')
 
@@ -197,7 +200,7 @@ class ShopTest(PhpTest):
         subDirectoryPrefix += '_'
 
         self.SetCurrentTime(dateTime)
-        
+
         self.AddToCart(
             productUuid=productUuid,
             cartItemUuid=cartItemUuid,

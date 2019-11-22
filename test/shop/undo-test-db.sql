@@ -31,3 +31,11 @@ DELETE FROM Invoice WHERE Guid=UNHEX('e7e8c2c0e5614e289ca0dd5d15853181');
 DELETE FROM InvoiceItem WHERE InvoiceGuid=UNHEX('a35e19c15b3341bca60b530cd3e321bc');
 DELETE FROM Invoice WHERE Guid=UNHEX('a35e19c15b3341bca60b530cd3e321bc');
 DELETE FROM Purchase WHERE Guid=UNHEX('ba1f73f0c10d4cfca0dd40cf5a312c4c');
+
+-- ActivityMon Server activation key
+DELETE FROM Activation WHERE Guid=UNHEX('024b90e5deda4d488e764dff977f2a13');
+DELETE FROM InvoiceItem WHERE InvoiceGuid=UNHEX('0f0effc0d40d46cdb20369486f068620');
+DELETE FROM Invoice WHERE Guid=UNHEX('0f0effc0d40d46cdb20369486f068620');
+DELETE FROM InvoiceItem WHERE InvoiceGuid=UNHEX('826d7540b6334d4cbf4a7bbef67eb9ba');
+DELETE FROM Invoice WHERE Guid=UNHEX('826d7540b6334d4cbf4a7bbef67eb9ba');
+DELETE FROM Purchase WHERE Guid=UNHEX('3f5ebd226efa40edbe3d6d0098c236b0');
