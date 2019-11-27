@@ -6,17 +6,36 @@ class GoTest(PhpTest):
 
     def _Invoke(self, context):
 
-        self.Go('buynow', 'cz', 'buynow_cz')
-        self.Go('buynow', 'en', 'buynow_en')
+        destinations = [
+            'buynow',
+            'activation',
+            'news',
+            'contact',
 
-    def Go(self, to, lang, subDirectory):
+            'download-commercial',
+            'install-commercial',
+        ]
+
+        languages = [
+            'cz',
+            'en',
+        ]
+
+        for destination in destinations:
+
+            for language in languages:
+                self.Go(destination, language)
+
+    def Go(self, destination, language):
+        subDirectory = '{}_{}'.format(destination, language)
+
         definition = {
             'directory': subDirectory,
             'hostpath':  'php\\go\\',
             'uri':       'index.php',
             'get':       [
-                'to=' + to,
-                'lang=' + lang,
+                'to=' + destination,
+                'lang=' + language,
             ],
         }
         self.InvokePhpTest(definition)
