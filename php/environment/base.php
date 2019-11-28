@@ -73,5 +73,10 @@ class Environment
     );
     return $dbCredentials;
   }
+
+  public function hasActivity()
+  {
+    return True;
+  }
 }
 ?>

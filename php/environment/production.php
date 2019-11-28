@@ -5,4 +5,12 @@ $dbcredentials = array (
 );
   
 include_once(__DIR__ . '/http.php');
+
+class ProductionEnvironment extends HttpEnvironment
+{
+  public function hasActivity()
+  {
+    return True;
+  }
+}
 ?>

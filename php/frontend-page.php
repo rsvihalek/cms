@@ -69,8 +69,13 @@ else
         <div class="menu-navigation-container">
           <ul class="menu">
             <li class="first leaf"><a href="/summary.php" title="<?php frontendEchoText('SummaryDesc'); ?>"><?php frontendEchoText('Summary'); ?></a></li>
-            <li class="leaf"><a href="/page.php?path=aktivity" title="<?php frontendEchoText('ActivitiesDesc'); ?>"><?php frontendEchoText('Activities'); ?></a></li>
-            <li class="leaf"><a href="/shop.php" title="<?php frontendEchoText('ShopDesc'); ?>"><?php frontendEchoText('Shop'); ?></a></li>
+<?php
+if ($environment->hasActivity())
+{
+?>            <li class="leaf"><a href="/page.php?path=aktivity" title="<?php frontendEchoText('ActivitiesDesc'); ?>"><?php frontendEchoText('Activities'); ?></a></li>
+<?php
+}
+?>            <li class="leaf"><a href="/shop.php" title="<?php frontendEchoText('ShopDesc'); ?>"><?php frontendEchoText('Shop'); ?></a></li>
             <li class="leaf"><a href="/download.php" title="<?php frontendEchoText('DownloadDesc'); ?>"><?php frontendEchoText('Download'); ?></a></li>
             <li class="leaf"><a href="/support.php" title="<?php frontendEchoText('SupportDesc'); ?>"><?php frontendEchoText('Support'); ?></a></li>
 <?php
