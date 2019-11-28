@@ -100,6 +100,7 @@ class ShopTest(PhpTest):
             subDirectoryPrefix='parentalkey',
             dateTime=dateTime,
             productUuid=parentalKeyProductUuid, # ActivityMon Parental Control
+            quantity=1,
             customerNumber=10062,
             activationKeyHash=18600190685,
             cartItemUuid='8dd4531b98334a8ebe3b09b1db30de21', # generated
@@ -150,6 +151,7 @@ class ShopTest(PhpTest):
             subDirectoryPrefix='workstationkey',
             dateTime=dateTime,
             productUuid='6ea884bebf5e4b69912dd642f4b58d66', # ActivityMon Workstation
+            quantity=1,
             customerNumber=10127,
             activationKeyHash=7279649326,
             cartItemUuid='93aa9e24539343fd9746cccdff278809', # generated
@@ -167,6 +169,7 @@ class ShopTest(PhpTest):
             subDirectoryPrefix='serverkey',
             dateTime=dateTime,
             productUuid='78a96eb6b1f14ef89fdf309b1c120011', # ActivityMon Server
+            quantity=1,
             customerNumber=10127,
             activationKeyHash=7279649326,
             cartItemUuid='ef00b94a4d2c42aeb0872e99beb32922', # generated
@@ -177,6 +180,24 @@ class ShopTest(PhpTest):
             activationUuid='024b90e5deda4d488e764dff977f2a13', # generated
         )
 
+        # test successfull ActivityMon Terminal Server activation key purchase
+        terminalKeyPurchaseUuid='a6fe7511c74f4c7f9fca732ff8c06b06'
+        dateTime = datetime.datetime(2019, 11, 10, 19, 1, 2)
+        self.LoginAndPurchaseActivationKey(
+            subDirectoryPrefix='terminalkey',
+            dateTime=dateTime,
+            productUuid='e94f75db85d6482cb40e12a2c32e606f', # ActivityMon Terminal Server
+            quantity=6,
+            customerNumber=10006,
+            activationKeyHash=4384048232,
+            cartItemUuid='db28caec5a78475a97de0ae7c95ffc38', # generated
+            purchaseUuid=terminalKeyPurchaseUuid,
+            proformaUuid='d678825957bd413084741f0c21a9146e', # generated
+            invoiceUuid='b2da7ad3668f4c7c82171bb696942936', # generated
+            activationKeyUuid='00f181d680604e7eaab77e946fac7e8a', # generated
+            activationUuid='776905a3dde94ca6b6f6b6435a1b8f20', # generated
+        )
+
         # perform final cleanup, remove testing purchases
         self.LoginAsAdmin()
         self.MarkPurchaseAsTest('c61a2cb47b0348b89f639441df4d7a62', 'admin_cancel_marktest')
@@ -184,18 +205,25 @@ class ShopTest(PhpTest):
         self.MarkPurchaseAsTest(parentalControl1MonthPurchaseUuid, 'admin_parental1month_marktest')
         self.MarkPurchaseAsTest(workstationKeyPurchaseUuid, 'admin_workstationkey_marktest')
         self.MarkPurchaseAsTest(serverKeyPurchaseUuid, 'admin_serverkey_marktest')
+        self.MarkPurchaseAsTest(terminalKeyPurchaseUuid, 'admin_terminalkey_marktest')
         self.DeleteTestPurchases()
         self.Logout('admin_logout')
 
-    def LoginAndPurchaseActivationKey(self, subDirectoryPrefix, dateTime, productUuid, customerNumber,
-        activationKeyHash, cartItemUuid, purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid):
+    def LoginAndPurchaseActivationKey(self, subDirectoryPrefix, dateTime,
+        productUuid, quantity,
+        customerNumber, activationKeyHash,
+        cartItemUuid, purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid):
 
         self.Login(self._user, self._password, subDirectoryPrefix + '_login')
 
-        self.PurchaseActivationKey(subDirectoryPrefix, dateTime, productUuid, customerNumber, activationKeyHash,
+        self.PurchaseActivationKey(subDirectoryPrefix, dateTime,
+            productUuid, quantity,
+            customerNumber, activationKeyHash,
             cartItemUuid, purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid)
 
-    def PurchaseActivationKey(self, subDirectoryPrefix, dateTime, productUuid, customerNumber, activationKeyHash,
+    def PurchaseActivationKey(self, subDirectoryPrefix, dateTime,
+        productUuid, quantity,
+        customerNumber, activationKeyHash,
         cartItemUuid, purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid):
         subDirectoryPrefix += '_'
 
@@ -204,6 +232,7 @@ class ShopTest(PhpTest):
         self.AddToCart(
             productUuid=productUuid,
             cartItemUuid=cartItemUuid,
+            quantity=quantity,
             subDirectory=subDirectoryPrefix + 'tocart'
         )
 
