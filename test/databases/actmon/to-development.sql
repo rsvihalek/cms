@@ -95,3 +95,10 @@ INSERT INTO ScriptText (`LanguageId`, `Variable`, `Text`) VALUES ('0', 'Download
 INSERT INTO ScriptText (`LanguageId`, `Variable`, `Text`) VALUES ('1', 'DownloadDesc', 'Umožní stáhnout instalační balíky našich produktů...');
 INSERT INTO ScriptText (`LanguageId`, `Variable`, `Text`) VALUES ('0', 'SupportDesc', 'Shows support contact information...');
 INSERT INTO ScriptText (`LanguageId`, `Variable`, `Text`) VALUES ('1', 'SupportDesc', 'Zobrazí informace o kontaktování naší podpory...');
+
+UPDATE RedirectDestination SET Name='install-parental' WHERE Id=11;
+INSERT INTO RedirectDestination (Name, AliasId) VALUES ('install-home', '11');
+
+UPDATE Redirect SET Url='https://account.activitymon.com/download.php?product=commercial' WHERE Id=28;
+UPDATE Redirect SET Url='https://account.activitymon.com/support.php' WHERE Id=18;
+UPDATE Redirect SET Url='https://www.activitymon.com/cs/rodicovska-kontrola/instalace' WHERE Id=32;

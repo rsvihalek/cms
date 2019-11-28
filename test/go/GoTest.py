@@ -12,6 +12,10 @@ class GoTest(PhpTest):
             'news',
             'contact',
 
+            'download-parental',
+            'install-parental',
+            'install-home', # alias for obsolete versions
+
             'download-commercial',
             'install-commercial',
         ]
