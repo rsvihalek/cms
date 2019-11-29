@@ -17,6 +17,15 @@ class AnonymousTest(PhpTest):
 
         self.Home()
 
+        testActivities = {
+            'directory': 'activities',
+            'uri':       'page.php',
+            'get':       [
+                'path=aktivity',
+            ],
+        }
+        self.InvokePhpTest(testActivities)
+
         testOlderEvents = {
             'directory': 'older_events',
             'uri':       'page.php',
