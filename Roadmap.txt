@@ -1,5 +1,3 @@
-!!! je potreba nasetovat RemoteAddrId v UpdateRequest nez se dropne table ScriptRequest
-
 DatabaseId do Account tabulky, odstranit ze Subscription
 
 MailTemplate:
