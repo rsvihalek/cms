@@ -11,10 +11,6 @@ ALTER TABLE AccountUserSession
 INSERT INTO `ScriptText` (`ScriptId`, `LanguageId`, `Variable`, `Text`) VALUES (19, 0, 'ProductCategory3', 'Employee Monitoring Network Central Management');
 INSERT INTO `ScriptText` (`ScriptId`, `LanguageId`, `Variable`, `Text`) VALUES (19, 1, 'ProductCategory3', 'Instalační balík síťového úložiště sledování zaměstnanců');
 
--- delete obsolete logging tables
-DROP TABLE `ScriptRequest`;
-DROP TABLE `ScriptRequestLog`;
-
 UPDATE SitePage SET Name='AdminCoi' WHERE Id=13;
 
 INSERT INTO Html (`LanguageId`, Name, Content) VALUES (0, 'OperatingSystems', 'Operating systems reported by installations');
@@ -102,3 +98,10 @@ INSERT INTO RedirectDestination (Name, AliasId) VALUES ('install-home', '11');
 UPDATE Redirect SET Url='https://account.activitymon.com/download.php?product=commercial' WHERE Id=28;
 UPDATE Redirect SET Url='https://account.activitymon.com/support.php' WHERE Id=18;
 UPDATE Redirect SET Url='https://www.activitymon.com/cs/rodicovska-kontrola/instalace' WHERE Id=32;
+
+-- delete obsolete logging tables
+DROP TABLE `ScriptRequest`;
+DROP TABLE `ScriptRequestLog`;
+
+-- delete obsolete records without valid RemoteAddrId
+DELETE FROM UpdateRequest WHERE RemoteAddrId IS NULL;
