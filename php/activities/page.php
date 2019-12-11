@@ -24,6 +24,11 @@ class frontendActivitiesPage extends frontendPage
     }
   }
 
+  function title()
+  {
+    return frontendEchoText('Activities');
+  }
+
   public function handleAction($action)
   {
     if (!sessionIsAnonymous())
