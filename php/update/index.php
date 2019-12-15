@@ -139,11 +139,10 @@ else if ($version == 1)
   }
 
   // store update information
-  $insert = "INSERT INTO UpdateRequest (ScriptRequestId, RemoteAddrId, SetupReleaseFileId, MachineFingerprint, InstallationGuid, " .
+  $insert = "INSERT INTO UpdateRequest (RemoteAddrId, SetupReleaseFileId, MachineFingerprint, InstallationGuid, " .
             "AppVersionId, Source, Activation, CustomerNo, Hash, OSVersionId, " .
             "nav, nis, n360, nss, ngc, avast, avg, eset, sedpc, avira, bitd, wdf) " .
             "VALUES (" .
-            $requestid . ", " .
             actmonRemoteAddrId() . ", " .
             $setupreleaseid . ", " .
             (empty($fingerprint) ? "NULL" : "UNHEX('" . $fingerprint . "')") . ", " .

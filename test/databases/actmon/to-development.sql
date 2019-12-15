@@ -105,3 +105,5 @@ DROP TABLE `ScriptRequestLog`;
 
 -- delete obsolete records without valid RemoteAddrId
 DELETE FROM UpdateRequest WHERE RemoteAddrId IS NULL;
+ALTER TABLE UpdateRequest
+	DROP COLUMN ScriptRequestId;
