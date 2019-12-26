@@ -59,7 +59,7 @@ class Environment
     header($header);
   }
 
-  public function exit($status)
+  public function exitScript($status)
   {
     exit($status);
   }

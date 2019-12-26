@@ -270,7 +270,7 @@ function frontendRedirect($title, $redirecturl)
   echo('<p>Please follow <a href="' . $redirecturl . '">this link</a>.</p>');
 
   frontendFooter();
-  $environment->exit(307);
+  $environment->exitScript(307);
 }
 
 function frontendText($variable, $params = null)

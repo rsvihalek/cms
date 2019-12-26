@@ -305,12 +305,12 @@ class CmdLineEnvironment extends Environment
     $this->responseHeaders[$index] = $header;
   }
 
-  public function exit($status)
+  public function exitScript($status)
   {
     $this->responseStatus = $status;
 
     // call parent implementation
-    parent::exit($status);
+    parent::exitScript($status);
   }
 
   public function createDatabaseCredentials($database, $password)

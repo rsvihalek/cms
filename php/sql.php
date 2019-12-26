@@ -14,7 +14,7 @@ function sqlConnect()
   if (empty($connection))
   {
     echo('no db connection');
-    $environment->exit(500);
+    $environment->exitScript(500);
   }
 
   $GLOBALS['db'] = $connection;
@@ -44,7 +44,7 @@ function sqlFailed($sql)
   $error = 'Error (' . mysqli_errno(sqlConnection()) . "): " . mysqli_error(sqlConnection());
   logCritical('SQL statement execution failed: ' . $sql);
   logCritical($error);
-  $environment->exit(500);
+  $environment->exitScript(500);
 }
 
 function sqlExecute($sql)
@@ -149,7 +149,7 @@ function scriptStart($scriptid)
     {
       logCritical("Unknown site: " . $host);
 //      $insert = "INSERT INTO ";
-      $environment->exit(500);
+      $environment->exitScript(500);
     }
     else
     {

@@ -16,7 +16,7 @@ function actmonGetProperty($property)
   if (empty($row))
   {
     logError('Unknown property requested: '. $property);
-    $environment->exit(500);
+    $environment->exitScript(500);
   }
 
   $value = $row['Value'];
@@ -45,7 +45,7 @@ function actmonBackEndAddrOnly()
     $remoteaddr = $environment->getRemoteAddr();
   
     logWarning('Backend (IP address \'' . $backendaddr . '\') script access denied for remote address: ' . $remoteaddr);
-    $environment->exit(403);
+    $environment->exitScript(403);
   }
 }
 
@@ -66,7 +66,7 @@ function actmonRemoteAddrId()
     if ($blacklisted)
     {
       logWarning("IP address blacklisted: " . $addr);
-      $environment->exit(403);
+      $environment->exitScript(403);
     }
   }
   sqlFreeResult($result);
@@ -137,7 +137,7 @@ function actmonPurchase($source, $test = 0, $accountid = null)
   if (empty($row))
   {
     logError('Purchase source not found: ' . $name . ' (' . $source . ')');
-    $environment->exit(500);
+    $environment->exitScript(500);
   }
   $sourceid = $row['Id'];
   logDebug("'" . $source . "' purchase source has " . $sourceid . " id");

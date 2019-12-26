@@ -14,7 +14,7 @@ function sessionHandleInvalid($error)
 
   // generate redirect to login.php
   actmonRedirect($redirect);
-  $environment->exit(307);
+  $environment->exitScript(307);
 }
 
 function sessionCreate()

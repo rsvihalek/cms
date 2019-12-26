@@ -129,7 +129,7 @@ function purchasePayed($purchaseguid)
       if (empty($keyrow))
       {
         logError('No activation key is available for purchase for product '. $type . ' and ' . $quantity . 'licenses');
-        $environment->exit(400);
+        $environment->exitScript(400);
       }
 
       // obtain activation key details

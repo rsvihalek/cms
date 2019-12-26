@@ -18,7 +18,7 @@ $akh =    $environment->getParam('akh');
 
 if (empty($to) && empty($lang))
 {
-  $environment->exit(400);
+  $environment->exitScript(400);
 }
 
 scriptStart($scriptid);
