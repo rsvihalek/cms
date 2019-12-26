@@ -8,21 +8,18 @@ include_once '../confirmation.php';
 
 class frontendPasswordReset extends frontendPage
 {
-  private $texts = null;
   private $body = '';
   private $errormsg = '';
 
   public function __construct()
   {
-    $this->texts = array (
-      'ResetPwd'      => '',
-      'DifferentPswd' => '',
-      'InvalidUser'   => '',
-      'ResetMailSent' => ''
-    );
-
     // call parent implementation
-//    parent::__construct();
+    parent::__construct();
+  
+    $this->texts['ResetPwd'] = '';
+    $this->texts['DifferentPswd'] = '';
+    $this->texts['InvalidUser'] = '';
+    $this->texts['ResetMailSent'] = '';
   }
 
   public function generateHead()

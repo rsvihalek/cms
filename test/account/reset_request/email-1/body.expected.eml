@@ -1,0 +1,44 @@
+Date: Sun, 15 Dec 2019 08:03:20 +0000
+From: ActivityMon Software <info@ActivityMon.com>
+Bcc: svihalek@activitymon.com
+Message-ID: <LniyBdyO2VQZNg3WCY41MP3C8LJmdMaPBsQSzo6sk@Contractor>
+X-Mailer: PHPMailer 6.0.6 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+To: "xyz@domain.org" <xyz@domain.org>
+Subject: =?UTF-8?Q?Resetov=C3=A1n=C3=AD_hesla_=C3=BA=C4=8Dtu_port?=
+ =?UTF-8?Q?=C3=A1lu_dev.activitymon.com?=
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený uživateli,</p>
+
+  <p>obdrželi jsme žádost o resetování hesla pro uživatelský účet <a href="mailto:xyz@domain.org">xyz@domain.org</a>
+    na portálu <a href="https://dev.activitymon.com">dev.activitymon.com</a>. Pokud jste tuto žádost zaslal(a)
+    Vy klepněte pro potvrzení změny hesla na tento odkaz:</p>
+
+  <p><a href="https://dev.activitymon.com/confirmation.php?guid=38cd5ad687fa4fe98015870b6e877df3">https://dev.activitymon.com/confirmation.php?guid=38cd5ad687fa4fe98015870b6e877df3</a></p>
+
+  <p>V případě, že jste o vytvoření uživatelského účtu nezažádali, se omlouváme za nevyžádanou poštu. Tento
+    e-mail prostě ignorujte a smažte jej, žádná další akce z Vaší strany není potřeba - heslo k Vašemu účtu zůstane nezměněno.</p>
+    
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>

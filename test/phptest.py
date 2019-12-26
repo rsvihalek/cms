@@ -194,7 +194,7 @@ class PhpTest(object):
             'directory': subDirectory,
             'uri':       'index.php',
             'hostpath':  'php\\api\\',
-            'get':      [
+            'get':       [
                 'action=activate',
                 'type=subscription',
                 'product=parental',

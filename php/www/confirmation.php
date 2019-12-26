@@ -74,7 +74,7 @@ class frontendConfirmation extends frontendPage
           sessionLoginMd5($email, $pswdmd5);
 
           $this->message = frontendText('PasswordReset');
-          $url = 'https://' . $_SERVER['HTTP_HOST'] . '/summary.php';
+          $url = 'https://' . $environment->getHttpHost() . '/summary.php';
         }
       }
 

@@ -6,6 +6,8 @@ class AccountTest(PhpTest):
 
     def _Invoke(self, context):
 
+        userEmail = 'xyz@domain.org'
+
         session1Uuid = '8376ab91733e4a69a3f059b4c1483850'
         testRegistrationForm = {
             'directory': 'registration_form',
@@ -20,7 +22,7 @@ class AccountTest(PhpTest):
             'uri':       'registration.php',
             'post':       [
                 'action=register',
-                'user=xyz@domain.org',
+                'user=' + userEmail,
                 'password=first',
                 'password2=second',
             ],
@@ -34,7 +36,7 @@ class AccountTest(PhpTest):
             'uri':       'registration.php',
             'post':       [
                 'action=register',
-                'user=xyz@domain.org',
+                'user=' + userEmail,
                 'password=second',
                 'password2=second',
             ],
@@ -79,3 +81,48 @@ class AccountTest(PhpTest):
         # TODO: create tests for contact information update and password change
 
         self.Logout()
+
+        # try to reset account password
+        testResetForm = {
+            'directory': 'reset_form',
+            'uri':       'password-reset.php',
+        }
+        self.InvokePhpTest(testResetForm)
+
+        # TODO: test unknown e-mail
+        # TODO: test different passwords
+
+        newPassword = 'newPassword'
+        testResetRequest = {
+            'directory': 'reset_request',
+            'uri':       'password-reset.php',
+            'post':      [
+                'action=resetpwd',
+                'user=' + userEmail,
+                'password=' + newPassword,
+                'password2=' + newPassword,
+            ],
+        }
+        self.PrepareUuids([
+            '38cd5ad687fa4fe98015870b6e877df3', # confirmation
+        ])
+        self.InvokePhpTest(testResetRequest)
+
+        # simulate the user clicked on the link in the e-mail
+        session3Uuid = 'ba3cd7b302b947b6b2ca0c9298fbd49b'
+        testResetConfirmation = {
+            'directory': 'reset_confirm',
+            'uri':       'confirmation.php',
+            'get':       [
+                'guid=38cd5ad687fa4fe98015870b6e877df3',
+            ],
+        }
+        self.SessionUuid(None)
+        self.PrepareSessionUuid(session3Uuid)
+        self.InvokePhpTest(testResetConfirmation)
+
+        self.Logout('reset_logout')
+
+        # login with new password
+        self.Login(userEmail, newPassword, 'reset_login')
+        self.Logout('reset_logout')
