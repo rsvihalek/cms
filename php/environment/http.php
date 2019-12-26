@@ -90,7 +90,7 @@ class HttpEnvironment extends Environment
   public function createDatabaseCredentials($database, $password)
   {
     // call parent implementaion
-    $dbCredentials = parent::createDatabaseCredentials($database, password);
+    $dbCredentials = parent::createDatabaseCredentials($database, $password);
 
     $dbCredentials['user'] = $database;
     return $dbCredentials;
