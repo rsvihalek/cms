@@ -7,4 +7,6 @@ $dbcredentials = array (
 );
 
 include_once(__DIR__ . '/http.php');
+
+$environment = new HttpEnvironment;
 ?>

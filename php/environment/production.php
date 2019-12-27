@@ -14,4 +14,6 @@ class ProductionEnvironment extends HttpEnvironment
     return sessionIsAdministrator();
   }
 }
+
+$environment = new ProductionEnvironment;
 ?>

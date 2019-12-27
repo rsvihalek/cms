@@ -96,6 +96,4 @@ class HttpEnvironment extends Environment
     return $dbCredentials;
   }
 }
-
-$environment = new HttpEnvironment;
 ?>
