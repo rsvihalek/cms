@@ -16,10 +16,10 @@ DELETE FROM ConfirmationAccount;
 
 -- empty log tables
 DELETE FROM SiteRequest;
-ALTER TABLE `SiteRequest`
+ALTER TABLE SiteRequest
 	AUTO_INCREMENT=1;
 DELETE FROM SiteRequestLog;
-ALTER TABLE `SiteRequestLog`
+ALTER TABLE SiteRequestLog
 	AUTO_INCREMENT=1;
 
 -- prepare news
@@ -34,3 +34,8 @@ INSERT INTO Announcement (Visible, Created, LanguageId, Text) VALUES ('0', '2019
 INSERT INTO Announcement (Visible, Created, LanguageId, Text) VALUES ('0', '2019-10-20', '1', 'Nepublikovaná česká událost');
 
 UPDATE ActivityDatabase SET Name='testcloud', Password='actmontest' WHERE Id=1;
+
+DELETE FROM InvoiceItem WHERE InvoiceGuid IN
+	(SELECT Guid FROM Invoice WHERE IssueDate > '2019-10-02' GROUP BY Guid);
+DELETE FROM Purchase WHERE Timestamp > '2019-10-02';
+DELETE FROM Invoice WHERE IssueDate > '2019-10-02';

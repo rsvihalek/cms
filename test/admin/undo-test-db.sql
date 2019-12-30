@@ -4,6 +4,7 @@ DELETE FROM Invoice WHERE Guid=UNHEX('a5a89e4f84594aabbbf7c5193f696582');
 DELETE FROM Purchase WHERE Guid=UNHEX('ac4eb8cc68ad44e186b6b9992570ea22');
 
 UPDATE Purchase SET Canceled=NULL WHERE Guid=0x0A9A2754B5F711E992D6E353F5D54CFA;
+UPDATE Purchase SET Canceled=NULL WHERE Guid=0x5B36F666B84111E992D6E353F5D54CFA;
 
 -- testAdminOrdersRegeneratePdf changes the following record
 UPDATE Invoice

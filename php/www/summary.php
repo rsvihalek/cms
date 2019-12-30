@@ -43,7 +43,7 @@ class frontendSummary extends frontendPage
     {
       // generate list of orders with no payment
       $select = "SELECT HEX(p.Guid) AS PurchaseGuid, DATE(Timestamp) AS Ordered, HEX(i.Guid) AS InvoiceGuid, i.Id AS InvoiceId " .
-                "FROM Purchase p LEFT OUTER JOIN Invoice i ON (i.PurchaseGuid=p.Guid AND i.Type=1) " .
+                "FROM Purchase p INNER JOIN Invoice i ON (i.PurchaseGuid=p.Guid AND i.Type=1) " .
                 "WHERE (AccountId=" . $account['id'] . ") AND (p.Payed IS NULL) AND (p.Canceled IS NULL) " .
                 "ORDER BY Timestamp DESC";
       $result = sqlSelect($select);
