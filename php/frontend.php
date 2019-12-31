@@ -97,7 +97,13 @@ class frontendPage
 
   public function generateFooter()
   {
+    global $environment;
     global $site;
+
+    $version = $environment->getVersion();
+    $label = $version['label'];
+    $label .= ', ';
+    $label .= frontendDate($version['released']);
 ?>
 <!-- page footer -->
 <div id="footer">
@@ -111,6 +117,7 @@ class frontendPage
             <div class="content">
               <p></p><center><a href="http://www.activitymon.com">www.ActivityMon.com</a>&nbsp;&nbsp;<a href="http://www.activitymon.eu">www.ActivityMon.eu</a>&nbsp;&nbsp;<a href="http://www.activitymon.sk">www.ActivityMon.sk</a><br />
               <?php frontendEchoText('Footer'); ?></center>
+              <p align='right'><?php echo($label); ?></p>
             </div>
           </div> <!-- /.block -->
         </div>

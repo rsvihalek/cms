@@ -321,6 +321,13 @@ class CmdLineEnvironment extends Environment
     $dbCredentials['user'] = 'actmontest';
     return $dbCredentials;
   }
+
+  public function getVersion()
+  {
+    $version['label'] =    'cmdline';
+    $version['released'] = '2020-01-01';
+    return $version;
+  }
 }
 
 // obtain command line arguments

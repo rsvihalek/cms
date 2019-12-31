@@ -8,6 +8,7 @@ include_once(__DIR__ . '/../thirdparties/phpmailer/src/SMTP.php');
 
 include_once(__DIR__ . '/base.php');
 include_once(__DIR__ . '/../actmon.php');
+include_once(__DIR__ . '/../version.php');
 
 class HttpEnvironment extends Environment
 {
@@ -94,6 +95,12 @@ class HttpEnvironment extends Environment
 
     $dbCredentials['user'] = $database;
     return $dbCredentials;
+  }
+
+  public function getVersion()
+  {
+    global $version;
+    return $version;
   }
 }
 ?>
