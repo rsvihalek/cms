@@ -14,6 +14,3 @@ INSERT INTO SiteFrontend (SiteHash, Label) VALUES (0x73964757aada88f0f8c3c752a54
 
 INSERT INTO Site (Hash, Dns) VALUES (0xa35ba39d11b6650a9fbf462a18f64d1db1306933, 'go.activitymon.com');
 INSERT INTO SiteFrontend (SiteHash, Label) VALUES (0xa35ba39d11b6650a9fbf462a18f64d1db1306933, 'go.ActivityMon.com');
-
-INSERT INTO Site (Hash, Dns, CategoryId) VALUES (0xaf8fd8010cd1f92fcb4db63a77a4c9f592bc9770, 'cloud.activitymon.com');
-INSERT INTO SiteFrontend (SiteHash, Label) VALUES (0xaf8fd8010cd1f92fcb4db63a77a4c9f592bc9770, 'cloud.ActivityMon.com');
