@@ -76,12 +76,26 @@ function cleanupSessions()
 
 function cleanupLogs()
 {
-  // TODO: take current time from the $environment
-  $delete = "DELETE FROM Log WHERE (DATE(Timestamp) < DATE_SUB(CURDATE(), INTERVAL 30 DAY)) AND (Severity = 0)";
+  global $environment;
+
+  $currentdate = $environment->getCurrentDateTime();
+  $monthago = clone $currentdate;
+  $monthago->sub(DateInterval::createFromDateString('30 day'));
+
+  // delete debug logs older than 1 month
+  $delete = "DELETE FROM Log WHERE (DATE(Timestamp) < '" . $monthago->format('Y-m-d') . "') AND (Severity <= 1)";
   sqlExecute($delete);
 
-  // TODO: take current time from the $environment
-  $delete = "DELETE FROM SiteRequestLog WHERE (DATE(Timestamp) < DATE_SUB(CURDATE(), INTERVAL 30 DAY)) AND (Severity = 0)";
+  $delete = "DELETE FROM SiteRequestLog WHERE (DATE(Timestamp) < '" . $monthago->format('Y-m-d') . "') AND (Severity <= 1)";
+  sqlExecute($delete);
+
+  $yearago = clone $currentdate;
+  $yearago->sub(DateInterval::createFromDateString('1 year'));
+
+  $delete = "DELETE FROM SiteRequestLog WHERE DATE(Timestamp) < '" . $yearago->format('Y-m-d') . "'";
+  sqlExecute($delete);
+
+  $delete = "DELETE FROM SiteRequest WHERE DATE(Timestamp) < '" . $yearago->format('Y-m-d') . "'";
   sqlExecute($delete);
 }
 
