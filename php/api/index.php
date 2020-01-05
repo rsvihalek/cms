@@ -3,9 +3,9 @@
 // api.activitymon.com/index.php
 $scriptid = 17;
 
-include(__DIR__ . '/../environment.php');
-include(__DIR__ . '/../actmon.php');
-include(__DIR__ . '/../xml.php');
+include_once(__DIR__ . '/../environment.php');
+include_once(__DIR__ . '/../actmon.php');
+include_once(__DIR__ . '/../xml.php');
 
 scriptStart($scriptid);
 
