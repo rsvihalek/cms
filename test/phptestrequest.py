@@ -8,7 +8,7 @@ import test.utils
 class PhpTestRequest(object):
 
     def __init__(self, context, directory, basePath, scriptPath, queryString, postData, cookies, uuids,
-        outputExtension, dateTime, authUser, userAgent):
+        outputExtension, dateTime, authUser, userAgent, host):
 
         self.context = context
         self.directory = directory
@@ -21,6 +21,7 @@ class PhpTestRequest(object):
         self.dateTime = dateTime
         self.authUser = authUser
         self.userAgent = userAgent
+        self.host = host
 
         self.succeeded = True
         self.errorOutput = []
@@ -54,6 +55,7 @@ class PhpTestRequest(object):
             self.context.phpPath, self.scriptPath,
             '--path', self.testPath,
             '--curtime', '"{}"'.format(self.dateTime),
+            '--host', '"{}"'.format(self.host),
         ]
         self._AppendCmdLineArgs(cmdLineArgs, 'get', self.queryString)
         self._AppendCmdLineArgs(cmdLineArgs, 'post', self.postData)

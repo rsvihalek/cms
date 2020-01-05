@@ -5,7 +5,8 @@ class UpdateTest(PhpTest):
         super(UpdateTest, self).__init__('update')
 
         self.groupDefinition['useragent'] = 'ActivityMon'
-
+        self.groupDefinition['host'] = 'update.activitymon.com'
+        
     def _Invoke(self, context):
 
         products = [

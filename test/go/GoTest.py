@@ -4,6 +4,8 @@ class GoTest(PhpTest):
     def __init__(self):
         super(GoTest, self).__init__('go')
 
+        self.groupDefinition['host'] = 'go.activitymon.com'
+
     def _Invoke(self, context):
 
         destinations = [

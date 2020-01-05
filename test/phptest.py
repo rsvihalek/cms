@@ -13,6 +13,7 @@ class PhpTest(object):
             'name': subDirectory,
             'hostpath': 'php\\www\\',
             'datetime': '2019-10-17 22:45:00',
+            'host': 'dev.activitymon.com',
             #'authuser': 'keygen',
         }
 
@@ -64,6 +65,7 @@ class PhpTest(object):
         outputExtension = definition['extension'] if 'extension' in definition else 'htm'
         authUser = definition['authuser'] if 'authuser' in definition else None
         userAgent = definition['useragent'] if 'useragent' in definition else None
+        host = definition['host']
 
         self.context.testCount += 1
         print('{}. {}: '.format(self.context.testCount, directory), end='')
@@ -81,7 +83,8 @@ class PhpTest(object):
             outputExtension=outputExtension,
             dateTime=definition['datetime'],
             authUser=authUser,
-            userAgent=userAgent
+            userAgent=userAgent,
+            host=host
         )
         # TODO: the rest of method should be probably on the context
         test.Run()
