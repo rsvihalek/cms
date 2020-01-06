@@ -19,6 +19,7 @@ class ApiTest(PhpTest):
         self.ActivateTrial('activation_trial_second', 2019, 11, 11)
 
         # activations after the trial period must be rejected
+        self.RemoteAddr('0011:2233:4455:6677:8899:AABB:CCDD:EEFF')
         self.ActivateTrial('activation_trial_expired', 2019, 11, 18)
 
         # activation of the unknown key has to be rejected

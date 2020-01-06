@@ -127,6 +127,9 @@ class PhpTest(object):
     def HostPath(self, hostPath):
         self.groupDefinition['hostpath'] = hostPath
 
+    def RemoteAddr(self, remoteAddr):
+        self.groupDefinition['remoteaddr'] = remoteAddr
+
     def Home(self, subDirectory='home'):
         definition = {
             'directory': subDirectory,
