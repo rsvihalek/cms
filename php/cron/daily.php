@@ -92,6 +92,10 @@ function cleanupLogs()
   $yearago = clone $currentdate;
   $yearago->sub(DateInterval::createFromDateString('1 year'));
 
+  // delete logs older than 1 year
+  $delete = "DELETE FROM Log WHERE DATE(Timestamp) < '" . $yearago->format('Y-m-d') . "'";
+  sqlExecute($delete);
+
   $delete = "DELETE FROM SiteRequestLog WHERE DATE(Timestamp) < '" . $yearago->format('Y-m-d') . "'";
   sqlExecute($delete);
 
