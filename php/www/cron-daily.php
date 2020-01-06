@@ -18,7 +18,8 @@ if ($key == $cronkey)
 }
 else
 {
-  logError('No actions invoked, invalid key: ' . $key);
+  logInformation('No actions invoked, invalid key: ' . $key);
+  $environment->exitScript(400);
 }
 
 scriptStop();

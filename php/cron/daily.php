@@ -126,6 +126,11 @@ function cancelOrders()
   sqlFreeResult($result);
 }
 
+function mailIssues()
+{
+
+}
+
 function cron()
 {
   logInformation('Starting cron actions...');
@@ -138,6 +143,8 @@ function cron()
   cleanupSessions();
 
   cancelOrders();
+
+  mailIssues();
 
   logInformation('Cron actions successfully finished...');
 }

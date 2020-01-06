@@ -8,7 +8,15 @@ class CronTest(PhpTest):
 
     def _Invoke(self, context):
 
-        # TODO: create test for invalid key
+        # test invalid key
+        testInvalidKey = {
+            'directory': 'invalid_key',
+            'uri':       'cron-daily.php',
+            'get':       [
+                'key=invalid',
+            ],
+        }
+        self.InvokePhpTest(testInvalidKey)
 
         # before the proforma invoices expire, no e-mail should be sent
         dateTime = datetime.datetime(2019, 8, 10, 16, 0, 25)
