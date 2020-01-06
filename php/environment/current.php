@@ -103,7 +103,7 @@ class CmdLineEnvironment extends Environment
   public function __construct($args)
   {
     $this->httpHost =      $args['host'];
-    $this->remoteAddr =    '1.2.3.4';
+    $this->remoteAddr =    $args['remoteaddr'];
     $this->phpSelf =       '/' . $_SERVER['PHP_SELF'];
     $this->https =         true;
     $this->requestMethod = 'GET';
@@ -337,6 +337,7 @@ $options = array(
   'authuser:',
   'useragent:',
   'host:',
+  'remoteaddr:',
   'get:',
   'post:',
   'cookie:',

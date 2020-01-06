@@ -30,7 +30,7 @@ function actmonIsBackEndAddr()
   global $environment;
 
   $backendaddr = actmonGetProperty(propertyBackEndAddr);
-  $remoteaddr = $environment->getAuthUser();
+  $remoteaddr = $environment->getRemoteAddr();
 
   return ($remoteaddr == $backendaddr) ? 1 : 0;
 }

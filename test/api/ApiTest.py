@@ -26,6 +26,20 @@ class ApiTest(PhpTest):
 
         # TODO: test activation of blacklisted activation key
 
+        # update activation keys
+        dateTime = datetime.datetime(2020, 1, 1)
+        self.SetCurrentTime(dateTime)
+        testBackend = {
+            'directory':  'backend_updatekeys',
+            'uri':        'backend.php',
+            'remoteaddr': '94.112.62.188',
+            'get':        [
+                'action=updatekeys',
+            ],
+            'extension': 'xml',
+        }
+        self.InvokePhpTest(testBackend)
+
     def ActivateTrial(self, subDirectory, year=2019, month=11, day=8, hour=16, minute=0, second=25):
         dateTime = datetime.datetime(year, month, day, hour, minute, second)
         self.SetCurrentTime(dateTime)

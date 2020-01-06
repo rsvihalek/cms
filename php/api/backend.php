@@ -3,7 +3,8 @@
 // api.activitymon.com/backend.php
 $scriptid = 16;
 
-include '../inc/actmon.php';
+include_once(__DIR__ . '/../actmon.php');
+include_once(__DIR__ . '/../environment.php');
 
 scriptStart($scriptid);
 
