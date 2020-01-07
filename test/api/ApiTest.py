@@ -5,7 +5,7 @@ class ApiTest(PhpTest):
     def __init__(self):
         super(ApiTest, self).__init__('api')
 
-        self.groupDefinition['hostpath'] = 'php\\api\\'
+        self.groupDefinition['hostpath'] = 'php\\sites\\api.activitymon.com\\'
         self.groupDefinition['host'] = 'api.activitymon.com'
 
     def _Invoke(self, context):

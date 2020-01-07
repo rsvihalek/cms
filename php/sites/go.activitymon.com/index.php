@@ -3,8 +3,8 @@
 // go.activitymon.com/index.php
 $scriptid = 9;
 
-include(__DIR__ . '/../environment.php');
-include(__DIR__ . '/../notification.php');
+include(__DIR__ . '/../../environment.php');
+include(__DIR__ . '/../../notification.php');
 
 // load redirect data from the query string
 $to =     $environment->getParam('to');

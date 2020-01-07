@@ -33,7 +33,7 @@ class ShareItTest(PhpTest):
 
         purchaseDefinition = {
             'directory': subDirectory,
-            'hostpath': 'php\\api\\',
+            'hostpath': 'php\\sites\\api.activitymon.com\\',
             'host':     'api.activitymon.com',
             'uri':      'shareit/index.php',
             'authuser': 'keygen',

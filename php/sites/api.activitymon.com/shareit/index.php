@@ -3,9 +3,9 @@
 // api.activitymon.com/shareit/index.php
 $scriptid = 6;
 
-include(__DIR__ . '/../../environment.php');
-include(__DIR__ . '/../../actmon.php');
-include(__DIR__ . '/../../notification.php');
+include(__DIR__ . '/../../../environment.php');
+include(__DIR__ . '/../../../actmon.php');
+include(__DIR__ . '/../../../notification.php');
 
 // TODO: use transaction!!!
 

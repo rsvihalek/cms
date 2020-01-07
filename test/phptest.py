@@ -173,7 +173,7 @@ class PhpTest(object):
         definition = {
             'directory': subDirectory,
             'uri':       'index.php',
-            'hostpath':  'php\\api\\',
+            'hostpath':  'php\\sites\\api.activitymon.com\\',
             'get':      [
                 'action=activate',
                 'type=key',
@@ -202,7 +202,7 @@ class PhpTest(object):
         definition = {
             'directory': subDirectory,
             'uri':       'index.php',
-            'hostpath':  'php\\api\\',
+            'hostpath':  'php\\sites\\api.activitymon.com\\',
             'get':       [
                 'action=activate',
                 'type=subscription',

@@ -21,7 +21,7 @@ class UpdateTest(PhpTest):
     def UpdateRequest(self, product, lang, subDirectory):
         definition = {
             'directory': subDirectory,
-            'hostpath':  'php\\update\\',
+            'hostpath':  'php\\sites\\update.activitymon.com\\',
             'uri':       'index.php',
             'get':       [
                 'product=' + product,
