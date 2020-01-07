@@ -3,8 +3,8 @@
 // account.activitymon.com/registration.php
 $scriptid = 4;
 
-include_once '../frontend.php';
-include_once '../confirmation.php';
+include_once '../../frontend.php';
+include_once '../../confirmation.php';
 
 // TODO: check for logged user and do some redirect
 
@@ -93,5 +93,5 @@ class frontendRegistration extends frontendPage
 
 $page = new frontendRegistration();
 
-include_once '../frontend-session.php';
+include_once '../../frontend-session.php';
 ?>

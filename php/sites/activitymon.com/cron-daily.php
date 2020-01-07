@@ -3,8 +3,8 @@
 // account.activitymon.com/cron-daily.php
 $scriptid = 15;
 
-include_once(__DIR__ . '/../db.php');
-include_once(__DIR__ . '/../cron/daily.php');
+include_once(__DIR__ . '/../../db.php');
+include_once(__DIR__ . '/../../cron/daily.php');
 
 scriptStart($scriptid);
 

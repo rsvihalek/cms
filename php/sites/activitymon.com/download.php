@@ -3,7 +3,7 @@
 // account.activitymon.com/download.php
 $scriptid = 19;
 
-include_once '../frontend.php';
+include_once '../../frontend.php';
 
 class frontendDownload extends frontendPage
 {
@@ -197,5 +197,5 @@ function radioGuide($element) {
 
 $page = new frontendDownload();
 
-include_once '../frontend-session.php';
+include_once '../../frontend-session.php';
 ?>

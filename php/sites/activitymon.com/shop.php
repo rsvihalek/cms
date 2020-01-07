@@ -6,9 +6,9 @@ $scriptid = 11;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-include_once '../frontend.php';
-include_once '../invoice.php';
-include_once '../confirmation.php';
+include_once '../../frontend.php';
+include_once '../../invoice.php';
+include_once '../../confirmation.php';
 
 function licenseType($subscription, $months)
 {
@@ -841,5 +841,5 @@ class frontendShop extends frontendPage
 
 $page = new frontendShop();
 
-include_once '../frontend-session.php';
+include_once '../../frontend-session.php';
 ?>

@@ -11,7 +11,7 @@ class PhpTest(object):
 
         self.groupDefinition = {
             'name': subDirectory,
-            'hostpath':   'php\\www\\',
+            'hostpath':   'php\\sites\\activitymon.com\\',
             'datetime':   '2019-10-17 22:45:00',
             'host':       'dev.activitymon.com',
             'remoteaddr': '1.2.3.4',
@@ -140,7 +140,7 @@ class PhpTest(object):
     def Login(self, user, password, subDirectory):
         definition = {
             'directory': subDirectory,
-            'hostpath': 'php\\www\\',
+            'hostpath':  'php\\sites\\activitymon.com\\',
             'uri':       'user.php',
             'post':      [
                 'action=login',
@@ -160,7 +160,7 @@ class PhpTest(object):
     def Logout(self, subDirectory='logout'):
         definition = {
             'directory': subDirectory,
-            'hostpath': 'php\\www\\',
+            'hostpath':  'php\\sites\\activitymon.com\\',
             'uri':       'user.php',
             'get':       [
                 'action=logout',
@@ -223,7 +223,7 @@ class PhpTest(object):
         definition = {
             'directory': subDirectory,
             'uri':       'page.php',
-            'hostpath':  'php\\www\\',
+            'hostpath':  'php\\sites\\activitymon.com\\',
             'get':       [
                 'path=administrace/objednavky',
                 'action=marktest',
@@ -236,7 +236,7 @@ class PhpTest(object):
         definition = {
             'directory': subDirectory,
             'uri':       'page.php',
-            'hostpath':  'php\\www\\',
+            'hostpath':  'php\\sites\\activitymon.com\\',
             'get':       [
                 'path=administrace/objednavky',
                 'action=payed',
@@ -248,7 +248,7 @@ class PhpTest(object):
     def DeleteTestPurchases(self, subDirectory='admin_orders_deletetests'):
         definition = {
             'directory': subDirectory,
-            'hostpath': 'php\\www\\',
+            'hostpath':  'php\\sites\\activitymon.com\\',
             'uri':       'page.php',
             'get':       [
                 'path=administrace/objednavky',

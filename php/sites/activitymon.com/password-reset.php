@@ -3,8 +3,8 @@
 // account.activitymon.com/password-reset.php
 $scriptid = 5;
 
-include_once '../frontend.php';
-include_once '../confirmation.php';
+include_once '../../frontend.php';
+include_once '../../confirmation.php';
 
 class frontendPasswordReset extends frontendPage
 {
@@ -105,5 +105,5 @@ class frontendPasswordReset extends frontendPage
 
 $page = new frontendPasswordReset();
 
-include_once '../frontend-session.php';
+include_once '../../frontend-session.php';
 ?>

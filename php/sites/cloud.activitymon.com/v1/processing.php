@@ -1,8 +1,8 @@
 <?php
-include_once(__DIR__ . '/../../actmon.php');
-include_once(__DIR__ . '/../../url.php');
-include_once(__DIR__ . '/../../dbactprocessing.php');
-include_once(__DIR__ . '/../../xml.php');
+include_once(__DIR__ . '/../../../actmon.php');
+include_once(__DIR__ . '/../../../url.php');
+include_once(__DIR__ . '/../../../dbactprocessing.php');
+include_once(__DIR__ . '/../../../xml.php');
 
 /*function serializeVersion($version)
 {

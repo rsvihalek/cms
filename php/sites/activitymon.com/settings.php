@@ -3,7 +3,7 @@
 // account.activitymon.com/settings.php
 $scriptid = 8;
 
-include_once '../frontend.php';
+include_once '../../frontend.php';
 
 class frontendSettings extends frontendPage
 {
@@ -147,5 +147,5 @@ class frontendSettings extends frontendPage
 
 $page = new frontendSettings();
 
-include_once '../frontend-session.php';
+include_once '../../frontend-session.php';
 ?>

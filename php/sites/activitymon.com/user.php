@@ -3,7 +3,7 @@
 // account.activitymon.com/user.php
 $scriptid = 3;
 
-include_once '../frontend.php';
+include_once '../../frontend.php';
 
 class frontendUser extends frontendPage
 {
@@ -82,5 +82,5 @@ class frontendUser extends frontendPage
 
 $page = new frontendUser();
 
-include_once '../frontend-session.php';
+include_once '../../frontend-session.php';
 ?>

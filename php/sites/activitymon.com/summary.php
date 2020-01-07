@@ -3,8 +3,8 @@
 // account.activitymon.com/summary.php
 $scriptid = 2;
 
-include_once(__DIR__ . '/../frontend.php');
-include_once(__DIR__ . '/../purchase.php');
+include_once(__DIR__ . '/../../frontend.php');
+include_once(__DIR__ . '/../../purchase.php');
 
 class frontendSummary extends frontendPage
 {
@@ -199,5 +199,5 @@ function cancelOrder(orderguid)
 
 $page = new frontendSummary();
 
-include_once '../frontend-session.php';
+include_once '../../frontend-session.php';
 ?>

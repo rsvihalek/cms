@@ -4,8 +4,8 @@
 $scriptid = 23;
 
 // start script procesing
-include_once '../frontend.php';
-include_once '../session.php';
+include_once '../../frontend.php';
+include_once '../../session.php';
 scriptStart($scriptid);
 
 // handle session related stuff
@@ -58,7 +58,8 @@ if (!empty($row))
   }
   else
   {
-    include_once($script);
+    $scriptpath = '../../' . $script;
+    include_once($scriptpath);
   }
 }
 
@@ -77,7 +78,7 @@ if (empty($page))
   $page = new frontendStaticPage($title, $html);
 }
 
-include_once '../frontend-page.php';
+include_once '../../frontend-page.php';
 
 // finish script processing
 scriptStop();

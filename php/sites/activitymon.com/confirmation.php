@@ -3,8 +3,8 @@
 // account.activitymon.com/confirmation.php
 $scriptid = 13;
 
-include_once '../frontend.php';
-include_once '../confirmation.php';
+include_once '../../frontend.php';
+include_once '../../confirmation.php';
 
 class frontendConfirmation extends frontendPage
 {
@@ -168,5 +168,5 @@ class frontendConfirmation extends frontendPage
 
 $page = new frontendConfirmation();
 
-include_once '../frontend-session.php';
+include_once '../../frontend-session.php';
 ?>
