@@ -6,6 +6,7 @@ $scriptid = 17;
 include_once(__DIR__ . '/../../environment.php');
 include_once(__DIR__ . '/../../actmon.php');
 include_once(__DIR__ . '/../../xml.php');
+include_once(__DIR__ . '/../../notification.php');
 
 scriptStart($scriptid);
 
@@ -371,7 +372,22 @@ else if ($action == 'setup')
             sqlNullString($ucomment) . ")";
   sqlExecute($insert);
 
-  // TODO: send e-mail notification when e-mail provided during the uninstall
+  // send e-mail notification when e-mail provided during the uninstall
+  if (!empty($uemail))
+  {
+    $mail = "<!DOCTYPE html>\n" .
+            "<html>\n" .
+            "<head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /></head>\n" .
+            "<body>\n" .
+            "<p>" . $uemail . "</p>" .
+            "<p>" . $ureason . "</p>" .
+            "<p>" . $ucomment . "</p>" .
+            "</body>\n" .
+            "</html>\n";
+
+    // TODO: use some template mechanism for mailing
+    notificationMail('Uninstall comment', $mail);
+  }
 }
 
 else

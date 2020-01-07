@@ -37,6 +37,10 @@ class ApiTest(PhpTest):
 
         self.Deactivate(keyActivationUuid, 'deactivate_key')
 
+        self.SetupResult('install', 'success', 'setup_install')
+        self.SetupResult('uninstall', 'success', 'setup_uninstall',
+            ureason='troubles', uemail='honza@troubles.cz', ucomment='je to parada!')
+
         # test of activation keys update
         dateTime = datetime.datetime(2020, 1, 1)
         self.SetCurrentTime(dateTime)
@@ -76,3 +80,40 @@ class ApiTest(PhpTest):
             ],
         }
         self.ApiTest('deactivate', definition)
+
+    def SetupResult(self, operation, result, subDirectory, ureason='', uemail='',
+        ucomment='', fingerPrint='77771a14206e37d1be2164018a92c86356eb2caf',
+        installUuid='0f51b75fb4c94e9e95d9faf1f9d63e98', type='hidden', product='parental',
+        os='win,x64,wrk,10,0,18363', version='2.1.0.172', language='cz',
+        avast='0', avg='0', avira='0', bitd='0', cis='0', eset='0', nav='0',
+        n360='0', ngc='0', nss='0', nis='0', sedpc='0', wdf='0'):
+        definition = {
+            'directory': subDirectory,
+            'get':       [
+                'res=' + result,
+                'oper=' + operation,
+                'product=' + product,
+                'type=' + type,
+                'appver=' + version,
+                'os=' + os,
+                'lang=' + language,
+                'fp=' + fingerPrint,
+                'guid=' + installUuid,
+                'avast=' + avast,
+                'avg=' + avg,
+                'avira=' + avira,
+                'bitd=' + bitd,
+                'cis=' + cis,
+                'eset=' + eset,
+                'nav=' + nav,
+                'n360=' + n360,
+                'ngc=' + ngc,
+                'nss=' + nss,
+                'nis=' + nis,
+                'wdf=' + wdf,
+                'ureason=' + ureason,
+                'uemail=' + uemail,
+                'ucomment=' + ucomment,
+            ],
+        }
+        self.ApiTest('setup', definition)
