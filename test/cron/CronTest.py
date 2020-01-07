@@ -9,6 +9,8 @@ class CronTest(PhpTest):
     def _Invoke(self, context):
 
         # test invalid key
+        dateTime = datetime.datetime(2019, 8, 9, 2, 0, 5)
+        self.SetCurrentTime(dateTime)
         testInvalidKey = {
             'directory': 'invalid_key',
             'uri':       'cron-daily.php',
@@ -30,7 +32,7 @@ class CronTest(PhpTest):
         # TODO: verify database
 
         # no e-mail should be sent
-        dateTime = datetime.datetime(2020, 1, 1, 0, 0, 0)
+        dateTime = datetime.datetime(2019, 8, 22, 4, 0, 0)
         self.SetCurrentTime(dateTime)
         self.Daily('daily_post')
         

@@ -99,15 +99,14 @@ class PhpTestRequest(object):
         # TODO: validate record data
 
         # obtain all error records
+        recordsFile = os.path.join(self.directory, 'db-errors.generated.txt')
         sql = 'SELECT Severity, Text FROM SiteRequestLog WHERE (RequestId={}) AND (Severity>={})'.format(
             self.requestId, 3
         )
         cursor.execute(sql)
         errors = cursor.fetchall()
         if len(errors) > 0:
-            self.errorOutput.append('  !!! Database contains error records:')
-            self.succeeded = False
-
+            records = []
             for error in errors:
                 severity = error[0]
                 text =     error[1]
@@ -122,9 +121,14 @@ class PhpTestRequest(object):
                     5: 'critical',
                 }
 
-                self.errorOutput.append('Request {}, {} ({}): {}'.format(
-                    self.requestId, severityName[severity], severity, text
+                records.append('{} ({}): {}'.format(
+                    severityName[severity], severity, text
                 ))
+
+            open(recordsFile, 'w').writelines(records)
+        else:
+            if os.path.exists(recordsFile):
+                os.unlink(recordsFile)
 
     def Validate(self):
 

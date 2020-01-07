@@ -2,6 +2,7 @@
 include_once(__DIR__ . '/../actmon.php');
 include_once(__DIR__ . '/../sql.php');
 include_once(__DIR__ . '/../purchase.php');
+include_once(__DIR__ . '/../notification.php');
 
 /*function updateOSLabels()
 {
@@ -126,9 +127,63 @@ function cancelOrders()
   sqlFreeResult($result);
 }
 
+function appendIssues($sql, &$issues)
+{
+  $result = sqlSelect($sql);
+  $row = sqlFetchRow($result);
+  if (!empty($row))
+  {
+    // generate table header
+    $issues .= "<table>\n";
+    // TODO: generate header row
+
+    // generate issues as table
+    do {
+      $issues .= "<tr>";
+      foreach ($row as $name => $value)
+      {
+        $issues .= "<td>";
+        $issues .= $value;
+        $issues .= "</td>";
+      }
+      $issues .= "</tr>\n";
+
+      $row = sqlFetchRow($result);
+    } while (!empty($row));
+    sqlFreeResult($result);
+
+    // generate end of table
+    $issues .= "</table>\n";
+  }
+}
+
 function mailIssues()
 {
+  global $environment;
 
+  $issues = '';
+
+  $yesterday = $environment->getCurrentDateTime();
+  $yesterday->sub(DateInterval::createFromDateString('1 day'));
+
+  $sql = "SELECT * FROM Log WHERE (DATE(Timestamp) = '" . $yesterday->format('Y-m-d') . "') AND (Severity >= 3) ORDER BY Timestamp";
+  appendIssues($sql, $issues);
+
+  $sql = "SELECT Severity, Timestamp, Text FROM SiteRequestLog WHERE (DATE(Timestamp) = '" . $yesterday->format('Y-m-d') . "') AND (Severity >= 3) ORDER BY Id";
+  appendIssues($sql, $issues);
+
+  // send e-mail when issued were found
+  if (!empty($issues))
+  {
+    $mail = "<!DOCTYPE html>\n" .
+            "<html>\n" .
+            "<head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /></head>\n" .
+            "<body>\n" .
+            $issues .
+            "</body>\n" .
+            "</html>\n";
+     notificationMail('Cron: issues found', $mail);
+  }
 }
 
 function cron()

@@ -15,6 +15,7 @@ DELETE FROM Confirmation;
 DELETE FROM ConfirmationAccount;
 
 -- empty log tables
+DELETE FROM Log;
 DELETE FROM SiteRequest;
 ALTER TABLE SiteRequest
 	AUTO_INCREMENT=1;

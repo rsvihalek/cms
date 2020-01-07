@@ -12,7 +12,6 @@ function notificationMail($subject, $mail)
   $mailer->Body = $mail;
   $mailer->addAddress('svihalek@ActivityMon.com');
   $mailer->Send();
-//  actmonMail('svihalek@ActivityMon.com', $subject, $mail);
 }
 
 function notificationHtmlStart()

@@ -1,0 +1,18 @@
+Date: Tue, 7 Jan 2020 03:31:28 +0000
+From: ActivityMon Software <info@ActivityMon.com>
+Message-ID: <bZqOy7WpRASjzY5gjKfnOgoyOoiO65Y3Dyb1Ddg@Win10Develop>
+X-Mailer: PHPMailer 6.0.6 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+To: svihalek@ActivityMon.com
+Subject: Cron: issues found
+
+<!DOCTYPE html>
+<html>
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /></head>
+<body>
+<table>
+<tr><td>3</td><td>2019-08-09 02:00:05</td><td>No actions invoked, invalid key: invalid</td></tr>
+</table>
+</body>
+</html>
