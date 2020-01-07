@@ -143,8 +143,7 @@ else if ($action == 'activate')
 
     if (empty($activationkeyguid))
     {
-      // TODO: send warning e-mail
-      logInformation("Activation key not found: " . $customerno . ", " . $hash);
+      logWarning("Activation key not found: " . $customerno . ", " . $hash);
       $environment->exitScript(400);
     }
 

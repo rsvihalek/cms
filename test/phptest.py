@@ -39,6 +39,11 @@ class PhpTest(object):
             print("Cleaning testing database...")
             test.utils.ExecuteSqlScript(context.dbConnectionInfo, 'test', undoDbSql)
 
+    def _Invoke(self, context):
+
+        # inherited classes have to implement this method
+        assert False
+
     def _ApplyDefinition(self, destination, source):
         for name in source.keys():
             destination[name] = source[name]
@@ -168,14 +173,23 @@ class PhpTest(object):
         }
         self.InvokePhpTest(definition)
 
+    def ApiTest(self, action, definition):
+        definition['hostpath'] =  'php\\sites\\api.activitymon.com\\'
+        definition['host'] =      'api.activitymon.com'
+        definition['uri'] =       'index.php'
+        definition['extension'] = 'xml'
+
+        get = [ 'action=' + action ]
+        get.extend(definition['get'])
+        definition['get'] = get
+
+        self.InvokePhpTest(definition)
+
     def ActivateKey(self, customerNumber, activationKeyHash, subDirectory):
 
         definition = {
             'directory': subDirectory,
-            'uri':       'index.php',
-            'hostpath':  'php\\sites\\api.activitymon.com\\',
             'get':      [
-                'action=activate',
                 'type=key',
                 'product=parental',
                 'fp=77771a14206e37d1be2164018a92c86356eb2caf',
@@ -186,9 +200,8 @@ class PhpTest(object):
                 'cn=' + str(customerNumber),
                 'akh=' + str(activationKeyHash),
             ],
-            'extension': 'xml',
         }
-        self.InvokePhpTest(definition)
+        self.ApiTest('activate', definition)
 
     def ActivateSubscription(self, user, password, subDirectory,
         year=2019, month=11, day=8, hour=16, minute=0, second=25):
@@ -201,10 +214,7 @@ class PhpTest(object):
         self.SetCurrentTime(dateTime)
         definition = {
             'directory': subDirectory,
-            'uri':       'index.php',
-            'hostpath':  'php\\sites\\api.activitymon.com\\',
             'get':       [
-                'action=activate',
                 'type=subscription',
                 'product=parental',
                 'fp=77771a14206e37d1be2164018a92c86356eb2caf',
@@ -215,9 +225,8 @@ class PhpTest(object):
                 'login=' + user,
                 'pswdmd5=' + passwordMd5,
             ],
-            'extension': 'xml',
         }
-        self.InvokePhpTest(definition)
+        self.ApiTest('activate', definition)
 
     def MarkPurchaseAsTest(self, purchaseUuid, subDirectory):
         definition = {

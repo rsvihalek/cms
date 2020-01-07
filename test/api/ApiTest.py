@@ -27,7 +27,17 @@ class ApiTest(PhpTest):
 
         # TODO: test activation of blacklisted activation key
 
-        # update activation keys
+        # TODO: test multiple activations scenarios
+
+        keyActivationUuid = '835360a417324b2f9be40a77b304f36a'
+        self.PrepareUuids([
+            keyActivationUuid, # activation
+        ])
+        self.ActivateKey(10000, 7143100723, 'activation_key')
+
+        self.Deactivate(keyActivationUuid, 'deactivate_key')
+
+        # test of activation keys update
         dateTime = datetime.datetime(2020, 1, 1)
         self.SetCurrentTime(dateTime)
         testBackend = {
@@ -46,9 +56,7 @@ class ApiTest(PhpTest):
         self.SetCurrentTime(dateTime)
         definition = {
             'directory': subDirectory,
-            'uri':       'index.php',
             'get':       [
-                'action=activate',
                 'type=trial',
                 'product=parental',
                 'fp=77771a14206e37d1be2164018a92c86356eb2caf',
@@ -57,6 +65,14 @@ class ApiTest(PhpTest):
                 'guid=32c64e33c2f04a0d86654ebf9921b28e',
                 'user=COMPUTER\\User',
             ],
-            'extension': 'xml',
         }
-        self.InvokePhpTest(definition)
+        self.ApiTest('activate', definition)
+
+    def Deactivate(self, activationUuid, subDirectory):
+        definition = {
+            'directory': subDirectory,
+            'get':       [
+                'act=' + activationUuid,
+            ],
+        }
+        self.ApiTest('deactivate', definition)
