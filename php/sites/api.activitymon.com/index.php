@@ -379,9 +379,9 @@ else if ($action == 'setup')
             "<html>\n" .
             "<head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /></head>\n" .
             "<body>\n" .
-            "<p>" . $uemail . "</p>" .
-            "<p>" . $ureason . "</p>" .
-            "<p>" . $ucomment . "</p>" .
+            "<p>" . $uemail . "</p>\n" .
+            "<p>" . $ureason . "</p>\n" .
+            "<p>" . $ucomment . "</p>\n" .
             "</body>\n" .
             "</html>\n";
 

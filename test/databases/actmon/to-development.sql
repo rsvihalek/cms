@@ -16,3 +16,6 @@ UPDATE SitePage SET Script='scripts/older-events.php' WHERE Id=12;
 UPDATE SitePage SET Script='admin/coi.php' WHERE Id=13;
 UPDATE SitePage SET Script='activities/settings.php' WHERE Id=14;
 UPDATE SitePage SET Script='admin/accounting.php' WHERE Id=15;
+
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('AdminImportSites', '0', 'Import Websites');
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('AdminImportSites', '1', 'Import webů');

@@ -12,23 +12,9 @@ class AdminTest(PhpTest):
 
         self.Home()
 
-        testAdminSummary = {
-            'directory': 'admin_summary',
-            'uri':       'page.php',
-            'get':       [
-                'path=administrace',
-            ],
-        }
-        self.InvokePhpTest(testAdminSummary)
+        self.Page('administrace', 'admin_summary')
 
-        testAdminOrders = {
-            'directory': 'admin_orders',
-            'uri':       'page.php',
-            'get':       [
-                'path=administrace/objednavky',
-            ],
-        }
-        self.InvokePhpTest(testAdminOrders)
+        self.Page('administrace/objednavky', 'admin_orders')
 
         testAdminOrdersDownloadPdfPre = {
             'directory': 'admin_orders_downloadpdf_pre',
@@ -41,16 +27,14 @@ class AdminTest(PhpTest):
         }
         self.InvokePhpTest(testAdminOrdersDownloadPdfPre)
 
-        testAdminOrdersRegeneratePdf = {
-            'directory': 'admin_orders_regeneratepdf',
-            'uri':       'page.php',
-            'get':       [
-                'path=administrace/objednavky',
-                'action=updatepdf',
-                'purchase=48CF75E0DCAB474BBAC9F0324F210756',
-            ],
-        }
-        self.InvokePhpTest(testAdminOrdersRegeneratePdf)
+        get = [
+            'purchase=48CF75E0DCAB474BBAC9F0324F210756',
+        ]
+        self.Page(
+            path='administrace/objednavky',
+            subDirectory='admin_orders_regeneratepdf',
+            action='updatepdf',
+            get=get)
 
         testAdminOrdersDownloadPdfPost = {
             'directory': 'admin_orders_downloadpdf_post',
@@ -63,47 +47,50 @@ class AdminTest(PhpTest):
         }
         self.InvokePhpTest(testAdminOrdersDownloadPdfPost)
 
-        testAdminOrdersAltersis = {
-            'directory': 'admin_orders_altersis',
-            'uri':       'page.php',
-            'get':       [
-                'path=administrace/objednavky',
-            ],
-            'post':      [
-                'action=purchase',
-                'quantity=160',
-                'customer=ba48cc22687c43dba65fbc9ff61363e8',
-            ],
-        }
         self.PrepareUuids([
             'ac4eb8cc68ad44e186b6b9992570ea22', # purchase
             'a5a89e4f84594aabbbf7c5193f696582', # invoice
         ])
-        self.InvokePhpTest(testAdminOrdersAltersis)
+        post = [
+            'quantity=160',
+            'customer=ba48cc22687c43dba65fbc9ff61363e8',
+        ]
+        self.Page(
+            path='administrace/objednavky',
+            subDirectory='admin_orders_altersis',
+            action='purchase',
+            post=post)
 
-        testAdminOrdersAltersisPayed = {
-            'directory': 'admin_orders_altersispayed',
-            'uri':       'page.php',
-            'get':       [
-                'path=administrace/objednavky',
-                'action=payed',
-                'purchase=ac4eb8cc68ad44e186b6b9992570ea22',
-            ],
-        }
-        self.InvokePhpTest(testAdminOrdersAltersisPayed)
+        get = [
+            'purchase=ac4eb8cc68ad44e186b6b9992570ea22',
+        ]
+        self.Page(
+            path='administrace/objednavky',
+            subDirectory='admin_orders_altersispayed',
+            action='payed',
+            get=get)
 
         self.MarkPurchaseAsTest('ac4eb8cc68ad44e186b6b9992570ea22', 'admin_orders_altersismarktest')
         self.DeleteTestPurchases()
 
-        testAdminOrdersCancel = {
-            'directory': 'admin_orders_cancel',
-            'uri':       'page.php',
-            'get':       [
-                'path=administrace/objednavky',
-                'action=cancel',
-                'purchase=0A9A2754B5F711E992D6E353F5D54CFA',
-            ],
-        }
-        self.InvokePhpTest(testAdminOrdersCancel)
+        get = [
+            'purchase=0A9A2754B5F711E992D6E353F5D54CFA',
+        ]
+        self.Page(
+            path='administrace/objednavky',
+            subDirectory='admin_orders_cancel',
+            action='cancel',
+            get=get)
+
+        self.Page(
+            path='administrace/import-webu',
+            subDirectory='admin_import',
+        )
+
+        # test web importing without category specified
+        #self.Page(
+        #    path='administrace/import-webu',
+        #    subDirectory='admin_import_nocategory',
+        #)
 
         self.Logout()

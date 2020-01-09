@@ -3,6 +3,11 @@ include_once(__DIR__ . '/page.php');
 
 class frontendAdminImportSites extends frontendAdminPage
 {
+  function title()
+  {
+    return $this->texts['AdminImportSites'];
+  }
+
   public function handleAdminAction($action)
   {
     global $environment;
@@ -33,11 +38,6 @@ class frontendAdminImportSites extends frontendAdminPage
     return parent::handleAdminAction($action);
   }
   
-/*  function title()
-  {
-    return frontendText('Invoices');
-  }*/
-
   protected function generateAdminBody()
   {
     // call parent implementation

@@ -135,6 +135,36 @@ class PhpTest(object):
     def RemoteAddr(self, remoteAddr):
         self.groupDefinition['remoteaddr'] = remoteAddr
 
+    def Page(self, path, subDirectory, action=None, get=None, post=None):
+
+        testGet = [
+            'path=' + path
+        ]
+
+        if not post is None:
+            testPost = []
+            if not action is None:
+                testPost.append('action=' + action)
+                action = None
+            testPost.extend(post)
+
+        if not action is None:
+            testGet.append('action=' + action)
+
+        if not get is None:
+            testGet.extend(get)
+
+        definition = {
+            'directory': subDirectory,
+            'hostpath':  'php\\sites\\activitymon.com\\',
+            'uri':       'page.php',
+            'get':       testGet,
+        }
+        if not post is None:
+            definition['post'] = testPost
+
+        self.InvokePhpTest(definition)
+
     def Home(self, subDirectory='home'):
         definition = {
             'directory': subDirectory,
@@ -242,26 +272,17 @@ class PhpTest(object):
         self.InvokePhpTest(definition)
 
     def MarkPurchaseAsPayed(self, purchaseUuid, subDirectory):
-        definition = {
-            'directory': subDirectory,
-            'uri':       'page.php',
-            'hostpath':  'php\\sites\\activitymon.com\\',
-            'get':       [
-                'path=administrace/objednavky',
-                'action=payed',
-                'purchase=' + purchaseUuid,
-            ],
-        }
-        self.InvokePhpTest(definition)
+        get = [
+            'purchase=' + purchaseUuid,
+        ]
+        self.Page(
+            path='administrace/objednavky',
+            subDirectory=subDirectory,
+            action='payed',
+            get=get)
 
     def DeleteTestPurchases(self, subDirectory='admin_orders_deletetests'):
-        definition = {
-            'directory': subDirectory,
-            'hostpath':  'php\\sites\\activitymon.com\\',
-            'uri':       'page.php',
-            'get':       [
-                'path=administrace/objednavky',
-                'action=deltests',
-            ],
-        }
-        self.InvokePhpTest(definition)
+        self.Page(
+            path='administrace/objednavky',
+            subDirectory=subDirectory,
+            action='deltests')
