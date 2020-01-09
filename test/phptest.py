@@ -132,6 +132,9 @@ class PhpTest(object):
     def HostPath(self, hostPath):
         self.groupDefinition['hostpath'] = hostPath
 
+    def Host(self, host):
+        self.groupDefinition['host'] = host
+
     def RemoteAddr(self, remoteAddr):
         self.groupDefinition['remoteaddr'] = remoteAddr
 

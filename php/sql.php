@@ -110,8 +110,15 @@ function sqlFetchRow($result)
 
 function sqlNull($value)
 {
-  return empty($value) ? "NULL" : $value;
-//  return isset($value) ? $value : "NULL";
+  if (isset($value))
+  {
+    if ($value != '')
+    {
+      return $value;
+    }
+  }
+  return 'NULL';
+//  return empty($value) ? "NULL" : $value;
 }
 
 function sqlNullString($string)
@@ -133,10 +140,15 @@ function scriptStart($scriptid)
 
   if (empty($site))
   {
-    $host = $environment->getHttpHost();
+    $host = strtolower($environment->getHttpHost());
+    if (substr($host, 0, 4) == 'www.')
+    {
+      $host = substr($host, 4);
+    }
+
     $select = "SELECT HEX(s.Hash) AS Hash, sf.Label, sf.GoogleAnalyticsId FROM SiteFrontend sf " .
               "LEFT OUTER JOIN Site s ON sf.SiteHash=s.Hash " .
-              "WHERE s.Dns='" . sqlEscapeString(strtolower($host)) . "'";
+              "WHERE s.Dns='" . sqlEscapeString($host) . "'";
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
     sqlFreeResult($result);

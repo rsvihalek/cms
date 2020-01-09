@@ -59,3 +59,9 @@ class AnonymousTest(PhpTest):
             'uri':       'user.php',
         }
         self.InvokePhpTest(testLoginForm)
+
+        self.Host('rodicovska-kontrola.cz')
+        self.Home('rkcz_summary')
+
+        self.Host('www.rodicovska-kontrola.cz')
+        self.Home('wwwrkcz_summary')
