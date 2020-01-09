@@ -49,7 +49,7 @@ class frontendAdminImportSites extends frontendAdminPage
   <textarea name="sites" rows="30" cols="30"></textarea>
 
   <select name='category' size='30'>
-    <option>&lt;bez kategorie&gt;</option>
+    <option value=''>&lt;bez kategorie&gt;</option>
 <?php
     // generate list of web sites categories
     $result = $this->categoriesList();

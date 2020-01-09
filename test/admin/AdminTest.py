@@ -88,9 +88,15 @@ class AdminTest(PhpTest):
         )
 
         # test web importing without category specified
-        #self.Page(
-        #    path='administrace/import-webu',
-        #    subDirectory='admin_import_nocategory',
-        #)
+        post = [
+            'sites=test.activitymon.com',
+            'category=',
+        ]
+        self.Page(
+            path='administrace/import-webu',
+            subDirectory='admin_import_nocategory',
+            action='import',
+            post=post
+        )
 
         self.Logout()

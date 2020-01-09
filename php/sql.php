@@ -110,12 +110,8 @@ function sqlFetchRow($result)
 
 function sqlNull($value)
 {
-/*  if ($value == 0)
-  {
-    return 0;
-  }*/
-  return isset($value) ? $value : "NULL";
-//  return empty($value) ? "NULL" : $value;
+  return empty($value) ? "NULL" : $value;
+//  return isset($value) ? $value : "NULL";
 }
 
 function sqlNullString($string)
