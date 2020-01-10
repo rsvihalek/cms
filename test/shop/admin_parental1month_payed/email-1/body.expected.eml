@@ -1,0 +1,43 @@
+Date: Thu, 21 Nov 2019 21:09:26 +0000
+From: ActivityMon Software <info@ActivityMon.com>
+Bcc: svihalek@activitymon.com
+Message-ID: <F0uPDoM90kBxbKJlAH3f9x21IlYRCydnPPxyJVAvI@Contractor>
+X-Mailer: PHPMailer 6.0.6 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+To: First Last <invoice@shop.act>
+Subject: =?UTF-8?Q?Zakoupen=C3=A9_produkty_z_obchodu_dev.activitymon.?=
+ =?UTF-8?Q?com?=
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený zákazníku,</p>
+
+  <p>děkujeme Vám ještě jednou za nákup na našem online obchodě <a href="https://dev.activitymon.com">dev.activitymon.com</a>. Vaše platba
+  byla v pořádku připsána na náš účet.</p>
+
+  <p>Zakoupené produkty byly přiřazeny k Vašemu účtu <a href="mailto:invoice@shop.act">invoice@shop.act</a> a budou Vám zobrazeny
+  hned na úvodní stránce po přihlášení do Vašeho účtu <a href="https://dev.activitymon.com">dev.activitymon.com</a>.</p>
+
+  <p>Pokud mezi zakoupenými produkty byl(y) i aktivační klíč(e) pak je naleznete v příloze.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>

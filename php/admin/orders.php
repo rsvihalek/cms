@@ -12,12 +12,14 @@ class frontendAdminOrders extends frontendAdminPage
     $this->texts['Timestamp'] = '';
     $this->texts['OrderCreated'] = '';
     $this->texts['OrderPayed'] = '';
+    $this->texts['OrderCanceled'] = '';
+    $this->texts['OrderCancel'] = '';
     $this->texts['OrderInvoices'] = '';
     $this->texts['OrderOperations'] = '';
     $this->texts['OrderNotPayed'] = '';
     $this->texts['Proforma'] = '';
     $this->texts['Invoice'] = '';
-    $this->texts['DeleteTest'] = '';
+    $this->texts['DeleteTests'] = '';
     $this->texts['MarkTest'] = '';
     $this->texts['UpdatePdf'] = '';
     $this->texts['CreatePurchase'] = '';
@@ -62,6 +64,14 @@ class frontendAdminOrders extends frontendAdminPage
       // TODO: handle not found customer
       sqlFreeResult($result);
 
+      # calculate dates
+      $issuedate = $environment->getCurrentDateTime();
+      $vatdate = clone $issuedate;
+      $day = intval($issuedate->format('d'));
+      $vatdate->sub(DateInterval::createFromDateString($day . ' day'));
+      $expiredate = clone $issuedate;
+      $expiredate->add(DateInterval::createFromDateString('15 day'));
+
       // create purchase record
       // TODO: rework purchase source concept and do not use any hardcoded values
       $purchaseguid = actmonPurchase('Roman Švihálek', 0, $account['id']);
@@ -86,9 +96,9 @@ class frontendAdminOrders extends frontendAdminPage
                 $invoiceid . ", " .
                 "2, " . // invoice
                 $GLOBALS['sessionlangid'] . ", " .
-                "CURDATE(), " .
-                "CURDATE(), " .
-                "DATE_ADD(CURDATE(), INTERVAL 15 DAY), " .
+                "'" . $issuedate->format('Y-m-d') . "', " .
+                "'" . $vatdate->format('Y-m-d') . "', " .
+                "'" . $expiredate->format('Y-m-d') . "', " .
                 sqlNullString($email) . ", " .
                 sqlNullString($phone) . ", " .
                 sqlNullString($firstname) . ", " .
@@ -121,9 +131,9 @@ class frontendAdminOrders extends frontendAdminPage
       $pdf = $pdfgenerator->updatePdf();
 
       // send e-mail to the customer
-      $to[$email] = $firstname . " " . $lastname;
+      $to[$email] = (empty($firstname) && empty($lastname)) ? '' : $firstname . ' ' . $lastname;
       $params['%SYMBOL%'] = $invoiceid;
-      $params['%PRICE%'] = frontendPrice($pricetotalvat);
+      $params['%PRICE%'] = frontendMoney($pricetotalvat);
       $attachments[$invoiceid . '-faktura.pdf'] = $pdf;
       mailSendTemplate($to, 'custom-invoice', $GLOBALS['sessionlangid'], $params, $attachments);
   
@@ -140,6 +150,16 @@ class frontendAdminOrders extends frontendAdminPage
       return true;
     }
 
+    // handle "cancel purchase" action
+    if ($action == 'cancel')
+    {
+      // obtain request parameters
+      $purchaseguid = $environment->getParam('purchase');
+
+      purchaseCancel($purchaseguid, true);
+      return true;
+    }
+
     // handle "mark purchase as the testing one" action
     if ($action == 'marktest')
     {
@@ -152,29 +172,10 @@ class frontendAdminOrders extends frontendAdminPage
       return true;
     }
 
-    // handle "delete purchase" action
-    if ($action == 'deltest')
+    // handle "delete test purchases" action
+    if ($action == 'deltests')
     {
-      // obtain request parameters
-      $purchaseguid = $environment->getParam('purchase');
-
-      // delete subscriptions
-      // TODO: implement this
-
-      // delete invoices items
-      // TODO: implement this
-
-      // delete purchase invoices
-      // TODO: implement this
-
-      // delete purchase items
-      $delete = "DELETE FROM PurchaseItem WHERE PurchaseGuid=UNHEX('" . $purchaseguid . "')";
-      sqlExecute($delete);
-
-      // delete purchase record
-      $delete = "DELETE FROM Purchase WHERE Guid=UNHEX('" . $purchaseguid . "')";
-      sqlExecute($delete);
-
+      $this->deleteTestPurchases();
       return true;
     }
 
@@ -295,7 +296,8 @@ class frontendAdminOrders extends frontendAdminPage
       {
         // generate links to download invoices when available
         $select = "SELECT HEX(Guid) AS Guid, Id, Type FROM Invoice " .
-                  "WHERE PurchaseGuid=UNHEX('" . $purchaseguid . "')";
+                  "WHERE PurchaseGuid=UNHEX('" . $purchaseguid . "') " .
+                  "ORDER BY Type ASC";
         $invresult = sqlSelect($select);
         $invrow = sqlFetchRow($invresult);
         $genspaces = 0;
@@ -327,15 +329,18 @@ class frontendAdminOrders extends frontendAdminPage
       $params = array(
         'purchase' => $purchaseguid
       );
-      if (empty($payed))
+      if (empty($payed) && empty($canceled))
       {
         $params['action'] = 'payed';
         echo($this->generateALink('AdminOrders', $this->texts['OrderPayed'], $params) . "&nbsp;&nbsp;");
+
+        $params['action'] = 'cancel';
+        echo($this->generateALink('AdminOrders', $this->texts['OrderCancel'], $params) . "&nbsp;&nbsp;");
       }
       if ($test)
       {
-        $params['action'] = 'deltest';
-        echo($this->generateALink('AdminOrders', $this->texts['DeleteTest'], $params) . "&nbsp;&nbsp;");
+//        $params['action'] = 'deltest';
+//        echo($this->generateALink('AdminOrders', $this->texts['DeleteTest'], $params) . "&nbsp;&nbsp;");
       }
       else
       {
@@ -354,9 +359,14 @@ class frontendAdminOrders extends frontendAdminPage
     }
     sqlFreeResult($result);
     echo("</table>\n");
-
+?>
+<form action="<?php echo($this->linkUrl('AdminOrders')); ?>" method="post">
+  <input type='hidden' id='action' name='action' value='deltests' />
+  <input type='submit' value='<?php echo($this->texts['DeleteTests']); ?>' />
+</form>
+<?php
     // souhrnna hlaseni
-    echo("<table><caption>Souhrnné hlášení</caption>\n");
+/*    echo("<table><caption>Souhrnné hlášení</caption>\n");
     echo("<tr><th>Měsíc</th>\n");
     echo("<th>Objem za měsíc</th></tr>\n");
 
@@ -378,13 +388,60 @@ class frontendAdminOrders extends frontendAdminPage
       $month += 1;
 
       echo("<tr><td>" . $year . "-" . $month . "</td>");
-      echo("<td>" . frontendPrice($price) . "</td></tr>\n");
+      echo("<td>" . frontendMoney($price) . "</td></tr>\n");
 
       $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
 
-    echo("</table>\n");
+    echo("</table>\n");*/
+  }
+
+  private function deleteTestPurchases()
+  {
+    global $environment;
+
+    // delete subscriptions
+    // TODO: implement this
+
+    // obtain expiration date
+    $expiration = $environment->getCurrentDateTime();
+    $expiration->add(DateInterval::createFromDateString('1 month'));
+    $day = intval($expiration->format('d')) - 1;
+    if ($day > 0)
+    {
+      $expiration->sub(DateInterval::createFromDateString($day . ' day'));
+    }
+
+    // copy test purchases activation keys back into the shop
+    $insert = "INSERT INTO ActivationKeyShop (Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, Expiration) " .
+              "SELECT Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, '" . $expiration->format('Y-m-d') . "' FROM ActivationKey " .
+              "WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)";
+    sqlExecute($insert);
+
+    // delete invoices items
+    $delete = 'DELETE FROM InvoiceItem WHERE InvoiceGuid IN (SELECT Guid FROM Invoice WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0))';
+    sqlExecute($delete);
+
+    // delete purchase invoices
+    $delete = 'DELETE FROM Invoice WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
+    sqlExecute($delete);
+
+    // delete test purchases activation keys
+    $delete = 'DELETE FROM ActivationKey WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
+    sqlExecute($delete);
+
+    // delete ShareIt test purchases
+    $delete = 'DELETE FROM PurchaseShareIt WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
+    sqlExecute($delete);
+
+    // delete purchase items
+    $delete = "DELETE FROM PurchaseItem WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)";
+    sqlExecute($delete);
+
+    // delete test purchases
+    $delete = 'DELETE FROM Purchase WHERE NOT Test=0';
+    sqlExecute($delete);
   }
 }
 $page = new frontendAdminOrders();

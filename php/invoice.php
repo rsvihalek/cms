@@ -11,10 +11,12 @@ class invoice extends pdf
   public $email = '';
   public $firstname = '';
   public $lastname = '';
+  public $langid = 1;
+  public $pricetotal = 0.0;
+  public $pricetotalvat = 0.0;
 
   private $guid = '';
   private $type = 0;
-  private $langid = 1;
   private $issuedate = '';
   private $vatdate = '';
   private $expiredate = '';
@@ -28,8 +30,11 @@ class invoice extends pdf
   private $country = '';
   private $registrationid = '';
   private $vatid = '';
-  private $texts = array ();
+  private $texts = array();
   private $label = '';
+
+  private $items = array();
+  private $vatsummary = array();
 
   public function __construct ($invoiceguid)
   {
@@ -68,6 +73,41 @@ class invoice extends pdf
     }
     sqlFreeResult($result);
 
+    $select = "SELECT Label, Quantity, Price, Vat FROM InvoiceItem " .
+              "WHERE InvoiceGuid=UNHEX('" . $this->guid . "') " .
+              "ORDER BY Id ASC";
+    $result = sqlSelect($select);
+
+    //$pricetotalvat = 0;
+    $index = 0;
+    $row = sqlFetchRow($result);
+    while (!empty($row))
+    {
+      $this->items[$index++] = $row;
+
+      // obtain invoice item information
+      //$label =    $row['Label'];
+      $quantity = $row['Quantity'];
+      $price =    $row['Price'];
+      $vat =      $row['Vat'];
+
+      $rowprice = $quantity * $price;
+      $rowvat = $rowprice * $vat;
+      $rowpricevat = $rowprice + $rowvat;
+
+      $this->pricetotal += $rowprice;
+      $this->pricetotalvat += $rowpricevat;
+
+      if (!array_key_exists($vat, $this->vatsummary))
+      {
+        $this->vatsummary[$vat] = 0;
+      }
+      $this->vatsummary[$vat] += $rowprice;
+
+      $row = sqlFetchRow($result);
+    }
+    sqlFreeResult($result);
+
     // load language dependent texts
     $this->texts = array (
       'Invoice'         => '',
@@ -95,7 +135,12 @@ class invoice extends pdf
 
   private function price($price)
   {
-    return pdf_string(frontendPrice($price, $this->langid));
+    return pdf_string(frontendMoney($price, $this->langid));
+  }
+
+  private function quantity($quantity)
+  {
+    return frontendQuantity($quantity, $this->langid);
   }
 
   public function generatePdf()
@@ -210,17 +255,9 @@ class invoice extends pdf
     $this->SetXY($x, $y);
     $this->MultiCell($width, 5, pdf_string("Cena\nvčetně DPH"), 1, 'C', 0);
 
-    // obtain invoice items
+    // generate invoice items table
     $this->SetFont(FONT_NAME, '', 10);
-    $select = "SELECT Label, Quantity, Price, Vat FROM InvoiceItem " .
-              "WHERE InvoiceGuid=UNHEX('" . $this->guid . "') " .
-              "ORDER BY Id ASC";
-    $result = sqlSelect($select);
-
-    $pricetotalvat = 0;
-    $totalvat = array();
-    $row = sqlFetchRow($result);
-    while (!empty($row))
+    foreach($this->items as $index => $row)
     {
       // obtain invoice item information
       $label =    $row['Label'];
@@ -232,7 +269,7 @@ class invoice extends pdf
       $rowvat = $rowprice * $vat;
       $rowpricevat = $rowprice + $rowvat;
 
-      $this->Cell(18, 10, pdf_string($quantity), 1, 0, "C");
+      $this->Cell(18, 10, $this->quantity($quantity), 1, 0, "C");
       $this->Cell(72, 10, pdf_string($label), 1, 0, "L");
       $this->Cell(20, 10, $this->price($price), 1, 0, "R");
       $this->Cell(12, 10, ($vat * 100) . "%", 1, 0, "C");
@@ -240,18 +277,7 @@ class invoice extends pdf
       $this->Cell(22, 10, $this->price($rowvat), 1, 0, "C");
       $this->Cell(23, 10, $this->price($rowpricevat), 1, 0, "R");
       $this->Ln();
-
-      $pricetotalvat += $rowpricevat;
-
-      if (!array_key_exists($vat, $totalvat))
-      {
-        $totalvat[$vat] = 0;
-      }
-      $totalvat[$vat] += $rowprice;
-
-      $row = sqlFetchRow($result);
     }
-    sqlFreeResult($result);
 
     // total price footer
     $this->SetFont(FONT_NAME, 'B', 10);
@@ -259,7 +285,7 @@ class invoice extends pdf
     $this->Cell(32, 10, pdf_string("Celkem k úhradě"), 1, 0, "L");
 //    $this->Cell(23, 10, $this->price($pricetotal), 1, 0, "R");
 //    $this->Cell(22, 10, $this->price($totalvat), 1, 0, "R");
-    $this->Cell(23, 10, $this->price($pricetotalvat), 1, 0, "R");
+    $this->Cell(23, 10, $this->price($this->pricetotalvat), 1, 0, "R");
     $this->Ln();
     $this->Ln();
 
@@ -280,7 +306,7 @@ class invoice extends pdf
       $this->Cell(30, 5, pdf_string("Základ"), 1, 0, 'C');
       $this->Cell(30, 5, pdf_string("DPH"), 1, 0, 'C');
       $this->Ln();
-      foreach ($totalvat as $vat => $total)
+      foreach ($this->vatsummary as $vat => $total)
       {
         $this->Cell(20, 5, ($vat * 100) . "%", 1, 0, 'C');
         $this->Cell(30, 5, $this->price($total), 1, 0, 'C');

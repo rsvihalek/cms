@@ -8,6 +8,7 @@ include_once(__DIR__ . '/../thirdparties/phpmailer/src/SMTP.php');
 
 include_once(__DIR__ . '/base.php');
 include_once(__DIR__ . '/../actmon.php');
+include_once(__DIR__ . '/../version.php');
 
 class HttpEnvironment extends Environment
 {
@@ -19,6 +20,7 @@ class HttpEnvironment extends Environment
     $this->https =         empty($_SERVER['HTTPS']) ? false : true;
     $this->requestMethod = $_SERVER['REQUEST_METHOD'];
     $this->httpUserAgent = $_SERVER['HTTP_USER_AGENT'];
+    $this->authUser =      $_SERVER['PHP_AUTH_USER'];
 //    $this->allHeaders =    getallheaders();
   }
 
@@ -35,6 +37,11 @@ class HttpEnvironment extends Environment
   public function getQueryString()
   {
     return $_SERVER['QUERY_STRING'];
+  }
+
+  public function getPostData()
+  {
+    return file_get_contents("php://input");
   }
 
   public function getCookies()
@@ -54,7 +61,7 @@ class HttpEnvironment extends Environment
 
   public function generateUuid()
   {
-    return actmonGenerateGuid();
+    return actmonGenerateUuid();
   }
 
   public function createMailer()
@@ -69,7 +76,31 @@ class HttpEnvironment extends Environment
   {
     return __DIR__;
   }
-}
 
-$environment = new HttpEnvironment;
+  public function getCurrentDateTime()
+  {
+    return new DateTime();
+  }
+
+  public function getRequestId()
+  {
+    global $requestid;
+    return $requestid;
+  }
+
+  public function createDatabaseCredentials($database, $password)
+  {
+    // call parent implementaion
+    $dbCredentials = parent::createDatabaseCredentials($database, $password);
+
+    $dbCredentials['user'] = $database;
+    return $dbCredentials;
+  }
+
+  public function getVersion()
+  {
+    global $version;
+    return $version;
+  }
+}
 ?>

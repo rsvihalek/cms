@@ -7,6 +7,8 @@ define('propertyBackEndAddr', 'BackEndAddr');
 
 function actmonGetProperty($property)
 {
+  global $environment;
+
   $select = "SELECT Value FROM Config WHERE Property='" . $property . "'";
   $result = sqlSelect($select);
 
@@ -14,7 +16,7 @@ function actmonGetProperty($property)
   if (empty($row))
   {
     logError('Unknown property requested: '. $property);
-    exit(500);
+    $environment->exitScript(500);
   }
 
   $value = $row['Value'];
@@ -25,21 +27,25 @@ function actmonGetProperty($property)
 
 function actmonIsBackEndAddr()
 {
+  global $environment;
+
   $backendaddr = actmonGetProperty(propertyBackEndAddr);
-  $remoteaddr = $_SERVER['REMOTE_ADDR'];
+  $remoteaddr = $environment->getRemoteAddr();
 
   return ($remoteaddr == $backendaddr) ? 1 : 0;
 }
 
 function actmonBackEndAddrOnly()
 {
-  $backendaddr = actmonGetProperty(propertyBackEndAddr);
-  $remoteaddr = $_SERVER['REMOTE_ADDR'];
+  global $environment;
 
   if (!actmonIsBackEndAddr())
   {
+    $backendaddr = actmonGetProperty(propertyBackEndAddr);
+    $remoteaddr = $environment->getRemoteAddr();
+  
     logWarning('Backend (IP address \'' . $backendaddr . '\') script access denied for remote address: ' . $remoteaddr);
-    exit(403);
+    $environment->exitScript(403);
   }
 }
 
@@ -60,7 +66,7 @@ function actmonRemoteAddrId()
     if ($blacklisted)
     {
       logWarning("IP address blacklisted: " . $addr);
-      exit(403);
+      $environment->exitScript(403);
     }
   }
   sqlFreeResult($result);
@@ -119,7 +125,7 @@ function actmonAppVersionId($version)
   return $versionid;
 }
 
-function actmonPurchase($source, $test = 0, $accountid = NULL)
+function actmonPurchase($source, $test = 0, $accountid = null)
 {
   global $environment;
 
@@ -131,7 +137,7 @@ function actmonPurchase($source, $test = 0, $accountid = NULL)
   if (empty($row))
   {
     logError('Purchase source not found: ' . $name . ' (' . $source . ')');
-    exit(500);
+    $environment->exitScript(500);
   }
   $sourceid = $row['Id'];
   logDebug("'" . $source . "' purchase source has " . $sourceid . " id");
@@ -141,10 +147,12 @@ function actmonPurchase($source, $test = 0, $accountid = NULL)
   $purchaseguid = $environment->generateUuid();
 
   // create purchase record
-  $insert = "INSERT INTO Purchase (Guid, RemoteAddrId, AccountId, SourceId, Test) VALUES (" .
+  $datetime = $environment->getCurrentDateTime();
+  $insert = "INSERT INTO Purchase (Guid, Timestamp, RemoteAddrId, AccountId, SourceId, Test) VALUES (" .
     "UNHEX('" . $purchaseguid . "'), " .
+    "'" . $datetime->format('Y-m-d H:i:s') . "', ".
     actmonRemoteAddrId() . ", " .
-    $accountid . ", " .
+    sqlNull($accountid) . ", " .
     $sourceid . ", " .
     $test . ")";
   sqlExecute($insert);
@@ -156,19 +164,6 @@ function actmonPurchase($source, $test = 0, $accountid = NULL)
 function actmonRedirect($url)
 {
   header('Location: ' . $url, TRUE, 307);
-}
-
-function actmonMail($to, $subject, $html, $from='noreply@ActivityMon.com')
-{
-  $headers = "From: " . $from . "\r\n" .
-             "MIME-Version: 1.0\r\n" .
-             "Content-Type: text/html; charset=utf-8\r\n";
-  mail($to, $subject, $html, $headers);
-}
-
-function actmonNotification($subject, $mail)
-{
-  actmonMail('svihalek@ActivityMon.com', $subject, $mail);
 }
 
 function actmonOSLabel($os, $architecture, $role, $major, $minor, $build)
@@ -365,12 +360,17 @@ function actmonLanguageId($lang)
   return $langid;
 }
 
-function actmonGenerateGuid()
+function actmonGenerateUuid()
 {
   $data = openssl_random_pseudo_bytes(16);
   $data[6] = chr(ord($data[6]) & 0x0f | 0x40);    // set version to 0100
   $data[8] = chr(ord($data[8]) & 0x3f | 0x80);    // set bits 6-7 to 10
   return bin2hex($data);
 //  return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
+}
+
+function actmonGetArrayValue($array, $name, $default=null)
+{
+  return array_key_exists($name, $array) ? $array[$name] : $default;
 }
 ?>

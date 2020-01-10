@@ -1,0 +1,97 @@
+<?php
+
+// api.activitymon.com/backend.php
+$scriptid = 16;
+
+include_once(__DIR__ . '/../../actmon.php');
+include_once(__DIR__ . '/../../environment.php');
+
+scriptStart($scriptid);
+
+// this script can be accessed just from the backend
+actmonBackEndAddrOnly();
+
+// obtain action to be perofmed
+$action = $environment->getParam('action');
+
+if ($action == 'updatekeys')
+{
+  // load activation key data from the POST
+  $keyid =       $environment->getParam('KeyId');
+  $key =         $environment->getParam('Full');
+  $type =        $environment->getParam('Type');
+  $customerno =  $environment->getParam('CustomerNo');
+  $licenses =    $environment->getParam('Licenses');
+  $hash =        $environment->getParam('Hash');
+  $validuntil =  $environment->getParam('ValidUntil');
+  $updateuntil = $environment->getParam('UpdateUntil');
+  $expiration =  $environment->getParam('Expiration');
+
+  // check for received activation key
+  if (!empty($key))
+  {
+    // obtain expiration date
+    // TODO: calculate proper value
+
+    // create SQL statement
+    if (empty($keyid))
+    {
+      $sql = 'INSERT INTO ActivationKeyShop (Full, Type, CustomerNo, Licenses, Hash, UpdateUntil, Expiration) VALUES (' .
+        '"' . $key . '", ' .
+        '"' . $type . '", ' .
+        $customerno . ', ' .
+        $licenses . ', ' .
+        $hash . ', ' .
+//        sqlNullString($validuntil) . ', ' .
+        sqlNullString($updateuntil) . ', ' .
+        '"' . $expiration . ')';
+    }
+    else
+    {
+      $sql = 'UPDATE ActivationKeyShop SET ' .
+        'Full="' . $key . '", ' .
+        'Type="' . $type . '", ' .
+        'CustomerNo=' . $customerno . ', ' .
+        'Licenses=' . $licenses . ', ' .
+        'Hash=' . $hash . ', ' .
+//        'ValidUntil=' . sqlNullString($validuntil) . ', ' .
+        'UpdateUntil=' . sqlNullString($updateuntil) . ', ' .
+        'Expiration="' . $expiration . '" ' .
+        'WHERE Id=' . $keyid;
+    }
+    sqlExecute($sql);
+  }
+
+  // check for another expired activation key
+  $currentdatetime = $environment->getCurrentDateTime();
+  $select = "SELECT Id AS KeyId, Full FROM ActivationKeyShop WHERE " .
+            "(DATE(Expiration) <= '" . $currentdatetime->format('Y-m-d') . "') OR (Expiration IS NULL) LIMIT 1";
+  $result = sqlSelect($select);
+
+  $row = sqlFetchRow($result);
+  if (empty($row))
+  {
+    logInformation('No activation key needs to be updated');
+
+    // set status to signal there is no expired activation key
+    http_response_code(204);
+  }
+  else
+  {
+    // obtain parameters of expired activation key
+    $keyid = $row['KeyId'];
+    $key = $row['Full'];
+
+    $xml =  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n";
+    $xml .= "<ActivationKey>\n";
+    $xml .= "  <Id>" . $keyid . "</Id>\n";
+    $xml .= "  <Full>" . $key . "</Full>\n";
+    $xml .= "</ActivationKey>\n";
+
+    echo($xml);
+  }
+  sqlFreeResult($result);
+}
+
+scriptStop();
+?>

@@ -5,11 +5,13 @@ class frontendAdminCoi extends frontendAdminPage
 {
   public function handleAdminAction($action)
   {
+    global $environment;
+
     if ($action == 'add')
     {
-      $site =    actmonParam('site');
-      $date =    actmonParam('date');
-      $warning = actmonParam('warning');
+      $site =    $environment->getParam('site');
+      $date =    $environment->getParam('date');
+      $warning = $environment->getParam('warning');
 
       $hash = $this->getSiteHash($site);
 

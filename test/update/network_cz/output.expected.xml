@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<Setup version="0">
+	<Language id="1029">Setup0405.dll</Language>
+	<Application>
+		<Name>ActivityMon Network</Name>
+		<Company>ActivityMon Software</Company>
+		<WebSite>www.ActivityMon.com</WebSite>
+		<CompanyWebSite>http://go.activitymon.com?to=company&amp;lang=en</CompanyWebSite>
+		<RegistryRoot>Software\ActivityMon Software\ActivityMon Network</RegistryRoot>
+		<UpdateUrl>http://update.ActivityMon.com/?version=1&amp;lang=cz&amp;product=network</UpdateUrl>
+		<Build day="29" month="10" year="2018" version="2.0.3.152">v2.0</Build>
+		<Execute>ViewerNet.exe</Execute>
+	</Application>
+	<Uninstall>
+		<Form>http://go.activitymon.com/?to=uninstall-network&amp;lang=cz</Form>
+		<Key>ActivityMon Network</Key>
+		<Icon>ActivityMon.ico</Icon>
+	</Uninstall>
+	<Install>
+		<Shortcut>
+			<Target>ViewerNet.exe</Target>
+			<ShortcutName>Prohlížeč aktivit</ShortcutName>
+			<Description>Prohlížeč aktivit detekovaných a uložených aplikací ActivityMon</Description>
+		</Shortcut>
+		<Shortcut>
+			<Target>RealTimeViewer.exe</Target>
+			<ShortcutName>RealTime Monitor</ShortcutName>
+			<Description>Umožňuje monitorování uživatelů v reálném čase a vzdálenou správu monitorovacích klientů</Description>
+		</Shortcut>
+		<Shortcut>
+			<Target>Report.exe</Target>
+			<ShortcutName>Poslat hlášení</ShortcutName>
+			<Description>Připraví report o aplikaci a vyvolá Vašeho oblíbeného e-mailového klienta</Description>
+		</Shortcut>
+		<Package name="net_setup" version="2.0.3.152" size="1966159" base="Setup" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_152/net_setup.cab</UpdateUrl>
+		</Package>
+		<Package name="runtime" version="2.0.2.148" size="536952" >
+			<UpdateUrl>http://update.activitymon.com/2_0_2_148/runtime.cab</UpdateUrl>
+		</Package>
+		<Package name="mfc" version="2.0.2.148" size="1101607" >
+			<UpdateUrl>http://update.activitymon.com/2_0_2_148/mfc.cab</UpdateUrl>
+		</Package>
+		<Package name="boost" version="2.0.2.148" size="82652" >
+			<UpdateUrl>http://update.activitymon.com/2_0_2_148/boost.cab</UpdateUrl>
+		</Package>
+		<Package name="thirdparties" version="2.0.2.148" size="1105129" >
+			<UpdateUrl>http://update.activitymon.com/2_0_2_148/thirdparties.cab</UpdateUrl>
+		</Package>
+		<Package name="xtreme" version="2.0.2.148" size="4963492" >
+			<UpdateUrl>http://update.activitymon.com/2_0_2_148/xtreme.cab</UpdateUrl>
+		</Package>
+		<Package name="net_core" version="2.0.3.152" size="477236" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_152/net_core.cab</UpdateUrl>
+		</Package>
+		<Package name="net_realtime" version="2.0.3.152" size="181209" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_152/net_realtime.cab</UpdateUrl>
+		</Package>
+		<Package name="net_ui" version="2.0.3.152" size="1476122" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_152/net_ui.cab</UpdateUrl>
+		</Package>
+		<Package name="net_config_cz" version="2.0.3.152" size="983" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_152/net_config_cz.cab</UpdateUrl>
+		</Package>
+		<Package name="net_english" version="2.0.3.152" size="794361" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_152/net_english.cab</UpdateUrl>
+		</Package>
+		<Package name="net_czech" version="2.0.3.152" size="909887" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_152/net_czech.cab</UpdateUrl>
+		</Package>
+		<Package name="net_client_cz" version="2.0.3.152" size="15477565" base="Client" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_152/net_client_cz.cab</UpdateUrl>
+		</Package>
+		<Feature name="runtime" optional="0" visible="0">
+			<Use>runtime</Use>
+			<Use>mfc</Use>
+			<Use>boost</Use>
+			<Use>thirdparties</Use>
+			<Use>xtreme</Use>
+			<Use>net_setup</Use>
+			<Use>net_core</Use>
+			<Use>net_config_cz</Use>
+		</Feature>
+		<Feature name="activitiesviewer" optional="1" visible="1">
+			<Label>Prohlížení dat</Label>
+			<DescFeature>Aplikace pro prohlížení dat: Prohlížeč aktivit, který umožňuje prohlédnout veškeré prováděné aktivity na počítači, modul pro změnu nastavení programu a Průzkumník screenshotů pro brouzdání a prohlížení nasnímaných screenshotů.</DescFeature>
+			<Use>net_ui</Use>
+			<Use>net_czech</Use>
+			<Use>net_english</Use>
+		</Feature>
+		<Feature name="realtime" optional="1" visible="1">
+			<Label>RealTime Monitor</Label>
+			<DescFeature>RealTime Monitor bude nainstalován. Umožňuje připojení ke sledovanému počítači a zobrazení uživatelských aktivit, včetně aktuální obrazovky uživatele.</DescFeature>
+			<Use>net_core</Use>
+			<Use>net_czech</Use>
+			<Use>net_english</Use>
+			<Use>net_client_cz</Use>
+			<Use>net_realtime</Use>
+		</Feature>
+	</Install>
+</Setup>

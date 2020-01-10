@@ -1,0 +1,3 @@
+200
+Content-type: application/xml
+Set-Cookie: session=32fcb30f78df4241b768f6507cd2db82

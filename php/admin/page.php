@@ -10,6 +10,7 @@ class frontendAdminPage extends frontendPage
     $this->texts['Summary'] = '';
     $this->texts['Orders'] = '';
     $this->texts['Accounting'] = '';
+    $this->texts['AdminImportSites'] = '';
 
     $this->links['AdminSummary'] = '';
     $this->links['AdminOrders'] = '';
@@ -58,7 +59,7 @@ class frontendAdminPage extends frontendPage
     echo($this->generateALink('AdminAccounting', $this->texts['Accounting']) . '&nbsp;&nbsp;');
     echo($this->generateALink('AdminNews', 'Novinky') . '&nbsp;&nbsp;');
     echo($this->generateALink('AdminWebSites', 'Kategorizace webů') . '&nbsp;&nbsp;');
-    echo($this->generateALink('AdminImportSites', 'Import webů') . '&nbsp;&nbsp;');
+    echo($this->generateALink('AdminImportSites', $this->texts['AdminImportSites']) . '&nbsp;&nbsp;');
     echo($this->generateALink('AdminCoi', 'ČOI') . '&nbsp;&nbsp;');
     echo($this->generateALink('AdminLogs', 'Logy') . '&nbsp;&nbsp;');
     echo('<br />');

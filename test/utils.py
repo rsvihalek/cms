@@ -64,7 +64,7 @@ def GeneratedFilesToExpected(path):
         if os.path.isdir(itemPath):
             GeneratedFilesToExpected(itemPath)
         else:
-            if re.match('.*?(.)generated(.).*?', item):
+            if re.match('.*?(.)generated(.).*?', item) and not re.match('.*?(.)nocompare(.).*?', item):
                 expectedFile = itemPath.replace('.generated.', '.expected.')
                 if os.path.exists(expectedFile):
                     os.unlink(expectedFile)

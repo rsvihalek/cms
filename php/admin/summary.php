@@ -98,7 +98,7 @@ class frontendAdminSummary extends frontendAdminPage
         // dump previous category
         if (isset($prevcategoryid))
         {
-          echo("<tr><th>" . $categoryname . "</th><th>" . $categorytotal . "</th><th></th><th></th></tr>\n");
+          echo("<tr><th>" . $categoryname . "</th><th>" . frontendMoney($categorytotal) . "</th><th></th><th></th></tr>\n");
           echo($categoryrows . "\n");
         }
 
@@ -115,7 +115,7 @@ class frontendAdminSummary extends frontendAdminPage
       $bankid =       $row['BankId'];
 
       $categoryrows .= "<tr><td>" . $name . "</td>";
-      $categoryrows .= "<td>" . $status . "</td>";
+      $categoryrows .= "<td>" . frontendMoney($status) . "</td>";
       $categoryrows .= "<td>" . $number . "</td>";
       $categoryrows .= "<td>" . $bankid . "</td></tr>\n";
       $categorytotal += $status;
@@ -125,7 +125,7 @@ class frontendAdminSummary extends frontendAdminPage
     sqlFreeResult($result);
 
     // dump last category
-    echo("<tr><th>" . $categoryname . "</th><th>" . $categorytotal . "</th><th></th><th></th></tr>\n");
+    echo("<tr><th>" . $categoryname . "</th><th>" . frontendMoney($categorytotal) . "</th><th></th><th></th></tr>\n");
     echo($categoryrows . "\n");
 
     echo("</table>\n");

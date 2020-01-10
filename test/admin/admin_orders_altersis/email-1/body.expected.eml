@@ -1,0 +1,39 @@
+Date: Thu, 21 Nov 2019 21:09:18 +0000
+From: ActivityMon Software <info@ActivityMon.com>
+Bcc: svihalek@activitymon.com
+Message-ID: <tjEh1a4EmzHTeUpr7gP7VhX8eO15HENX71lIOACWkU@Contractor>
+X-Mailer: PHPMailer 6.0.6 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+To: jana.prihodova@altersis.com
+Subject: =?UTF-8?Q?Faktura_za_poskytnut=C3=A9_slu=C5=BEby?=
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený zákazníku,</p>
+
+  <p>děkujeme Vám za objednávku našich služeb a zasíláme Vám platební údaje pro jejich úhradu:</p>
+
+  <p>Bankovní spojení<br />
+    pro platby v rámci České republiky: 2300390425/2010<br />
+  IBAN: CZ20 2010 0000 0023 0039 0425<br />
+  BIC: FIOBCZPPXXX</p>
+
+  <p>Variabilní symbol platby: 10014<br />
+  Částka celkem: 193 600,00 Kč</p>
+
+  <p>V příloze tohoto mailu naleznete fakturu/daňový doklad.</p>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>

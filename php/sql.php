@@ -5,6 +5,7 @@ include_once(__DIR__ . '/log.php');
 function sqlConnect()
 {
   global $dbcredentials;
+  global $environment;
 
   // create connection
   $connection = mysqli_connect($dbcredentials['host'],
@@ -13,7 +14,7 @@ function sqlConnect()
   if (empty($connection))
   {
     echo('no db connection');
-    exit(500);
+    $environment->exitScript(500);
   }
 
   $GLOBALS['db'] = $connection;
@@ -38,10 +39,12 @@ function sqlEscapeString($str)
 
 function sqlFailed($sql)
 {
+  global $environment;
+  
   $error = 'Error (' . mysqli_errno(sqlConnection()) . "): " . mysqli_error(sqlConnection());
   logCritical('SQL statement execution failed: ' . $sql);
   logCritical($error);
-  exit(500);
+  $environment->exitScript(500);
 }
 
 function sqlExecute($sql)
@@ -107,11 +110,14 @@ function sqlFetchRow($result)
 
 function sqlNull($value)
 {
-/*  if ($value == 0)
+  if (isset($value))
   {
-    return 0;
-  }*/
-  return isset($value) ? $value : "NULL";
+    if ($value != '')
+    {
+      return $value;
+    }
+  }
+  return 'NULL';
 //  return empty($value) ? "NULL" : $value;
 }
 
@@ -134,10 +140,15 @@ function scriptStart($scriptid)
 
   if (empty($site))
   {
-    $host = $environment->getHttpHost();
+    $host = strtolower($environment->getHttpHost());
+    if (substr($host, 0, 4) == 'www.')
+    {
+      $host = substr($host, 4);
+    }
+
     $select = "SELECT HEX(s.Hash) AS Hash, sf.Label, sf.GoogleAnalyticsId FROM SiteFrontend sf " .
               "LEFT OUTER JOIN Site s ON sf.SiteHash=s.Hash " .
-              "WHERE s.Dns='" . sqlEscapeString(strtolower($host)) . "'";
+              "WHERE s.Dns='" . sqlEscapeString($host) . "'";
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
     sqlFreeResult($result);
@@ -146,7 +157,7 @@ function scriptStart($scriptid)
     {
       logCritical("Unknown site: " . $host);
 //      $insert = "INSERT INTO ";
-      exit(500);
+      $environment->exitScript(500);
     }
     else
     {
@@ -206,7 +217,7 @@ function scriptStart($scriptid)
               "'" . $environment->getPhpSelf() . "', " .
               sqlNull($useragentid) . ", " .
               sqlNullString($environment->getQueryString()) . ", " .
-              sqlNullString(sqlEscapeString(file_get_contents("php://input"))) . ", " .
+              sqlNullString(sqlEscapeString($environment->getPostData())) . ", " .
               sqlNullString(sqlEscapeString($environment->getCookies())) . ")";
     mysqli_query(sqlConnection(), $insert);
 //    sqlExecute($insert);

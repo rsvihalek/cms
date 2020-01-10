@@ -1,0 +1,1 @@
+DELETE FROM UpdateRequest WHERE Activation=0xb4a93e3dbb9d4077b8a10a9dd9b880ec;

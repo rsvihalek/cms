@@ -1,0 +1,119 @@
+from test.phptest import PhpTest
+import datetime
+
+class ApiTest(PhpTest):
+    def __init__(self):
+        super(ApiTest, self).__init__('api')
+
+        self.groupDefinition['hostpath'] = 'php\\sites\\api.activitymon.com\\'
+        self.groupDefinition['host'] = 'api.activitymon.com'
+
+    def _Invoke(self, context):
+
+        self.PrepareUuids([
+            'e8af243ef7c44fa9b19be7d3c58bf6b8', # activation
+        ])
+        self.ActivateTrial('activation_trial_first')
+
+        # activations within the trial period are valid, original activation file has to be generated
+        self.ActivateTrial('activation_trial_second', 2019, 11, 11)
+
+        # activations after the trial period must be rejected
+        self.RemoteAddr('0011:2233:4455:6677:8899:AABB:CCDD:EEFF')
+        self.ActivateTrial('activation_trial_expired', 2019, 11, 18)
+
+        # activation of the unknown key has to be rejected
+        self.ActivateKey(1000, 45677, 'activation_key_unknown')
+
+        # TODO: test activation of blacklisted activation key
+
+        # TODO: test multiple activations scenarios
+
+        keyActivationUuid = '835360a417324b2f9be40a77b304f36a'
+        self.PrepareUuids([
+            keyActivationUuid, # activation
+        ])
+        self.ActivateKey(10000, 7143100723, 'activation_key')
+
+        self.Deactivate(keyActivationUuid, 'deactivate_key')
+
+        self.SetupResult('install', 'success', 'setup_install')
+        self.SetupResult('uninstall', 'success', 'setup_uninstall',
+            ureason='troubles', uemail='honza@troubles.cz', ucomment='je to parada!')
+
+        # test of activation keys update
+        dateTime = datetime.datetime(2020, 2, 1)
+        self.SetCurrentTime(dateTime)
+        testBackend = {
+            'directory':  'backend_updatekeys',
+            'uri':        'backend.php',
+            'remoteaddr': '94.112.62.188',
+            'get':        [
+                'action=updatekeys',
+            ],
+            'extension': 'xml',
+        }
+        self.InvokePhpTest(testBackend)
+
+    def ActivateTrial(self, subDirectory, year=2019, month=11, day=8, hour=16, minute=0, second=25):
+        dateTime = datetime.datetime(year, month, day, hour, minute, second)
+        self.SetCurrentTime(dateTime)
+        definition = {
+            'directory': subDirectory,
+            'get':       [
+                'type=trial',
+                'product=parental',
+                'fp=77771a14206e37d1be2164018a92c86356eb2caf',
+                'appver=2.0.0.0',
+                'comp=WORKGROUP\\COMPUTER',
+                'guid=32c64e33c2f04a0d86654ebf9921b28e',
+                'user=COMPUTER\\User',
+            ],
+        }
+        self.ApiTest('activate', definition)
+
+    def Deactivate(self, activationUuid, subDirectory):
+        definition = {
+            'directory': subDirectory,
+            'get':       [
+                'act=' + activationUuid,
+            ],
+        }
+        self.ApiTest('deactivate', definition)
+
+    def SetupResult(self, operation, result, subDirectory, ureason='', uemail='',
+        ucomment='', fingerPrint='77771a14206e37d1be2164018a92c86356eb2caf',
+        installUuid='0f51b75fb4c94e9e95d9faf1f9d63e98', type='hidden', product='parental',
+        os='win,x64,wrk,10,0,18363', version='2.1.0.172', language='cz',
+        avast='0', avg='0', avira='0', bitd='0', cis='0', eset='0', nav='0',
+        n360='0', ngc='0', nss='0', nis='0', sedpc='0', wdf='0'):
+        definition = {
+            'directory': subDirectory,
+            'get':       [
+                'res=' + result,
+                'oper=' + operation,
+                'product=' + product,
+                'type=' + type,
+                'appver=' + version,
+                'os=' + os,
+                'lang=' + language,
+                'fp=' + fingerPrint,
+                'guid=' + installUuid,
+                'avast=' + avast,
+                'avg=' + avg,
+                'avira=' + avira,
+                'bitd=' + bitd,
+                'cis=' + cis,
+                'eset=' + eset,
+                'nav=' + nav,
+                'n360=' + n360,
+                'ngc=' + ngc,
+                'nss=' + nss,
+                'nis=' + nis,
+                'wdf=' + wdf,
+                'ureason=' + ureason,
+                'uemail=' + uemail,
+                'ucomment=' + ucomment,
+            ],
+        }
+        self.ApiTest('setup', definition)

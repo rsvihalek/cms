@@ -7,10 +7,13 @@ class frontendPage
   var $downloadurl = '';
 
   protected $texts = array(
+    'OlderEventsLink' => '',
     'CopyrightHeader' => '',
     'Keywords' => ''
   );
-  protected $links = array();
+  protected $links = array(
+    'OlderEvents' => ''
+  );
 
   public function __construct ()
   {
@@ -83,6 +86,7 @@ class frontendPage
     $news = "<h2>" . frontendText('News') . "</h2>\n" .
             "<div class='content'>\n" .
             frontendNews(1, $sessionlangid) . "\n" .
+            $this->generateALink('OlderEvents', $this->texts['OlderEventsLink']) . "\n" .
             "</div>\n";
     return $news;
   }
@@ -93,7 +97,13 @@ class frontendPage
 
   public function generateFooter()
   {
+    global $environment;
     global $site;
+
+    $version = $environment->getVersion();
+    $label = $version['label'];
+    $label .= ', ';
+    $label .= frontendDate($version['released']);
 ?>
 <!-- page footer -->
 <div id="footer">
@@ -107,6 +117,7 @@ class frontendPage
             <div class="content">
               <p></p><center><a href="http://www.activitymon.com">www.ActivityMon.com</a>&nbsp;&nbsp;<a href="http://www.activitymon.eu">www.ActivityMon.eu</a>&nbsp;&nbsp;<a href="http://www.activitymon.sk">www.ActivityMon.sk</a><br />
               <?php frontendEchoText('Footer'); ?></center>
+              <p align='right'><?php echo($label); ?></p>
             </div>
           </div> <!-- /.block -->
         </div>
@@ -258,13 +269,15 @@ download("Setup.exe","<?php echo($this->downloadurl); ?>");
 
 function frontendRedirect($title, $redirecturl)
 {
+  global $environment;
+  
   $head = '<meta http-equiv="Refresh" content="0; url=' . $redirecturl . '" />\n';
   frontendHeader($title);
 
   echo('<p>Please follow <a href="' . $redirecturl . '">this link</a>.</p>');
 
   frontendFooter();
-  exit(307);
+  $environment->exitScript(307);
 }
 
 function frontendText($variable, $params = null)
@@ -328,7 +341,7 @@ function frontendNews($visibility, $langid)
   return $block;
 }
 
-function frontendPrice($price, $langid = NULL)
+function frontendMoney($money, $langid = null)
 {
   if (!isset($langid))
   {
@@ -337,10 +350,27 @@ function frontendPrice($price, $langid = NULL)
 
   switch ($langid) {
 
-  case 0: return number_format($price, 2, '.', ',');
+  case 0: return number_format($money, 2, '.', ',');
 
   default:
-  case 0: return number_format($price, 2, ',', ' ') . " Kč";
+  case 0: return number_format($money, 2, ',', ' ') . " Kč";
+
+  }
+}
+
+function frontendQuantity($quantity, $langid = null)
+{
+  if (!isset($langid))
+  {
+    $langid = $GLOBALS['sessionlangid'];
+  }
+
+  switch ($langid) {
+
+  case 0: return number_format($quantity, 0, '.', ',');
+
+  default:
+  case 0: return number_format($quantity, 0, ',', ' ');
 
   }
 }

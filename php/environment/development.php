@@ -1,10 +1,12 @@
 <?php
 $dbcredentials = array (
-  'login'    => 'actmondev',
-  'password' => 'nkd87r92o'
-//  'login'    => 'actmondev2',
-//  'password' => 'hjea8opU0'
+//  'database' => 'actmondev',
+//  'password' => 'nkd87r92o'
+  'database' => 'actmondev2',
+  'password' => 'maky019e=P0U'
 );
 
 include_once(__DIR__ . '/http.php');
+
+$environment = new HttpEnvironment;
 ?>

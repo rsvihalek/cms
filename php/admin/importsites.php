@@ -3,12 +3,19 @@ include_once(__DIR__ . '/page.php');
 
 class frontendAdminImportSites extends frontendAdminPage
 {
+  function title()
+  {
+    return $this->texts['AdminImportSites'];
+  }
+
   public function handleAdminAction($action)
   {
+    global $environment;
+
     if ($action == 'import')
     {
-      $categoryid = actmonParam('category');
-      $sites =      actmonParam('sites');
+      $categoryid = $environment->getParam('category');
+      $sites =      $environment->getParam('sites');
 
       $site = strtok($sites, "\n");
       while (!empty($site))
@@ -31,11 +38,6 @@ class frontendAdminImportSites extends frontendAdminPage
     return parent::handleAdminAction($action);
   }
   
-/*  function title()
-  {
-    return frontendText('Invoices');
-  }*/
-
   protected function generateAdminBody()
   {
     // call parent implementation
@@ -47,7 +49,7 @@ class frontendAdminImportSites extends frontendAdminPage
   <textarea name="sites" rows="30" cols="30"></textarea>
 
   <select name='category' size='30'>
-    <option>&lt;bez kategorie&gt;</option>
+    <option value=''>&lt;bez kategorie&gt;</option>
 <?php
     // generate list of web sites categories
     $result = $this->categoriesList();

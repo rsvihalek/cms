@@ -2,26 +2,33 @@
 
 function logEvent($severity, $text)
 {
+  global $db;
   global $environment;
   global $loglevel;
+  global $requestid;
+
   if (empty($loglevel))
   {
     $loglevel = 0;
   }
 
-  global $db;
   if ($severity >= $loglevel)
   {
-    global $requestid;
+    $currentDateTime = $environment->getCurrentDateTime();
+    $timestamp = $currentDateTime->format('Y-m-d H:i:s');
+
     if (empty($requestid))
     {
-      $insert = 'INSERT INTO Log (Script, RemoteAddr, Severity, Text) VALUES (' .
-                '"' . $environment->getPhpSelf() . '", "' . $environment->getRemoteAddr() . '", ' . $severity . ', ' .
+      $insert = 'INSERT INTO Log (Timestamp, Script, RemoteAddr, Severity, Text) VALUES (' .
+                '"' . $timestamp . '", ' .
+                '"' . $environment->getPhpSelf() . '", ' .
+                '"' . $environment->getRemoteAddr() . '", ' . $severity . ', ' .
                 '"' . mysqli_real_escape_string($db, $text) . '")';
     }
     else
     {
-      $insert = 'INSERT INTO SiteRequestLog (RequestId, Severity, Text) VALUES (' .
+      $insert = 'INSERT INTO SiteRequestLog (Timestamp, RequestId, Severity, Text) VALUES (' .
+                '"' . $timestamp . '", ' .
                 $requestid . ', ' .
                 $severity . ', ' .
                 '"' . mysqli_real_escape_string($db, $text) . '")';

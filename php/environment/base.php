@@ -1,4 +1,11 @@
 <?php
+include_once(__DIR__ . '/../thirdparties/phpmailer/src/Exception.php');
+include_once(__DIR__ . '/../thirdparties/phpmailer/src/PHPMailer.php');
+include_once(__DIR__ . '/../thirdparties/phpmailer/src/SMTP.php');
+
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
 include_once(__DIR__ . '/../sql.php');
 
 class Environment
@@ -9,6 +16,7 @@ class Environment
   protected $https         = 1;
   protected $requestMethod = '';
   protected $httpUserAgent = 'unknown';
+  protected $authUser      = '';
 //  protected $allHeaders    = array();
 
   public function getHttpHost()
@@ -41,9 +49,34 @@ class Environment
     return $this->httpUserAgent;
   }
 
-/*  public function getAllHeaders()
+  public function getAuthUser()
   {
-    return $this->allHeaders;
-  }*/
+    return $this->authUser;
+  }
+
+  public function setHeader($header)
+  {
+    header($header);
+  }
+
+  public function exitScript($status)
+  {
+    exit($status);
+  }
+
+  public function createDatabaseCredentials($database, $password)
+  {
+    $dbCredentials = array(
+      'host' =>     'localhost',
+      'database' => $database,
+      'password' => $password,
+    );
+    return $dbCredentials;
+  }
+
+  public function hasActivity()
+  {
+    return True;
+  }
 }
 ?>

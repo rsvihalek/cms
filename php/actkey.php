@@ -55,6 +55,47 @@ class actkey extends pdf
 
   public function generatePdf()
   {
+    // obtain product specific information
+    switch ($this->type) {
+
+    case 'H':
+      $productName =  "ActivityMon Parental Control";
+      $firstChapter = "děkujeme Vám, že jste si vybrali náš produkt " . $productName . " jako Vaše řešení pro sledování " .
+                      "činností na domácích počítačích a věříme, že s ním budete spokojeni. Nebude-li Vám " .
+                      "dostačovat počet zakoupených licencí, neváhejte nás kontaktovat na e-mailové adrese obchod@activitymon.com";
+      $downloadUrl =  "https://go.activitymon.com/?to=download-parental&lang=cz";
+      $installUrl =   "https://go.activitymon.com/?to=install-parental&lang=cz";
+      break;
+
+    case 'C':
+      $productName =  "ActivityMon Workstation";
+      $firstChapter = "děkujeme Vám, že jste si vybrali náš produkt " . $productName . " jako řešení pro sledování " .
+                      "činností na počítačích Vaší společnosti a věříme, že s ním budete spokojeni. Nebude-li Vám " .
+                      "dostačovat počet zakoupených licencí, neváhejte nás kontaktovat na e-mailové adrese obchod@activitymon.com";
+      $downloadUrl =  "https://go.activitymon.com/?to=download-commercial&lang=cz";
+      $installUrl =   "https://go.activitymon.com/?to=install-commercial&lang=cz";
+      break;
+
+    case 'S':
+      $productName = "ActivityMon Server";
+      $firstChapter = "děkujeme Vám, že jste si vybrali náš produkt " . $productName . " jako řešení pro sledování " .
+                      "činností na serverech Vaší společnosti a věříme, že s ním budete spokojeni. Nebude-li Vám " .
+                      "dostačovat počet zakoupených licencí, neváhejte nás kontaktovat na e-mailové adrese obchod@activitymon.com";
+      $downloadUrl =  "https://go.activitymon.com/?to=download-commercial&lang=cz";
+      $installUrl =   "https://go.activitymon.com/?to=install-commercial&lang=cz";
+      break;
+
+    case 'T':
+      $productName = "ActivityMon Terminal Server";
+      $firstChapter = "děkujeme Vám, že jste si vybrali náš produkt " . $productName . " jako řešení pro sledování " .
+                      "činností na serverech Vaší společnosti a věříme, že s ním budete spokojeni. Nebude-li Vám " .
+                      "dostačovat počet zakoupených licencí, neváhejte nás kontaktovat na e-mailové adrese obchod@activitymon.com";
+      $downloadUrl =  "https://go.activitymon.com/?to=download-commercial&lang=cz";
+      $installUrl =   "https://go.activitymon.com/?to=install-commercial&lang=cz";
+      break;
+
+    }
+
     $this->AliasNbPages();
     $this->AddPage('P', 'A4', 0);
 
@@ -63,11 +104,10 @@ class actkey extends pdf
     $text = "Vážený zákazníku,";
     $this->MultiCell(190, 12, pdf_string($text), 0, 'L', 0);
 
-    $text = "děkujeme Vám, že jste si vybrali náš produkt ActivityMon Workstation jako řešení pro sledování činností na počítačích Vaší společnosti a věříme, že s ním budete spokojeni. Nebude-li Vám dostačovat počet zakoupených licencí, neváhejte nás kontaktovat na e-mailové adrese obchod@activitymon.com";
-    $this->MultiCell(190, 5, pdf_string($text), 0, 'L', 0);
+    $this->MultiCell(190, 5, pdf_string($firstChapter), 0, 'L', 0);
     $this->Ln();
 
-    $infox = $this->GetX() + 80;
+    $infox = $this->GetX() + 75;
     $infoy = $this->GetY();
     $this->Image(__DIR__ . '/img/' . $this->type . '.png', null /*$x*/, null /*$y*/, 70);
     $this->Ln();
@@ -79,13 +119,13 @@ class actkey extends pdf
     $this->SetFillColor(217);
     $this->fontBold(12);
     $text = "Aktivační klíč: " . $this->full . "\n";
-    $this->MultiCell(110, 8, pdf_string($text), 0, 'L', 1);
+    $this->MultiCell(115, 8, pdf_string($text), 0, 'L', 1);
     $this->SetX($infox);
     $this->fontNormal(12);
     $text = "Počet licencí: " . $this->licenses . "\n" .
             "Platnost aktualizací: do " . frontendDate($this->updateuntil) . "\n" .
             "Platnost licence: " . (empty($this->validuntil) ? $this->texts['Forever'] : $this->validuntil) . "\n";
-    $this->MultiCell(110, 8, pdf_string($text), 0, 'L', 1);
+    $this->MultiCell(115, 8, pdf_string($text), 0, 'L', 1);
     $this->Ln();
 
     // license owner
@@ -114,20 +154,20 @@ class actkey extends pdf
     $this->MultiCell(190, 5, pdf_string($text), 0, 'L', 0);
     $this->Ln();
 
-    $this->urlMultiCell("Aktuální verze produktu ActivityMon Workstation je dostupná na stránkách www.ActivityMon.com:",
-                        "http://go.activitymon.com/?to=download-commercial&lang=cz");
+    $this->urlMultiCell("Aktuální verze produktu " . $productName . " je dostupná na stránkách www.ActivityMon.com:",
+                        $downloadUrl);
 
     $this->urlMultiCell("Podrobný návod jak program nainstalovat naleznete zde:",
-                        "http://go.activitymon.com/?to=install-commercial&lang=cz");
+                        $installUrl);
     
     $this->urlMultiCell("Podrobný návod jak program aktivovat naleznete zde:",
-                        "http://go.activitymon.com/?to=activation&lang=cz");
+                        "https://go.activitymon.com/?to=activation&lang=cz");
     
     $this->urlMultiCell("Zajistěte si odběr informací o novinkách produktů ActivityMon a využijte naplno možnosti, které Vám dávají aktualizace produktu, jenž jsou součástí zakoupené licence:",
-                        "http://go.activitymon.com/?to=news&lang=cz");
+                        "https://go.activitymon.com/?to=news&lang=cz");
     
     $this->urlMultiCell("V případě jakýchkoli dotazů, námětů nebo problémů, nás kontaktujte na e-mailové adrese podpora@activitymon.com nebo použijte formulář",
-                        "http://go.activitymon.com/?to=contact&lang=cz");
+                        "https://go.activitymon.com/?to=contact&lang=cz");
     $this->Ln();
 
     $text = "S pozdravem tým ActivityMon Software";
