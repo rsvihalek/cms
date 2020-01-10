@@ -19,3 +19,8 @@ UPDATE SitePage SET Script='admin/accounting.php' WHERE Id=15;
 
 INSERT INTO Html (Name, LanguageId, Content) VALUES ('AdminImportSites', '0', 'Import Websites');
 INSERT INTO Html (Name, LanguageId, Content) VALUES ('AdminImportSites', '1', 'Import webů');
+
+ALTER TABLE UserAgent
+	ALTER `Name` DROP DEFAULT;
+ALTER TABLE UserAgent
+	CHANGE COLUMN `Name` `Name` VARCHAR(300) NOT NULL COLLATE 'ascii_general_ci' AFTER `Id`;
