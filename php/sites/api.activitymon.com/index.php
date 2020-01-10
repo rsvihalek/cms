@@ -1,14 +1,10 @@
 <?php
-
-// api.activitymon.com/index.php
-$scriptid = 17;
-
 include_once(__DIR__ . '/../../environment.php');
 include_once(__DIR__ . '/../../actmon.php');
 include_once(__DIR__ . '/../../xml.php');
 include_once(__DIR__ . '/../../notification.php');
 
-scriptStart($scriptid);
+scriptStart();
 
 // obtain action to be performed
 $action = $environment->getParam('action');

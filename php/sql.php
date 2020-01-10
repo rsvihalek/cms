@@ -126,7 +126,7 @@ function sqlNullString($string)
   return empty($string) ? "NULL" : ("'" . sqlEscapeString($string) . "'");
 }
 
-function scriptStart($scriptid)
+function scriptStart()
 {
   global $site;
   global $db;

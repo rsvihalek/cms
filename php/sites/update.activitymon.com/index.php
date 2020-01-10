@@ -1,13 +1,9 @@
 <?php
-
-// update.activitymon.com/index.php
-$scriptid = 10;
-
 include_once(__DIR__ . '/../../environment.php');
 include_once(__DIR__ . '/../../notification.php');
 include_once(__DIR__ . '/../../sql.php');
 
-scriptStart($scriptid);
+scriptStart();
 
 // allow access just for 
 $useragent = $environment->getHttpUserAgent();

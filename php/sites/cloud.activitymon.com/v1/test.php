@@ -1,12 +1,8 @@
 <?php
-
-// cloud.activitymon.com/v1/test.php
-$scriptid = 22;
-
 include_once('../../../db.php');
 include_once('../../../actmon.php');
 
-scriptStart($scriptid);
+scriptStart();
 
 $select = "SELECT HEX(ActivationGuid) AS ActivationGuid, Xml FROM ActivityXml ORDER BY Received DESC LIMIT 1";
 $result = sqlSelect($select);
