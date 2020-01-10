@@ -63,8 +63,9 @@ if ($action == 'updatekeys')
   }
 
   // check for another expired activation key
+  $currentdatetime = $environment->getCurrentDateTime();
   $select = "SELECT Id AS KeyId, Full FROM ActivationKeyShop WHERE " .
-            "(DATE(Expiration) <= CURDATE()) OR (Expiration IS NULL) LIMIT 1";
+            "(DATE(Expiration) <= '" . $currentdatetime->format('Y-m-d') . "') OR (Expiration IS NULL) LIMIT 1";
   $result = sqlSelect($select);
 
   $row = sqlFetchRow($result);

@@ -42,7 +42,7 @@ class ApiTest(PhpTest):
             ureason='troubles', uemail='honza@troubles.cz', ucomment='je to parada!')
 
         # test of activation keys update
-        dateTime = datetime.datetime(2020, 1, 1)
+        dateTime = datetime.datetime(2020, 2, 1)
         self.SetCurrentTime(dateTime)
         testBackend = {
             'directory':  'backend_updatekeys',
