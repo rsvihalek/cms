@@ -26,7 +26,7 @@ class frontendUser extends frontendPage
 
           // redirect to the account summary
           $url = '/summary.php?session=' . $sessionid;
-          header('Location: ' . $url, TRUE, 307);
+          $environment->setHeader('Location: ' . $url, TRUE, 303);
 
 //          $GLOBALS['url'] = $url;
           logInformation('Session ' . $sessionid . ' created for ' . $user . ' user (' . $userid . ')');

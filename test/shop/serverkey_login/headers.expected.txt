@@ -1,2 +1,3 @@
-200
+303
+Location: /summary.php?session=32fcb30f78df4241b768f6507cd2db82
 Set-Cookie: session=32fcb30f78df4241b768f6507cd2db82
