@@ -57,10 +57,12 @@ else if ($action == 'activate')
     // generate trial valid until timestamp
     $trialvaliduntil = clone $currentdatetime;
     $trialvaliduntil->add(DateInterval::createFromDateString('8 day'));
+    $lastinvalid = clone $currentdatetime;
+    $lastinvalid->sub(DateInterval::createFromDateString('6 month'));
 
     // check for previous activations from the computer with same fingerprint
     $select = "SELECT Guid, TrialValidUntil, ActivationXml, ('" . $currentdatetime->format('Y-m-d') . "' < TrialValidUntil) AS Valid FROM Activation WHERE " .
-              "ComputerFingerprint=UNHEX('" . $fingerprint . "') AND NOT (TrialValidUntil IS NULL) " .
+              "ComputerFingerprint=UNHEX('" . $fingerprint . "') AND (TrialValidUntil > '" . $lastinvalid->format('Y-m-d') . "') " .
               "ORDER BY Activated DESC LIMIT 1";
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
