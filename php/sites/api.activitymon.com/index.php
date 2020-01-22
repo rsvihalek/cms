@@ -161,7 +161,7 @@ else if ($action == 'activate')
       $deactivateguid = $row['Guid'];
 
       logInformation("Licenses count exceeded for " . $activationkeyguid . " activation key, deactivating " . $deactivateguid);
-      $update = "UPDATE Activation SET Deactivated=CURRENT_TIMESTAMP() WHERE Guid=UNHEX('" . $deactivateguid . "')";
+      $update = "UPDATE Activation SET Deactivated='" . $currentdatetime->format('Y-m-d') . "' WHERE Guid=UNHEX('" . $deactivateguid . "')";
       sqlExecute($update);
 
       $row = sqlFetchRow($result);
@@ -293,7 +293,7 @@ else if ($action == 'deactivate')
   // obtain activation parameters
   $activationguid = $environment->getParam('act');
 
-  $update = "UPDATE Activation SET Deactivated=CURRENT_TIMESTAMP() WHERE " .
+  $update = "UPDATE Activation SET Deactivated='" . $currentdatetime->format('Y-m-d') . "' WHERE " .
             "(Guid=UNHEX(REPLACE('" . $activationguid . "', '-', ''))) AND (TrialValidUntil IS NULL)";
   sqlExecute($update);
 
