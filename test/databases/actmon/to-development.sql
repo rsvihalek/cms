@@ -4,3 +4,17 @@
 /*!40101 SET NAMES utf8mb4 */;
 
 DROP TABLE SitePagePath;
+
+RENAME TABLE Log TO Log2;
+
+CREATE TABLE `Log` (
+  `Timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `Script` varchar(40) CHARACTER SET ascii NOT NULL,
+  `RemoteAddr` varchar(39) CHARACTER SET ascii NOT NULL,
+  `Severity` tinyint(1) NOT NULL,
+  `Text` text COLLATE utf8_czech_ci NOT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
+ALTER TABLE Log
+	ADD COLUMN `Id` INT NOT NULL AUTO_INCREMENT FIRST,
+	CHANGE COLUMN `Timestamp` `Timestamp` TIMESTAMP NOT NULL DEFAULT current_timestamp() AFTER `Id`,
+	ADD PRIMARY KEY (`Id`);

@@ -126,6 +126,24 @@ function sqlNullString($string)
   return empty($string) ? "NULL" : ("'" . sqlEscapeString($string) . "'");
 }
 
+function sqlBeginTransaction()
+{
+  $sql = "START TRANSACTION";
+  sqlExecute($sql);
+}
+
+function sqlCommitTransaction()
+{
+  $sql = "COMMIT";
+  sqlExecute($sql);
+}
+
+function sqlRollbackTransaction()
+{
+  $sql = "ROLLBACK";
+  sqlExecute($sql);
+}
+
 function scriptStart()
 {
   global $site;
