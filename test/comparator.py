@@ -64,8 +64,13 @@ class PdfComparator(BinaryComparator):
 
     def CompareContent(self, firstContent, secondContent):
 
-        endToIgnore = 512
-        super(PdfComparator, self).CompareContent(firstContent[:-endToIgnore], secondContent[:-endToIgnore])
+        beginToIgnore = 90
+        endToIgnore = 5800 #5360
+
+        super(PdfComparator, self).CompareContent(
+            firstContent[beginToIgnore:-endToIgnore], 
+            secondContent[beginToIgnore:-endToIgnore]
+        )
 
 def Get(firstFile, secondFile):
 

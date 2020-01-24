@@ -3,8 +3,6 @@ include_once 'db.php';
 include_once 'frontend.php';
 include_once 'pdf.php';
 
-define('FONT_NAME', 'freeserif');
-
 class invoice extends pdf
 {
   public $id = 0;
@@ -149,7 +147,7 @@ class invoice extends pdf
     $this->SetAuthor('Roman Švihálek, ActivityMon Software', true);
     $this->SetTitle($this->label, true);
 
-    $this->SetMargins(PDF_MARGIN_LEFT, PDF_MARGIN_TOP + 5, PDF_MARGIN_RIGHT);
+    $this->SetMargins(10, PDF_MARGIN_TOP + 5, 10);
     $this->SetHeaderMargin(PDF_MARGIN_HEADER);
     $this->SetFooterMargin(PDF_MARGIN_FOOTER);
 //    $this->AliasNbPages();
@@ -281,8 +279,8 @@ class invoice extends pdf
 
     // total price footer
     $this->SetFont(FONT_NAME, 'B', 10);
-    $this->Cell(135, 10, "", 0, 0, "L");
-    $this->Cell(32, 10, pdf_string("Celkem k úhradě"), 1, 0, "L");
+    $this->Cell(122, 10, "", 0, 0, "L");
+    $this->Cell(45, 10, pdf_string("Celkem k úhradě"), 1, 0, "L");
 //    $this->Cell(23, 10, $this->price($pricetotal), 1, 0, "R");
 //    $this->Cell(22, 10, $this->price($totalvat), 1, 0, "R");
     $this->Cell(23, 10, $this->price($this->pricetotalvat), 1, 0, "R");

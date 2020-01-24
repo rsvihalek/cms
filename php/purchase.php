@@ -78,7 +78,6 @@ function purchasePayed($purchaseguid)
 
   // generate invoice PDF
   $invoicepdf = new invoice($invoiceguid);
-  $attachments['faktura-' . $invoicepdf->id . '.pdf'] = $invoicepdf->updatePdf();
 
   // process purchase items
   $select = "SELECT pur.AccountId, pi.Quantity, ps.Subscription, ps.Months, p.Type FROM " .
@@ -181,6 +180,7 @@ function purchasePayed($purchaseguid)
   $params['%EMAIL%'] = $invoicepdf->email;
   $params['%SYMBOL%'] = $invoicepdf->id;
   $params['%PRICE%'] = frontendMoney($invoicepdf->pricetotalvat);
+  $attachments['faktura-' . $invoicepdf->id . '.pdf'] = $invoicepdf->updatePdf();
   mailSendTemplate($to, 'payment', $GLOBALS['sessionlangid'], $params, $attachments);
 }
 

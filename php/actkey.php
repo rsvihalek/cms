@@ -96,23 +96,30 @@ class actkey extends pdf
 
     }
 
-    $this->AliasNbPages();
+    $this->SetCreator('www.ActivityMon.com', true);
+    $this->SetAuthor('Roman Švihálek, ActivityMon Software', true);
+    $this->SetTitle($productName, true);
+
+    $this->SetMargins(10, PDF_MARGIN_TOP, 10);
+    $this->SetHeaderMargin(PDF_MARGIN_HEADER);
+    $this->SetFooterMargin(PDF_MARGIN_FOOTER);
+//    $this->AliasNbPages();
     $this->AddPage('P', 'A4', 0);
 
     $this->fontNormal();
 
     $text = "Vážený zákazníku,";
-    $this->MultiCell(190, 12, pdf_string($text), 0, 'L', 0);
+    $this->MultiCell(190, 7, pdf_string($text), 0, 'L', 0);
 
     $this->MultiCell(190, 5, pdf_string($firstChapter), 0, 'L', 0);
-    $this->Ln();
+    //$this->Ln();
 
     $infox = $this->GetX() + 75;
-    $infoy = $this->GetY();
-    $this->Image(__DIR__ . '/img/' . $this->type . '.png', null /*$x*/, null /*$y*/, 70);
-    $this->Ln();
+    $infoy = $this->GetY() + 5;
+    $this->Image(__DIR__ . '/img/' . $this->type . '.png', null /*$x*/, $infoy, 70);
+    //$this->Ln();
     $x = $this->GetX();
-    $y = $this->GetY();
+    //$y = $this->GetY();
 
     // activation key
     $this->SetXY($infox, $infoy);
@@ -132,16 +139,19 @@ class actkey extends pdf
     $this->SetX($infox);
     $this->fontBold(12);
     $text = "Vlastník licence\n";
-    $this->MultiCell(110, 8, pdf_string($text), 0, 'L', 1);
+    $this->MultiCell(115, 8, pdf_string($text), 0, 'L', 1);
     $this->SetX($infox);
     $this->fontNormal(12);
     $text = "E-mail: " . $this->email . "\n" .
             "Uživatel: " . $this->user . "\n" .
             "Společnost: " . $this->company . "\n";
-    $this->MultiCell(110, 8, pdf_string($text), 0, 'L', 1);
+    $this->MultiCell(115, 8, pdf_string($text), 0, 'L', 1);
+    //$this->Ln();
+    $y = $this->GetY() + 10;
 
     $this->fontNormal();
     $this->SetXY($x, $y);
+    //$this->SetX($x);
     $text = "Produkt aktivujete následujícím postupem:";
     $this->MultiCell(190, 6, pdf_string($text), 0, 'L', 0);
 
@@ -152,7 +162,8 @@ class actkey extends pdf
             "- vložte Váš aktivační klíč, abyste předešli problémům se špatným zadáním klíče doporučujeme použít funkce Kopírovat/Vložit\n" .
             "- klepněte na tlačítko Aktivovat";
     $this->MultiCell(190, 5, pdf_string($text), 0, 'L', 0);
-    $this->Ln();
+    //$this->Ln();
+    $this->SetY($this->GetY() + 5);
 
     $this->urlMultiCell("Aktuální verze produktu " . $productName . " je dostupná na stránkách www.ActivityMon.com:",
                         $downloadUrl);
@@ -173,7 +184,7 @@ class actkey extends pdf
     $text = "S pozdravem tým ActivityMon Software";
     $this->MultiCell(190, 6, pdf_string($text), 0, 'L', 0);
 
-    return $this->Output('S');
+    return $this->Output('actkey.pdf', 'S');
   }
 
   private function fontNormal($size=NULL)
@@ -184,7 +195,7 @@ class actkey extends pdf
     }
 
     $this->SetTextColor(0, 0, 0);
-    $this->SetFont('Arial', '', $size);
+    $this->SetFont(FONT_NAME, '', $size);
   }
 
   private function fontBold($size=NULL)
@@ -195,13 +206,13 @@ class actkey extends pdf
     }
 
     $this->SetTextColor(0, 0, 0);
-    $this->SetFont('Arial', 'B', $size);
+    $this->SetFont(FONT_NAME, 'B', $size);
   }
 
   private function fontUrl()
   {
     $this->SetTextColor(0, 0, 255);
-    $this->SetFont('Arial', 'U', $this->fontsize);
+    $this->SetFont(FONT_NAME, 'U', $this->fontsize);
   }
 
   private function urlMultiCell($text, $url)
@@ -218,10 +229,10 @@ class actkey extends pdf
 
   function header()
   {
-    $this->Image(__DIR__ . '/img/header.png', null /*$x*/, null /*$y*/, 190);
+    $this->Image(__DIR__ . '/img/header.png', null /*$x*/, 15, 190);
 
-    $this->Ln();
-    $this->Ln();
+    //$this->Ln();
+    //$this->Ln();
   }
 
   function footer()
