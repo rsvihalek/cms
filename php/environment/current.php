@@ -297,12 +297,18 @@ class CmdLineEnvironment extends Environment
     return 1;
   }
 
-  public function setHeader($header)
+  public function setHeader($header, $replace=null, $status=null)
   {
-    parent::setHeader($header);
+    parent::setHeader($header, $replace, $status);
 
+    // TODO: handle $replace variable
     $index = count($this->responseHeaders);
     $this->responseHeaders[$index] = $header;
+
+    if (isset($status))
+    {
+      $this->responseStatus = $status;
+    }
   }
 
   public function exitScript($status)

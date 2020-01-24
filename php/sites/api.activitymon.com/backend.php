@@ -1,12 +1,8 @@
 <?php
-
-// api.activitymon.com/backend.php
-$scriptid = 16;
-
 include_once(__DIR__ . '/../../actmon.php');
 include_once(__DIR__ . '/../../environment.php');
 
-scriptStart($scriptid);
+scriptStart();
 
 // this script can be accessed just from the backend
 actmonBackEndAddrOnly();

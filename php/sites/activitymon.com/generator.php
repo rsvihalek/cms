@@ -1,13 +1,9 @@
 <?php
-
-// account.activitymon.com/generator.php
-$scriptid = 21;
-
 include_once '../../frontend.php';
 include_once '../../actkey.php';
 include_once '../../session.php';
 
-scriptStart($scriptid);
+scriptStart();
 
 // handle session related stuff
 sessionHandle();

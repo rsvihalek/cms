@@ -1,12 +1,8 @@
 <?php
-
-// account.activitymon.com/page.php
-$scriptid = 23;
-
 // start script procesing
 include_once '../../frontend.php';
 include_once '../../session.php';
-scriptStart($scriptid);
+scriptStart();
 
 // handle session related stuff
 sessionHandle();

@@ -1,8 +1,4 @@
 <?php
-
-// api.activitymon.com/shareit/index.php
-$scriptid = 6;
-
 include(__DIR__ . '/../../../environment.php');
 include(__DIR__ . '/../../../actmon.php');
 include(__DIR__ . '/../../../notification.php');
@@ -40,7 +36,7 @@ $NLALLOW =               $environment->getParam('NLALLOW');
 
 $test = empty($IS_TEST) ? 0 : 1;
 
-scriptStart($scriptid);
+scriptStart();
 $authuser = $environment->getAuthUser();
 logDebug('Authenticated user: ' . $authuser);
 

@@ -1,14 +1,10 @@
 <?php
-
-// api.activitymon.com/index.php
-$scriptid = 17;
-
 include_once(__DIR__ . '/../../environment.php');
 include_once(__DIR__ . '/../../actmon.php');
 include_once(__DIR__ . '/../../xml.php');
 include_once(__DIR__ . '/../../notification.php');
 
-scriptStart($scriptid);
+scriptStart();
 
 // obtain action to be performed
 $action = $environment->getParam('action');
@@ -61,10 +57,12 @@ else if ($action == 'activate')
     // generate trial valid until timestamp
     $trialvaliduntil = clone $currentdatetime;
     $trialvaliduntil->add(DateInterval::createFromDateString('8 day'));
+    $lastinvalid = clone $currentdatetime;
+    $lastinvalid->sub(DateInterval::createFromDateString('6 month'));
 
     // check for previous activations from the computer with same fingerprint
     $select = "SELECT Guid, TrialValidUntil, ActivationXml, ('" . $currentdatetime->format('Y-m-d') . "' < TrialValidUntil) AS Valid FROM Activation WHERE " .
-              "ComputerFingerprint=UNHEX('" . $fingerprint . "') AND NOT (TrialValidUntil IS NULL) " .
+              "ComputerFingerprint=UNHEX('" . $fingerprint . "') AND (TrialValidUntil > '" . $lastinvalid->format('Y-m-d') . "') " .
               "ORDER BY Activated DESC LIMIT 1";
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
@@ -163,7 +161,7 @@ else if ($action == 'activate')
       $deactivateguid = $row['Guid'];
 
       logInformation("Licenses count exceeded for " . $activationkeyguid . " activation key, deactivating " . $deactivateguid);
-      $update = "UPDATE Activation SET Deactivated=CURRENT_TIMESTAMP() WHERE Guid=UNHEX('" . $deactivateguid . "')";
+      $update = "UPDATE Activation SET Deactivated='" . $currentdatetime->format('Y-m-d') . "' WHERE Guid=UNHEX('" . $deactivateguid . "')";
       sqlExecute($update);
 
       $row = sqlFetchRow($result);
@@ -295,7 +293,7 @@ else if ($action == 'deactivate')
   // obtain activation parameters
   $activationguid = $environment->getParam('act');
 
-  $update = "UPDATE Activation SET Deactivated=CURRENT_TIMESTAMP() WHERE " .
+  $update = "UPDATE Activation SET Deactivated='" . $currentdatetime->format('Y-m-d') . "' WHERE " .
             "(Guid=UNHEX(REPLACE('" . $activationguid . "', '-', ''))) AND (TrialValidUntil IS NULL)";
   sqlExecute($update);
 

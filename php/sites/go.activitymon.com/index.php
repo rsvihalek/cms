@@ -1,8 +1,4 @@
 <?php
-
-// go.activitymon.com/index.php
-$scriptid = 9;
-
 include(__DIR__ . '/../../environment.php');
 include(__DIR__ . '/../../notification.php');
 
@@ -21,7 +17,7 @@ if (empty($to) && empty($lang))
   $environment->exitScript(400);
 }
 
-scriptStart($scriptid);
+scriptStart();
 //logInformation('GET: ' . $_SERVER['QUERY_STRING']);
 
 // TODO: create database based support for destination aliases

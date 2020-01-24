@@ -13,7 +13,7 @@ class ApiTest(PhpTest):
         self.PrepareUuids([
             'e8af243ef7c44fa9b19be7d3c58bf6b8', # activation
         ])
-        self.ActivateTrial('activation_trial_first')
+        self.ActivateTrial('activation_trial_first', 2019, 11, 8)
 
         # activations within the trial period are valid, original activation file has to be generated
         self.ActivateTrial('activation_trial_second', 2019, 11, 11)
@@ -21,6 +21,12 @@ class ApiTest(PhpTest):
         # activations after the trial period must be rejected
         self.RemoteAddr('0011:2233:4455:6677:8899:AABB:CCDD:EEFF')
         self.ActivateTrial('activation_trial_expired', 2019, 11, 18)
+
+        # trial activation after 6 months must pass again
+        self.PrepareUuids([
+            '1c40e82227d24f4890170e6086ec946c', # activation
+        ])
+        self.ActivateTrial('activation_trial_6months', 2020, 5, 16)
 
         # activation of the unknown key has to be rejected
         self.ActivateKey(1000, 45677, 'activation_key_unknown')

@@ -1,6 +1,6 @@
 <?php
 // start script procesing
-scriptStart($scriptid);
+scriptStart();
 
 // handle session related stuff
 include_once(__DIR__ . '/session.php');

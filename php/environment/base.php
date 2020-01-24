@@ -54,9 +54,9 @@ class Environment
     return $this->authUser;
   }
 
-  public function setHeader($header)
+  public function setHeader($header, $replace, $status)
   {
-    header($header);
+    header($header, $replace, $status);
   }
 
   public function exitScript($status)
