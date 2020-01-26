@@ -1,7 +1,11 @@
 <?php
-include(__DIR__ . '/../../../environment.php');
-include(__DIR__ . '/../../../actmon.php');
-include(__DIR__ . '/../../../notification.php');
+
+// testing card number:
+// test542679453766
+
+include_once(__DIR__ . '/../../../environment.php');
+include_once(__DIR__ . '/../../../actmon.php');
+include_once(__DIR__ . '/../../../notification.php');
 
 // TODO: use transaction!!!
 
