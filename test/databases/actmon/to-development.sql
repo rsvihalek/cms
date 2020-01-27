@@ -18,3 +18,8 @@ ALTER TABLE Log
 	ADD COLUMN `Id` INT NOT NULL AUTO_INCREMENT FIRST,
 	CHANGE COLUMN `Timestamp` `Timestamp` TIMESTAMP NOT NULL DEFAULT current_timestamp() AFTER `Id`,
 	ADD PRIMARY KEY (`Id`);
+
+ALTER TABLE ActivationKeyShop
+	ALTER `Expiration` DROP DEFAULT;
+ALTER TABLE ActivationKeyShop
+	CHANGE COLUMN `Expiration` `Expiration` DATE NOT NULL AFTER `Hash`;
