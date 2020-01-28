@@ -22,6 +22,7 @@ ALTER TABLE SiteRequest
 DELETE FROM SiteRequestLog;
 ALTER TABLE SiteRequestLog
 	AUTO_INCREMENT=1;
+DELETE FROM SiteRequestOutput;
 
 -- prepare news
 DELETE FROM Announcement;

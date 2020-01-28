@@ -23,3 +23,15 @@ ALTER TABLE ActivationKeyShop
 	ALTER `Expiration` DROP DEFAULT;
 ALTER TABLE ActivationKeyShop
 	CHANGE COLUMN `Expiration` `Expiration` DATE NOT NULL AFTER `Hash`;
+
+CREATE TABLE SiteRequestOutput (
+	Id INT NOT NULL AUTO_INCREMENT,
+	Status SMALLINT NOT NULL DEFAULT 200,
+	Output MEDIUMTEXT NOT NULL,
+	PRIMARY KEY (`Id`)
+)
+COLLATE='utf8_czech_ci';
+ALTER TABLE SiteRequestOutput
+	ALTER Id DROP DEFAULT;
+ALTER TABLE SiteRequestOutput
+	CHANGE COLUMN Id RequestId INT(11) NOT NULL FIRST;
