@@ -9,16 +9,24 @@ class UpdateTest(PhpTest):
         
     def _Invoke(self, context):
 
-        products = [
-            'parental',
-            'commercial',
-            'network',
+        requests = [
+            ['parental',   'cz', 'win,x64,wrk,6,1,7601'],
+            ['parental',   'en', 'win,x64,wrk,6,1,7601'],
+            ['commercial', 'cz', 'win,x64,wrk,6,1,7601'],
+            ['commercial', 'en', 'win,x64,wrk,6,1,7601'],
+            ['network',    'cz', 'win,x64,ser,6,1,7601'],
+            ['network',    'en', 'win,x64,dc,6,1,7601'],
         ]
-        for product in products:
-            self.UpdateRequest(product, 'cz', product + '_cz')
-            self.UpdateRequest(product, 'en', product + '_en')
+        for request in requests:
+            product = request[0]
+            language = request[1]
+            os = request[2]
 
-    def UpdateRequest(self, product, lang, subDirectory):
+            subDirectory = '{}_{}'.format(product, language)
+
+            self.UpdateRequest(product, language, subDirectory, os)
+
+    def UpdateRequest(self, product, lang, subDirectory, os):
         definition = {
             'directory': subDirectory,
             'hostpath':  'php\\sites\\update.activitymon.com\\',
@@ -29,7 +37,7 @@ class UpdateTest(PhpTest):
                 'version=1',
                 'fp=77771a14206e37d1be2164018a92c86356eb2caf',
                 'appver=2.0.0.0',
-                'os=win,x64,wrk,6,1,7601',
+                'os=' + os,
                 'src=setup',
                 'act=b4a93e3dbb9d4077b8a10a9dd9b880ec',
                 'guid=32c64e33c2f04a0d86654ebf9921b28e',
