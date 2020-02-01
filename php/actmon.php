@@ -234,7 +234,8 @@ function actmonOSVersionId($os)
   // obtain role id
   switch ($role) {
   case 'wrk': $roleid = 1; break;
-  case 'srv': $roleid = 2; break;
+  case 'ser': $roleid = 2; break;
+  case 'dc':  $roleid = 3; break;
   }
 
   $select = 'SELECT Id, CorrectId FROM OSVersion WHERE ' .
