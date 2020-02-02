@@ -38,22 +38,11 @@ class ComposerStaticInit44ee314f20070a0bbbc21b9f62c9e9b8
         ),
     );
 
-    public static $prefixesPsr0 = array (
-        'T' => 
-        array (
-            'Twig_' => 
-            array (
-                0 => __DIR__ . '/..' . '/twig/twig/lib',
-            ),
-        ),
-    );
-
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
             $loader->prefixLengthsPsr4 = ComposerStaticInit44ee314f20070a0bbbc21b9f62c9e9b8::$prefixLengthsPsr4;
             $loader->prefixDirsPsr4 = ComposerStaticInit44ee314f20070a0bbbc21b9f62c9e9b8::$prefixDirsPsr4;
-            $loader->prefixesPsr0 = ComposerStaticInit44ee314f20070a0bbbc21b9f62c9e9b8::$prefixesPsr0;
 
         }, null, ClassLoader::class);
     }
