@@ -1,0 +1,50 @@
+<!-- page footer -->
+<div id="footer">
+    <div id="footer_wrapper">
+    </div>
+    <div class="footer_credit">
+      <div class="footer_inner_credit">
+        <div id="foot">
+          <div class="region region-footer">
+            <div id="block-block-3" class="block block-block">
+              <div class="content">
+                <p></p><center><a href="http://www.activitymon.com">www.ActivityMon.com</a>&nbsp;&nbsp;<a href="http://www.activitymon.eu">www.ActivityMon.eu</a>&nbsp;&nbsp;<a href="http://www.activitymon.sk">www.ActivityMon.sk</a><br />
+                <?php frontendEchoText('Footer'); ?></center>
+                <p align='right'><?php echo($label); ?></p>
+              </div>
+            </div> <!-- /.block -->
+          </div>
+   <!-- /.region -->
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo $site['gaid']; ?>"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  
+    gtag('config', '<?php echo $site['gaid']; ?>');
+  </script>
+  
+<!--      if (!empty($this->downloadurl))
+      {
+  <script type="text/javascript">
+  function download(filename, text) {
+    var element = document.createElement('a');
+    element.setAttribute('href', text);
+    element.setAttribute('download', filename);
+  
+    element.style.display = 'none';
+    document.body.appendChild(element);
+  
+    element.click();
+  
+    document.body.removeChild(element);
+  }
+  
+  // Start file download
+  download("Setup.exe","<?php echo($this->downloadurl); ?>");
+  </script> -->

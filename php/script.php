@@ -3,6 +3,12 @@ include_once(__DIR__ . '/environment/current.php');
 include_once(__DIR__ . '/vendor/autoload.php');
 include_once(__DIR__ . '/actmon.php');
 
+// initialize twig templating engine stuff
+$loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/twig/templates');
+$twig = new \Twig\Environment($loader, [
+    'cache' => __DIR__ . '/twig/cache',
+]);
+
 $dbcredentials = $environment->createDatabaseCredentials($dbcredentials['database'], $dbcredentials['password']);
 
 class Script
@@ -126,7 +132,7 @@ class Script
     sqlClose();
   }
 
-  protected function appendOutput($output)
+  protected function appendToOutput($output)
   {
     $this->output .= $output;
   }

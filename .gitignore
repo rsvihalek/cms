@@ -2,3 +2,4 @@ Makefile
 *.generated.*
 *.diff.*
 __pycache__
+php/twig/cache

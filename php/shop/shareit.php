@@ -245,7 +245,7 @@ class ShareIt extends Script
       sqlFreeResult($result);
     }
 
-    $this->appendOutput($key);
+    $this->appendToOutput($key);
     logInformation('ShareIt request successfully handled: ' . $key);
 
     //scriptStop();

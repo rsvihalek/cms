@@ -48,36 +48,18 @@ class frontendUser extends PageObsolete
 
   function generateBody()
   {
-    global $url;
+    return $this->renderTemplate('user.html.twig');
+/*    global $url;
 
     if (sessionIsAnonymous())
     {
-?>
-<table class="invisible"><tr class="invisible">
-
-  <td class="invisible"><img src="<?php echo(STATIC_ROOT); ?>login.png" width="92" height="92"/></td>
-
-  <td class="invisible"><form action="/user.php" method="post">
-    <input type="hidden" id="action" name="action" value="login" />
-
-    <table class="invisible">
-      <tr class="invisible"><td class="invisible"><table class="invisible">
-        <tr><td class="invisible"><?php frontendEchoText('LoginName'); ?>:</td><td class="invisible"><input type="email" name="user" /></td></tr>
-        <tr><td class="invisible"><?php frontendEchoText('Password'); ?>:</td><td class="invisible"><input type="password" name="password" /></td></tr>
-      </table></td></tr>
-
-      <tr class="invisible"><td class="invisible"><input type="submit" value="<?php frontendEchoText('Login'); ?>" /></td></tr>
-    </table>
-
-  </form></td>
-</tr></table>
-<?php
+      ...
       frontendEchoText('CreateAccount');
     }
     else
     {
       echo('<p>You should be automatically redirect. Otherwise click <a href="' . $url . '">here</a>.</p>');
-    }
+    }*/
   }
 }
 

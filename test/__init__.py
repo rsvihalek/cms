@@ -1,10 +1,21 @@
 import os
 from os import path
 from importlib import import_module
+import shutil
 
 import test.utils
 import test.databases
 from test.context import Context
+
+def EmptyTwigCache():
+    print("Removing TWIG cache content...")
+    folder = 'php/twig/cache'
+    for filename in os.listdir(folder):
+        file_path = os.path.join(folder, filename)
+        if os.path.isfile(file_path) or os.path.islink(file_path):
+            os.unlink(file_path)
+        elif os.path.isdir(file_path):
+            shutil.rmtree(file_path)
 
 def Invoke(dbConnectionInfo, tests):
 
@@ -16,6 +27,7 @@ def Invoke(dbConnectionInfo, tests):
 
     print("Removing previously generated files...")
     utils.RemoveGeneratedFiles('test')
+    EmptyTwigCache()
     print()
     
     test.databases.PrepareTestDb(dbConnectionInfo)
