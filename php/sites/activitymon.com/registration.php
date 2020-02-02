@@ -1,14 +1,10 @@
 <?php
-
-// account.activitymon.com/registration.php
-$scriptid = 4;
-
-include_once '../../frontend.php';
+include_once '../../page.php';
 include_once '../../confirmation.php';
 
 // TODO: check for logged user and do some redirect
 
-class frontendRegistration extends frontendPage
+class frontendRegistration extends Page
 {
   private $email = '';
   private $errormsg = '';
@@ -92,6 +88,5 @@ class frontendRegistration extends frontendPage
 }
 
 $page = new frontendRegistration();
-
-include_once '../../frontend-session.php';
+process($page);
 ?>

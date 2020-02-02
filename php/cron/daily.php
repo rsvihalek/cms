@@ -75,13 +75,27 @@ function cleanupSessions()
   sqlExecute($delete);
 }
 
+function cleanupScriptsOutput()
+{
+  global $environment;
+
+  $currentdate = $environment->getCurrentDateTime();
+  $weekago = clone $currentdate;
+  $weekago->sub(DateInterval::createFromDateString('7 day'));
+
+  // delete scripts' output older than 1 week
+  // TODO: implement this
+  $delete = "DELETE FROM ScriptRequestOutput WHERE (DATE(Timestamp) < '" . $weekago->format('Y-m-d') . "') AND (Severity <= 1)";
+  #sqlExecute($delete);
+}
+
 function cleanupLogs()
 {
   global $environment;
 
   $currentdate = $environment->getCurrentDateTime();
   $monthago = clone $currentdate;
-  $monthago->sub(DateInterval::createFromDateString('30 day'));
+  $monthago->sub(DateInterval::createFromDateString('1 month'));
 
   // delete debug logs older than 1 month
   $delete = "DELETE FROM Log WHERE (DATE(Timestamp) < '" . $monthago->format('Y-m-d') . "') AND (Severity <= 1)";
@@ -195,6 +209,7 @@ function cron()
 
   cleanupActivities();
   cleanupLogs();
+  cleanupScriptsOutput();
   cleanupSessions();
 
   cancelOrders();

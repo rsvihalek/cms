@@ -1,12 +1,8 @@
 <?php
-
-// account.activitymon.com/confirmation.php
-$scriptid = 13;
-
-include_once '../../frontend.php';
+include_once '../../page.php';
 include_once '../../confirmation.php';
 
-class frontendConfirmation extends frontendPage
+class frontendConfirmation extends Page
 {
   var $message = '';
 
@@ -167,6 +163,5 @@ class frontendConfirmation extends frontendPage
 }
 
 $page = new frontendConfirmation();
-
-include_once '../../frontend-session.php';
+process($page);
 ?>

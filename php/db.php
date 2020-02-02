@@ -1,5 +1,5 @@
 <?php
-include_once(__DIR__ . '/environment.php');
+//include_once(__DIR__ . '/environment.php');
 
 include_once(__DIR__ . '/actmon.php');
 include_once(__DIR__ . '/constants.php');

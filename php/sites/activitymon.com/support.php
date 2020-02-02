@@ -1,11 +1,7 @@
 <?php
+include_once '../../page.php';
 
-// account.activitymon.com/support.php
-$scriptid = 18;
-
-include_once '../../frontend.php';
-
-class frontendSupport extends frontendPage
+class frontendSupport extends Page
 {
   public function generateHead()
   {
@@ -68,6 +64,5 @@ class frontendSupport extends frontendPage
 }
 
 $page = new frontendSupport();
-
-include_once '../../frontend-session.php';
+process($page);
 ?>

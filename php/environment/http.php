@@ -59,6 +59,11 @@ class HttpEnvironment extends Environment
     setcookie($cookie, $value, $expires, $path);
   }
 
+  public function setHttpStatus($status)
+  {
+    http_response_code($status);
+  }
+
   public function generateUuid()
   {
     return actmonGenerateUuid();

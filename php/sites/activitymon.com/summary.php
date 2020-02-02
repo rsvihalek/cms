@@ -1,12 +1,8 @@
 <?php
-
-// account.activitymon.com/summary.php
-$scriptid = 2;
-
-include_once(__DIR__ . '/../../frontend.php');
+include_once(__DIR__ . '/../../page.php');
 include_once(__DIR__ . '/../../purchase.php');
 
-class frontendSummary extends frontendPage
+class frontendSummary extends Page
 {
   public function __construct()
   {
@@ -198,6 +194,5 @@ function cancelOrder(orderguid)
 }
 
 $page = new frontendSummary();
-
-include_once '../../frontend-session.php';
+process($page);
 ?>

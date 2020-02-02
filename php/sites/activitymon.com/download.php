@@ -1,11 +1,7 @@
 <?php
+include_once '../../page.php';
 
-// account.activitymon.com/download.php
-$scriptid = 19;
-
-include_once '../../frontend.php';
-
-class frontendDownload extends frontendPage
+class frontendDownload extends Page
 {
 /*  public function generateHead()
   {
@@ -196,6 +192,5 @@ function radioGuide($element) {
 }
 
 $page = new frontendDownload();
-
-include_once '../../frontend-session.php';
+process($page);
 ?>

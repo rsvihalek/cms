@@ -17,7 +17,7 @@ if ($useragent != 'ActivityMon')
 $version = $environment->getParam('version');
 $lang =    $environment->getParam('lang');
 
-$environment->setHeader('Content-type: application/xml');
+$environment->setHttpHeader('Content-type: application/xml');
 
 // handle obsolete versions, there was no version specification in the query string
 if (empty($version))

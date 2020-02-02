@@ -283,7 +283,7 @@ else if ($action == 'activate')
   }
 
   // generate output for the client
-  $environment->setHeader('Content-type: application/xml');
+  $environment->setHttpHeader('Content-type: application/xml');
   echo($xml);
 }
 

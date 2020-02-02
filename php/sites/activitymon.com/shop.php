@@ -1,12 +1,5 @@
 <?php
-
-// account.activitymon.com/shop.php
-$scriptid = 11;
-
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
-
-include_once '../../frontend.php';
+include_once '../../page.php';
 include_once '../../invoice.php';
 include_once '../../confirmation.php';
 
@@ -33,7 +26,7 @@ function productLabel($name, $subscription, $months)
   return $name . ", " . licenseType($subscription, $months);
 }
 
-class frontendShop extends frontendPage
+class frontendShop extends Page
 {
   private $show = '';
   private $pricelistid = 0;
@@ -840,6 +833,5 @@ class frontendShop extends frontendPage
 }
 
 $page = new frontendShop();
-
-include_once '../../frontend-session.php';
+process($page);
 ?>

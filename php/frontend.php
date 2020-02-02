@@ -294,28 +294,6 @@ function frontendEchoText($variable, $params = null)
   echo(frontendText($variable, $params));
 }
 
-function frontendLoadTexts($langid)
-{
-  global $environment;
-
-  // TODO: why the $scriptid global is not used in the query?
-  $select = "SELECT Variable, Text FROM " .
-            "ScriptText st LEFT OUTER JOIN Script s ON st.ScriptId=s.Id " .
-            "WHERE (Path IS NULL OR Path='" . $environment->getPhpSelf() . "') AND (LanguageId IS NULL OR LanguageId=" . $langid . ")";
-  $result = sqlSelect($select);
-
-  $row = sqlFetchRow($result);
-  while (!empty($row))
-  {
-    $variable = $row['Variable'];
-    $text = $row['Text'];
-
-    $GLOBALS['fe_' . $variable] = $text;
-
-    $row = sqlFetchRow($result);
-  }
-}
-
 function frontendNews($visibility, $langid)
 {
   $select = "SELECT Created, Text FROM Announcement WHERE LanguageId=" . $langid . " AND Visible=" . $visibility . " " .
@@ -436,7 +414,7 @@ function frontendDuration($duration)
   return $str;
 }
 
-function frontendLoadHtml(&$html, $langid = NULL)
+function frontendLoadHtml(&$html, $langid = null)
 {
   if (sizeof($html) == 0)
   {

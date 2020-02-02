@@ -1,5 +1,5 @@
 <?php
-include_once '../../frontend.php';
+include_once '../../script.php';
 include_once '../../actkey.php';
 include_once '../../session.php';
 

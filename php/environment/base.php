@@ -54,7 +54,7 @@ class Environment
     return $this->authUser;
   }
 
-  public function setHeader($header, $replace=null, $status=null)
+  public function setHttpHeader($header, $replace=null, $status=null)
   {
     header($header, $replace, $status);
   }
@@ -75,6 +75,11 @@ class Environment
   }
 
   public function hasActivity()
+  {
+    return True;
+  }
+
+  public function storeOutput()
   {
     return True;
   }

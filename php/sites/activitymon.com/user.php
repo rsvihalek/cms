@@ -1,12 +1,13 @@
 <?php
+include_once '../../pageobsolete.php';
 
-// account.activitymon.com/user.php
-$scriptid = 3;
-
-include_once '../../frontend.php';
-
-class frontendUser extends frontendPage
+class frontendUser extends PageObsolete
 {
+  public function __construct()
+  {
+    parent::__construct(3);
+  }
+
   function handleAction($action)
   {
     global $session;
@@ -26,7 +27,7 @@ class frontendUser extends frontendPage
 
           // redirect to the account summary
           $url = '/summary.php?session=' . $sessionid;
-          $environment->setHeader('Location: ' . $url, TRUE, 303);
+          $environment->setHttpHeader('Location: ' . $url, TRUE, 303);
 
 //          $GLOBALS['url'] = $url;
           logInformation('Session ' . $sessionid . ' created for ' . $user . ' user (' . $userid . ')');
@@ -81,6 +82,5 @@ class frontendUser extends frontendPage
 }
 
 $page = new frontendUser();
-
-include_once '../../frontend-session.php';
+process($page);
 ?>
