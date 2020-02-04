@@ -9,7 +9,17 @@ scriptStart();
 $useragent = $environment->getHttpUserAgent();
 if ($useragent != 'ActivityMon')
 {
-  logWarning('Access denied, user agent is not ActivityMon: ' . $useragent);
+  global $requestbot;
+
+  $log = 'Access denied, user agent is not ActivityMon: ' . $useragent;
+  if ($requestbot)
+  {
+    logWarning($log);
+  }
+  else
+  {
+    logInformation($log);
+  }
   $environment->exitScript(401);
 }
 

@@ -4,7 +4,6 @@ class UpdateTest(PhpTest):
     def __init__(self):
         super(UpdateTest, self).__init__('update')
 
-        self.groupDefinition['useragent'] = 'ActivityMon'
         self.groupDefinition['host'] = 'update.activitymon.com'
         
     def _Invoke(self, context):
@@ -24,13 +23,26 @@ class UpdateTest(PhpTest):
 
             subDirectory = '{}_{}'.format(product, language)
 
-            self.UpdateRequest(product, language, subDirectory, os)
+            self.UpdateRequest(subDirectory, product, language, os)
 
-    def UpdateRequest(self, product, lang, subDirectory, os):
+        # test non-bot user
+        self.UpdateRequest(
+            subDirectory='hit_nonbot',
+            userAgent='Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
+        )
+
+        # test bot access
+        self.UpdateRequest(
+            subDirectory='hit_bot',
+            userAgent='SEMrushBot'
+        )
+
+    def UpdateRequest(self, subDirectory, product='', lang='', os='', userAgent='ActivityMon'):
         definition = {
             'directory': subDirectory,
             'hostpath':  'php\\sites\\update.activitymon.com\\',
             'uri':       'index.php',
+            'useragent': userAgent,
             'get':       [
                 'product=' + product,
                 'lang=' + lang,
