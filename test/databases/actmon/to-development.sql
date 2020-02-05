@@ -23,3 +23,13 @@ ALTER TABLE ActivationKeyShop
 	ALTER `Expiration` DROP DEFAULT;
 ALTER TABLE ActivationKeyShop
 	CHANGE COLUMN `Expiration` `Expiration` DATE NOT NULL AFTER `Hash`;
+
+ALTER TABLE OSRole
+	ALTER `Name` DROP DEFAULT;
+ALTER TABLE OSRole
+	CHANGE COLUMN `Name` `Name` VARCHAR(3) NOT NULL COLLATE 'ascii_general_ci' AFTER `Id`;
+
+ALTER TABLE OSVersion
+	ALTER `Label` DROP DEFAULT;
+ALTER TABLE OSVersion
+	CHANGE COLUMN `Label` `Label` VARCHAR(30) NOT NULL COLLATE 'ascii_general_ci' AFTER `Id`;
