@@ -33,3 +33,5 @@ ALTER TABLE OSVersion
 	ALTER `Label` DROP DEFAULT;
 ALTER TABLE OSVersion
 	CHANGE COLUMN `Label` `Label` VARCHAR(30) NOT NULL COLLATE 'ascii_general_ci' AFTER `Id`;
+
+RENAME TABLE ScriptRequestMethod TO HttpMethod;
