@@ -3,16 +3,49 @@ include_once(__DIR__ . '/script.php');
 include_once(__DIR__ . '/frontend.php'); // TODO: remove when all content ported
 include_once(__DIR__ . '/session.php');
 
-//define('STATIC_ROOT', 'https://static.activitymon.com/account/v1/');
+class ScriptPage extends Script
+{
+  private $page = null;
+  
+  public function __construct()
+  {
+    // call parent implementation
+    parent::__construct();
 
-class Page extends Script
+    $this->page = pageCreate();
+  }
+
+  public function handleAction($action)
+  {
+    $this->page->handleAction($action);
+  }
+
+  public function invoke()
+  {
+    $page = $this->page;
+    $page->invoke();
+
+    $output = $page->getOutput();
+    $this->appendToOutput($output);
+
+    $status = $page->getStatus();
+    $this->setStatus($status);
+  }
+}
+function scriptCreate()
+{
+  return new ScriptPage();
+}
+
+class Page extends ScriptOutput
 {
   var $downloadurl = '';
 
   protected $texts = array(
     'OlderEventsLink' => '',
     'CopyrightHeader' => '',
-    'Keywords' => ''
+    'Keywords' => '',
+    'News' => '',
   );
   protected $links = array(
     'OlderEvents' => ''
@@ -20,20 +53,16 @@ class Page extends Script
 
   public function __construct()
   {
-    // call parent implementation
-    parent::__construct();
-
     sessionHandle();
   }
   
   public function invoke()
   {
+    $this->loadLocalizedTexts();
+
     $head = $this->generateHead();
-
     $body = $this->generateBody();
-
     $leftpane = $this->generateLeftPane();
-
     $footer = $this->generateFooter();
 
     // render resulting page
@@ -46,15 +75,18 @@ class Page extends Script
     $this->renderTemplateToOutput('page.html.twig', $args);
   }
 
+  protected function loadLocalizedTexts()
+  {
+    frontendLoadHtml($this->texts);
+  }
+
   protected function title()
   {
-    return frontendText('PageTitle');
+    return $this->texts['PageTitle'];
   }
 
   protected function generateHead()
   {
-    frontendLoadHtml($this->texts);
-
     if (sizeof($this->links) > 0)
     {
       $langid = $GLOBALS['sessionlangid'];
@@ -118,11 +150,11 @@ class Page extends Script
   protected function generateLeftPane()
   {
     global $sessionlangid;
-    $news = "<h2>" . frontendText('News') . "</h2>\n" .
+    $news = "<h2>" . $this->texts['News'] . "</h2>\n" .
             "<div class='content'>\n" .
             frontendNews(1, $sessionlangid) . "\n" .
             $this->generateALink('OlderEvents', $this->texts['OlderEventsLink']) . "\n" .
-            "</div>\n";
+            "</div>";
     return $news;
   }
 
@@ -133,7 +165,7 @@ class Page extends Script
   public function generateFooter()
   {
     global $environment;
-    global $site;
+    global $version;
 
     $version = $environment->getVersion();
     $label = $version['label'];
@@ -141,7 +173,14 @@ class Page extends Script
     $label .= frontendDate($version['released']);
 
     // render head template to the output
-    $args = [];
+    $args = array(
+      'version' => $label
+    );
+    if (!empty($this->downloadurl))
+    {
+      $args['downloadurl'] = $this->downloadurl;
+    }
+
     return $this->renderTemplate('footer.html.twig', $args);
   }
 
@@ -150,6 +189,7 @@ class Page extends Script
     global $environment;
     global $sessionuser;
     global $twig;
+    global $site;
 
     $session['administrator'] = sessionIsAdministrator();
     $session['anonymous'] =     sessionIsAnonymous();
@@ -160,6 +200,8 @@ class Page extends Script
     $args['STATIC_ROOT'] = 'https://static.activitymon.com/account/v1/';
     $args['session'] =     $session;
     $args['feature'] =     $feature;
+    $args['site'] =        $site;
+    $args['texts'] =       $this->texts;
     return $twig->render($template, $args);
   }
 
@@ -168,5 +210,9 @@ class Page extends Script
     $output = $this->renderTemplate($template, $args);
     $this->appendToOutput($output);
   }
+}
+function pageProcess()
+{
+  scriptProcess();
 }
 ?>

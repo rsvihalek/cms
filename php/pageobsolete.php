@@ -7,37 +7,32 @@ class PageObsolete extends Page
 
   public function __construct($scriptid)
   {
+    // call parent implementation
     parent::__construct();
 
     $this->scriptid = $scriptid;
   }
 
-  public function invoke()
-  {
-    global $sessionlangid;
-
-    $this->loadLocalizedTextsFromDb($sessionlangid);
-
-    // call parent implementation
-    parent::invoke();
-  }
-
-  protected function loadLocalizedTextsFromDb($langid)
+  protected function loadLocalizedTexts()
   {
     global $environment;
+    global $sessionlangid;
+
+    // call parent implementation
+    parent::loadLocalizedTexts();
 
     $select = "SELECT Variable, Text FROM " .
               "ScriptText st " .
-              "WHERE (st.ScriptId IS NULL OR st.ScriptId=" . $this->scriptid . ") AND (LanguageId IS NULL OR LanguageId=" . $langid . ")";
+              "WHERE (st.ScriptId IS NULL OR st.ScriptId=" . $this->scriptid . ") AND (LanguageId IS NULL OR LanguageId=" . $sessionlangid . ")";
     $result = sqlSelect($select);
 
     $row = sqlFetchRow($result);
     while (!empty($row))
     {
         $variable = $row['Variable'];
-        $text = $row['Text'];
+        $text =     $row['Text'];
 
-        $GLOBALS['fe_' . $variable] = $text;
+        $this->texts[$variable] = $text;
 
         $row = sqlFetchRow($result);
     }

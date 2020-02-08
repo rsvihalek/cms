@@ -5,5 +5,5 @@
 
 include_once(__DIR__ . '/../../../shop/shareit.php');
 
-process(new ShareIt());
+scriptProcess();
 ?>

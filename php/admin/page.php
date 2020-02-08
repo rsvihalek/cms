@@ -1,7 +1,8 @@
 <?php
+include_once(__DIR__ . '/../page.php');
 include_once(__DIR__ . '/../dbact.php');
 
-class frontendAdminPage extends frontendPage
+class frontendAdminPage extends Page
 {
   public function __construct ()
   {
@@ -42,27 +43,32 @@ class frontendAdminPage extends frontendPage
 
   public function generateBody()
   {
+    $output = '';
     if (sessionIsAdministrator())
     {
-      $this->generateAdminBody();
+      $output = $this->generateAdminBody();
     }
     else
     {
       // TODO: show access denied information
     }
+
+    return $output;
   }
 
   protected function generateAdminBody()
   {
-    echo($this->generateALink('AdminSummary', $this->texts['Summary']) . '&nbsp;&nbsp;');
-    echo($this->generateALink('AdminOrders', $this->texts['Orders']) . '&nbsp;&nbsp;');
-    echo($this->generateALink('AdminAccounting', $this->texts['Accounting']) . '&nbsp;&nbsp;');
-    echo($this->generateALink('AdminNews', 'Novinky') . '&nbsp;&nbsp;');
-    echo($this->generateALink('AdminWebSites', 'Kategorizace webů') . '&nbsp;&nbsp;');
-    echo($this->generateALink('AdminImportSites', $this->texts['AdminImportSites']) . '&nbsp;&nbsp;');
-    echo($this->generateALink('AdminCoi', 'ČOI') . '&nbsp;&nbsp;');
-    echo($this->generateALink('AdminLogs', 'Logy') . '&nbsp;&nbsp;');
-    echo('<br />');
+    $output = $this->generateALink('AdminSummary', $this->texts['Summary']) . '&nbsp;&nbsp;';
+    $output .= $this->generateALink('AdminOrders', $this->texts['Orders']) . '&nbsp;&nbsp;';
+    $output .= $this->generateALink('AdminAccounting', $this->texts['Accounting']) . '&nbsp;&nbsp;';
+    $output .= $this->generateALink('AdminNews', 'Novinky') . '&nbsp;&nbsp;';
+    $output .= $this->generateALink('AdminWebSites', 'Kategorizace webů') . '&nbsp;&nbsp;';
+    $output .= $this->generateALink('AdminImportSites', $this->texts['AdminImportSites']) . '&nbsp;&nbsp;';
+    $output .= $this->generateALink('AdminCoi', 'ČOI') . '&nbsp;&nbsp;';
+    $output .= $this->generateALink('AdminLogs', 'Logy') . '&nbsp;&nbsp;';
+    $output .= '<br />';
+
+    return $output;
   }
 
   protected function categoriesList()

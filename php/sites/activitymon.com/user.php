@@ -62,7 +62,10 @@ class frontendUser extends PageObsolete
     }*/
   }
 }
+function pageCreate()
+{
+  return new frontendUser();
+}
 
-$page = new frontendUser();
-process($page);
+pageProcess();
 ?>

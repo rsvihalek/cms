@@ -8,7 +8,7 @@ include_once(__DIR__ . '/../notification.php');
 
 // TODO: use transaction!!!
 
-class ShareIt extends Script
+class ShareItScript extends Script
 {
   public function invoke()
   {
@@ -292,5 +292,10 @@ class ShareIt extends Script
 
     notificationMail('ShareIt notification', $html);
   }
+}
+
+function scriptCreate()
+{
+  return new ShareItScript();
 }
 ?>

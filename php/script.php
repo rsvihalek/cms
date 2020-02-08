@@ -1,7 +1,5 @@
 <?php
-include_once(__DIR__ . '/environment/current.php');
-include_once(__DIR__ . '/vendor/autoload.php');
-include_once(__DIR__ . '/actmon.php');
+include_once(__DIR__ . '/scriptoutput.php');
 
 // initialize twig templating engine stuff
 $loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/twig/templates');
@@ -11,11 +9,8 @@ $twig = new \Twig\Environment($loader, [
 
 $dbcredentials = $environment->createDatabaseCredentials($dbcredentials['database'], $dbcredentials['password']);
 
-class Script
+class Script extends ScriptOUtput
 {
-  private $status = 200;
-  private $output = '';
-
   public function __construct()
   {
     $this->start();
@@ -131,41 +126,27 @@ class Script
   {
     sqlClose();
   }
-
-  protected function appendToOutput($output)
-  {
-    $this->output .= $output;
-  }
-
-  public function handleAction($action)
-  {
-    logWarning("Unknown action: " . $action);
-  }
-
-  public function invoke()
-  {
-  }
-
-  public function getOutput()
-  {
-    return $this->output;
-  }
-
-  public function getStatus()
-  {
-    return $this->status;
-  }
 };
 
-function process($script)
+function scriptProcess()
 {
   global $environment;
   global $requestid; // TODO: this should be probably taken from script object
+
+  // create script object
+  $script = scriptCreate();
 
   $status = 500;
   $output = '';
 
   try {
+    // obtain action and let the page to handle it
+    $action = $environment->getParam('action');
+    if (!empty($action))
+    {
+      $script->handleAction($action);
+    }
+
     // invoke script processing
     $script->invoke();
 

@@ -8,11 +8,11 @@
 
 <table class="invisible">
   <tr class="invisible"><td class="invisible"><table class="invisible">
-    <tr><td class="invisible"><?php frontendEchoText('LoginName'); ?>:</td><td class="invisible"><input type="email" name="user" /></td></tr>
-    <tr><td class="invisible"><?php frontendEchoText('Password'); ?>:</td><td class="invisible"><input type="password" name="password" /></td></tr>
+    <tr><td class="invisible">{{ texts.LoginName }}:</td><td class="invisible"><input type="email" name="user" /></td></tr>
+    <tr><td class="invisible">{{ texts.Password }}:</td><td class="invisible"><input type="password" name="password" /></td></tr>
   </table></td></tr>
 
-  <tr class="invisible"><td class="invisible"><input type="submit" value="<?php frontendEchoText('Login'); ?>" /></td></tr>
+  <tr class="invisible"><td class="invisible"><input type="submit" value="{{ texts.Login }}" /></td></tr>
 </table>
 
 </form></td>

@@ -4,7 +4,6 @@
 {{ head|raw }}
 </head>
 
-
 <body class="html front not-logged-in one-sidebar sidebar-first page-node">
 
 <div id="header_wrapper">
@@ -14,20 +13,20 @@
       <table class="invisible"><tr class="invisible"><td class="invisible">
       <div id="logo"><a href="/" title="Home"><img src="https://static.activitymon.com/account/v1/logo.png" width="48" height="48" /></a></div>
       <h1 id="site-title">
-        <a href="/" title="Home"><?php echo $site['label']; ?></a>
+        <a href="/" title="Home">{{ site.label }}</a>
         <div id="site-description">Komplexní monitorovací řešení</div>
       </h1>
       </td><td class="headeraccount">
 {% if session.anonymous %}
-        <a href="/user.php" title=""><?php frontendEchoText('Login'); ?></a>
-        <a href="/registration.php" title=""><?php frontendEchoText('Registration'); ?></a>
+        <a href="/user.php" title="">{{ texts.Login }}</a>
+        <a href="/registration.php" title="">{{ texts.Registration }}</a>
 {% else %}
         <a href="/settings.php" title="">{{session.user}}</a>
-        <a href="/user.php?action=logout" title=""><?php frontendEchoText('Logout'); ?></a>
+        <a href="/user.php?action=logout" title="">{{ texts.Logout }}</a>
 {% endif %}
     <br /><br />
       <a href='/shop.php?show=cart'><img src='https://static.activitymon.com/img/cart/48.png' align='right' width='40' />
-      <?php echo(frontendMoney($session['carttotal'] * (1 + VAT)) . " " . frontendText('WithVat') . "<br />" . frontendMoney($session['carttotal']) . " " . frontendText('WithoutVat')); ?>
+      <?php echo(frontendMoney($session['carttotal'] * (1 + VAT)) . " {{ texts.WithVat }}<br />" . frontendMoney($session['carttotal']) . " {{ texts.WithoutVat }}
       </a>
       </td></tr></table>
 <!--      <div class="clear"></div> -->
@@ -38,17 +37,15 @@
         <a class="nav-toggle" href="#">Menu</a>
         <div class="menu-navigation-container">
           <ul class="menu">
-            <li class="first leaf"><a href="/summary.php" title="<?php frontendEchoText('SummaryDesc'); ?>"><?php frontendEchoText('Summary'); ?></a></li>
+            <li class="first leaf"><a href="/summary.php" title="{{ texts.SummaryDesc }}">{{ texts.Summary }}</a></li>
 {% if feature.activity %}
-            <li class="leaf"><a href="/page.php?path=aktivity" title="<?php frontendEchoText('ActivitiesDesc'); ?>"><?php frontendEchoText('Activities'); ?></a></li>
+            <li class="leaf"><a href="/page.php?path=aktivity" title="{{ texts.ActivitiesDesc }}">{{ texts.Activities }}</a></li>
 {% endif %}
-            <li class="leaf"><a href="/shop.php" title="<?php frontendEchoText('ShopDesc'); ?>"><?php frontendEchoText('Shop'); ?></a></li>
-            <li class="leaf"><a href="/download.php" title="<?php frontendEchoText('DownloadDesc'); ?>"><?php frontendEchoText('Download'); ?></a></li>
-            <li class="leaf"><a href="/support.php" title="<?php frontendEchoText('SupportDesc'); ?>"><?php frontendEchoText('Support'); ?></a></li>
+            <li class="leaf"><a href="/shop.php" title="{{ texts.ShopDesc }}">{{ texts.Shop }}</a></li>
+            <li class="leaf"><a href="/download.php" title="{{ texts.DownloadDesc }}">{{ texts.Download }}</a></li>
+            <li class="leaf"><a href="/support.php" title="{{ texts.SupportDesc }}">{{ texts.Support }}</a></li>
 {% if session.administrator %}
-            <li class="leaf"><a href="/page.php?path=administrace" title=""><?php frontendEchoText('Administration'); ?></a></li>
-<!--            <li class="leaf"><a href="/invoices.php" title=""><?php frontendEchoText('Invoices'); ?></a></li>
-            <li class="leaf"><a href="/logs.php" title=""><?php frontendEchoText('Logs'); ?></a></li> -->
+            <li class="leaf"><a href="/page.php?path=administrace" title="{{ texts.AdministrationDesc }}">{{ texts.Administration }}</a></li>
 {% endif %}
           </ul>
         <div class="clear"></div>
@@ -58,7 +55,6 @@
 </div>
 
 <div id="container">
-
   <div class="content-sidebar-wrap">
     <div id="content">
       <section id="post-content" role="main">

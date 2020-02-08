@@ -1,6 +1,6 @@
 <?php
 
-include_once(__DIR__ . '/environment.php');
+//include_once(__DIR__ . '/environment.php');
 
 function mailSendTemplate($to, $template, $langid, $params=array(), $attachments=NULL)
 {
