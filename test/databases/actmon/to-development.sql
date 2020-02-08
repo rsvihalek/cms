@@ -37,3 +37,5 @@ ALTER TABLE SiteRequestOutput
 	CHANGE COLUMN Id RequestId INT(11) NOT NULL FIRST;
 
 DROP TABLE Script;
+
+UPDATE Html SET Content='(c) Copyright 2009 - 2020 Roman Svihalek, ActivityMon Software' WHERE Id=80;
