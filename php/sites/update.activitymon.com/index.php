@@ -14,11 +14,11 @@ if ($useragent != 'ActivityMon')
   $log = 'Access denied, user agent is not ActivityMon: ' . $useragent;
   if ($requestbot)
   {
-    logWarning($log);
+    logInformation($log);
   }
   else
   {
-    logInformation($log);
+    logWarning($log);
   }
   $environment->exitScript(401);
 }

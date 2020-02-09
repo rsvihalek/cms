@@ -70,7 +70,7 @@ class PhpTestRequest(object):
             ])
         if self.userAgent is not None:
             cmdLineArgs.extend([
-                '--useragent', self.userAgent
+                '--useragent', '"{}"'.format(self.userAgent)
             ])
 
         cmdLine = ' '.join(cmdLineArgs)
