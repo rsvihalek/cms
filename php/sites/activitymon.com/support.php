@@ -1,14 +1,19 @@
 <?php
-include_once '../../page.php';
+include_once '../../pageobsolete.php';
 
-class frontendSupport extends Page
+class frontendSupport extends PageObsolete
 {
-  public function generateHead()
+  public function __construct()
   {
-    parent::generateHead();
-?>
-<script type="text/javascript" src="https://static.activitymon.com/account/v1/collapse.js"></script>
-<?php
+    parent::__construct(18);
+  }
+
+  protected function generateHead()
+  {
+    $output = parent::generateHead();
+    $output .= "\n<script type='text/javascript' src='https://static.activitymon.com/account/v1/collapse.js'></script>";
+
+    return $output;
   }
 
   public function handleAction($action)
@@ -29,21 +34,21 @@ class frontendSupport extends Page
 
   public function title()
   {
-    return frontendText('Support');
+    return $this->texts['Support'];
   }
 
   public function generateBody()
   {
-    frontendEchoText('BeforeContact');
+    $output = $this->texts['BeforeContact'];
 
     if (true)
 //    if (sessionIsAnonymous())
     {
-      frontendEchoText('FAQ');
+      $output .= $this->texts['FAQ'];
     }
-    else
+/*    else
     {
-?>
+
 <table><tr>
 <td width="50%" valign="top"><form action="/support.php" method="post">
   <input id="action" name="action" type="hidden" value="send" />
@@ -58,11 +63,15 @@ class frontendSupport extends Page
 </form></td>
 <td width="50%" valign="top"><?php echo frontendEchoText('FAQ'); ?></td>
 </tr></table>
-<?php
     }
+*/
+    return $output;
   }
 }
+function pageCreate()
+{
+  return new frontendSupport();
+}
 
-$page = new frontendSupport();
-process($page);
+pageProcess();
 ?>

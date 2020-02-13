@@ -362,7 +362,7 @@ class PageAdminOrders extends frontendAdminPage
     $output .= "<form action='" . $this->linkUrl('AdminOrders') . "' method='post'>\n";
     $output .= "  <input type='hidden' id='action' name='action' value='deltests' />\n";
     $output .= "  <input type='submit' value='" . $this->texts['DeleteTests'] . "' />\n";
-    $output .= "</form>\n";
+    $output .= "</form>";
 
     // souhrnna hlaseni
 /*    $output .= "<table><caption>Souhrnné hlášení</caption>\n";

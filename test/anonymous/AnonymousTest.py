@@ -61,7 +61,7 @@ class AnonymousTest(PhpTest):
         self.InvokePhpTest(testLoginForm)
 
         self.Host('rodicovska-kontrola.cz')
-        self.Home('rkcz_summary')
+        self.Home('rkcz_home')
 
         self.Host('www.rodicovska-kontrola.cz')
-        self.Home('wwwrkcz_summary')
+        self.Home('wwwrkcz_home')

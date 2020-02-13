@@ -1,9 +1,14 @@
 <?php
-include_once '../../page.php';
+include_once '../../pageobsolete.php';
 
-class frontendSettings extends Page
+class frontendSettings extends PageObsolete
 {
   private $errormsg = '';
+
+  public function __construct()
+  {
+    parent::__construct(8);
+  }
 
   public function handleAction($action)
   {
@@ -21,7 +26,7 @@ class frontendSettings extends Page
       // check for same password specification
       if ($newpassword1 != $newpassword2)
       {
-        $this->errormsg = frontendText('DifferentPswd');
+        $this->errormsg = $this->texts['DifferentPswd'];
         return;
       }
 
@@ -85,7 +90,7 @@ class frontendSettings extends Page
     }
 
     // call parent implementation
-    frontendPage::handleAction($action);
+    parent::handleAction($action);
   }
 
   public function generateBody()
@@ -140,7 +145,10 @@ class frontendSettings extends Page
     }
   }
 }
+function pageCreate()
+{
+  return new frontendSettings();
+}
 
-$page = new frontendSettings();
-process($page);
+pageProcess();
 ?>

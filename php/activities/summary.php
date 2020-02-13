@@ -22,7 +22,8 @@ class frontendActivitiesSummary extends frontendActivitiesPage
     }
     $dbconn->freeResult($result);*/
 
-    echo("<p>activities body</p>");
+    $output = "<p>activities body</p>";
+    return $output;
   }
 }
 $page = new frontendActivitiesSummary();

@@ -287,12 +287,12 @@ function frontendRedirect($title, $redirecturl)
   actmonReplace($text, $params);
 
   return $text;
-}*/
+}
 
 function frontendEchoText($variable, $params = null)
 {
   echo(frontendText($variable, $params));
-}
+}*/
 
 function frontendNews($visibility, $langid)
 {
@@ -414,8 +414,10 @@ function frontendDuration($duration)
   return $str;
 }
 
-function frontendLoadHtml(&$html, $langid = null)
+function frontendLoadHtml(&$html, $langid = NULL)
 {
+  global $sessionlangid;
+
   if (sizeof($html) == 0)
   {
     return;
@@ -423,7 +425,7 @@ function frontendLoadHtml(&$html, $langid = null)
 
   if (!isset($langid))
   {
-    $langid = $GLOBALS['sessionlangid'];
+    $langid = $sessionlangid;
   }
 
   // create loading query

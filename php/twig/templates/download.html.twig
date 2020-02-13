@@ -1,0 +1,40 @@
+{{ texts.Trial|raw }}
+{% if products|length == 0 %}
+<script type="text/javascript">
+function selectGuide($element, $selection) {
+    var x = document.getElementById($element);
+    if ($element === $selection) {
+        x.style.display = "block";
+    } else {
+        x.style.display = "none";
+    }
+}
+
+function radioGuide($element) {
+  selectGuide('avast', $element);
+  selectGuide('avg', $element);
+  selectGuide('nav', $element);
+  selectGuide('cis', $element);
+  return false;
+}
+</script>
+<center><a href='{{ product.setupurl }}'>
+<h3>{{ product.label }}</h3></a>
+{% for box in product.boxes %}
+<img src='{{ box.url }}' width='150' />
+{% endfor %}
+<br />
+{{ texts.BuildReleased }}<br />
+<br /><br /><br />
+<p>{{ texts.ProblemAv }}</p>
+{% else %}
+{% for product in products %}
+<h2>{{ product.label }}</h2>
+  <center><a href='{{ product.url }}'>
+  {% for box in product.boxes %}
+  <img src='{{ box.url }}' width='150' />
+  {% endfor %}
+  <br />
+  {{ texts.BuildReleased }}</a></center><br /><br />
+{% endfor %}
+{% endif %}

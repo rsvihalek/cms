@@ -1,8 +1,8 @@
 <?php
-include_once(__DIR__ . '/../frontend.php');
+include_once(__DIR__ . '/../page.php');
 include_once(__DIR__ . '/../dbact.php');
 
-class frontendActivitiesPage extends frontendPage
+class frontendActivitiesPage extends Page
 {
   protected $dbconn = null;
 
@@ -18,6 +18,8 @@ class frontendActivitiesPage extends frontendPage
   {
     global $account;
 
+    parent::__construct();
+
     if (isset($account['dbid']))
     {
       $this->dbconn = new dbact($account['dbid']);
@@ -26,7 +28,7 @@ class frontendActivitiesPage extends frontendPage
 
   function title()
   {
-    return frontendEchoText('Activities');
+    return $this->texts['Activities'];
   }
 
   public function handleAction($action)
@@ -59,10 +61,10 @@ class frontendActivitiesPage extends frontendPage
 
   public function generateHead()
   {
-    parent::generateHead();
-?>
-<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-<?php
+    $output = parent::generateHead();
+    $output .= "<script type='text/javascript' src='https://www.gstatic.com/charts/loader.js'></script>\n";
+
+    return $output;
   }
 
   private function dateRangeOption($id, $label)
@@ -200,18 +202,19 @@ class frontendActivitiesPage extends frontendPage
   {
     if (isset($this->dbconn))
     {
-?>
-<p><a href="/page.php?path=aktivity">Souhrn</a>
-<a href="/page.php?path=aktivity/aplikace">Aplikace</a>
-<a href="/page.php?path=aktivity/webove-stranky">Webové stránky</a>
-<a href="/page.php?path=aktivity/nastaveni">Nastavení</a></p>
-<?php
-      $this->generateActivitiesBody();
+      $output = "<p><a href='/page.php?path=aktivity'>Souhrn</a>";
+      $output .= "<a href='/page.php?path=aktivity/aplikace'>Aplikace</a>";
+      $output .= "<a href='/page.php?path=aktivity/webove-stranky'>Webové stránky</a>";
+      $output .= "<a href='/page.php?path=aktivity/nastaveni'>Nastavení</a></p>";
+      $output .= $this->generateActivitiesBody();
     }
     else
     {
       // TODO: show some info to the user
+      $output = '';
     }
+
+    return $output;
   }
 
   protected function generateActivitiesBody()

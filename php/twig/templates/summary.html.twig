@@ -1,0 +1,31 @@
+{{ texts.Header|raw }}
+{% if not session.anonymous %}
+{% if orders|length > 0 %}
+<script>
+function cancelOrder(orderguid)
+{
+  if (confirm("Opravdu chcete zrušit objednávku?"))
+  {
+    //window.location.pathname = '/summary.php';
+    window.location.search = 'action=cancelorder&purchase=' + orderguid;
+  }
+}
+</script>
+<table><caption>{{ texts.OrdersNoPayment }}</caption>
+  <tr><th width="8">{{ texts.Details }}</th>
+  <th width="7">{{ texts.Ordered }}</th>
+  <th width="70">{{ texts.Products }}</th>
+  <th width="10">{{ texts.Price }}</th>
+  <th width="5">{# frontendEchoText('Ordered'); #}</th></tr>
+</table>
+{% endif %}
+{% if subscriptions|length > 0 %}
+<table><caption>{{ texts.AvailableSubscriptions }}</caption>
+</table>
+{% endif %}
+{% if actkeys|length > 0 %}
+<table><caption>{{ texts.AvailableActKeys }}</caption>
+</table>
+{% endif %}
+{% endif %}
+{{ texts.Intro|raw }}

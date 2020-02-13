@@ -26,8 +26,8 @@
 {% endif %}
     <br /><br />
       <a href='/shop.php?show=cart'><img src='https://static.activitymon.com/img/cart/48.png' align='right' width='40' />
-      <?php echo(frontendMoney($session['carttotal'] * (1 + VAT)) . " {{ texts.WithVat }}<br />" . frontendMoney($session['carttotal']) . " {{ texts.WithoutVat }}
-      </a>
+      {{ session.carttotalvat }} {{ texts.WithVat }}<br />
+      {{ session.carttotal }} {{ texts.WithoutVat }}</a>
       </td></tr></table>
 <!--      <div class="clear"></div> -->
     </header>

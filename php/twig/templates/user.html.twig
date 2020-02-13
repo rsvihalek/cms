@@ -1,23 +1,18 @@
-{% if session.anonymous %}
-<table class="invisible"><tr class="invisible">
-
-<td class="invisible"><img src="{{STATIC_ROOT}}login.png" width="92" height="92" /></td>
-
-<td class="invisible"><form action="/user.php" method="post">
-<input type="hidden" id="action" name="action" value="login" />
-
 <table class="invisible">
-  <tr class="invisible"><td class="invisible"><table class="invisible">
-    <tr><td class="invisible">{{ texts.LoginName }}:</td><td class="invisible"><input type="email" name="user" /></td></tr>
-    <tr><td class="invisible">{{ texts.Password }}:</td><td class="invisible"><input type="password" name="password" /></td></tr>
-  </table></td></tr>
-
-  <tr class="invisible"><td class="invisible"><input type="submit" value="{{ texts.Login }}" /></td></tr>
+  <tr class="invisible">
+    <td class="invisible"><img src="{{STATIC_ROOT}}login.png" width="92" height="92" /></td>
+    <td class="invisible">
+      <form action="/user.php" method="post">
+        <input type="hidden" id="action" name="action" value="login" />
+        <table class="invisible">
+          <tr class="invisible"><td class="invisible"><table class="invisible">
+            <tr><td class="invisible">{{ texts.LoginName }}:</td><td class="invisible"><input type="email" name="user" /></td></tr>
+            <tr><td class="invisible">{{ texts.Password }}:</td><td class="invisible"><input type="password" name="password" /></td></tr>
+          </table></td></tr>
+          <tr class="invisible"><td class="invisible"><input type="submit" value="{{ texts.Login }}" /></td></tr>
+        </table>
+      </form>
+    </td>
+  </tr>
 </table>
-
-</form></td>
-</tr></table>
-<!-- frontendEchoText('CreateAccount'); -->
-{% else %}
-<!--  echo('<p>You should be automatically redirect. Otherwise click <a href="' . $url . '">here</a>.</p>'); -->
-{% endif %}
+{{ texts.CreateAccount|raw }}

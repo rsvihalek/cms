@@ -12,14 +12,13 @@
               {{ texts.Footer|raw }}</center>
               <p align='right'>{{ version }}</p>
             </div>
-          </div> <!-- /.block -->
+          </div>
         </div>
-  <!-- /.region -->
       </div>
     </div>
   </div>
 </div>
-  
+
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.gaid }}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -28,7 +27,7 @@
 
   gtag('config', '{{ site.gaid }}');
 </script>
-  
+
 {% if downloadurl %}
 <script type="text/javascript">
 function download(filename, text) {
@@ -43,7 +42,7 @@ function download(filename, text) {
 
   document.body.removeChild(element);
 }
-  
+
 // Start file download
 download("Setup.exe","{{ downloadurl }}");
 </script>

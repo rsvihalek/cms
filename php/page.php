@@ -24,12 +24,24 @@ class ScriptPage extends Script
   {
     $page = $this->page;
     $page->invoke();
+  }
 
-    $output = $page->getOutput();
-    $this->appendToOutput($output);
+  public function getOutput()
+  {
+    $page = $this->page;
+    return $page->getOutput();
+  }
 
-    $status = $page->getStatus();
-    $this->setStatus($status);
+  public function getHttpStatus()
+  {
+    $page = $this->page;
+    return $page->getHttpStatus();
+  }
+
+  public function getHttpHeaders()
+  {
+    $page = $this->page;
+    return $page->getHttpHeaders();
   }
 }
 function scriptCreate()
@@ -39,7 +51,8 @@ function scriptCreate()
 
 class Page extends ScriptOutput
 {
-  var $downloadurl = '';
+  protected $scriptid = 0;
+  protected $downloadurl = '';
 
   protected $texts = array(
     'OlderEventsLink' => '',
@@ -77,7 +90,27 @@ class Page extends ScriptOutput
 
   protected function loadLocalizedTexts()
   {
+    global $environment;
+    global $sessionlangid;
+
     frontendLoadHtml($this->texts);
+
+    $select = "SELECT Variable, Text FROM " .
+              "ScriptText st " .
+              "WHERE (st.ScriptId IS NULL OR st.ScriptId=" . $this->scriptid . ") AND (LanguageId IS NULL OR LanguageId=" . $sessionlangid . ")";
+    $result = sqlSelect($select);
+
+    $row = sqlFetchRow($result);
+    while (!empty($row))
+    {
+        $variable = $row['Variable'];
+        $text =     $row['Text'];
+
+        $this->texts[$variable] = $text;
+
+        $row = sqlFetchRow($result);
+    }
+    sqlFreeResult($result);
   }
 
   protected function title()
@@ -186,29 +219,20 @@ class Page extends ScriptOutput
 
   protected function renderTemplate($template, $args=[])
   {
-    global $environment;
-    global $sessionuser;
-    global $twig;
-    global $site;
+    global $session;
+    global $sessionuser; // TODO: isn't it part of $session variable?
 
-    $session['administrator'] = sessionIsAdministrator();
-    $session['anonymous'] =     sessionIsAnonymous();
-    $session['user'] =          $sessionuser;
+    $argsession['administrator'] = sessionIsAdministrator();
+    $argsession['anonymous'] =     sessionIsAnonymous();
+    $argsession['user'] =          $sessionuser;
+    $argsession['carttotal'] =     frontendMoney($session['carttotal']);
+    $argsession['carttotalvat'] =  frontendMoney($session['carttotal'] * (1 + VAT));
 
-    $feature['activity'] = $environment->hasActivity();
+    $args['session'] = $argsession;
+    $args['texts'] =   $this->texts;
 
-    $args['STATIC_ROOT'] = 'https://static.activitymon.com/account/v1/';
-    $args['session'] =     $session;
-    $args['feature'] =     $feature;
-    $args['site'] =        $site;
-    $args['texts'] =       $this->texts;
-    return $twig->render($template, $args);
-  }
-
-  protected function renderTemplateToOutput($template, $args=[])
-  {
-    $output = $this->renderTemplate($template, $args);
-    $this->appendToOutput($output);
+    // call parent implementation
+    return parent::renderTemplate($template, $args);
   }
 }
 function pageProcess()

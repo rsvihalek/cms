@@ -1,7 +1,7 @@
 <?php
-include_once(__DIR__ . '/../frontend.php');
+include_once(__DIR__ . '/../page.php');
 
-class frontendOlderEvents extends frontendPage
+class PageOlderEvents extends Page
 {
   public function __construct ()
   {
@@ -17,12 +17,15 @@ class frontendOlderEvents extends frontendPage
 
   public function generateBody()
   {
+    global $sessionlangid;
+
     // TODO: generate page header
 
-    global $sessionlangid;
-    echo("<img src='https://static.activitymon.com/img/event.png' width='64' height='64' align='right' />\n");
-    echo(frontendNews(2, $sessionlangid) . "\n");
+    $output = "<img src='https://static.activitymon.com/img/event.png' width='64' height='64' align='right' />\n";
+    $output .= frontendNews(2, $sessionlangid);
+
+    return $output;
   }
 }
-$page = new frontendOlderEvents();
+$page = new PageOlderEvents();
 ?>

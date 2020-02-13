@@ -8,6 +8,8 @@ class PageStatic extends Page
 
   public function __construct($title, $body)
   {
+    parent::__construct();
+
     $this->title = $title;
     $this->body = $body;
   }
@@ -21,7 +23,7 @@ class PageStatic extends Page
   {
     $output = "<h1 class='page-title'>" . $this->title . "</h1>\n";
     $output .= $this->body;
-    $this->appendToOutput($output);
+    return $output;
   }
 }
 

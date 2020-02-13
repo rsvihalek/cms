@@ -1,17 +1,20 @@
 <?php
-include_once(__DIR__ . '/../../page.php');
+include_once(__DIR__ . '/../../pageobsolete.php');
 include_once(__DIR__ . '/../../purchase.php');
 
-class frontendSummary extends Page
+class frontendSummary extends PageObsolete
 {
   public function __construct()
   {
+    parent::__construct(2);
+
     $this->texts['OrderCancel'] = '';
+    $this->texts['Summary'] = '';
   }
 
   function title()
   {
-    return frontendText('Summary');
+    return $this->texts['Summary'];
   }
 
   public function handleAction($action)
@@ -33,8 +36,7 @@ class frontendSummary extends Page
   {
     global $account;
 
-    frontendEchoText('Header');
-      
+    $args = [];
     if (!sessionIsAnonymous())
     {
       // generate list of orders with no payment
@@ -44,27 +46,10 @@ class frontendSummary extends Page
                 "ORDER BY Timestamp DESC";
       $result = sqlSelect($select);
 
+      $orders = array();
       $row = sqlFetchRow($result);
       if (!empty($row))
       {
-?>
-<script>
-function cancelOrder(orderguid)
-{
-  if (confirm("Opravdu chcete zrušit objednávku?"))
-  {
-    //window.location.pathname = '/summary.php';
-    window.location.search = 'action=cancelorder&purchase=' + orderguid;
-  }
-}
-</script>
-<table><caption><?php frontendEchoText('OrdersNoPayment'); ?></caption>
-<tr><th width="8"><?php frontendEchoText('Details'); ?></th>
-<th width="7"><?php frontendEchoText('Ordered'); ?></th>
-<th width="70"><?php frontendEchoText('Products'); ?></th>
-<th width="10"><?php frontendEchoText('Price'); ?></th>
-<th width="5"><?php /*frontendEchoText('Ordered');*/ ?></th></tr>
-<?php
         do {
           // obtain orders information
           $purchaseguid = $row['PurchaseGuid'];
@@ -106,7 +91,6 @@ function cancelOrder(orderguid)
 
           $row = sqlFetchRow($result);
         } while (!empty($row));
-        echo("</table>\n");
       }
       sqlFreeResult($result);
 
@@ -116,11 +100,10 @@ function cancelOrder(orderguid)
                 'ORDER BY ValidUntil DESC';
       $result = sqlSelect($select);
 
+      $subscriptions = array();
       $row = sqlFetchRow($result);
       if (!empty($row))
       {
-        echo("<table><caption>" . frontendText('AvailableSubscriptions') . "</caption>\n");
-
         do {
           // obtain subscription information
           $validuntil = $row['ValidUntil'];
@@ -130,7 +113,6 @@ function cancelOrder(orderguid)
 
           $row = sqlFetchRow($result);
         } while (!empty($row));
-        echo("</table>\n");
       }
       sqlFreeResult($result);
 
@@ -143,10 +125,10 @@ function cancelOrder(orderguid)
                 "ORDER BY UpdateUntil DESC";
       $result = sqlSelect($select);
 
+      $actkeys = array();
       $row = sqlFetchRow($result);
       if (!empty($row))
       {
-        echo("<table><caption>" . frontendText('AvailableActKeys') . "</caption>\n");
         do {
 
           // obtain activation key data
@@ -174,25 +156,29 @@ function cancelOrder(orderguid)
                "Aktualizace: do " . frontendDate($updateuntil) . "<br />\n" .
                "Platnost: " . $validuntil . "</td>\n" .
                "<td><a href='/generator.php?action=actkey&guid=" . $actkeyguid . "'>" . $actkey . "</a></td>\n");
-//          echo("<td>");
 
           // generate table of downloads for the activation key
           // TODO: implement this
 
-//          echo("</td>\n");
           echo("</tr>\n");
 
           $row = sqlFetchRow($result);
         } while (!empty($row));
-        echo("</table>\n");
       }
       sqlFreeResult($result);
+
+      $args['orders'] =        $orders;
+      $args['subscriptions'] = $subscriptions;
+      $args['actkeys'] =       $actkeys;
     }
 
-    frontendEchoText('Intro');
+    return $this->renderTemplate('summary.html.twig', $args);
   }
 }
+function pageCreate()
+{
+  return new frontendSummary();
+}
 
-$page = new frontendSummary();
-process($page);
+pageProcess();
 ?>

@@ -27,7 +27,7 @@ class frontendUser extends PageObsolete
 
           // redirect to the account summary
           $url = '/summary.php?session=' . $sessionid;
-          $environment->setHttpHeader('Location: ' . $url, TRUE, 303);
+          $this->setHttpHeader('Location: ' . $url, TRUE, 303);
 
 //          $GLOBALS['url'] = $url;
           logInformation('Session ' . $sessionid . ' created for ' . $user . ' user (' . $userid . ')');
@@ -48,18 +48,19 @@ class frontendUser extends PageObsolete
 
   function generateBody()
   {
-    return $this->renderTemplate('user.html.twig');
-/*    global $url;
-
+    global $url;
+    
     if (sessionIsAnonymous())
     {
-      ...
-      frontendEchoText('CreateAccount');
+      $output = $this->renderTemplate('user.html.twig');
+      //frontendEchoText('CreateAccount');
     }
     else
     {
-      echo('<p>You should be automatically redirect. Otherwise click <a href="' . $url . '">here</a>.</p>');
-    }*/
+      $output = '<p>You should be automatically redirect. Otherwise click <a href="' . $url . '">here</a>.</p>';
+    }
+
+    return $output;
   }
 }
 function pageCreate()

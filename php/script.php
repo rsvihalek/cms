@@ -1,12 +1,6 @@
 <?php
 include_once(__DIR__ . '/scriptoutput.php');
 
-// initialize twig templating engine stuff
-$loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/twig/templates');
-$twig = new \Twig\Environment($loader, [
-    'cache' => __DIR__ . '/twig/cache',
-]);
-
 $dbcredentials = $environment->createDatabaseCredentials($dbcredentials['database'], $dbcredentials['password']);
 
 class Script extends ScriptOUtput
@@ -138,6 +132,7 @@ function scriptProcess()
 
   $status = 500;
   $output = '';
+  $headers = array();
 
   try {
     // obtain action and let the page to handle it
@@ -150,16 +145,23 @@ function scriptProcess()
     // invoke script processing
     $script->invoke();
 
-    $output = $script->getOutput();
-    $status = $script->getStatus();
+    $output =  $script->getOutput();
+    $status =  $script->getHttpStatus();
+    $headers = $script->getHttpHeaders();
   }
   catch(Exception $exception)
   {
   }
 
-  // send script's output to the client
   $environment->setHttpStatus($status);
-  // TODO: send script's header to the client
+
+  // send script headers to the client
+  foreach($headers as $index => $header)
+  {
+    $environment->setHttpHeader($header);
+  }
+
+  // send script's output to the client
   echo($output);
 
   // store script output if requested
