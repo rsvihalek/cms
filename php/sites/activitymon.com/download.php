@@ -50,7 +50,7 @@ class frontendDownload extends PageObsolete
 
     $params['%1'] = $version;
     $params['%2'] = frontendDate($released);
-    echo(frontendText('BuildReleased', $params) . "<br />\n");
+    actmonReplace($this->texts['BuildReleased'], $params);
 
     $product = [
       'label' =>    $label,
@@ -114,18 +114,26 @@ class frontendDownload extends PageObsolete
         $this->downloadurl = $row['SetupUrl'];
 
         // generate antivir guides
-        foreach($html as $antivirus => $guide)
+        $antiviruses = [];
+        foreach($html as $name => $guide)
+        {
+          $antivirus = [
+            'name' => $name,
+            'guide' => $guide
+          ];
+          array_push($antiviruses, $antivirus);
+        }
+        $args['antiviruses'] = $antiviruses;
+/*        foreach($html as $antivirus => $guide)
         {
           echo("<a class=\"faq-question\" onclick=\"radioGuide('" . $antivirus . "')\">" . frontendText($antivirus) . "</a>&nbsp;&nbsp;&nbsp;\n");
-//          echo("<div id=\"" . $antivirus . "\" class=\"faq-answer\">" . $guide . "</div>\n");
         }
         echo("</center>\n");
 
         foreach($html as $antivirus => $guide)
         {
-//          echo("<a class=\"faq-question\" onclick=\"radioGuide('" . $antivirus . "')\">" . $antivirus . "</a>\n");
           echo("<div id=\"" . $antivirus . "\" class=\"faq-answer\">" . $guide . "</div>\n");
-        }
+        }*/
       }
     }
 

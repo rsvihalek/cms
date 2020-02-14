@@ -7,12 +7,21 @@ class ScriptUpdate extends Script
   public function invoke()
   {
     global $environment;
+    global $requestbot;
 
     // allow access just for 
     $useragent = $environment->getHttpUserAgent();
     if ($useragent != 'ActivityMon')
     {
-      logWarning('Access denied, user agent is not ActivityMon: ' . $useragent);
+      $log = 'Access denied, user agent is not ActivityMon: ' . $useragent;
+      if ($requestbot)
+      {
+        logInformation($log);
+      }
+      else
+      {
+        logWarning($log);
+      }
       $environment->exitScript(401);
     }
 

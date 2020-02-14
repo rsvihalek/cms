@@ -24,6 +24,19 @@ ALTER TABLE ActivationKeyShop
 ALTER TABLE ActivationKeyShop
 	CHANGE COLUMN `Expiration` `Expiration` DATE NOT NULL AFTER `Hash`;
 
+UPDATE Html SET Content='(c) Copyright 2009 - 2020 Roman Svihalek, ActivityMon Software' WHERE Id=80;
+ALTER TABLE OSRole
+	ALTER `Name` DROP DEFAULT;
+ALTER TABLE OSRole
+	CHANGE COLUMN `Name` `Name` VARCHAR(3) NOT NULL COLLATE 'ascii_general_ci' AFTER `Id`;
+
+ALTER TABLE OSVersion
+	ALTER `Label` DROP DEFAULT;
+ALTER TABLE OSVersion
+	CHANGE COLUMN `Label` `Label` VARCHAR(30) NOT NULL COLLATE 'ascii_general_ci' AFTER `Id`;
+
+RENAME TABLE ScriptRequestMethod TO HttpMethod;
+
 CREATE TABLE SiteRequestOutput (
 	Id INT NOT NULL AUTO_INCREMENT,
 	Status SMALLINT NOT NULL DEFAULT 200,
@@ -37,5 +50,3 @@ ALTER TABLE SiteRequestOutput
 	CHANGE COLUMN Id RequestId INT(11) NOT NULL FIRST;
 
 DROP TABLE Script;
-
-UPDATE Html SET Content='(c) Copyright 2009 - 2020 Roman Svihalek, ActivityMon Software' WHERE Id=80;

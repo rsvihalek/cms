@@ -27,6 +27,10 @@ function radioGuide($element) {
 {{ texts.BuildReleased }}<br />
 <br /><br /><br />
 <p>{{ texts.ProblemAv }}</p>
+{% for antivirus in antiviruses %}<a class="faq-question" onclick="radioGuide('{{ antivirus.name }}')" \>{{ antivirus.name }}</a>&nbsp;&nbsp;&nbsp;{% endfor %}
+{% for antivirus in antiviruses %}
+<div id="{{ antivirus.name }}" class="faq-answer">{{ antivirus.guide }}</div>
+{% endfor %}
 {% else %}
 {% for product in products %}
 <h2>{{ product.label }}</h2>
