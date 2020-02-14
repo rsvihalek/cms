@@ -110,7 +110,6 @@ class frontendDownload extends PageObsolete
 
       if (!empty($row))
       {
-        $this->generateProduct($row);
         $this->downloadurl = $row['SetupUrl'];
 
         // generate antivir guides
@@ -119,10 +118,12 @@ class frontendDownload extends PageObsolete
         {
           $antivirus = [
             'name' => $name,
+            'label' => $this->texts[$name],
             'guide' => $guide
           ];
           array_push($antiviruses, $antivirus);
         }
+        $args['product'] = $this->generateProduct($row);
         $args['antiviruses'] = $antiviruses;
 /*        foreach($html as $antivirus => $guide)
         {

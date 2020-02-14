@@ -1,5 +1,12 @@
 {{ texts.Trial|raw }}
 {% if products|length == 0 %}
+<center><a href='{{ product.setupurl }}'>
+{% for box in product.boxes %}
+<img src='{{ box.url }}' width='150' />
+{% endfor %}
+<br />
+<h3>{{ product.label }}</h3></a>
+{{ texts.BuildReleased }}<br />
 <script type="text/javascript">
 function selectGuide($element, $selection) {
     var x = document.getElementById($element);
@@ -18,18 +25,14 @@ function radioGuide($element) {
   return false;
 }
 </script>
-<center><a href='{{ product.setupurl }}'>
-<h3>{{ product.label }}</h3></a>
-{% for box in product.boxes %}
-<img src='{{ box.url }}' width='150' />
-{% endfor %}
-<br />
-{{ texts.BuildReleased }}<br />
 <br /><br /><br />
 <p>{{ texts.ProblemAv }}</p>
-{% for antivirus in antiviruses %}<a class="faq-question" onclick="radioGuide('{{ antivirus.name }}')" \>{{ antivirus.name }}</a>&nbsp;&nbsp;&nbsp;{% endfor %}
 {% for antivirus in antiviruses %}
-<div id="{{ antivirus.name }}" class="faq-answer">{{ antivirus.guide }}</div>
+<a class="faq-question" onclick="radioGuide('{{ antivirus.name }}')">{{ antivirus.label }}</a>&nbsp;&nbsp;&nbsp;
+{% endfor %}
+</center>
+{% for antivirus in antiviruses %}
+<div id="{{ antivirus.name }}" class="faq-answer">{{ antivirus.guide|raw }}</div>
 {% endfor %}
 {% else %}
 {% for product in products %}
