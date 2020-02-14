@@ -35,12 +35,10 @@ class AnonymousTest(PhpTest):
         }
         self.InvokePhpTest(testOlderEvents)
         
-        testDownload = {
-            'directory': 'download',
-            'uri':       'download.php',
-        }
-        self.InvokePhpTest(testDownload)
-        # TODO: create tests for downloads per category
+        self.Download('download')
+        self.Download('download_parental', 'parental')
+        self.Download('download_commercial', 'commercial')
+        self.Download('download_network', 'network')
 
         testSupport = {
             'directory': 'support',
@@ -65,3 +63,14 @@ class AnonymousTest(PhpTest):
 
         self.Host('www.rodicovska-kontrola.cz')
         self.Home('wwwrkcz_summary')
+
+    def Download(self, subDirectory, product=None):
+        definition = {
+            'directory': subDirectory,
+            'uri':       'download.php',
+        }
+        if not product is None:
+            definition['get'] = [
+                'product=' + product
+            ]
+        self.InvokePhpTest(definition)
