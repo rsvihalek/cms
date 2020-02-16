@@ -61,16 +61,14 @@ class AdminTest(PhpTest):
             action='purchase',
             post=post)
 
-        get = [
-            'purchase=ac4eb8cc68ad44e186b6b9992570ea22',
-        ]
-        self.Page(
-            path='administrace/objednavky',
-            subDirectory='admin_orders_altersispayed',
-            action='payed',
-            get=get)
-
-        self.MarkPurchaseAsTest('ac4eb8cc68ad44e186b6b9992570ea22', 'admin_orders_altersismarktest')
+        self.MarkPurchaseAsPayed(
+            purchaseUuid='ac4eb8cc68ad44e186b6b9992570ea22',
+            subDirectory='admin_orders_altersispayed'
+        )
+        self.MarkPurchaseAsTest(
+            purchaseUuid='ac4eb8cc68ad44e186b6b9992570ea22',
+            subDirectory='admin_orders_altersismarktest'
+        )
         self.DeleteTestPurchases()
 
         get = [
