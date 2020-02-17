@@ -17,28 +17,23 @@ class AnonymousTest(PhpTest):
 
         self.Home()
 
-        testActivities = {
-            'directory': 'activities',
-            'uri':       'page.php',
-            'get':       [
-                'path=aktivity',
-            ],
-        }
-        self.InvokePhpTest(testActivities)
+        self.Page(
+            path='aktivity',
+            subDirectory='activities'
+        )
+        self.Page(
+            path='starsi-udalosti',
+            subDirectory='older_events'
+        )
 
-        testOlderEvents = {
-            'directory': 'older_events',
-            'uri':       'page.php',
-            'get':       [
-                'path=starsi-udalosti',
-            ],
-        }
-        self.InvokePhpTest(testOlderEvents)
-        
         self.Download('download')
         self.Download('download_parental', 'parental')
         self.Download('download_commercial', 'commercial')
         self.Download('download_network', 'network')
+
+        # try SQL injection
+        for injection in context.sqlInjection:
+            self.Download('download', injection)
 
         testSupport = {
             'directory': 'support',

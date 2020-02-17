@@ -7,12 +7,13 @@ class ShareItTest(PhpTest):
     def _Invoke(self, context):
 
         # ActivityMon Parental Control
+        purchaseUuid = 'b9990c0772944803b3430047c2a66e6c'
         self.Purchase(
             productName =       'ActivityMon Parental Control',
             subDirectory =      'parental_control',
             productId =         '300323950',
             purchaseId =        '300323950',
-            purchaseUuid =      'b9990c0772944803b3430047c2a66e6c',
+            purchaseUuid =      purchaseUuid,
             activationKeyUuid = '6832a494bed643278e7f01f715e137c0'
         )
         # TODO: add tests for other products
@@ -21,6 +22,8 @@ class ShareItTest(PhpTest):
         sessionUuid = '0ae1da348ed94269abff7f9777cebcab'
         self.PrepareSessionUuid(sessionUuid)
         self.LoginAsAdmin()
+
+        self.MarkPurchaseAsPayed(purchaseUuid, 'admin_parental_payed')
 
         self.DeleteTestPurchases()
         self.Logout('admin_logout')

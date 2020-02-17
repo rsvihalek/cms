@@ -10,6 +10,22 @@ class ApiTest(PhpTest):
 
     def _Invoke(self, context):
 
+        emptyDefinition = {}
+        self.ApiTest(
+            action='',
+            subDirectory='hit_bot',
+            definition=emptyDefinition,
+            userAgent='SEMrushBot'
+        )
+
+        emptyDefinition = {}
+        self.ApiTest(
+            action='',
+            subDirectory='hit_nonbot',
+            definition=emptyDefinition,
+            userAgent='Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
+        )
+        
         self.PrepareUuids([
             'e8af243ef7c44fa9b19be7d3c58bf6b8', # activation
         ])
@@ -65,7 +81,6 @@ class ApiTest(PhpTest):
         dateTime = datetime.datetime(year, month, day, hour, minute, second)
         self.SetCurrentTime(dateTime)
         definition = {
-            'directory': subDirectory,
             'get':       [
                 'type=trial',
                 'product=parental',
@@ -76,16 +91,15 @@ class ApiTest(PhpTest):
                 'user=COMPUTER\\User',
             ],
         }
-        self.ApiTest('activate', definition)
+        self.ApiTest('activate', subDirectory, definition)
 
     def Deactivate(self, activationUuid, subDirectory):
         definition = {
-            'directory': subDirectory,
             'get':       [
                 'act=' + activationUuid,
             ],
         }
-        self.ApiTest('deactivate', definition)
+        self.ApiTest('deactivate', subDirectory, definition)
 
     def SetupResult(self, operation, result, subDirectory, ureason='', uemail='',
         ucomment='', fingerPrint='77771a14206e37d1be2164018a92c86356eb2caf',
@@ -94,7 +108,6 @@ class ApiTest(PhpTest):
         avast='0', avg='0', avira='0', bitd='0', cis='0', eset='0', nav='0',
         n360='0', ngc='0', nss='0', nis='0', sedpc='0', wdf='0'):
         definition = {
-            'directory': subDirectory,
             'get':       [
                 'res=' + result,
                 'oper=' + operation,
@@ -122,4 +135,4 @@ class ApiTest(PhpTest):
                 'ucomment=' + ucomment,
             ],
         }
-        self.ApiTest('setup', definition)
+        self.ApiTest('setup', subDirectory, definition)

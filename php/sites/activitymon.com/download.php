@@ -75,6 +75,8 @@ class frontendDownload extends PageObsolete
     $products = [];
     if (!empty($fileid) || !empty($product))
     {
+      $productescaped = sqlEscapeString($product);
+
       // load HTML for antiviruses guides
       $html = frontendAntivirGuides();
 
@@ -101,41 +103,41 @@ class frontendDownload extends PageObsolete
           //        "LEFT OUTER JOIN SetupReleaseFile en ON (sr.Id=en.SetupReleaseId AND en.LanguageId=0) " .
           //        "LEFT OUTER JOIN SetupReleaseFile cz ON (sr.Id=cz.SetupReleaseId AND cz.LanguageId=1) " .
                   "LEFT OUTER JOIN SetupProduct sp ON sr.SetupProductId=sp.Id " .
-                  "WHERE sp.Name='" . $product . "' " .
+                  "WHERE sp.Name='" . $productescaped . "' " .
                   "ORDER BY SetupProductId ASC";
       }
       $result = sqlSelect($select);
       $row = sqlFetchRow($result);
       sqlFreeResult($result);
+    }
 
-      if (!empty($row))
+    if (!empty($row))
+    {
+      $this->downloadurl = $row['SetupUrl'];
+
+      // generate antivir guides
+      $antiviruses = [];
+      foreach($html as $name => $guide)
       {
-        $this->downloadurl = $row['SetupUrl'];
-
-        // generate antivir guides
-        $antiviruses = [];
-        foreach($html as $name => $guide)
-        {
-          $antivirus = [
-            'name' => $name,
-            'label' => $this->texts[$name],
-            'guide' => $guide
-          ];
-          array_push($antiviruses, $antivirus);
-        }
-        $args['product'] = $this->generateProduct($row);
-        $args['antiviruses'] = $antiviruses;
-/*        foreach($html as $antivirus => $guide)
-        {
-          echo("<a class=\"faq-question\" onclick=\"radioGuide('" . $antivirus . "')\">" . frontendText($antivirus) . "</a>&nbsp;&nbsp;&nbsp;\n");
-        }
-        echo("</center>\n");
-
-        foreach($html as $antivirus => $guide)
-        {
-          echo("<div id=\"" . $antivirus . "\" class=\"faq-answer\">" . $guide . "</div>\n");
-        }*/
+        $antivirus = [
+          'name' => $name,
+          'label' => $this->texts[$name],
+          'guide' => $guide
+        ];
+        array_push($antiviruses, $antivirus);
       }
+      $args['product'] = $this->generateProduct($row);
+      $args['antiviruses'] = $antiviruses;
+/*        foreach($html as $antivirus => $guide)
+      {
+        echo("<a class=\"faq-question\" onclick=\"radioGuide('" . $antivirus . "')\">" . frontendText($antivirus) . "</a>&nbsp;&nbsp;&nbsp;\n");
+      }
+      echo("</center>\n");
+
+      foreach($html as $antivirus => $guide)
+      {
+        echo("<div id=\"" . $antivirus . "\" class=\"faq-answer\">" . $guide . "</div>\n");
+      }*/
     }
 
     // generate generic download page with links to all available downloads

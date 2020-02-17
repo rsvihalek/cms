@@ -206,14 +206,17 @@ class PhpTest(object):
         }
         self.InvokePhpTest(definition)
 
-    def ApiTest(self, action, definition):
+    def ApiTest(self, action, subDirectory, definition, userAgent='ActivityMon'):
         definition['hostpath'] =  'php\\sites\\api.activitymon.com\\'
         definition['host'] =      'api.activitymon.com'
         definition['uri'] =       'index.php'
         definition['extension'] = 'xml'
+        definition['useragent'] = userAgent
+        definition['directory'] = subDirectory
 
         get = [ 'action=' + action ]
-        get.extend(definition['get'])
+        if 'get' in definition:
+            get.extend(definition['get'])
         definition['get'] = get
 
         self.InvokePhpTest(definition)
@@ -221,7 +224,6 @@ class PhpTest(object):
     def ActivateKey(self, customerNumber, activationKeyHash, subDirectory):
 
         definition = {
-            'directory': subDirectory,
             'get':      [
                 'type=key',
                 'product=parental',
@@ -234,7 +236,7 @@ class PhpTest(object):
                 'akh=' + str(activationKeyHash),
             ],
         }
-        self.ApiTest('activate', definition)
+        self.ApiTest('activate', subDirectory, definition)
 
     def ActivateSubscription(self, user, password, subDirectory,
         year=2019, month=11, day=8, hour=16, minute=0, second=25):
@@ -246,7 +248,6 @@ class PhpTest(object):
         dateTime = datetime.datetime(year, month, day, hour, minute, second)
         self.SetCurrentTime(dateTime)
         definition = {
-            'directory': subDirectory,
             'get':       [
                 'type=subscription',
                 'product=parental',
@@ -259,7 +260,7 @@ class PhpTest(object):
                 'pswdmd5=' + passwordMd5,
             ],
         }
-        self.ApiTest('activate', definition)
+        self.ApiTest('activate', subDirectory, definition)
 
     def MarkPurchaseAsTest(self, purchaseUuid, subDirectory):
         definition = {

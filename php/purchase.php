@@ -6,78 +6,73 @@ include_once 'actkey.php';
 function purchasePayed($purchaseguid)
 {
   global $environment;
+  global $sessionlangid;
 
   // TODO: use transaction
 
+  // obtain purchase information
+  $select = "SELECT Payed FROM Purchase WHERE Guid=UNHEX('" . $purchaseguid . "')";
+  //$select = "SELECT Payed, SourceId FROM Purchase WHERE Guid=UNHEX('" . $purchaseguid . "')";
+  $result = sqlSelect($select);
+  $row = sqlFetchRow($result);
+  sqlFreeResult($result);
+  if (empty($row))
+  {
+    logWarning('Purchase ' . $purchaseguid . ' not found');
+    return;
+  }
+  $payed = $row['Payed'];
+  //$sourceid = $row['SourceId'];
+
+  // do nothing for already payed purchases
+  if ($payed)
+  {
+    logWarning('Purchase ' . $purchaseguid . ' already marked as payed');
+    return;
+  }
+
+  $to = [];
+  $attachments = [];
+  $params = [];
+
   // obtain proforma invoice guid
-  $select = "SELECT HEX(i.Guid) AS Id, i.Type, i.Payed FROM Invoice i " .
-            "LEFT OUTER JOIN Purchase p ON i.PurchaseGuid=p.Guid " .
-            "WHERE (p.Guid=UNHEX('" . $purchaseguid . "')) AND (p.Payed IS NULL) " .
-            "ORDER BY i.Type ASC";
+  $select = "SELECT HEX(Guid) AS Id FROM Invoice " .
+            "WHERE PurchaseGuid=UNHEX('" . $purchaseguid . "') AND Type=1";
   $result = sqlSelect($select);
   $row = sqlFetchRow($result);
   if (!empty($row))
   {
-    $type =  $row['Type'];
-//    $payed = $row['Payed'];
+    $proformaguid = $row['Id'];
 
-    switch ($type)
-    {
-    case 1:
-      $proformaguid = $row['Id'];
-      // TODO: failed for proforma marked as "payed"
-      break;
+    // create invoice record
+    $invoiceguid = $environment->generateUuid();
+    $currentdatetime = $environment->getCurrentDateTime();
+    $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, Type, Payed, LanguageId, IssueDate, VatDate, ExpireDate, Email, " .
+              "Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) " .
+              "SELECT UNHEX('" . $invoiceguid . "'), PurchaseGuid, Id, 2, 1, LanguageId, " .
+              "'" . $currentdatetime->format('Y-m-d') . "', " .
+              "'" . $currentdatetime->format('Y-m-d') . "', " .
+              "'" . $currentdatetime->format('Y-m-d') . "', " .
+              "Email, Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId " .
+              "FROM Invoice " .
+              "WHERE Guid=UNHEX('" . $proformaguid . "')";
+    sqlExecute($insert);
 
-    case 2:
-/*      if ($payed != 0)
-      {
-        logWarning('Purchase ' . $purchaseguid . ' already marked as payed');
-      }*/
+    // create invoice record items from the proforma ones
+    $insert = "INSERT INTO InvoiceItem (InvoiceGuid, Label, Quantity, Price, Vat) " .
+              "SELECT UNHEX('" . $invoiceguid . "'), Label, Quantity, Price, Vat FROM InvoiceItem " .
+              "WHERE InvoiceGuid=UNHEX('" . $proformaguid . "')";
+    sqlExecute($insert);
 
-      $paymentdate = $environment->getCurrentDateTime();
-      $update = "UPDATE Purchase SET Payed='" . $paymentdate->format('Y-m-d H:i:s') . "', Canceled=NULL WHERE Guid=UNHEX('" . $purchaseguid . "')";
-      sqlExecute($update);
-      break;
+    $invoicepdf = new invoice($invoiceguid);
+    $to[$invoicepdf->email] = $invoicepdf->firstname . " " . $invoicepdf->lastname;
+    $params['%EMAIL%'] = $invoicepdf->email;
+    $params['%SYMBOL%'] = $invoicepdf->id;
+    $params['%PRICE%'] = frontendMoney($invoicepdf->pricetotalvat);
 
-    default:
-      // TODO: handle unknown invoice type
-
-    }
-
+    // generate invoice PDF
+    $attachments['faktura-' . $invoicepdf->id . '.pdf'] = $invoicepdf->updatePdf();
   }
-  else
-  {
-    logWarning('Purchase ' . $purchaseguid . ' not found or already marked as payed');
-  }
-  sqlFreeResult($result);
-
-  if (empty($proformaguid))
-  {
-    return;
-  }
-
-  // create invoice record
-  $invoiceguid = $environment->generateUuid();
-  $currentdatetime = $environment->getCurrentDateTime();
-  $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, Type, Payed, LanguageId, IssueDate, VatDate, ExpireDate, Email, " .
-            "Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) " .
-            "SELECT UNHEX('" . $invoiceguid . "'), PurchaseGuid, Id, 2, 1, LanguageId, " .
-            "'" . $currentdatetime->format('Y-m-d') . "', " .
-            "'" . $currentdatetime->format('Y-m-d') . "', " .
-            "'" . $currentdatetime->format('Y-m-d') . "', " .
-            "Email, Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId " .
-            "FROM Invoice " .
-            "WHERE Guid=UNHEX('" . $proformaguid . "')";
-  sqlExecute($insert);
-
-  // create invoice record items from the proforma ones
-  $insert = "INSERT INTO InvoiceItem (InvoiceGuid, Label, Quantity, Price, Vat) " .
-            "SELECT UNHEX('" . $invoiceguid . "'), Label, Quantity, Price, Vat FROM InvoiceItem " .
-            "WHERE InvoiceGuid=UNHEX('" . $proformaguid . "')";
-  sqlExecute($insert);
-
-  // generate invoice PDF
-  $invoicepdf = new invoice($invoiceguid);
 
   // process purchase items
   $select = "SELECT pur.AccountId, pi.Quantity, ps.Subscription, ps.Months, p.Type FROM " .
@@ -170,18 +165,15 @@ function purchasePayed($purchaseguid)
   }
   sqlFreeResult($result);
 
-  // mark purchase as the payed one
   $paymentdate = $environment->getCurrentDateTime();
   $update = "UPDATE Purchase SET Payed='" . $paymentdate->format('Y-m-d H:i:s') . "', Canceled=NULL WHERE Guid=UNHEX('" . $purchaseguid . "')";
   sqlExecute($update);
 
-  // send e-mail to the customer
-  $to[$invoicepdf->email] = $invoicepdf->firstname . " " . $invoicepdf->lastname;
-  $params['%EMAIL%'] = $invoicepdf->email;
-  $params['%SYMBOL%'] = $invoicepdf->id;
-  $params['%PRICE%'] = frontendMoney($invoicepdf->pricetotalvat);
-  $attachments['faktura-' . $invoicepdf->id . '.pdf'] = $invoicepdf->updatePdf();
-  mailSendTemplate($to, 'payment', $GLOBALS['sessionlangid'], $params, $attachments);
+  // send e-mail to the customer if requested
+  if (count($to) > 0)
+  {
+    mailSendTemplate($to, 'payment', $sessionlangid, $params, $attachments);
+  }
 }
 
 function purchaseCancel($purchaseguid, $sendmail)

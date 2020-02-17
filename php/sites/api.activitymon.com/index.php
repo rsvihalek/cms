@@ -9,6 +9,7 @@ scriptStart();
 // obtain action to be performed
 $action = $environment->getParam('action');
 
+$useragent = $environment->getHttpUserAgent();
 $currentdatetime = $environment->getCurrentDateTime();
 
 // handle application check for the time
@@ -391,7 +392,16 @@ else if ($action == 'setup')
 else
 {
   // TODO: send warning e-mail
-  logError('Unknown API action: ' . $action);
+  $log = "Unknown API action '" . $action . "', user agent '" . $useragent . "'";
+  if ($requestbot)
+  {
+    logInformation($log);
+  }
+  else
+  {
+    logError($log);
+  }
+  $environment->exitScript(400);
 }
 
 scriptStop();
