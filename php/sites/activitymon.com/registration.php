@@ -1,17 +1,22 @@
 <?php
-include_once '../../page.php';
+include_once '../../pageobsolete.php';
 include_once '../../confirmation.php';
 
 // TODO: check for logged user and do some redirect
 
-class frontendRegistration extends Page
+class frontendRegistration extends PageObsolete
 {
   private $email = '';
   private $errormsg = '';
 
+  public function __construct()
+  {
+    parent::__construct(4);
+  }
+
   public function title()
   {
-    return frontendText('Registration');
+    return $this->texts['Registration'];
   }
 
   public function handleAction($action)
@@ -32,6 +37,7 @@ class frontendRegistration extends Page
         $result = sqlSelect($select);
   
         $row = sqlFetchRow($result);
+        sqlFreeResult($result);
         if (empty($row))
         {
           confirmAccount($user, $password, 1, 'account');
@@ -39,13 +45,12 @@ class frontendRegistration extends Page
         }
         else
         {
-          $this->errormsg = frontendText('EmailRegistered');
+          $this->errormsg = $this->texts['EmailRegistered'];
         }
-        sqlFreeResult($result);
       }
       else
       {
-        $this->errormsg = frontendText('DiffPasswords');
+        $this->errormsg = $this->texts['DiffPasswords'];
       }
       return;
     }
@@ -56,37 +61,24 @@ class frontendRegistration extends Page
 
   public function generateBody()
   {
-    if (!empty($this->errormsg))
-    {
-      echo($this->errormsg . "\n");
-    }
+    $args = [
+      'errormsg' => $this->errormsg,
+      'email' => $this->email
+    ];
 
-    if (empty($this->email))
-    {
-?>
-<form action="/registration.php" method="post">
-  <input type="hidden" name="action" id="action" value="register" />
-
-  <table class="invisible">
-    <tr class="invisible"><td class="invisible"><table class="invisible">
-      <tr class="invisible"><td class="invisible"><?php frontendEchoText('LoginName'); ?>:</td><td class="invisible"><input type="text" name="user" /></td></tr>
-      <tr class="invisible"><td class="invisible"><?php frontendEchoText('Password'); ?>:</td><td class="invisible"><input type="password" name="password" /></td></tr>
-      <tr class="invisible"><td class="invisible"><?php frontendEchoText('Password2'); ?>:</td><td class="invisible"><input type="password" name="password2" /></td></tr>
-    </table></td></tr>
-
-    <tr><td class="invisible"><input type="submit" value="<?php frontendEchoText('Register'); ?>" /></td></tr>
-  </table>
-</form>
-<?php
-    }
-    else
+    if (!empty($this->email))
     {
       $params['%EMAIL%'] = $this->email;
-      frontendEchoText('AccountMail', $params);
+      actmonReplace($this->texts['AccountMail'], $params);
     }
+
+    return $this->renderTemplate('registration.html.twig', $args);
   }
 }
+function pageCreate()
+{
+  return new frontendRegistration();
+}
 
-$page = new frontendRegistration();
-process($page);
+pageProcess();
 ?>

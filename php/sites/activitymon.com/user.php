@@ -8,7 +8,7 @@ class frontendUser extends PageObsolete
     parent::__construct(3);
   }
 
-  function handleAction($action)
+  public function handleAction($action)
   {
     global $session;
     global $environment;

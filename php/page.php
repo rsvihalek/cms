@@ -17,12 +17,18 @@ class ScriptPage extends Script
 
   public function handleAction($action)
   {
-    $this->page->handleAction($action);
+    $page = $this->page;
+    $page->handleAction($action);
   }
 
   public function invoke()
   {
     $page = $this->page;
+    $page->loadLocalizedTexts();
+
+    // call parent implementation
+    parent::invoke();
+
     $page->invoke();
   }
 
@@ -71,8 +77,6 @@ class Page extends ScriptOutput
   
   public function invoke()
   {
-    $this->loadLocalizedTexts();
-
     $head = $this->generateHead();
     $body = $this->generateBody();
     $leftpane = $this->generateLeftPane();
@@ -88,7 +92,7 @@ class Page extends ScriptOutput
     $this->renderTemplateToOutput('page.html.twig', $args);
   }
 
-  protected function loadLocalizedTexts()
+  public function loadLocalizedTexts()
   {
     global $environment;
     global $sessionlangid;

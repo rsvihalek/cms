@@ -50,3 +50,5 @@ ALTER TABLE SiteRequestOutput
 	CHANGE COLUMN Id RequestId INT(11) NOT NULL FIRST;
 
 DROP TABLE Script;
+
+UPDATE ScriptText SET Text='<p>Heslo pro nový účet musí být vloženo dvakrát stejné.</p>' WHERE Id=218;

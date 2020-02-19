@@ -1,0 +1,51 @@
+<table>
+
+  <!-- e-mail -->
+  <tr><td>{{ texts.InvoiceEmail }}{{ required }}:</td>
+  <td><input type="text" name="email" value="{{ contact.InvoiceEmail }}" /></td></tr>
+
+  <!-- phone -->
+  <tr><td>{{ texts.InvoicePhone }}:</td>
+  <td><input type="text" name="phone" value="{{ contact.InvoicePhone }}" /></td></tr>
+
+  <!-- first name -->
+  <tr><td>{{ texts.InvoiceFirstName }}{{ required }}:</td>
+  <td><input type="text" name="firstname" value="{{ contact.InvoiceFirstName }}" /></td></tr>
+
+  <!-- last name -->
+  <tr><td>{{ texts.InvoiceLastName }}{{ required }}:</td>
+  <td><input type="text" name="lastname" value="{{ contact.InvoiceLastName }}" /></td></tr>
+
+  <!-- company -->
+  <tr><td>{{ texts.InvoiceCompany }}:</td>
+  <td><input type="text" name="company" value="{{ contact.InvoiceCompany }}" /></td></tr>
+
+  <!-- street -->
+  <tr><td>{{ texts.InvoiceStreet }}{{ required }}:</td>
+  <td><input type="text" name="street" value="{{ contact.InvoiceStreet }}" /></td></tr>
+
+  <!-- city -->
+  <tr><td>{{ texts.InvoiceCity }}{{ required }}:</td>
+  <td><input type="text" name="city" value="{{ contact.InvoiceCity }}" /></td></tr>
+
+  <!-- ZIP code -->
+  <tr><td>{{ texts.InvoiceZip }}{{ required }}:</td>
+  <td><input type="text" name="zip" value="{{ contact.InvoiceZip }}" /></td></tr>
+
+  <!-- state -->
+  <tr><td>{{ texts.InvoiceState }}:</td>
+  <td><input type="text" name="state" value="{{ contact.InvoiceState }}" /></td></tr>
+
+  <!-- country -->
+  <tr><td>{{ texts.InvoiceCountry }}{{ required }}:</td>
+  <td><input type="text" name="country" value="{{ contact.InvoiceCountry }}" /></td></tr>
+
+  <!-- registration id -->
+  <tr><td>{{ texts.InvoiceRegistrationId }}:</td>
+  <td><input type="text" name="registrationid" value="{{ contact.InvoiceRegistrationId }}" /></td></tr>
+
+  <!-- VAT id -->
+  <tr><td>{{ texts.InvoiceVatId }}:</td>
+  <td><input type="text" name="vatid" value="{{ contact.InvoiceVatId }}" /></td></tr>
+
+</table>

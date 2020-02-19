@@ -1,12 +1,17 @@
 <?php
-include_once '../../page.php';
+include_once '../../pageobsolete.php';
 include_once '../../confirmation.php';
 
-class frontendConfirmation extends Page
+class frontendConfirmation extends PageObsolete
 {
   var $message = '';
 
-  public function generateHead()
+  public function __construct()
+  {
+    parent::__construct(13);
+  }
+
+  protected function generateHead()
   {
     global $environment;
 
@@ -54,7 +59,7 @@ class frontendConfirmation extends Page
         $row = $this->confirmAccountUserPswd($confirmation);
         if (empty($row))
         {
-          $this->message = frontendText('InvalidConfirmation');
+          $this->message = $this->texts['InvalidConfirmation'];
         }
         else
         {
@@ -69,7 +74,7 @@ class frontendConfirmation extends Page
 
           sessionLoginMd5($email, $pswdmd5);
 
-          $this->message = frontendText('PasswordReset');
+          $this->message = $this->texts['PasswordReset'];
           $url = 'https://' . $environment->getHttpHost() . '/summary.php';
         }
       }
@@ -82,17 +87,19 @@ class frontendConfirmation extends Page
     }
 
     // call parent implementation
-    parent::generateHead();
+    $output = parent::generateHead();
 
     if (!empty($url))
     {
-      echo("<META http-equiv='Refresh' content='5;URL=" . $url . "' />\n");
+      $output .= "\n<META http-equiv='Refresh' content='5;URL=" . $url . "' />";
     }
+
+    return $output;
   }
 
   public function generateBody()
   {
-    echo($this->message);
+    return $this->message;
   }
 
   private function confirmAccountUserPswd($confirmation)
@@ -116,6 +123,8 @@ class frontendConfirmation extends Page
 
   private function typeAccount($confirmation)
   {
+    global $sessionlangid;
+
     // obtain account confirmation details
     $row = $this->confirmAccountUserPswd($confirmation);
     if (empty($row))
@@ -152,16 +161,19 @@ class frontendConfirmation extends Page
               "'" . strtolower($email) . "', " .
               "UNHEX('" . $pswdmd5 . "'), " .
               $accountid . ", " .
-              $GLOBALS['sessionlangid'] . ")";
+              $sessionlangid . ")";
     sqlExecute($insert);
 
     sessionLoginMd5($email, $pswdmd5);
 
-    $this->message = frontendText('AccountCreated');
+    $this->message = $this->texts['AccountCreated'];
     return true;
   }
 }
+function pageCreate()
+{
+  return new frontendConfirmation();
+}
 
-$page = new frontendConfirmation();
-process($page);
+pageProcess();
 ?>

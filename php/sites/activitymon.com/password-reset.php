@@ -1,8 +1,8 @@
 <?php
-include_once '../../page.php';
+include_once '../../pageobsolete.php';
 include_once '../../confirmation.php';
 
-class frontendPasswordReset extends Page
+class frontendPasswordReset extends PageObsolete
 {
   private $body = '';
   private $errormsg = '';
@@ -10,21 +10,12 @@ class frontendPasswordReset extends Page
   public function __construct()
   {
     // call parent implementation
-    parent::__construct();
+    parent::__construct(5);
   
     $this->texts['ResetPwd'] = '';
     $this->texts['DifferentPswd'] = '';
     $this->texts['InvalidUser'] = '';
     $this->texts['ResetMailSent'] = '';
-  }
-
-  public function generateHead()
-  {
-    // call parent implementation
-    parent::generateHead();
-
-    // TODO: move text loading to the parent class
-    frontendLoadHtml($this->texts);
   }
 
   public function handleAction($action)
@@ -70,35 +61,21 @@ class frontendPasswordReset extends Page
   {
     if (empty($this->body))
     {
-?>
-<table class="invisible"><tr class="invisible">
-
-<td class="invisible"><img src="<?php echo(STATIC_ROOT); ?>login.png" width="92" height="92"/></td>
-
-<td class="invisible"><form action="/password-reset.php" method="post">
-  <input type="hidden" id="action" name="action" value="resetpwd" />
-
-  <table class="invisible">
-    <tr class="invisible"><td class="invisible"><table class="invisible">
-      <tr><td class="invisible"><?php frontendEchoText('LoginName'); ?>:</td><td class="invisible"><input type="email" name="user" /></td></tr>
-      <tr><td class="invisible"><?php frontendEchoText('Password'); ?>:</td><td class="invisible"><input type="password" name="password" /></td></tr>
-      <tr><td class="invisible"><?php frontendEchoText('Password2'); ?>:</td><td class="invisible"><input type="password" name="password2" /></td></tr>
-    </table></td></tr>
-
-    <tr class="invisible"><td class="invisible"><input type="submit" value="<?php echo($this->texts['ResetPwd']); ?>" /></td></tr>
-  </table>
-
-</form></td>
-</tr></table>
-<?php
+      $args = [];
+      $output = $this->renderTemplate('password-reset.html.twig', $args);
     }
     else
     {
-      echo($this->body);
+      $output = $this->body;
     }
+
+    return $output;
   }
 }
+function pageCreate()
+{
+  return new frontendPasswordReset();
+}
 
-$page = new frontendPasswordReset();
-process($page);
+pageProcess();
 ?>

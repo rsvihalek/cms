@@ -120,6 +120,19 @@ class Script extends ScriptOUtput
   {
     sqlClose();
   }
+
+  public function invoke()
+  {
+    global $environment;
+
+    // obtain action and let the page to handle it
+    // TODO: call lambda from some function name => lambda dictionary
+    $action = $environment->getParam('action');
+    if (!empty($action))
+    {
+      $this->handleAction($action);
+    }
+  }
 };
 
 function scriptProcess()
@@ -127,20 +140,13 @@ function scriptProcess()
   global $environment;
   global $requestid; // TODO: this should be probably taken from script object
 
-  // create script object
-  $script = scriptCreate();
-
   $status = 500;
   $output = '';
   $headers = array();
 
   try {
-    // obtain action and let the page to handle it
-    $action = $environment->getParam('action');
-    if (!empty($action))
-    {
-      $script->handleAction($action);
-    }
+    // create script object
+    $script = scriptCreate();
 
     // invoke script processing
     $script->invoke();
@@ -151,6 +157,7 @@ function scriptProcess()
   }
   catch(Exception $exception)
   {
+    logWarning($exception->getMessage());
   }
 
   $environment->setHttpStatus($status);

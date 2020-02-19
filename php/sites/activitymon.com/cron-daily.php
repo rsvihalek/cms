@@ -1,22 +1,32 @@
 <?php
-include_once(__DIR__ . '/../../db.php');
+include_once(__DIR__ . '/../../script.php');
 include_once(__DIR__ . '/../../cron/daily.php');
 
-scriptStart();
-
-// validate passed key
-$key = $environment->getParam('key');
-$cronkey = actmonGetProperty('CronKey');
-if ($key == $cronkey)
+class CronScript extends Script
 {
-  // invoke cleanup actions
-  cron();
+  public function invoke()
+  {
+    global $environment;
+    
+    // validate passed key
+    $key = $environment->getParam('key');
+    $cronkey = actmonGetProperty('CronKey');
+    if ($key == $cronkey)
+    {
+      // invoke cleanup actions
+      cron();
+    }
+    else
+    {
+      logWarning('No actions invoked, invalid key: ' . $key);
+      $environment->exitScript(400);
+    }
+  }
 }
-else
+function scriptCreate()
 {
-  logWarning('No actions invoked, invalid key: ' . $key);
-  $environment->exitScript(400);
+  return new CronScript();
 }
 
-scriptStop();
+scriptProcess();
 ?>

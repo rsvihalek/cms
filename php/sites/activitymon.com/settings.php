@@ -1,7 +1,7 @@
 <?php
 include_once '../../pageobsolete.php';
 
-class frontendSettings extends PageObsolete
+class frontendSettings extends PageContact
 {
   private $errormsg = '';
 
@@ -99,49 +99,22 @@ class frontendSettings extends PageObsolete
 
     if (sessionIsAnonymous())
     {
-
     }
     else
     {
-      if (!empty($this->errormsg))
-      {
-        echo("<p>" . $this->errormsg . "</p>");
-      }
-?>
-<form id="password" name="password" action="/settings.php" method="post">
-  <input type="hidden" id="action" name="action" value="changepwd" />
+      $select = "SELECT InvoiceEmail, InvoicePhone, InvoiceFirstName, InvoiceLastName, InvoiceCompany, InvoiceStreet, " .
+                "InvoiceCity, InvoiceZip, InvoiceState, InvoiceCountry, InvoiceRegistrationId, InvoiceVatId " .
+                "FROM Account WHERE Id=" . $account['id'];
+      $result = sqlSelect($select);
+      $row = sqlFetchRow($result);
+      sqlFreeResult($result);
 
-  <table>
-    <tr><td><?php frontendEchoText('OldPassword'); ?>:</td>
-    <td><input type="password" name="password" id="password" /></td></tr>
+      $args = [
+        'errormgs' => $this->errormsg,
+        'contact' => $this->invoiceContact($row)
+      ];
 
-    <tr><td><?php frontendEchoText('NewPassword1'); ?>:</td>
-    <td><input type="password" name="newpassword1" id="newpassword1" /></td></tr>
-
-    <tr><td><?php frontendEchoText('NewPassword2'); ?>:</td>
-    <td><input type="password" name="newpassword2" id="newpassword2" /></td></tr>
-  </table>
-
-  <input type="submit" value="<?php frontendEchoText('ChangePassword'); ?>" />
-</form>
-
-<br /><br />
-
-<form id="contact" name="contact" action="/settings.php" method="post">
-  <input type="hidden" id="action" name="action" value="updatecontact" />
-<?php
-    $select = "SELECT InvoiceEmail, InvoicePhone, InvoiceFirstName, InvoiceLastName, InvoiceCompany, InvoiceStreet, " .
-              "InvoiceCity, InvoiceZip, InvoiceState, InvoiceCountry, InvoiceRegistrationId, InvoiceVatId " .
-              "FROM Account WHERE Id=" . $account['id'];
-    $result = sqlSelect($select);
-    $row = sqlFetchRow($result);
-    sqlFreeResult($result);
-
-    $this->invoiceContact($row);
-?>
-  <input type="submit" value="<?php frontendEchoText('UpdateContact'); ?> " />
-</form>
-<?php
+      return $this->renderTemplate('settings.html.twig', $args);
     }
   }
 }
