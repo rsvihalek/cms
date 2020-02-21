@@ -1,0 +1,30 @@
+{{ texts.ShareIt|raw }}
+{% for category in categories %}
+<table class="invisible">
+{% for row in category.rows %}
+  <tr>
+{% for product in row %}
+    <td class="invisible"><table class="product">
+    <tr><th>{{ product.label }}</th></tr>
+    <tr><td><img src="{{ product.boxurl }}" /></td></tr>
+    <tr><td>{{ product.validity }}</td></tr>
+    <tr><td>{{ product.updates }}</td></tr>
+    <tr><td>
+    <form action="/shop.php" method="post">
+      <input type="hidden" id="action" name="action" value="tocart" />
+      <input type="hidden" id="product" name="product" value="{{ product.guid }}" />
+      <input type="number" id="quantity" name="quantity" min="{{ product.min }}" max="{{ product.max }}" value="{{ product.min }}" />
+      <input type="submit" value="{{ texts.ToCart }}" />
+    </form>
+    </td></tr>
+    <tr><td><table><caption>{{ texts.PricePerLicense }}</caption>
+{% for price in product.pricelist %}
+      <tr><td>{{ price.min }}{% if price.min < price.max%} - {{price.max }}{% endif %} {{ price.units }}</td><td>{{ price.amount|raw }}</td></tr>
+{% endfor %}
+    </table></td></tr>
+    </table></td>
+{% endfor %}
+  </tr>
+{% endfor %}
+</table>
+{% endfor %}

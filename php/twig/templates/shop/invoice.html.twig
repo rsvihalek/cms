@@ -1,0 +1,49 @@
+{{ texts.InvoiceProforma }} {{ invoice.id }}<br />
+<table>
+
+<tr><td width="50">
+{{ texts.Provider }}<br />
+{{ issuer.Email }}<br />
+{{ issuer.Phone }}<br />
+{{ issuer.FirstName }} {{ issuer.LastName }}, {{ issuer.Company }}<br />
+<br />
+{{ issuer.Street }}<br />
+{{ issuer.Zip }} {{ issuer.City }}<br />
+<br />
+{{ issuer.Country }}<br />
+</td>
+
+<td width="50">
+{{ texts.Customer }}<br />
+{{ contact.Email }}<br />
+{{ contact.Phone }}<br />
+{{ contact.FirstName }} {{ contact.LastName }}<br />
+{{ contact.Company }}<br />
+{{ contact.Street }}<br />
+{{ contact.Zip }} {{ contact.City }}<br />
+{{ contact.State }}<br />
+{{ contact.Country }}<br />
+</td></tr>
+
+<tr><td width="50">
+{{ texts.PaymentTransfer }}<br />
+{{ texts.BankAccountCZ }}: {{ issuer.AccountCZ }}<br />
+IBAN: {{ issuer.IBAN }}<br />
+BIC: {{ issuer.BIC }}<br />
+{{ texts.VariableSymbol }}: {{ invoice.id }}
+</td>
+
+<td width="50">
+{{ texts.IssueDate }}: {{ invoice.issuedate }}<br />
+<br />
+{{ texts.ExpireDate }}: {{ invoice.expiredate }}<br />
+</td></tr>
+
+</table>
+
+{% for item in invoice.items %}
+{{ item.label }} {{ item.quantity }} {{ item.price }}<br />
+{% endfor %}
+
+{{ invoice.total }} {{ invoice.totalvat }}<br />
+<a href='{{ invoice.url|raw }}'>{{ texts.DownloadPdf }}</a>

@@ -57,7 +57,9 @@ class frontendUser extends PageObsolete
     }
     else
     {
-      $output = '<p>You should be automatically redirect. Otherwise click <a href="' . $url . '">here</a>.</p>';
+      // TODO: make the following string localizable
+      $output = '<p>Přihlášení proběhlo úspěšně, budete automaticky přesměrováni na úvodní stránku. ' .
+                'Pokud se tak nestane klepněte <a href="' . $url . '">zde</a>.</p>';
     }
 
     return $output;

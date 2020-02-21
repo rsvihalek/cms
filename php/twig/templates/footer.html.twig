@@ -44,6 +44,6 @@ function download(filename, text) {
 }
 
 // Start file download
-download("Setup.exe","{{ downloadurl }}");
+download("Setup.exe","{{ downloadurl|raw }}");
 </script>
 {% endif %}

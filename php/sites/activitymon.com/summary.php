@@ -46,7 +46,7 @@ class frontendSummary extends PageObsolete
                 "ORDER BY Timestamp DESC";
       $result = sqlSelect($select);
 
-      $orders = array();
+      $orders = [];
       $row = sqlFetchRow($result);
       if (!empty($row))
       {
@@ -61,7 +61,7 @@ class frontendSummary extends PageObsolete
                     "WHERE InvoiceGuid=UNHEX('" . $invoiceguid . "')";
           $itemresult = sqlSelect($select);
 
-          $products = '';
+          $products = [];
           $pricetotalvat = 0;
           $itemrow = sqlFetchRow($itemresult);
           while (!empty($itemrow))
@@ -71,11 +71,10 @@ class frontendSummary extends PageObsolete
             $price =    $itemrow['Price'];
             $vat =      $itemrow['Vat'];
 
-            if (!empty($products))
-            {
-              $products .= "<br />";
-            }
-            $products .= $label;
+            $product = [
+              'label' => $label
+            ];
+            array_push($products, $product);
 
             $pricetotalvat += $quantity * $price * (1 + $vat);
 
@@ -83,11 +82,20 @@ class frontendSummary extends PageObsolete
           }
           sqlFreeResult($itemresult);
 
-          echo("<tr><td><a href='/generator.php?action=invoice&guid=" . $invoiceguid . "'><img src='https://static.activitymon.com/img/pdf/64.png' width='32' />" . $invoiceid . "</a></td>\n" .
-               "<td>" . frontendDate($ordered) . "</td>\n" .
-               "<td>" . $products . "</td>\n" .
-               "<td>" . frontendMoney($pricetotalvat) . "</td>\n" .
-               "<td><button type='button' onclick=\"cancelOrder('" . $purchaseguid . "')\">" . $this->texts['OrderCancel'] . "</button></td></tr>\n");
+          $proforma = [
+            'uuid' => $invoiceguid,
+            'id' => $invoiceid
+          ];
+
+          $order = [
+            'uuid' => $purchaseguid,
+            'proforma' => $proforma,
+            'created' => frontendDate($ordered),
+            'totalvat' => frontendMoney($pricetotalvat),
+            'products' => $products,
+          ];
+
+          array_push($orders, $order);
 
           $row = sqlFetchRow($result);
         } while (!empty($row));

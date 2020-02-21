@@ -375,7 +375,7 @@ function frontendDate($date, $langid = NULL)
   }
 }
 
-function frontendUnits($quantity, $unit)
+function frontendUnits($quantity, $unit): string
 {
   switch ($unit) {
     case 1: $unitname = 'Computer'; break;
@@ -393,7 +393,7 @@ function frontendUnits($quantity, $unit)
   {
     $unitname .= '5';
   }
-  return frontendText($unitname);
+  return $unitname;
 }
 
 function frontendDuration($duration)

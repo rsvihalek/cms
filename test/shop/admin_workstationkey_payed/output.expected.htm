@@ -5,7 +5,7 @@
 <title>Objednávky - ActivityMon Account</title>
 <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/account/v1/styles.css" />
 <link rel="icon" type="image/png" href="https://static.activitymon.com/account/favicon.ico" />
-<meta name="author" content="(c) Copyright 2009 - 2019 Roman Svihalek, ActivityMon Software" />
+<meta name="copyright" content="(c) Copyright 2009 - 2020 Roman Svihalek, ActivityMon Software" />
 <meta name="author" content="Roman Svihalek, ActivityMon Software" />
 <meta name="keywords" content="activitymon,activity monitor,keylogger,employee monitor,surveillance,parental control,big brother,user monitor,activity watch,user watch,idle time,solitaire,odposlechy,Asistent,sledovaní zaměstnanců,ActivityMon Software,výpoveď,cancellation,audit,angestellte beobachtung,Terminal Server" />
 </head>
@@ -27,7 +27,8 @@
         <a href="/user.php?action=logout" title="">Odhlásit</a>
     <br /><br />
       <a href='/shop.php?show=cart'><img src='https://static.activitymon.com/img/cart/48.png' align='right' width='40' />
-      0,00 Kč včetně DPH<br />0,00 Kč bez DPH      </a>
+      0,00 Kč včetně DPH<br />
+      0,00 Kč bez DPH</a>
       </td></tr></table>
 <!--      <div class="clear"></div> -->
     </header>
@@ -43,8 +44,6 @@
             <li class="leaf"><a href="/download.php" title="Umožní stáhnout instalační balíky našich produktů...">Ke stažení</a></li>
             <li class="leaf"><a href="/support.php" title="Zobrazí informace o kontaktování naší podpory...">Podpora</a></li>
             <li class="leaf"><a href="/page.php?path=administrace" title="">Administrace</a></li>
-<!--            <li class="leaf"><a href="/invoices.php" title="">Objednávky</a></li>
-            <li class="leaf"><a href="/logs.php" title="">Logy</a></li> -->
           </ul>
         <div class="clear"></div>
       </nav>
@@ -67,7 +66,7 @@
                   <div class="field field-name-body field-type-text-with-summary field-label-hidden">
                     <div class="field-items">
                       <div class="field-item even" property="content:encoded">
-                        <a href="/page.php?path=administrace">Souhrn</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/objednavky">Objednávky</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/ucetnictvi">Účetnictví</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/novinky">Novinky</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/kategorizace-webu">Kategorizace webů</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/import-webu">Import webů</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/coi">ČOI</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/logy">Logy</a>&nbsp;&nbsp;<br /><form method='post'>
+<a href="/page.php?path=administrace">Úvod</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/objednavky">Objednávky</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/ucetnictvi">Účetnictví</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/novinky">Novinky</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/kategorizace-webu">Kategorizace webů</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/import-webu">Import webů</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/coi">ČOI</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/logy">Logy</a>&nbsp;&nbsp;<br /><form method='post'>
 <input type='hidden' id='action' name='action' value='purchase' />
 <input type='number' id='quantity' name='quantity' value='160' />
 <select id='customer' name='customer' >
@@ -128,7 +127,7 @@
 <tr><td><p><img src='https://static.activitymon.com/img/check/32.png' align='left' />Vytvořeno: 2018-04-24 00:00:00<br />Zaplaceno: 2018-04-24 00:00:00</p></td><td></td><td>
 <a href="/page.php?path=administrace/objednavky&purchase=CB80F74A135A4F989311551D46D8CE36&action=marktest">Označit jako test</a>&nbsp;&nbsp;</td></tr>
 </table>
-<form action="/page.php?path=administrace/objednavky" method="post">
+<form action='/page.php?path=administrace/objednavky' method='post'>
   <input type='hidden' id='action' name='action' value='deltests' />
   <input type='submit' value='Smazat test(y)' />
 </form>
@@ -148,7 +147,7 @@
     <aside id="sidebar-first" role="complementary">
       <div class="region region-sidebar-first">
         <div id="block-block-9" class="block block-block contextual-links-region">
-          <h2>Novinky</h2>
+<h2>Novinky</h2>
 <div class='content'>
 <p>01.10. 2019 Česká událost ve sloupci</p>
 
@@ -175,9 +174,8 @@
 Tento webový server používá cookies a další nástroje pro sledování pohybu uživatele - používáním těchto stránek berete uvedené na vědomí a s použitím těchto nástrojů a cookies souhlasíte</center>
               <p align='right'>cmdline, 01.01. 2020</p>
             </div>
-          </div> <!-- /.block -->
+          </div>
         </div>
- <!-- /.region -->
       </div>
     </div>
   </div>

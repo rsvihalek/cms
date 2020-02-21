@@ -1,0 +1,13 @@
+{{ texts.EnterContacts|raw }}
+{% if errormsg|length > 0 %}
+{{ errormsg|raw }}
+{% endif %}
+<form action="/shop.php?action=invoice" method="post">
+{{ contact|raw }}
+<input type='checkbox' name='terms' id='terms' value='agree' /><a href='/page.php?path=obchod/obchodni-podminky' target='_blank'>{{ texts.AgreeTerms }}</a>*<br />
+{{ texts.FieldRequired|raw }}
+<table class="invisible"><tr class="invisible"><td class="invisible" width="10"><input type="submit" value="{{ texts.BackToCart }}" formaction="/shop.php?show=cart" /></td>
+<td class="invisible" width="800"></td>
+<td class="invisible" width="10"><input type="submit" value="{{ texts.Order }}" /></td></tr></table>
+<!-- <input type="hidden" name="action" id="action" value="invoice" /> -->
+</form>

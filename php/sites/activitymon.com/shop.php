@@ -1,52 +1,40 @@
 <?php
-include_once '../../page.php';
+include_once '../../pageobsolete.php';
 include_once '../../invoice.php';
 include_once '../../confirmation.php';
 
-function licenseType($subscription, $months)
-{
-  if ($subscription)
-  {
-    switch ($months) {
-    case 12: return frontendText('Subscription12');
-    case 6:  return frontendText('Subscription6');
-    case 3:  return frontendText('Subscription3');
-    case 1:  return frontendText('Subscription1');
-    }
-
-    // TODO: terminate processing
-    return "";
-  }
-
-  return frontendText('ActivationKey');
-}
-
-function productLabel($name, $subscription, $months)
-{
-  return $name . ", " . licenseType($subscription, $months);
-}
-
-class frontendShop extends Page
+class frontendShop extends PageContact
 {
   private $show = '';
   private $pricelistid = 0;
   private $invoiceguid = '';
   private $errormsg = '';
 
-  public function initialize()
+  public function __construct()
   {
-    $this->texts['AgreeTerms'] = '';
+    parent::__construct(11);
 
     // obtain id of the current pricelist
     $select = 'SELECT Id FROM Pricelist WHERE ValidFrom<=CURDATE() ORDER BY ValidFrom DESC LIMIT 1';
     $this->pricelistid = sqlSelectId($select);
 
-    frontendLoadHtml($this->texts);
+    $this->texts['AgreeTerms'] = '';
+//      'Invoice'         => '',
+    $this->texts['InvoiceProforma'] = '';
+    $this->texts['Provider'] = '';
+    $this->texts['Customer'] = '';
+    $this->texts['PaymentTransfer'] = '';
+    $this->texts['BankAccountCZ'] = '';
+    $this->texts['BankAccountSK'] = '';
+    $this->texts['VariableSymbol'] = '';
+    $this->texts['IssueDate'] = '';
+//      'VatDate'         => '',
+    $this->texts['ExpireDate'] = '';
   }
 
   public function title()
   {
-    return frontendText('Shop');
+    return $this->texts['Shop'];
   }
 
   public function handleAction($action)
@@ -318,7 +306,7 @@ class frontendShop extends Page
         sqlExecute($insert);
 
         // create invoice item label
-        $label = productLabel($name, $subscription, $months);
+        $label = $this->productLabel($name, $subscription, $months);
 
         // create proforma invoice item
         $insert = "INSERT INTO InvoiceItem (InvoiceGuid, Label, Quantity, Price, Vat) VALUES (" .
@@ -354,10 +342,33 @@ class frontendShop extends Page
     }
 
     // call parent implementation
-    frontendPage::handleAction($action);
+    parent::handleAction($action);
   }
 
-  public function generateBody()
+  private function licenseType($subscription, $months): string
+  {
+    if ($subscription)
+    {
+      switch ($months) {
+      case 12: return $this->texts['Subscription12'];
+      case 6:  return $this->texts['Subscription6'];
+      case 3:  return $this->texts['Subscription3'];
+      case 1:  return $this->texts['Subscription1'];
+      }
+  
+      // TODO: terminate processing
+      return "";
+    }
+  
+    return $this->texts['ActivationKey'];
+  }
+  
+  private function productLabel($name, $subscription, $months): string
+  {
+    return $name . ", " . $this->licenseType($subscription, $months);
+  }
+  
+  public function generateBody(): string
   {
     global $environment;
 
@@ -369,60 +380,74 @@ class frontendShop extends Page
     switch ($this->show) {
 
     case 'cart':
-      $this->cartContent();
+      $output = $this->cartContent();
       break;
 
     case 'account':
-      $this->account();
+      $output = $this->account();
       break;
 
     case 'accountsent':
-      frontendEchoText('ConfirmationSent');
+      $output = $this->texts['ConfirmationSent'];
       break;
 
     case 'contact':
-      $this->contact();
+      $output = $this->contact();
       break;
 
     case 'invoice':
-      $this->invoice();
+      $output = $this->invoice();
       break;
 
     default:
-      frontendEchoText('ShareIt');
-      $this->productCategory(1);
-      $this->productCategory(2);
-//      $this->productCategory(3);
+      $output = $this->products();
       break;
 
     }
+
+    return $output;
   }
 
-  private function generateprice($price, $langid)
+  private function products(): string
+  {
+    $categories = [
+      $this->productCategory(1),
+      $this->productCategory(2),
+  //    $this->productCategory(3)
+    ];
+
+    $args = [
+      'categories' => $categories
+    ];
+
+    return $this->renderTemplate('shop/products.html.twig', $args);
+  }
+
+  private function generatePrice($price, $langid): string
   {
     $pricevat = round($price * (1 + VAT), 2, PHP_ROUND_HALF_UP);
-    return "<td>" . frontendMoney($pricevat, $langid) . " " . frontendText('WithVat') . "<br />" .
-    frontendMoney($price, $langid) . " " . frontendText('WithoutVat') . "</td>";
+    return frontendMoney($pricevat, $langid) . " " . $this->texts['WithVat'] . "<br />" .
+           frontendMoney($price, $langid) . " " . $this->texts['WithoutVat'];
   }
   
-  private function productCategory($category)
+  private function productCategory(int $categoryid)
   {
-?>
-<table class="invisible"><tr>
-<?php
+    global $sessionlangid;
 
+    $categoryrows = [];
+    
     // show available products
     $select = "SELECT HEX(Guid) AS Guid, p.Name AS Name, ps.Subscription, ps.Months, p.ProductUnitId, p.BoxUrl AS BoxUrl " .
               "FROM ProductShop ps LEFT OUTER JOIN Product p ON ps.ProductId=p.Id " .
 //              "LEFT OUTER JOIN SetupProduct sp ON p.SetupProductId=sp.Id " .
-              "WHERE ps.Enabled=1 AND p.ProductCategoryId=" . $category . " " .
+              "WHERE ps.Enabled=1 AND p.ProductCategoryId=" . $categoryid . " " .
               "ORDER BY Subscription DESC, Months DESC";
     $result = sqlSelect($select);
 
     $row = sqlFetchRow($result);
     if (!empty($row))
     {
-      $count = 0;
+      $categoryrow = [];
       do {
 
         // obtain product data
@@ -434,11 +459,13 @@ class frontendShop extends Page
         $boxurl = $row['BoxUrl'];
 
         // obtain name of the product
-        $label = productLabel($name, $subscription, $months);
+        $label = $this->productLabel($name, $subscription, $months);
 
         // obtain product updates
         $params['%MONTHS%'] = $months;
-        $params['%UPDATES%'] = frontendText('Months', $params);
+        $months = $this->texts['Months'];
+        actmonReplace($months, $params);
+        $params['%UPDATES%'] = $months;
 
         // obtain product validity
         if ($subscription)
@@ -447,30 +474,30 @@ class frontendShop extends Page
         }
         else
         {
-          $params['%VALIDITY%'] = frontendText('NeverExpires');
+          $params['%VALIDITY%'] = $this->texts['NeverExpires'];
         }
-?>
-<td class="invisible"><table class="product">
-<tr><th><?php echo($label); ?></th></tr>
-<tr><td><img src="<?php echo($boxurl); ?>" /></td></tr>
-<tr><td><?php frontendEchoText('Validity', $params); ?></td></tr>
-<tr><td><?php frontendEchoText('Updates', $params); ?></td></tr>
-<?php
+
+        $validity = $this->texts['Validity'];
+        actmonReplace($validity, $params);
+
+        $updates = $this->texts['Updates'];
+        actmonReplace($updates, $params);
+
         // generate product prices table
         $select = "SELECT Price, MinLicenses, MaxLicenses FROM ProductPrice " .
                   "WHERE PricelistId=" . $this->pricelistid . " AND ProductShopGuid=UNHEX('" . $guid . "') " .
                   "ORDER BY MinLicenses ASC";
         $priceresult = sqlSelect($select);
 
-        $pricelist = "";
-        $min = NULL;
-        $max = NULL;
+        $pricelist = [];
+        $min = null;
+        $max = null;
 
         $pricerow = sqlFetchRow($priceresult);
         while (!empty($pricerow))
         {
           // obtain price details
-          $price = $pricerow['Price'];
+          $price =       $pricerow['Price'];
           $minlicenses = $pricerow['MinLicenses'];
           $maxlicenses = $pricerow['MaxLicenses'];
 
@@ -483,58 +510,54 @@ class frontendShop extends Page
             $max = $maxlicenses;
           }
 
-          $pricelist .= "<tr><td>" . $minlicenses;
-          if ($minlicenses != $maxlicenses)
-          {
-            $pricelist .= " - " . $maxlicenses;
-          }
-          $pricelist .= " " . frontendUnits($maxlicenses, $unitid) . "</td>";
-
-          $pricelist .= $this->generateprice($price, $GLOBALS['sessionlangid']);
-/*          if ($GLOBALS['sessiondiscount'] > 0)
-          {
-            $pricelist .= $this->generateprice($price * (1 - $GLOBALS['sessiondiscount']), $GLOBALS['sessionlangid']);
-          }*/
-          $pricelist .= "</tr>\n";
+          $pricelistrow = [
+            'min' => $minlicenses,
+            'max' => $maxlicenses,
+            'units' => $this->texts[frontendUnits($maxlicenses, $unitid)],
+            'amount' => $this->generatePrice($price, $sessionlangid)
+          ];
+          array_push($pricelist, $pricelistrow);
 
           $pricerow = sqlFetchRow($priceresult);
         }
-?>
-<tr><td>
-<form action="/shop.php" method="post">
-  <input type="hidden" id="action" name="action" value="tocart" />
-  <input type="hidden" id="product" name="product" value="<?php echo($guid); ?>" />
-  <input type="number" id="quantity" name="quantity" min="<?php echo($min); ?>" max="<?php echo($max); ?>" value="<?php echo($min); ?>" />
-  <input type="submit" value="<?php frontendEchoText('ToCart'); ?>" />
-</form>
-</td></tr>
-<tr><td><table><caption><?php frontendEchoText('PricePerLicense'); ?></caption>
-<?php
-     echo($pricelist);
-?>
-</table></td></tr>
-</table></td>
-<?php
+
         // just 3 products on the line
-        $count = $count + 1;
-        if (($count % 3) == 0)
+        if (count($categoryrow) >= 3)
         {
-          echo("</tr><tr>\n");
+          array_push($categoryrows, $categoryrow);
+          $categoryrow = [];
         }
+
+        $product = [
+          'label' =>     $label,
+          'boxurl' =>    $boxurl,
+          'guid' =>      $guid,
+          'min' =>       $min,
+          'max' =>       $max,
+          'validity' =>  $validity,
+          'updates' =>   $updates,
+          'pricelist' => $pricelist
+        ];
+        array_push($categoryrow, $product);
 
         $row = sqlFetchRow($result);
       } while (!empty($row));
+
+      array_push($categoryrows, $categoryrow);
     }
     sqlFreeResult($result);
 
-    echo("</tr></table>\n");
+    $category = [
+      'rows' => $categoryrows
+    ];
+    return $category;
   }
 
-  private function cartContent()
+  private function cartContent(): string
   {
     global $session;
 
-    frontendEchoText('ShareIt');
+    $items = [];
 
     $select = "SELECT HEX(ci.Guid) AS Guid, ci.Quantity AS Quantity, p.Name, p.BoxUrl, ps.Subscription, ps.Months AS Months, " .
               "pp.Price FROM " .
@@ -548,152 +571,74 @@ class frontendShop extends Page
     $pricetotalvat = 0;
     $row = sqlFetchRow($result);
 
-    echo("<img src='https://static.activitymon.com/img/cart/128.png' align='left' width='60' />");
-    if (empty($row))
-    {
-      echo("<h3>" . frontendText('EmptyCart') . "</h3>\n");
-    }
-    else
-    {
-      echo("<h3>" . frontendMoney($GLOBALS['session']['carttotal'] * (1 + VAT)) . " " . frontendText('WithVat') . "<br />" .
-      frontendMoney($GLOBALS['session']['carttotal']) . " " . frontendText('WithoutVat') . "</h3><br />\n");
+    do {
+      // obtain cart item information
+      $guid =         $row['Guid'];
+      $quantity =     $row['Quantity'];
+      $name =         $row['Name'];
+      $boxurl =       $row['BoxUrl'];
+      $subscription = $row['Subscription'];
+      $months =       $row['Months'];
+      $price =        $row['Price'];
 
-      echo("<div class='cart'><table class='cart'>\n");
+      $pricerow = $quantity * $price;
+      $pricevat = $pricerow * (1 + VAT);
 
-      do {
-        // obtain cart item information
-        $guid =         $row['Guid'];
-        $quantity =     $row['Quantity'];
-        $name =         $row['Name'];
-        $boxurl =       $row['BoxUrl'];
-        $subscription = $row['Subscription'];
-        $months =       $row['Months'];
-        $price =        $row['Price'];
-  
-        echo("<tr class='cart'><td><div class='delcart'><a href='/shop.php?action=delete&item=" . $guid . "'>");
-        echo("<img src='https://static.activitymon.com/img/delete.png' alt='" . $name . "' /></a></td></div>\n");
-        echo("<td><img class='cart' src='" . $boxurl . "' /></td>\n");
-        echo("<td>" . $name . "</td><td>" . $quantity . "</td>\n");
-  
-        $pricerow = $quantity * $price;
-        $pricevat = $pricerow * (1 + VAT);
-        echo("<td>" . frontendMoney($price) . "</td><td>" . frontendMoney($pricerow) . "</td><td>" . frontendMoney($pricevat) . "</td></tr>\n");
-  
-        $pricetotal += $pricerow;
-        $pricetotalvat += $pricevat;
-  
-        $row = sqlFetchRow($result);
-      } while (!empty($row));
-?>
-    </table></div>
+      $item = [
+        'name' =>     $name,
+        'guid' =>     $guid,
+        'boxurl' =>   $boxurl,
+        'quantity' => $quantity,
+        'price' =>    frontendMoney($price),
+        'pricevat' => frontendMoney($pricevat),
+        'pricerow' => frontendMoney($pricerow)
+      ];
+      array_push($items, $item);
 
-    <table class="invisible"><tr class="invisible"><td class="invisible" width="10"><form action="/shop.php" method="get">
-      <input type="submit" value="<?php frontendEchoText('BackToShop'); ?>" />
-    </form></td>
-    <td class="invisible" width="800"></td>
-    <td class="invisible" width="10"><form action="/shop.php" method="get">
-      <input type="hidden" name="action" id="action" value="account" />
-      <input type="submit" value="<?php frontendEchoText('InvoiceContacts'); ?>" />
-    </form></td></tr></table>
-<?php
-    }
+      $pricetotal += $pricerow;
+      $pricetotalvat += $pricevat;
+
+      $row = sqlFetchRow($result);
+    } while (!empty($row));
     sqlFreeResult($result);
+
+    $cart = [
+      'totalvat' => frontendMoney($session['carttotal'] * (1 + VAT)),
+      'total' =>    frontendMoney($session['carttotal']),
+      'items' =>    $items
+    ];
+
+    $args = [
+      'cart' => $cart
+    ];
+    return $this->renderTemplate('shop/cart.html.twig', $args);
   }
 
-  private function account()
+  private function account(): string
   {
-?>
-<form action="/shop.php?action=login" method="post"><table class="invisible"><tr class="invisible">
-
-<td class="invisible"><img src="<?php echo(STATIC_ROOT); ?>login.png" width="92" height="92" /></td>
-
-<td class="invisible">
-  <table class="invisible">
-    <tr class="invisible"><td class="invisible"><?php frontendEchoText('LoginName'); ?>:</td><td class="invisible"><input type="text" name="user" /></td></tr>
-    <tr class="invisible"><td class="invisible"><?php frontendEchoText('Password'); ?>:</td><td class="invisible"><input type="password" name="password" /></td></tr>
-  </table>
-
-</td></tr></table>
-
-<table class="invisible"><tr class="invisible"><td class="invisible" width="10"><input type="submit" value="<?php frontendEchoText('BackToCart'); ?>" formaction="/shop.php?show=cart" /></td>
-<td class="invisible" width="800"></td>
-<td class="invisible" width="10"><input type="submit" value="<?php frontendEchoText('Login'); ?>" /></td></tr></table>
-</form>
-
-<br /><br />
-<?php frontendEchoText('RegisterDescription'); ?>
-
-<form action="/shop.php?action=register" method="post"><table class="invisible"><tr class="invisible">
-
-<td class="invisible"><img src="<?php echo(STATIC_ROOT); ?>login.png" width="92" height="92" /></td>
-
-<td class="invisible">
-  <table class="invisible">
-    <tr class="invisible"><td class="invisible"><table class="invisible">
-      <tr class="invisible"><td class="invisible"><?php frontendEchoText('LoginName'); ?>:</td><td class="invisible"><input type="text" name="user" /></td></tr>
-      <tr class="invisible"><td class="invisible"><?php frontendEchoText('Password'); ?>:</td><td class="invisible"><input type="password" name="password" /></td></tr>
-      <tr class="invisible"><td class="invisible"><?php frontendEchoText('Password2'); ?>:</td><td class="invisible"><input type="password" name="password2" /></td></tr>
-    </table></td></tr>
-
-    <tr><td class="invisible"><input type="submit" value="<?php frontendEchoText('Register'); ?>" /></td></tr>
-  </table>
-
-</td></tr></table>
-<?php
+    $args = [];
+    return $this->renderTemplate('shop/account.html.twig', $args);
   }
 
-  private function contact()
+  private function contact(): string
   {
     global $account;
-
-    frontendEchoText('EnterContacts');
-
-    if (!empty($this->errormsg))
-    {
-      // TODO: mark the text as the error
-      echo($this->errormsg);
-    }
 
     $select = "SELECT InvoiceEmail, InvoicePhone, InvoiceFirstName, InvoiceLastName, InvoiceCompany, InvoiceStreet, InvoiceCity, " .
               "InvoiceZip, InvoiceState, InvoiceCountry, InvoiceRegistrationId, InvoiceVatId " .
               "FROM Account WHERE Id=" . $account['id'];
     $result = sqlSelect($select);
-
     $row = sqlFetchRow($result);
-    if (!empty($row))
-    {
-      // obtain account invoicing information
-      $email =          $row['InvoiceEmail'];
-      $phone =          $row['InvoicePhone'];
-      $firstname =      $row['InvoiceFirstName'];
-      $lastname =       $row['InvoiceLastName'];
-      $company =        $row['InvoiceCompany'];
-      $street =         $row['InvoiceStreet'];
-      $city =           $row['InvoiceCity'];
-      $zip =            $row['InvoiceZip'];
-      $state =          $row['InvoiceState'];
-      $country =        $row['InvoiceCountry'];
-      $registrationid = $row['InvoiceRegistrationId'];
-      $vatid =          $row['InvoiceVatId'];
-?>
-<form action="/shop.php?action=invoice" method="post">
-<?php
-      $this->invoiceContact($row, ' *');
-      echo("<input type='checkbox' name='terms' id='terms' value='agree' /><a href='/page.php?path=obchod/obchodni-podminky' target='_blank'>" . $this->texts['AgreeTerms'] . "</a>*<br />\n");
-      frontendEchoText('FieldRequired');
-?>
-<table class="invisible"><tr class="invisible"><td class="invisible" width="10"><input type="submit" value="<?php frontendEchoText('BackToCart'); ?>" formaction="/shop.php?show=cart" /></td>
-<td class="invisible" width="800"></td>
-<td class="invisible" width="10"><input type="submit" value="<?php frontendEchoText('Order'); ?>" /></td></tr></table>
-<!-- <input type="hidden" name="action" id="action" value="invoice" /> -->
-</form>
-<?php
-      $row = sqlFetchRow($result);
-    }
     sqlFreeResult($result);
+
+    $args = [
+      'errormsg' => $this->errormsg, // TODO: mark the text as the error
+      'contact' => $this->invoiceContact($row, ' *')
+    ];
+    return $this->renderTemplate('shop/contact.html.twig', $args);
   }
 
-  private function invoice()
+  private function invoice(): string
   {
     // obtain invoice contact
     $select = "SELECT Id, Email, Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, " .
@@ -703,106 +648,52 @@ class frontendShop extends Page
               "WHERE Guid=UNHEX('" . $this->invoiceguid . "')";
     $result = sqlSelect($select);
 
-    $row = sqlFetchRow($result);
-    if (empty($row))
+    $contact = sqlFetchRow($result);
+    if (empty($contact))
     {
       // TODO: end processing
     }
 
     // obtain invoice contact information
-    $invoiceid =      $row['Id'];
-    $email =          $row['Email'];
-    $phone =          $row['Phone'];
-    $firstname =      $row['FirstName'];
-    $lastname =       $row['LastName'];
-    $company =        $row['Company'];
-    $street =         $row['Street'];
-    $city =           $row['City'];
-    $zip =            $row['Zip'];
-    $state =          $row['State'];
-    $country =        $row['Country'];
-    $registrationid = $row['RegistrationId'];
-    $vatid =          $row['VatId'];
-    $issuedate =      $row['IssueDate'];
-    $vatdate =        $row['VatDate'];
-    $expiredate =     $row['ExpireDate'];
+    $invoiceid =      $contact['Id'];
+    $email =          $contact['Email'];
+    $phone =          $contact['Phone'];
+    $firstname =      $contact['FirstName'];
+    $lastname =       $contact['LastName'];
+    $company =        $contact['Company'];
+    $street =         $contact['Street'];
+    $city =           $contact['City'];
+    $zip =            $contact['Zip'];
+    $state =          $contact['State'];
+    $country =        $contact['Country'];
+    $registrationid = $contact['RegistrationId'];
+    $vatid =          $contact['VatId'];
+    $issuedate =      $contact['IssueDate'];
+    $vatdate =        $contact['VatDate'];
+    $expiredate =     $contact['ExpireDate'];
     sqlFreeResult($result);
 
-    $texts = array (
-//      'Invoice'         => '',
-      'InvoiceProforma' => '',
-      'Provider'        => '',
-      'Customer'        => '',
-      'PaymentTransfer' => '',
-      'BankAccountCZ'   => '',
-      'BankAccountSK'   => '',
-      'VariableSymbol'  => '',
-      'IssueDate'       => '',
-//      'VatDate'         => '',
-      'ExpireDate'      => ''
-    );
-    frontendLoadHtml($texts/*, $this->langid*/);
+    $issuer = [
+      'Email' => E_MAIL,
+      'Phone' => PHONE,
+      'FirstName' => FIRST_NAME,
+      'LastName' => LAST_NAME,
+      'Company' => COMPANY,
+      'Street' => STREET,
+      'Zip' => ZIP,
+      'City' => CITY,
+      'Country' => COUNTRY,
+      'AccountCZ' => ACCOUNT_CZ,
+//      'AccountSK' => ACCOUNT_SK,
+      'IBAN' => IBAN,
+      'BIC' => BIC,
+    ];
 
-    // generate invoice header
-    echo($texts['InvoiceProforma'] . " " . $invoiceid . "<br />\n");
-?>
-<table>
-
-<tr><td width="50">
-<?php
-    echo($texts['Provider'] . "<br />\n");
-    echo(E_MAIL . "<br />\n");
-    echo(PHONE . "<br />\n");
-    echo(FIRST_NAME . " " . LAST_NAME . ", " . COMPANY . "<br />\n");
-    echo("<br />\n");
-    echo(STREET . "<br />\n");
-    echo(ZIP . " " . CITY . "<br />\n");
-    echo("<br />\n");
-    echo(COUNTRY . "<br />\n");
-?>
-</td>
-
-<td width="50">
-<?php
-    echo($texts['Customer'] . "<br />\n");
-    echo($email . "<br />\n");
-    echo($phone . "<br />\n");
-    echo($firstname . " " . $lastname . "<br />\n");
-    echo($company . "<br />\n");
-    echo($street . "<br />\n");
-    echo($zip . " " . $city . "<br />\n");
-    echo($state . "<br />\n");
-    echo($country . "<br />\n");
-//    echo($registrationid . "<br />\n");
-//    echo($vatid . "<br />\n");
-?> 
-</td></tr>
-
-<tr><td width="50">
-<?php
-    echo($texts['PaymentTransfer'] . "<br />\n");
-    echo($texts['BankAccountCZ'] . ": " . ACCOUNT_CZ . "<br />\n");
-//    echo($texts['BankAccountSK'] . ": " . ACCOUNT_SK . "<br />\n");
-    echo("IBAN: " . IBAN . "<br />\n");
-    echo("BIC: " . BIC . "<br />\n");
-    echo($texts['VariableSymbol'] . ": " . $invoiceid . "\n");
-?>
-</td>
-
-<td width="50">
-<?php
-    echo($texts['IssueDate'] . ": " . frontendDate($issuedate) . "<br />\n");
-    echo(/*$texts['VatDate'] . ": " . frontendDate($issuedate) .*/ "<br />\n");
-    echo($texts['ExpireDate'] . ": " . frontendDate($expiredate) . "<br />\n");
-?>
-</td></tr>
-
-</table>
-<?php
     // show invoice items
     $select = "SELECT Label, Quantity, Price, Vat FROM InvoiceItem WHERE InvoiceGuid=UNHEX('" . $this->invoiceguid . "')";
     $result = sqlSelect($select);
 
+    $items = [];
     $pricetotal = 0;
     $pricetotalvat = 0;
     $row = sqlFetchRow($result);
@@ -815,23 +706,46 @@ class frontendShop extends Page
       $vat =      $row['Vat'];
 
       $pricerow = $quantity * $price;
-      echo($label . " " . frontendQuantity($quantity) . " " . frontendMoney($price) . "<br />\n");
-
       $pricetotal += $pricerow;
       $pricetotalvat += $pricerow * (1 + $vat);
+
+      $item =[
+        'label' => $label,
+        'quantity' => frontendQuantity($quantity),
+        'price' => frontendMoney($price),
+      ];
+      array_push($items, $item);
 
       $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
 
-    echo(frontendMoney($pricetotal) . " " . frontendMoney($pricetotalvat) . "<br />\n");
-
     $url = '/generator.php?action=invoice&guid=' . $this->invoiceguid;
-    echo("<a href='" . $url . "'>" . frontendText('DownloadPdf') . "</a>");
     $this->downloadurl = $url;
+
+    $invoice = [
+      'id' => $invoiceid,
+      'issuedate' => frontendDate($issuedate),
+      'expiredate' => frontendDate($expiredate),
+      'total' => frontendMoney($pricetotal),
+      'totalvat' => frontendMoney($pricetotalvat),
+      'url' => $url,
+      'items' => $items
+    ];
+
+    $args = [
+      'invoice' => $invoice,
+      'issuer' => $issuer,
+      'contact' => $contact
+    ];
+
+    return $this->renderTemplate('shop/invoice.html.twig', $args);
   }
 }
+function pageCreate()
+{
+  return new frontendShop();
+}
 
-$page = new frontendShop();
-process($page);
+pageProcess();
 ?>
