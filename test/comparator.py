@@ -65,7 +65,7 @@ class PdfComparator(BinaryComparator):
     def CompareContent(self, firstContent, secondContent):
 
         beginToIgnore = 90
-        endToIgnore = 5800 #5360
+        endToIgnore = 6200
 
         super(PdfComparator, self).CompareContent(
             firstContent[beginToIgnore:-endToIgnore], 

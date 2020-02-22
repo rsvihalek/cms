@@ -1,6 +1,4 @@
 <?php
-include_once(__DIR__ . '/thirdparties/tcpdf/tcpdf.php');
-
 define('FONT_NAME', 'freeserif');
 
 function pdf_string($str)
