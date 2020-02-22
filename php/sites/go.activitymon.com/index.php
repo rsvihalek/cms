@@ -32,7 +32,7 @@ class RedirectScript extends Script
     $langid = 0;
     if (!empty($lang))
     {
-      $select = "SELECT Id FROM Language where (Name='" . $lang . "')";
+      $select = "SELECT Id FROM Language where (Name='" . sqlEscapeString($lang) . "')";
       $result = sqlSelect($select);
 
       $row = sqlFetchRow($result);
@@ -48,7 +48,7 @@ class RedirectScript extends Script
     if (!empty($to))
     {
       // obtain destination id
-      $select = "SELECT Id, AliasId FROM RedirectDestination WHERE Name='" . $to . "'";
+      $select = "SELECT Id, AliasId FROM RedirectDestination WHERE Name='" . sqlEscapeString($to) . "'";
       $result = sqlSelect($select);
 
       $row = sqlFetchRow($result);

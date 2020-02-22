@@ -32,8 +32,15 @@ class GoTest(PhpTest):
             for language in languages:
                 self.Go(destination, language)
 
+        # try SQL injection
+        for injection in context.sqlInjection:
+            self.GoRaw('unknown', injection, injection)
+
     def Go(self, destination, language):
         subDirectory = '{}_{}'.format(destination, language)
+        self.GoRaw(subDirectory, destination, language)
+
+    def GoRaw(self, subDirectory, destination, language):
 
         definition = {
             'directory': subDirectory,
