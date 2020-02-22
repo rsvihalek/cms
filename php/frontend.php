@@ -244,7 +244,7 @@ download("Setup.exe","<?php echo($this->downloadurl); ?>");
 
   <!-- ZIP code -->
   <tr><td><?php echo($texts[$zip] . $required); ?>:</td>
-  <td><input type="text" name="zip" value="<?php echo($row[$zip]); ?>" /></td></tr>
+  <td><input type="text" name="zip" value="<?php echo($row[$zip]); ?>" maxlength="6" /></td></tr>
 
   <!-- state -->
   <tr><td><?php echo($texts[$state]); ?>:</td>
@@ -256,11 +256,11 @@ download("Setup.exe","<?php echo($this->downloadurl); ?>");
 
   <!-- registration id -->
   <tr><td><?php echo($texts[$regid]); ?>:</td>
-  <td><input type="text" name="registrationid" value="<?php echo($row[$regid]); ?>" /></td></tr>
+  <td><input type="text" name="registrationid" value="<?php echo($row[$regid]); ?>" maxlength="15" /></td></tr>
 
   <!-- VAT id -->
   <tr><td><?php echo($texts[$vatid]); ?>:</td>
-  <td><input type="text" name="vatid" value="<?php echo($row[$vatid]); ?>" /></td></tr>
+  <td><input type="text" name="vatid" value="<?php echo($row[$vatid]); ?>" maxlength="15" /></td></tr>
 
 </table>
 <?php

@@ -111,6 +111,7 @@ class Page extends ScriptOutput
         $text =     $row['Text'];
 
         $this->texts[$variable] = $text;
+        //logDebug($variable . " => " . $this->texts[$variable]);
 
         $row = sqlFetchRow($result);
     }

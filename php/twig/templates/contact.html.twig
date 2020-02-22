@@ -30,7 +30,7 @@
 
   <!-- ZIP code -->
   <tr><td>{{ texts.InvoiceZip }}{{ required }}:</td>
-  <td><input type="text" name="zip" value="{{ contact.InvoiceZip }}" /></td></tr>
+  <td><input type="text" name="zip" value="{{ contact.InvoiceZip }}" maxlength="6" /></td></tr>
 
   <!-- state -->
   <tr><td>{{ texts.InvoiceState }}:</td>
@@ -42,10 +42,10 @@
 
   <!-- registration id -->
   <tr><td>{{ texts.InvoiceRegistrationId }}:</td>
-  <td><input type="text" name="registrationid" value="{{ contact.InvoiceRegistrationId }}" /></td></tr>
+  <td><input type="text" name="registrationid" value="{{ contact.InvoiceRegistrationId }}" maxlength="15" /></td></tr>
 
   <!-- VAT id -->
   <tr><td>{{ texts.InvoiceVatId }}:</td>
-  <td><input type="text" name="vatid" value="{{ contact.InvoiceVatId }}" /></td></tr>
+  <td><input type="text" name="vatid" value="{{ contact.InvoiceVatId }}" maxlength="15" /></td></tr>
 
 </table>

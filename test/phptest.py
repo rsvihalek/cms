@@ -175,7 +175,7 @@ class PhpTest(object):
         }
         self.InvokePhpTest(definition)
 
-    def Login(self, user, password, subDirectory):
+    def Login(self, user, password, subDirectory='login'):
         definition = {
             'directory': subDirectory,
             'hostpath':  'php\\sites\\activitymon.com\\',

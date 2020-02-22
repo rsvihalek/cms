@@ -12,6 +12,7 @@ class frontendSettings extends PageContact
 
   public function handleAction($action)
   {
+    global $account;
     global $session;
     global $environment;
 
@@ -26,6 +27,7 @@ class frontendSettings extends PageContact
       // check for same password specification
       if ($newpassword1 != $newpassword2)
       {
+        logInformation("Rejecting password change request, different new passwords");
         $this->errormsg = $this->texts['DifferentPswd'];
         return;
       }
@@ -40,7 +42,8 @@ class frontendSettings extends PageContact
       sqlFreeResult($result);
       if (strtolower($pswdmd5) != strtolower($row['PasswordMd5']))
       {
-        $this->errormsg = frontendText('DifferentOldPswd');
+        logInformation("Rejecting password change request, invalid password specified");
+        $this->errormsg = $this->texts['DifferentOldPswd'];
         return;
       }
 
@@ -67,6 +70,8 @@ class frontendSettings extends PageContact
       $country = $environment->getParam('country');
       $registrationid = $environment->getParam('registrationid');
       $vatid = $environment->getParam('vatid');
+
+      # TODO: check received data for its maximal length
 
       $valid = true;
 
@@ -110,7 +115,7 @@ class frontendSettings extends PageContact
       sqlFreeResult($result);
 
       $args = [
-        'errormgs' => $this->errormsg,
+        'errormsg' => $this->errormsg,
         'contact' => $this->invoiceContact($row)
       ];
 

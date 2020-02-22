@@ -78,7 +78,53 @@ class AccountTest(PhpTest):
         }
         self.InvokePhpTest(testSettings)
 
-        # TODO: create tests for contact information update and password change
+        # try to change password with invalid old password
+        self.ChangePassword(
+            subDirectory='pswdchange_invalid',
+            oldPassword='old',
+            newPassword1='third',
+            newPassword2='third'
+        )
+
+        # try to change password with different new passwords
+        self.ChangePassword(
+            subDirectory='pswdchange_diff',
+            oldPassword='old',
+            newPassword1='third',
+            newPassword2='diff'
+        )
+
+        # change account password
+        self.ChangePassword(
+            subDirectory='pswdchange',
+            oldPassword='second',
+            newPassword1='third',
+            newPassword2='third'
+        )
+        self.Logout()
+        self.Login(userEmail, 'third')
+
+        # change account's contact information
+        testChangeContact = {
+            'directory': 'settings_contact',
+            'uri':       'settings.php',
+            'post':      [
+                'action=updatecontact',
+                'email=new email',
+                'phone=new phone',
+                'firstname=new firstname',
+                'lastname=new lastname',
+                'company=new company',
+                'street=new street',
+                'city=new city',
+                'zip=newzip',
+                'state=new state',
+                'country=new country',
+                'registrationid=123456789012345',
+                'vatid=new vatid',
+            ],
+        }
+        self.InvokePhpTest(testChangeContact)
 
         self.Logout()
 
@@ -126,3 +172,20 @@ class AccountTest(PhpTest):
         # login with new password
         self.Login(userEmail, newPassword, 'reset_login')
         self.Logout('reset_logout')
+
+    def ChangePassword(self, subDirectory, oldPassword, newPassword1, newPassword2=None):
+
+        if newPassword2 is None:
+            newPassword2 = newPassword1
+
+        testDefinition = {
+            'directory': subDirectory,
+            'uri':       'settings.php',
+            'post':      [
+                'action=changepwd',
+                'password=' + oldPassword,
+                'newpassword1=' + newPassword1,
+                'newpassword2=' + newPassword2,
+            ],
+        }
+        self.InvokePhpTest(testDefinition)
