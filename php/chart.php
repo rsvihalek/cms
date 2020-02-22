@@ -1,5 +1,5 @@
 <?php
-function chartPie($id, $caption, $result, $width, $height)
+function chartPie($id, $caption, $result, $width, $height): string
 {
   $chart =  "data = new google.visualization.DataTable();\n";
   $chart .= "data.addColumn('string', 'Column');\n";
@@ -73,8 +73,8 @@ function chartGenerate($drawchart)
 <?php
 }
 
-function chartPlace($id, $width, $height)
+function chartPlace($id, $width, $height): string
 {
-  echo("<div id=\"" . $id . "\" style=\"width:" . $width . "; height:" . $height . "\"></div>\n");
+  return "<div id=\"" . $id . "\" style=\"width:" . $width . "; height:" . $height . "\"></div>\n";
 }
 ?>

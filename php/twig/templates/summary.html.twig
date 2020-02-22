@@ -30,10 +30,26 @@ function cancelOrder(orderguid)
 {% endif %}
 {% if subscriptions|length > 0 %}
 <table><caption>{{ texts.AvailableSubscriptions }}</caption>
+{% for subscription in subscriptions %}
+  <tr>
+    <td><img src='https://static.activitymon.com/img/boxes/subscription.png' /></td>
+    <td>{{ subscription.validuntil }}</td>
+  </tr>
+{% endfor %}
 </table>
 {% endif %}
 {% if actkeys|length > 0 %}
 <table><caption>{{ texts.AvailableActKeys }}</caption>
+{% for actkey in actkeys %}
+  <tr>
+    <td><img src='{{ actkey.boxurl }}' width='80' align='left' /></td>
+    <td>{{ actkey.producttype }}<br />
+      Počet licencí:{{ actkey.licenses }}<br />
+      Aktualizace: do {{ actkey.updateuntil }}<br />
+      Platnost: {{ actkey.validuntil }}</td>
+    <td><a href='/generator.php?action=actkey&guid={{ actkey.uuid }}'>{{ actkey.full }}</a></td>
+  <tr>
+{% endfor %}
 </table>
 {% endif %}
 {% endif %}

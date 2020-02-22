@@ -108,7 +108,7 @@ class frontendSummary extends PageObsolete
                 'ORDER BY ValidUntil DESC';
       $result = sqlSelect($select);
 
-      $subscriptions = array();
+      $subscriptions = [];
       $row = sqlFetchRow($result);
       if (!empty($row))
       {
@@ -116,8 +116,10 @@ class frontendSummary extends PageObsolete
           // obtain subscription information
           $validuntil = $row['ValidUntil'];
 
-          echo("<tr><td><img src='https://static.activitymon.com/img/boxes/subscription.png' /></td><td>" .
-               $validuntil . "</td></tr>\n");
+          $subscription = [
+            'validuntil' => frontendDate($validuntil)
+          ];
+          array_push($subscriptions, $subscription);
 
           $row = sqlFetchRow($result);
         } while (!empty($row));
@@ -133,7 +135,7 @@ class frontendSummary extends PageObsolete
                 "ORDER BY UpdateUntil DESC";
       $result = sqlSelect($select);
 
-      $actkeys = array();
+      $actkeys = [];
       $row = sqlFetchRow($result);
       if (!empty($row))
       {
@@ -151,24 +153,26 @@ class frontendSummary extends PageObsolete
 
           if (empty($validuntil))
           {
-            $validuntil = frontendText('NeverExpires');
+            $validuntil = $this->texts['NeverExpires'];
           }
           else
           {
             $validuntil = frontendDate($validuntil);
           }
 
-          echo("<tr><td><img src='" . $boxurl . "' width='80' align='left' /></td>\n" . 
-               "<td>" . $producttype . "<br />\n" .
-               "Počet licencí:" . $licenses . "<br />\n" .
-               "Aktualizace: do " . frontendDate($updateuntil) . "<br />\n" .
-               "Platnost: " . $validuntil . "</td>\n" .
-               "<td><a href='/generator.php?action=actkey&guid=" . $actkeyguid . "'>" . $actkey . "</a></td>\n");
-
           // generate table of downloads for the activation key
           // TODO: implement this
 
-          echo("</tr>\n");
+          $actkey = [
+            'uuid' => $actkeyguid,
+            'full' => $actkey,
+            'boxurl' => $boxurl,
+            'producttype' => $producttype,
+            'licenses' => $licenses,
+            'updateuntil' => frontendDate($updateuntil),
+            'validuntil' => $validuntil,
+          ];
+          array_push($actkeys, $actkey);
 
           $row = sqlFetchRow($result);
         } while (!empty($row));

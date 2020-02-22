@@ -3,7 +3,7 @@ include_once(__DIR__ . '/page.php');
 
 class frontendAdminImportSites extends frontendAdminPage
 {
-  function title()
+  function title(): string
   {
     return $this->texts['AdminImportSites'];
   }
@@ -38,19 +38,13 @@ class frontendAdminImportSites extends frontendAdminPage
     return parent::handleAdminAction($action);
   }
   
-  protected function generateAdminBody()
+  protected function generateAdminBody(): string
   {
     // call parent implementation
-    parent::generateAdminBody();
-    
-?>
-<form method="post">
-  <input type="hidden" name="action" value="import" />
-  <textarea name="sites" rows="30" cols="30"></textarea>
+    $output = parent::generateAdminBody();
 
-  <select name='category' size='30'>
-    <option value=''>&lt;bez kategorie&gt;</option>
-<?php
+    $categories = [];
+
     // generate list of web sites categories
     $result = $this->categoriesList();
     $row = sqlFetchRow($result);
@@ -69,17 +63,21 @@ class frontendAdminImportSites extends frontendAdminPage
         $label = "&nbsp;&nbsp;" . $second;
       }
 
-      echo("<option value='" . $id . "'>" . $label . "</option>\n");
+      $category = [
+        'id' => $id,
+        'label' => $label,
+      ];
+      array_push($categories, $category);
 
       $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
-?>
-    </select>
 
-    <input type="submit" value="Importovat" />
-  </form>
-<?php
+    $args = [
+      'categories' => $categories
+    ];
+    $output .= $this->renderTemplate('admin/importsites.html.twig', $args);
+    return $output;
   }
 }
 $page = new frontendAdminImportSites();

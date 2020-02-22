@@ -12,40 +12,40 @@ class frontendAdminSummary extends frontendAdminPage
     $this->texts['Statistics'] = '';
   }
 
-  function title()
+  function title(): string
   {
     return $this->texts['Summary'];
   }
 
-  public function generateHead()
+  public function generateHead(): string
   {
-    parent::generateHead();
-?>
-<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-<?php
+    $output = parent::generateHead();
+    $output .= "\n<script type='text/javascript' src='https://www.gstatic.com/charts/loader.js'></script>";
+    return $output;
   }
 
   protected function generateAdminBody()
   {
+    global $dbcredentials;
     global $environment;
 
     // call parent implementation
-    parent::generateAdminBody();
-
-    global $dbcredentials;
-    echo("<p>Database used: " . $dbcredentials['database'] . "<br />\n");
-    echo("Server path: " . $environment->getPathOnServer() . "</p>\n");
+    $output = parent::generateAdminBody();
 
     $width = 300;
     $height = 200;
 
+    $charts = [];
     $select = "SELECT osv.Label AS Label, COUNT(*) AS Count FROM " .
               "UpdateRequest ur LEFT OUTER JOIN OSVersion osv ON ur.OSVersionId=osv.Id " .
               "GROUP BY ur.OSVersionId " .
               "ORDER BY osv.Major DESC, osv.Minor DESC, osv.Build DESC, osv.ArchitectureId DESC";
     $chartos = 'chart_os';
     $result = sqlSelect($select);
-    $drawchart = chartPie($chartos, $this->texts['OperatingSystems'], $result, $width, $height);
+    $chart1 = [
+      'draw' => chartPie($chartos, $this->texts['OperatingSystems'], $result, $width, $height),
+      'place' => chartPlace($chartos, $width, $height)
+    ];
 
     $select = "SELECT sv.Label AS Label, COUNT(*) AS Count FROM " .
               "UpdateRequest ur LEFT OUTER JOIN SetupVersion sv ON ur.AppVersionId=sv.Id " .
@@ -53,7 +53,10 @@ class frontendAdminSummary extends frontendAdminPage
               "ORDER BY sv.Label DESC";
     $chartver = 'chart_ver';
     $result = sqlSelect($select);
-    $drawchart .= chartPie($chartver, 'Versions', $result, $width, $height);
+    $chart2 = [
+      'draw' => chartPie($chartver, 'Versions', $result, $width, $height),
+      'place' => chartPlace($chartver, $width, $height)
+    ];
 
 /*    $select = "SELECT up.Name AS Label, COUNT(*) AS Count FROM ".
               "UpdateRequest ur LEFT OUTER JOIN SetupRelease url ON ur.SetupReleaseId=url.Id " .
@@ -68,20 +71,9 @@ class frontendAdminSummary extends frontendAdminPage
               "GROUP BY l.Id";
     $chartlang = 'chart_lang';
     $drawchart .= chartPie($chartlang, 'Languages', $select, $width, $height);*/
-                  
-    chartGenerate($drawchart);
-?>
-    <!--Div that will hold the pie chart-->
-    <table><caption><?php echo $this->texts['Statistics']; ?></caption><tr>
-    <td><?php echo(chartPlace($chartos, $width, $height)); ?></td>
-    <td><?php echo(chartPlace($chartver, $width, $height)); ?></td>
-    </tr> <!-- <tr>
-    <td><?php /*echo(chartPlace($chartproduct, $width, $height));*/ ?></td>
-    <td><?php /*echo(chartPlace($chartlang, $width, $height));*/ ?></td>
-    </tr> --> </table>
-<?php
 
-    echo("<table>\n");
+    $categories = [];
+    $accounts = [];
     $select = 'SELECT ba.Id, ba. Priority, ba.Name, ba.CategoryId, bac.Priority AS CategoryPriority, bac.Name AS CategoryName, ' .
               'bas.Status, ba.Number, ba.BankId FROM BankAccount ba ' .
               'LEFT OUTER JOIN BankAccountCategory bac ON ba.CategoryId=bac.Id ' .
@@ -93,42 +85,66 @@ class frontendAdminSummary extends frontendAdminPage
     while (!empty($row))
     {
       $categoryid = $row['CategoryId'];
+      $categoryname = $row['CategoryName'];
       if ($prevcategoryid != $categoryid)
       {
-        // dump previous category
-        if (isset($prevcategoryid))
+        if (!empty($category))
         {
-          echo("<tr><th>" . $categoryname . "</th><th>" . frontendMoney($categorytotal) . "</th><th></th><th></th></tr>\n");
-          echo($categoryrows . "\n");
+          $category['total'] = frontendMoney($category['total']);
+          $category['accounts'] = $accounts;
+          array_push($categories, $category);
         }
 
         $prevcategoryid = $categoryid;
-        $categorytotal = 0.0;
-        $categoryrows = "";
+        $accounts = [];
+        $category = [
+          'name' => $categoryname,
+          'total' => 0.0,
+        ];
       }
 
       $accountid =    $row['Id'];
       $name =         $row['Name'];
-      $categoryname = $row['CategoryName'];
-      $status =       $row['Status'];
+      $balance =      $row['Status'];
       $number =       $row['Number'];
       $bankid =       $row['BankId'];
 
-      $categoryrows .= "<tr><td>" . $name . "</td>";
-      $categoryrows .= "<td>" . frontendMoney($status) . "</td>";
-      $categoryrows .= "<td>" . $number . "</td>";
-      $categoryrows .= "<td>" . $bankid . "</td></tr>\n";
-      $categorytotal += $status;
+      $account = [
+        'name' => $name,
+        'number' => $number,
+        'balance' => frontendMoney($balance),
+        'bankid' => $bankid,
+      ];
+      array_push($accounts, $account);
+
+      $category['total'] += $balance;
 
       $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
 
     // dump last category
-    echo("<tr><th>" . $categoryname . "</th><th>" . frontendMoney($categorytotal) . "</th><th></th><th></th></tr>\n");
+    $category['total'] = frontendMoney($category['total']);
+    $category['accounts'] = $accounts;
+    array_push($categories, $category);
+/*    echo("<tr><th>" . $categoryname . "</th><th>" . frontendMoney($categorytotal) . "</th><th></th><th></th></tr>\n");
     echo($categoryrows . "\n");
 
-    echo("</table>\n");
+    echo("</table>\n");*/
+
+    $info = [
+      'database' => $dbcredentials['database'],
+      'serverpath' => $environment->getPathOnServer(),
+    ];
+
+    $args = [
+      'info' => $info,
+      'chartos' => $chart1,
+      'chartver' => $chart2,
+      'categories' => $categories
+    ];
+    $output .= $this->renderTemplate('admin/summary.html.twig', $args);
+    return $output;
   }
 }
 $page = new frontendAdminSummary();

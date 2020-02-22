@@ -1,57 +1,78 @@
 <?php
-include_once '../../script.php';
+include_once '../../pageobsolete.php';
 include_once '../../actkey.php';
-include_once '../../session.php';
 
-scriptStart();
-
-// handle session related stuff
-sessionHandle();
-
-$action = $environment->getParam('action');
-$guid =   $environment->getParam('guid');
-
-if ($action == 'actkey')
+class PageGenerator extends PageObsolete
 {
-  $actkey = new actkey($guid);
+  private $filename = '';
 
-  $content = $actkey->generatePdf();
-  $filename = 'activation-key.pdf';
+  public function __construct()
+  {
+    parent::__construct(21);
+  }
+
+  public function handleAction($action)
+  {
+    global $environment;
+
+    $guid = $environment->getParam('guid');
+
+    if ($action == 'actkey')
+    {
+      $actkey = new actkey($guid);
+    
+      $this->appendToOutput($actkey->generatePdf());
+      $this->filename = 'activation-key.pdf';
+
+      return;
+    }
+    
+    if ($action == 'invoice')
+    {
+      $select = "SELECT Id, Type, Pdf FROM Invoice WHERE Guid=UNHEX('" . $guid . "')";
+      $result = sqlSelect($select);
+    
+      $row = sqlFetchRow($result);
+      if (!empty($row))
+      {
+        $id =      $row['Id'];
+        $type =    $row['Type'];
+        $content = $row['Pdf'];
+
+        $this->appendToOutput($content);
+      }
+      sqlFreeResult($result);
+    
+      // prepare name of the downloaded file
+      if ($type == 2)
+      {
+        $this->filename = "faktura"; // TODO: make this string localizable
+      }
+      else
+      {
+        $this->filename = "proforma"; // TODO: make this string localizable
+      }
+      $this->filename .= "-";
+      $this->filename .= $id;
+      $this->filename .= ".pdf";
+
+      return;
+    }
+
+    parent::handleAction($action);
+  }
+
+  public function invoke()
+  {
+    // set HTTP headers
+    $this->setHttpHeader('Content-type: application/pdf');
+    $this->setHttpHeader("content-disposition: attachment; filename=\"" . $this->filename . "\"");
+  }
+}
+function pageCreate()
+{
+  return new PageGenerator();
 }
 
-else if ($action == 'invoice')
-{
-  $select = "SELECT Id, Type, Pdf FROM Invoice WHERE Guid=UNHEX('" . $guid . "')";
-  $result = sqlSelect($select);
-
-  $row = sqlFetchRow($result);
-  if (!empty($row))
-  {
-    $id =      $row['Id'];
-    $type =    $row['Type'];
-    $content = $row['Pdf'];
-  }
-  sqlFreeResult($result);
-
-  // prepare name of the downloaded file
-  if ($type == 2)
-  {
-    $filename = "faktura"; // TODO: make this string localizable
-  }
-  else
-  {
-    $filename = "proforma"; // TODO: make this string localizable
-  }
-  $filename .= "-";
-  $filename .= $id;
-  $filename .= ".pdf";
-}
-
-// set HTTP headers
-header('Content-type: application/pdf');
-header("content-disposition: attachment; filename=\"" . $filename . "\"");
-
-echo($content);
-
-scriptStop();
+pageProcess();
 ?>

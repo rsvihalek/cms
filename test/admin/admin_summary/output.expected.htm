@@ -2,13 +2,13 @@
 <html>
 <head>
 <meta charset="UTF-8" />
-<title>Souhrn - ActivityMon Account</title>
+<title>Úvod - ActivityMon Account</title>
 <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/account/v1/styles.css" />
 <link rel="icon" type="image/png" href="https://static.activitymon.com/account/favicon.ico" />
-<meta name="author" content="(c) Copyright 2009 - 2019 Roman Svihalek, ActivityMon Software" />
+<meta name="copyright" content="(c) Copyright 2009 - 2020 Roman Svihalek, ActivityMon Software" />
 <meta name="author" content="Roman Svihalek, ActivityMon Software" />
 <meta name="keywords" content="activitymon,activity monitor,keylogger,employee monitor,surveillance,parental control,big brother,user monitor,activity watch,user watch,idle time,solitaire,odposlechy,Asistent,sledovaní zaměstnanců,ActivityMon Software,výpoveď,cancellation,audit,angestellte beobachtung,Terminal Server" />
-<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<script type='text/javascript' src='https://www.gstatic.com/charts/loader.js'></script>
 </head>
 
 <body class="html front not-logged-in one-sidebar sidebar-first page-node">
@@ -28,7 +28,8 @@
         <a href="/user.php?action=logout" title="">Odhlásit</a>
     <br /><br />
       <a href='/shop.php?show=cart'><img src='https://static.activitymon.com/img/cart/48.png' align='right' width='40' />
-      0,00 Kč včetně DPH<br />0,00 Kč bez DPH      </a>
+      0,00 Kč včetně DPH<br />
+      0,00 Kč bez DPH</a>
       </td></tr></table>
 <!--      <div class="clear"></div> -->
     </header>
@@ -44,8 +45,6 @@
             <li class="leaf"><a href="/download.php" title="Umožní stáhnout instalační balíky našich produktů...">Ke stažení</a></li>
             <li class="leaf"><a href="/support.php" title="Zobrazí informace o kontaktování naší podpory...">Podpora</a></li>
             <li class="leaf"><a href="/page.php?path=administrace" title="">Administrace</a></li>
-<!--            <li class="leaf"><a href="/invoices.php" title="">Objednávky</a></li>
-            <li class="leaf"><a href="/logs.php" title="">Logy</a></li> -->
           </ul>
         <div class="clear"></div>
       </nav>
@@ -68,22 +67,23 @@
                   <div class="field field-name-body field-type-text-with-summary field-label-hidden">
                     <div class="field-items">
                       <div class="field-item even" property="content:encoded">
-                        <a href="/page.php?path=administrace">Souhrn</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/objednavky">Objednávky</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/ucetnictvi">Účetnictví</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/novinky">Novinky</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/kategorizace-webu">Kategorizace webů</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/import-webu">Import webů</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/coi">ČOI</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/logy">Logy</a>&nbsp;&nbsp;<br /><p>Database used: test<br />
-Server path: ftp\development</p>
+<a href="/page.php?path=administrace">Úvod</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/objednavky">Objednávky</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/ucetnictvi">Účetnictví</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/novinky">Novinky</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/kategorizace-webu">Kategorizace webů</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/import-webu">Import webů</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/coi">ČOI</a>&nbsp;&nbsp;<a href="/page.php?path=administrace/logy">Logy</a>&nbsp;&nbsp;<br /><p>Databáze: test<br />
+Adresář na serveru: ftp\development</p>
+
 <script type="text/javascript">
-  var data;
-  var chart;
+var data;
+var chart;
 
-  // Load the Visualization API and the piechart package.
-  google.charts.load('current', {'packages':['corechart']});
+// Load the Visualization API and the piechart package.
+google.charts.load('current', {'packages':['corechart']});
 
-  // Set a callback to run when the Google Visualization API is loaded.
-  google.charts.setOnLoadCallback(drawChart);
+// Set a callback to run when the Google Visualization API is loaded.
+google.charts.setOnLoadCallback(drawChart);
 
-  // Callback that creates and populates a data table,
-  // instantiates the pie chart, passes in the data and
-  // draws it.
-  function drawChart() {
+// Callback that creates and populates a data table,
+// instantiates the pie chart, passes in the data and
+// draws it.
+function drawChart() {
 data = new google.visualization.DataTable();
 data.addColumn('string', 'Column');
 data.addColumn('number', 'Count');
@@ -121,6 +121,7 @@ var options = {'title':'Operační systémy instalací',
 chart = new google.visualization.PieChart(document.getElementById('chart_os'));
 google.visualization.events.addListener(chart, 'select', selectHandler);
 chart.draw(data, options);
+
 data = new google.visualization.DataTable();
 data.addColumn('string', 'Column');
 data.addColumn('number', 'Count');
@@ -165,44 +166,112 @@ var options = {'title':'Versions',
 chart = new google.visualization.PieChart(document.getElementById('chart_ver'));
 google.visualization.events.addListener(chart, 'select', selectHandler);
 chart.draw(data, options);
-  }
 
-  function selectHandler() {
-    var selectedItem = chart.getSelection()[0];
-    var value = data.getValue(selectedItem.row, 0);
- //   alert('The user selected ' + value);
-  }
+}
+
+function selectHandler() {
+  var selectedItem = chart.getSelection()[0];
+  var value = data.getValue(selectedItem.row, 0);
+  //   alert('The user selected ' + value);
+}
 </script>
-    <!--Div that will hold the pie chart-->
-    <table><caption>Základní statistiky</caption><tr>
-    <td><div id="chart_os" style="width:300; height:200"></div>
+
+<!--Div that will hold the pie chart-->
+<table><caption>Základní statistiky</caption><tr>
+<td><div id="chart_os" style="width:300; height:200"></div>
 </td>
-    <td><div id="chart_ver" style="width:300; height:200"></div>
+<td><div id="chart_ver" style="width:300; height:200"></div>
 </td>
-    </tr> <!-- <tr>
-    <td></td>
-    <td></td>
-    </tr> --> </table>
+</tr> <!-- <tr>
+<td><?php /*echo(chartPlace($chartproduct, $width, $height));*/ ?></td>
+<td><?php /*echo(chartPlace($chartlang, $width, $height));*/ ?></td>
+</tr> --></table>
+
 <table>
-<tr><th>Běžné účty</th><th>270 338,72 Kč</th><th></th><th></th></tr>
-<tr><td>Hlavní účet</td><td>85 424,00 Kč</td><td></td><td></td></tr>
-<tr><td>Podnikatelský účet</td><td>139 000,00 Kč</td><td></td><td></td></tr>
-<tr><td>Platby kartou</td><td>45 914,72 Kč</td><td></td><td></td></tr>
-
-<tr><th>Domácí hotovost</th><th>28 000,00 Kč</th><th></th><th></th></tr>
-<tr><td>CZK</td><td>28 000,00 Kč</td><td></td><td></td></tr>
-
-<tr><th>Spořící účty</th><th>0,00 Kč</th><th></th><th></th></tr>
-<tr><td>Air Bank spořící účet</td><td>0,00 Kč</td><td></td><td></td></tr>
-<tr><td>Equa bank HIT</td><td>0,00 Kč</td><td>1016420119</td><td>6100</td></tr>
-
-<tr><th>Hypoteční rezerva</th><th>1 900 000,00 Kč</th><th></th><th></th></tr>
-<tr><td>Chytrá rezerva</td><td>1 900 000,00 Kč</td><td></td><td></td></tr>
-
-<tr><th>Dlouhodobé spoření</th><th>351 810,00 Kč</th><th></th><th></th></tr>
-<tr><td>Penzijní připojištění</td><td>268 490,00 Kč</td><td></td><td></td></tr>
-<tr><td>Stavební spoření</td><td>83 320,00 Kč</td><td>3951246704</td><td>7950</td></tr>
-
+<tr>
+  <th>Běžné účty</th>
+  <th>270 338,72 Kč</th>
+  <th></th>
+  <th></th>
+</tr>
+<tr>
+  <td>Hlavní účet</td>
+  <td>85 424,00 Kč</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>Podnikatelský účet</td>
+  <td>139 000,00 Kč</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>Platby kartou</td>
+  <td>45 914,72 Kč</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <th>Domácí hotovost</th>
+  <th>28 000,00 Kč</th>
+  <th></th>
+  <th></th>
+</tr>
+<tr>
+  <td>CZK</td>
+  <td>28 000,00 Kč</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <th>Spořící účty</th>
+  <th>0,00 Kč</th>
+  <th></th>
+  <th></th>
+</tr>
+<tr>
+  <td>Air Bank spořící účet</td>
+  <td>0,00 Kč</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>Equa bank HIT</td>
+  <td>0,00 Kč</td>
+  <td>1016420119</td>
+  <td>6100</td>
+</tr>
+<tr>
+  <th>Hypoteční rezerva</th>
+  <th>1 900 000,00 Kč</th>
+  <th></th>
+  <th></th>
+</tr>
+<tr>
+  <td>Chytrá rezerva</td>
+  <td>1 900 000,00 Kč</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <th>Dlouhodobé spoření</th>
+  <th>351 810,00 Kč</th>
+  <th></th>
+  <th></th>
+</tr>
+<tr>
+  <td>Penzijní připojištění</td>
+  <td>268 490,00 Kč</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>Stavební spoření</td>
+  <td>83 320,00 Kč</td>
+  <td>3951246704</td>
+  <td>7950</td>
+</tr>
 </table>
                       </div>
                     </div>
@@ -220,7 +289,7 @@ chart.draw(data, options);
     <aside id="sidebar-first" role="complementary">
       <div class="region region-sidebar-first">
         <div id="block-block-9" class="block block-block contextual-links-region">
-          <h2>Novinky</h2>
+<h2>Novinky</h2>
 <div class='content'>
 <p>01.10. 2019 Česká událost ve sloupci</p>
 
@@ -247,9 +316,8 @@ chart.draw(data, options);
 Tento webový server používá cookies a další nástroje pro sledování pohybu uživatele - používáním těchto stránek berete uvedené na vědomí a s použitím těchto nástrojů a cookies souhlasíte</center>
               <p align='right'>cmdline, 01.01. 2020</p>
             </div>
-          </div> <!-- /.block -->
+          </div>
         </div>
- <!-- /.region -->
       </div>
     </div>
   </div>

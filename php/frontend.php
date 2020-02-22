@@ -353,7 +353,7 @@ function frontendQuantity($quantity, $langid = null)
   }
 }
 
-function frontendDate($date, $langid = NULL)
+function frontendDate($date, $langid = null)
 {
   if (!isset($langid))
   {

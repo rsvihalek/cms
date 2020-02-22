@@ -1,0 +1,13 @@
+<form method="post">
+  <input type="hidden" name="action" value="import" />
+  <textarea name="sites" rows="30" cols="30"></textarea>
+  
+  <select name='category' size='30'>
+    <option value=''>&lt;bez kategorie&gt;</option>
+{% for category in categories %}
+    <option value='{{ category.id }}'>{{ category.label|raw }}</option>
+{% endfor %}
+  </select>
+  
+  <input type="submit" value="Importovat" />
+</form>
