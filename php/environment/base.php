@@ -57,7 +57,8 @@ class Environment
 
   public function exitScript($status)
   {
-    exit($status);
+    throw new ExitException($status);
+    //exit($status);
   }
 
   public function createDatabaseCredentials($database, $password)

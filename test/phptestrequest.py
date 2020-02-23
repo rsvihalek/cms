@@ -86,9 +86,13 @@ class PhpTestRequest(object):
 
     def ValidateDbLogs(self):
 
+        self.context.dbConnection.commit()
+
         # obtain id of the last performed request
+        sql = 'SELECT sr.Resource, sr.QueryString, sr.Post, sr.Cookies, sro.Output ' \
+              'FROM SiteRequest sr LEFT OUTER JOIN SiteRequestOutput sro ON sr.Id=sro.RequestId ' \
+              'WHERE sr.Id={}'.format(self.requestId)
         cursor = self.context.dbConnection.cursor()
-        sql = 'SELECT Resource, QueryString, Post, Cookies FROM SiteRequest WHERE Id={}'.format(self.requestId)
         cursor.execute(sql)
         request = cursor.fetchone()
         if request is None:
@@ -98,11 +102,18 @@ class PhpTestRequest(object):
 
         # TODO: validate record data
 
+        # check if database output contains same data as the real one
+        outputFileContent = open(self.outputGenerated, 'rb').read()
+        if not outputFileContent == request[4]:
+            self.errorOutput.append('  !!! Database output does not match the real one')
+            self.succeeded = False
+
         # obtain all error records
         recordsFile = os.path.join(self.directory, 'db-errors.generated.txt')
         sql = 'SELECT Severity, Text FROM SiteRequestLog WHERE (RequestId={}) AND (Severity>={})'.format(
             self.requestId, 3
         )
+        cursor = self.context.dbConnection.cursor()
         cursor.execute(sql)
         errors = cursor.fetchall()
         if len(errors) > 0:

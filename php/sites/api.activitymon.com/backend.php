@@ -84,7 +84,7 @@ class BackEndScript extends Script
         $xml .= "  <Full>" . $key . "</Full>\n";
         $xml .= "</ActivationKey>\n";
 
-        echo($xml);
+        $this->appendToOutput($xml);
       }
       sqlFreeResult($result);
 

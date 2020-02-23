@@ -3,6 +3,23 @@ include_once(__DIR__ . '/scriptoutput.php');
 
 $dbcredentials = $environment->createDatabaseCredentials($dbcredentials['database'], $dbcredentials['password']);
 
+class ExitException extends Exception
+{
+  private $httpStatus = 500;
+
+  public function __construct($status)
+  {
+    parent::__construct();
+
+    $this->httpStatus = $status;
+  }
+
+  public function getHttpStatus(): int
+  {
+    return $this->httpStatus;
+  }
+}
+
 class Script extends ScriptOUtput
 {
   public function __construct()
@@ -155,6 +172,10 @@ function scriptProcess()
     $status =  $script->getHttpStatus();
     $headers = $script->getHttpHeaders();
   }
+  catch(ExitException $exception)
+  {
+    $status = $exception->getHttpStatus();
+  }
   catch(Exception $exception)
   {
     logWarning($exception->getMessage());
@@ -174,10 +195,11 @@ function scriptProcess()
   // store script output if requested
   if ($environment->storeOutput())
   {
-    $sql = 'INSERT INTO SiteRequestOutput(RequestId, Status, Output) VALUES (' .
-           $requestid . ', ' .
-           $status . ', ' .
-           '"' . sqlEscapeString($output) . '")';
+    $sql = sprintf('INSERT INTO SiteRequestOutput(RequestId, Status, Output) ' .
+                   'VALUES (%u, %u, "%s")',
+                   $requestid,
+                   $status,
+                   sqlEscapeString($output));
     sqlExecute($sql);
   }
 
