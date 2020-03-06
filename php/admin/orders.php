@@ -70,7 +70,7 @@ class PageAdminOrders extends frontendAdminPage
       $day = intval($issuedate->format('d'));
       $vatdate->sub(DateInterval::createFromDateString($day . ' day'));
       $expiredate = clone $issuedate;
-      $expiredate->add(DateInterval::createFromDateString('15 day'));
+      $expiredate->add(DateInterval::createFromDateString('30 day'));
 
       // create purchase record
       // TODO: rework purchase source concept and do not use any hardcoded values
@@ -114,8 +114,8 @@ class PageAdminOrders extends frontendAdminPage
       sqlExecute($insert);
 
       // create hardcoded invoice item
-      $label = "Altersis, programování C++";
-      $price = 1000;
+      $label = "CoolPeople.cz, programování C++";
+      $price = 9500;
       $vat = 0.21;
       $insert = "INSERT INTO InvoiceItem (InvoiceGuid, Label, Quantity, Price, Vat) VALUES (" .
                 "UNHEX('" . $invoiceguid . "'), " .
@@ -223,10 +223,10 @@ class PageAdminOrders extends frontendAdminPage
     $output .= "<form method='post'>\n";
     $output .= "<input type='hidden' id='action' name='action' value='purchase' />\n";
 
-    $output .= "<input type='number' id='quantity' name='quantity' value='160' />\n";
+    $output .= "<input type='number' id='quantity' name='quantity' value='20' />\n";
     $output .= "<select id='customer' name='customer' >\n";
     $select = "SELECT HEX(Guid) AS Guid, Email, Company, FirstName, LastName FROM AccountCustomer " .
-              "WHERE AccountId=" . $account['id'];
+              "WHERE AccountId=" . $account['id'] . " ORDER BY Email DESC";
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
     while (!empty($row))

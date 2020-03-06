@@ -54,3 +54,6 @@ ALTER TABLE SiteRequestOutput
 DROP TABLE Script;
 
 UPDATE ScriptText SET Text='<p>Heslo pro nový účet musí být vloženo dvakrát stejné.</p>' WHERE Id=218;
+
+INSERT INTO `AccountCustomer` (`Guid`, `AccountId`, `Email`, `Phone`, `FirstName`, `LastName`, `Company`, `Street`, `City`, `Zip`, `State`, `Country`, `RegistrationId`, `VatId`) VALUES
+(0xeb725d85c3fb4ff7b87ff82bdf4e9a2b, 1, 'tatiana.kralovic@coolpeople.cz', '731 889 295', '', '', 'CoolPeople a.s.', 'Na Strži 2102/61a', 'Praha 4 – Krč', '140 00', NULL, 'Česká Republika', '29034400', 'CZ29034400');

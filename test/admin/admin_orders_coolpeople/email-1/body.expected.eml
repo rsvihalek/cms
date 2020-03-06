@@ -1,12 +1,12 @@
-Date: Sat, 22 Feb 2020 16:40:31 +0000
+Date: Fri, 6 Mar 2020 18:21:01 +0000
 From: ActivityMon Software <info@ActivityMon.com>
 Bcc: svihalek@activitymon.com
-Message-ID: <BFlD6XS0EtaqquvJxBRWgJJIPDL0wEqMrp2hLsSAqI@Win10Develop>
+Message-ID: <d5uGVbBirnbWe3ImxOxHMRdsa5TUW2dGrelJY9Tavw@Win10Develop>
 X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
 MIME-Version: 1.0
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-To: jana.prihodova@altersis.com
+To: tatiana.kralovic@coolpeople.cz
 Subject: =?UTF-8?Q?Faktura_za_poskytnut=C3=A9_slu=C5=BEby?=
 
 <!doctype html>
@@ -28,7 +28,7 @@ Subject: =?UTF-8?Q?Faktura_za_poskytnut=C3=A9_slu=C5=BEby?=
   BIC: FIOBCZPPXXX</p>
 
   <p>Variabilní symbol platby: 10014<br />
-  Částka celkem: 193 600,00 Kč</p>
+  Částka celkem: 229 900,00 Kč</p>
 
   <p>V příloze tohoto mailu naleznete fakturu/daňový doklad.</p>
 
