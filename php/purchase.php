@@ -113,7 +113,7 @@ function purchasePayed($purchaseguid)
       $activationkeyguid = $environment->generateUuid();
 
       // find appropriate activation key
-      $select = "SELECT Id, Full, CustomerNo, Hash, ValidUntil, UpdateUntil FROM ActivationKeyShop " .
+      $select = "SELECT Id, Full, CustomerNo, Hash, ValidUntil, UpdateUntil FROM ShopActivationKey " .
                 "WHERE Type='" . $type . "' AND Licenses=" . $quantity . " " .
                 "ORDER BY CustomerNo ASC " .
                 "LIMIT 1";
@@ -152,7 +152,7 @@ function purchasePayed($purchaseguid)
       sqlExecute($insert);
 
       // delete activation key from the shop
-      $delete = "DELETE FROM ActivationKeyShop WHERE Id=" . $keyid;
+      $delete = "DELETE FROM ShopActivationKey WHERE Id=" . $keyid;
       sqlExecute($delete);
 
       // generate activation key card

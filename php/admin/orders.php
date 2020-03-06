@@ -415,7 +415,7 @@ class PageAdminOrders extends frontendAdminPage
     }
 
     // copy test purchases activation keys back into the shop
-    $insert = "INSERT INTO ActivationKeyShop (Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, Expiration) " .
+    $insert = "INSERT INTO ShopActivationKey (Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, Expiration) " .
               "SELECT Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, '" . $expiration->format('Y-m-d') . "' FROM ActivationKey " .
               "WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)";
     sqlExecute($insert);
