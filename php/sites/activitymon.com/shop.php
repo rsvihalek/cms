@@ -19,7 +19,8 @@ class frontendShop extends PageContact
     $this->pricelistid = sqlSelectId($select);
 
     $this->texts['AgreeTerms'] = '';
-//      'Invoice'         => '',
+    $this->texts['ApplyCoupon'] = '';
+//    'Invoice'         => '',
     $this->texts['InvoiceProforma'] = '';
     $this->texts['Provider'] = '';
     $this->texts['Customer'] = '';
@@ -28,7 +29,7 @@ class frontendShop extends PageContact
     $this->texts['BankAccountSK'] = '';
     $this->texts['VariableSymbol'] = '';
     $this->texts['IssueDate'] = '';
-//      'VatDate'         => '',
+//    'VatDate'         => '',
     $this->texts['ExpireDate'] = '';
   }
 
@@ -47,24 +48,10 @@ class frontendShop extends PageContact
     if ($action == 'tocart')
     {
       // obtain request parameters
-      $product = $environment->getParam('product');
+      $productUuid = $environment->getParam('product');
       $quantity = $environment->getParam('quantity');
 
-      // insert record into the cart
-      $guid = $environment->generateUuid();
-      $insert = "INSERT INTO CartItem (Guid, UserSessionGuid, ProductShopGuid, Quantity) VALUES (" .
-                "UNHEX('" . $guid . "'), " .
-                "UNHEX('" . $session['id'] . "'), " .
-                "UNHEX('" . $product . "'), " .
-                $quantity . ")";
-      sqlExecute($insert);
-
-      // update cart total
-      sessionUpdateCart();
-//      $this->updateCartTotal();
-
-      // TODO: redirect will be better
-      $this->show = 'cart';
+      $this->addProductToCart($productUuid, $quantity);
       return;
     }
 
@@ -280,6 +267,7 @@ class frontendShop extends PageContact
                 "WHERE ci.UserSessionGuid=UNHEX('" . $session['id'] . "')";
       $result = sqlSelect($select);
 
+      $couponRow = null;
       $pricetotal = 0;
       $pricetotalvat = 0;
       $row = sqlFetchRow($result);
@@ -287,28 +275,56 @@ class frontendShop extends PageContact
       {
         // obtain cart item information
         $quantity =     $row['Quantity'];
-        $productguid =  $row['ProductShopGuid'];
+        $productguid =  strtolower($row['ProductShopGuid']);
         $name =         $row['Name'];
         $boxurl =       $row['BoxUrl'];
         $subscription = $row['Subscription'];
         $months =       $row['Months'];
         $price =        $row['Price'];
 
-        $rowprice = $quantity * $price;
-        $pricetotal += $rowprice;
-        $pricetotalvat += $rowprice * (1 + $vat);
+        if ($productguid == '87a5b7a4700b417394a78c32eb73b90a')
+        {
+          $couponRow = $row;
+        }
+        else
+        {
+          $rowprice = $quantity * $price;
+          $pricetotal += $rowprice;
+          $pricetotalvat += $rowprice * (1 + $vat);
+  
+          // create purchase item
+          $insert = "INSERT INTO PurchaseItem (PurchaseGuid, ProductShopGuid, Quantity) VALUES (" .
+                    "UNHEX('" . $purchaseguid . "'), " .
+                    "UNHEX('" . $productguid . "'), " .
+                    $quantity . ")";
+          sqlExecute($insert);
+  
+          // create invoice item label
+          $label = $this->productLabel($name, $subscription, $months);
+  
+          // create proforma invoice item
+          $insert = "INSERT INTO InvoiceItem (InvoiceGuid, Label, Quantity, Price, Vat) VALUES (" .
+                    "UNHEX('" . $this->invoiceguid . "'), " .
+                    "'" . $label . "', " .
+                    $quantity . ", " .
+                    $price . ", " .
+                    $vat . ")";
+          sqlExecute($insert);
+        }
 
-        // create purchase item
-        $insert = "INSERT INTO PurchaseItem (PurchaseGuid, ProductShopGuid, Quantity) VALUES (" .
-                  "UNHEX('" . $purchaseguid . "'), " .
-                  "UNHEX('" . $productguid . "'), " .
-                  $quantity . ")";
-        sqlExecute($insert);
+        $row = sqlFetchRow($result);
+      }
+      sqlFreeResult($result);
 
-        // create invoice item label
-        $label = $this->productLabel($name, $subscription, $months);
+      // insert discount item
+      if (!empty($couponRow))
+      {
+        $discount = 0.3;
 
-        // create proforma invoice item
+        $label =    $couponRow['Name'];
+        $quantity = 1;
+        $price =    -$discount * $pricetotal;
+
         $insert = "INSERT INTO InvoiceItem (InvoiceGuid, Label, Quantity, Price, Vat) VALUES (" .
                   "UNHEX('" . $this->invoiceguid . "'), " .
                   "'" . $label . "', " .
@@ -317,9 +333,9 @@ class frontendShop extends PageContact
                   $vat . ")";
         sqlExecute($insert);
 
-        $row = sqlFetchRow($result);
+        $pricetotal += $price;
+        $pricetotalvat += $price * (1 + $vat);
       }
-      sqlFreeResult($result);
 
       // remove cart content
       $delete = "DELETE FROM CartItem WHERE UserSessionGuid=UNHEX('" . $session['id'] . "')";
@@ -341,8 +357,52 @@ class frontendShop extends PageContact
       return;
     }
 
+    if ($action == 'coupon')
+    {
+      $coupon = $environment->getParam('coupon');
+
+      $accountid = sessionIsAnonymous() ? 0 : $account['id'];
+      $select = "SELECT HEX(Uuid) AS Uuid FROM ShopCoupon WHERE " .
+                "(Coupon='" . sqlEscapeString($coupon) . "') AND ((AccountId=" . $accountid . ") OR (AccountId IS NULL))";
+      $result = sqlSelect($select);
+      $row = sqlFetchRow($result);
+      sqlFreeResult($result);
+
+      if (empty($row))
+      {
+        logWarning('Unknown coupon applied: ' . $coupon);
+        $this->show = 'cart';
+      }
+      else
+      {
+        $couponUuid = $row['Uuid'];
+        $this->addProductToCart($couponUuid, 1);
+      }
+      return;
+    }
+
     // call parent implementation
     parent::handleAction($action);
+  }
+
+  private function addProductToCart(string $productUuid, int $quantity): void
+  {
+    global $environment;
+    global $session;
+
+    // insert record into the cart
+    $guid = $environment->generateUuid();
+    $insert = "INSERT INTO CartItem (Guid, UserSessionGuid, ProductShopGuid, Quantity) VALUES (" .
+              "UNHEX('" . $guid . "'), " .
+              "UNHEX('" . $session['id'] . "'), " .
+              "UNHEX('" . $productUuid . "'), " .
+              ((string) $quantity) . ")";
+    sqlExecute($insert);
+
+    // update cart total
+    sessionUpdateCart();
+
+    $this->show = 'cart';
   }
 
   private function licenseType($subscription, $months): string
@@ -441,7 +501,7 @@ class frontendShop extends PageContact
               "FROM ProductShop ps LEFT OUTER JOIN Product p ON ps.ProductId=p.Id " .
 //              "LEFT OUTER JOIN SetupProduct sp ON p.SetupProductId=sp.Id " .
               "WHERE ps.Enabled=1 AND p.ProductCategoryId=" . $categoryid . " " .
-              "ORDER BY Subscription DESC, Months DESC";
+              "ORDER BY Subscription DESC, Months DESC, ProductId ASC";
     $result = sqlSelect($select);
 
     $row = sqlFetchRow($result);
@@ -560,7 +620,7 @@ class frontendShop extends PageContact
     $items = [];
 
     $select = "SELECT HEX(ci.Guid) AS Guid, ci.Quantity AS Quantity, p.Name, p.BoxUrl, ps.Subscription, ps.Months AS Months, " .
-              "pp.Price FROM " .
+              "pp.Price, HEX(ps.Guid) AS ProductShopUuid FROM " .
               "CartItem ci LEFT OUTER JOIN ProductShop ps ON ci.ProductShopGuid=ps.Guid " .
               "LEFT OUTER JOIN Product p ON ps.ProductId=p.Id " .
               "LEFT OUTER JOIN ProductPrice pp ON (pp.PricelistId=" . $this->pricelistid . " AND ps.Guid=pp.ProductShopGuid AND pp.MinLicenses<=ci.Quantity AND pp.MaxLicenses>=ci.Quantity) " .
@@ -571,7 +631,9 @@ class frontendShop extends PageContact
     $pricetotalvat = 0;
     $row = sqlFetchRow($result);
 
-    do {
+    $couponRow = null;
+    while (!empty($row))
+    {
       // obtain cart item information
       $guid =         $row['Guid'];
       $quantity =     $row['Quantity'];
@@ -580,7 +642,47 @@ class frontendShop extends PageContact
       $subscription = $row['Subscription'];
       $months =       $row['Months'];
       $price =        $row['Price'];
+      $productUuid =  strtolower($row['ProductShopUuid']);
+  
+      // check for discount coupon
+      if ($productUuid == '87a5b7a4700b417394a78c32eb73b90a')
+      {
+        $couponRow = $row;
+      }
+      else
+      {
+        $pricerow = $quantity * $price;
+        $pricevat = $pricerow * (1 + VAT);
+  
+        $item = [
+          'name' =>     $name,
+          'guid' =>     $guid,
+          'boxurl' =>   $boxurl,
+          'quantity' => $quantity,
+          'price' =>    frontendMoney($price),
+          'pricevat' => frontendMoney($pricevat),
+          'pricerow' => frontendMoney($pricerow)
+        ];
+        array_push($items, $item);
+  
+        $pricetotal += $pricerow;
+        $pricetotalvat += $pricevat;
+      }
 
+      $row = sqlFetchRow($result);
+    }
+    sqlFreeResult($result);
+
+    // show applied discount
+    if (!empty($couponRow))
+    {
+      $discount = 0.3;
+
+      $guid =     $couponRow['Guid'];
+      $quantity = 1;
+      $name =     $couponRow['Name'];
+      $boxurl =   $couponRow['BoxUrl'];
+      $price =    -$pricetotal * $discount;
       $pricerow = $quantity * $price;
       $pricevat = $pricerow * (1 + VAT);
 
@@ -594,13 +696,7 @@ class frontendShop extends PageContact
         'pricerow' => frontendMoney($pricerow)
       ];
       array_push($items, $item);
-
-      $pricetotal += $pricerow;
-      $pricetotalvat += $pricevat;
-
-      $row = sqlFetchRow($result);
-    } while (!empty($row));
-    sqlFreeResult($result);
+    }
 
     $cart = [
       'totalvat' => frontendMoney($session['carttotal'] * (1 + VAT)),
@@ -690,7 +786,8 @@ class frontendShop extends PageContact
     ];
 
     // show invoice items
-    $select = "SELECT Label, Quantity, Price, Vat FROM InvoiceItem WHERE InvoiceGuid=UNHEX('" . $this->invoiceguid . "')";
+    $select = "SELECT Label, Quantity, Price, Vat FROM InvoiceItem WHERE " .
+              "InvoiceGuid=UNHEX('" . $this->invoiceguid . "') ORDER BY Id ASC";
     $result = sqlSelect($select);
 
     $items = [];

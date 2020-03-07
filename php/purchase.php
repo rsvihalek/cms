@@ -61,7 +61,7 @@ function purchasePayed($purchaseguid)
     // create invoice record items from the proforma ones
     $insert = "INSERT INTO InvoiceItem (InvoiceGuid, Label, Quantity, Price, Vat) " .
               "SELECT UNHEX('" . $invoiceguid . "'), Label, Quantity, Price, Vat FROM InvoiceItem " .
-              "WHERE InvoiceGuid=UNHEX('" . $proformaguid . "')";
+              "WHERE InvoiceGuid=UNHEX('" . $proformaguid . "') ORDER BY Id ASC";
     sqlExecute($insert);
 
     $invoicepdf = new invoice($invoiceguid);

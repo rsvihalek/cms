@@ -27,6 +27,10 @@ class ShopTest(PhpTest):
             cartItemUuid='880ef8355c8d4914a53e1f0120e4b927',
             subDirectory='cancel_tocart'
         )
+        self.ApplyCoupon(
+            discountCoupon='',
+            subDirectory='cancel_invalidcoupon'
+        )
         self.Account('account')
 
         # TODO: try different password
@@ -151,15 +155,16 @@ class ShopTest(PhpTest):
             subDirectoryPrefix='workstationkey',
             dateTime=dateTime,
             productUuid='6ea884bebf5e4b69912dd642f4b58d66', # ActivityMon Workstation
-            quantity=1,
-            customerNumber=10127,
-            activationKeyHash=6478223249,
+            quantity=6,
+            customerNumber=10055,
+            activationKeyHash=20615651532,
             cartItemUuid='93aa9e24539343fd9746cccdff278809', # generated
             purchaseUuid=workstationKeyPurchaseUuid,
             proformaUuid='a35e19c15b3341bca60b530cd3e321bc', # generated
             invoiceUuid='e7e8c2c0e5614e289ca0dd5d15853181', # generated
             activationKeyUuid='bf818a1208194675a9a5113adb397937', # generated
             activationUuid='ebc75cc059c349fb8255b9d47a3f685f', # generated
+            discountCoupon='RTSOFTDISTRIBUTOR30'
         )
 
         # test successfull ActivityMon Server activation key purchase
@@ -171,7 +176,7 @@ class ShopTest(PhpTest):
             productUuid='78a96eb6b1f14ef89fdf309b1c120011', # ActivityMon Server
             quantity=1,
             customerNumber=10002,
-            activationKeyHash=13630605003,
+            activationKeyHash=4323565296,
             cartItemUuid='ef00b94a4d2c42aeb0872e99beb32922', # generated
             purchaseUuid=serverKeyPurchaseUuid,
             proformaUuid='0f0effc0d40d46cdb20369486f068620', # generated
@@ -189,7 +194,7 @@ class ShopTest(PhpTest):
             productUuid='e94f75db85d6482cb40e12a2c32e606f', # ActivityMon Terminal Server
             quantity=6,
             customerNumber=10006,
-            activationKeyHash=25341756574,
+            activationKeyHash=17305808704,
             cartItemUuid='db28caec5a78475a97de0ae7c95ffc38', # generated
             purchaseUuid=terminalKeyPurchaseUuid,
             proformaUuid='d678825957bd413084741f0c21a9146e', # generated
@@ -212,19 +217,22 @@ class ShopTest(PhpTest):
     def LoginAndPurchaseActivationKey(self, subDirectoryPrefix, dateTime,
         productUuid, quantity,
         customerNumber, activationKeyHash,
-        cartItemUuid, purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid):
+        cartItemUuid, purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid,
+        discountCoupon=None):
 
         self.Login(self._user, self._password, subDirectoryPrefix + '_login')
 
         self.PurchaseActivationKey(subDirectoryPrefix, dateTime,
             productUuid, quantity,
             customerNumber, activationKeyHash,
-            cartItemUuid, purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid)
+            cartItemUuid, purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid,
+            discountCoupon)
 
     def PurchaseActivationKey(self, subDirectoryPrefix, dateTime,
         productUuid, quantity,
         customerNumber, activationKeyHash,
-        cartItemUuid, purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid):
+        cartItemUuid, purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid,
+        discountCoupon=None):
         subDirectoryPrefix += '_'
 
         self.SetCurrentTime(dateTime)
@@ -235,6 +243,14 @@ class ShopTest(PhpTest):
             quantity=quantity,
             subDirectory=subDirectoryPrefix + 'tocart'
         )
+
+        # apply discount coupon if specified
+        if discountCoupon is not None:
+            self.ApplyCoupon(
+                discountCoupon=discountCoupon,
+                subDirectory=subDirectoryPrefix + 'coupon',
+                cartItemUuid='e5662ada550c4c0dbdea3d4081b01ad7'
+            )
 
         self.Account(subDirectoryPrefix + 'account')
 
@@ -271,6 +287,21 @@ class ShopTest(PhpTest):
         self.PrepareUuids([
             cartItemUuid, # cart item
         ])
+        self.InvokePhpTest(definition)
+
+    def ApplyCoupon(self, discountCoupon, subDirectory, cartItemUuid=None):
+        definition = {
+            'directory': subDirectory,
+            'uri':       'shop.php',
+            'post':      [
+                'action=coupon',
+                'coupon=' + discountCoupon
+            ],
+        }
+        if cartItemUuid is not None:
+            self.PrepareUuids([
+                cartItemUuid, # cart item
+            ])
         self.InvokePhpTest(definition)
 
     def Account(self, subDirectory):
