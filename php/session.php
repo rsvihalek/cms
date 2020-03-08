@@ -92,13 +92,13 @@ function sessionUpdate($sessionid)
   $session['id'] = $sessionid;
   $session['carttotal'] = $carttotal;
   $session['cartitems'] = $cartitems;
-  $GLOBALS['sessionlangid'] = $langid;
-  $GLOBALS['sessionlang'] = $lang;
+  $session['langid'] = $langid;
+  $session['lang'] = $lang;
   if (empty($userid))
   {
     logInformation("Anonymous session " . $session['id'] . ": lang=" . $lang);
     $session['userid'] = null;
-    $GLOBALS['sessionuser'] = null;
+    $session['user'] = null;
     $account['id'] = null;
     $account['administrator'] = null;
     $account['dbid'] = null;
@@ -107,7 +107,7 @@ function sessionUpdate($sessionid)
   {
     logInformation("User's " . $user . "(" . $userid . ") session " . $session['id'] . ": lang=" . $lang . ", administrator=" . $administrator);
     $session['userid'] = $userid;
-    $GLOBALS['sessionuser'] = $user;
+    $session['user'] = $user;
     $account['id'] = $accountid;
     $account['administrator'] = $administrator;
     $account['dbid'] = $dbid;

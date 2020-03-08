@@ -1,3 +1,12 @@
+{% if session.lang == 'en' %}
+{%   set Login = 'Login' %}
+{%   set Logout = 'Logout' %}
+{%   set SiteDescription = 'The Ultimate Monitoring Solution' %}
+{% else %}
+{%   set Login = 'Přihlásit se' %}
+{%   set Logout = 'Odhlásit' %}
+{%   set SiteDescription = 'Komplexní monitorovací řešení' %}
+{% endif %}
 <!doctype html>
 <html>
 <head>
@@ -14,15 +23,15 @@
       <div id="logo"><a href="/" title="Home"><img src="https://static.activitymon.com/account/v1/logo.png" width="48" height="48" /></a></div>
       <h1 id="site-title">
         <a href="/" title="Home">{{ site.label }}</a>
-        <div id="site-description">Komplexní monitorovací řešení</div>
+        <div id="site-description">{{ SiteDescription }}</div>
       </h1>
       </td><td class="headeraccount">
 {% if session.anonymous %}
-        <a href="/user.php" title="">{{ texts.Login }}</a>
-        <a href="/registration.php" title="">{{ texts.Registration }}</a>
+        <a href="{{ links.Account }}" title="">{{ Login }}</a>
+        <a href="{{ links.AccountRegistration }}" title="">{{ texts.Registration }}</a>
 {% else %}
-        <a href="/settings.php" title="">{{session.user}}</a>
-        <a href="/user.php?action=logout" title="">{{ texts.Logout }}</a>
+        <a href="{{ links.AccountSettings }}" title="">{{ session.user }}</a>
+        <a href="{{ links.AccountLogout }}" title="">{{ Logout }}</a>
 {% endif %}
     <br /><br />
       <a href='/shop.php?show=cart'><img src='https://static.activitymon.com/img/cart/48.png' align='right' width='40' />
@@ -37,15 +46,15 @@
         <a class="nav-toggle" href="#">Menu</a>
         <div class="menu-navigation-container">
           <ul class="menu">
-            <li class="first leaf"><a href="/summary.php" title="{{ texts.SummaryDesc }}">{{ texts.Summary }}</a></li>
+            <li class="first leaf"><a href="{{ links.PageHome }}" title="{{ texts.SummaryDesc }}">{{ texts.Summary }}</a></li>
 {% if feature.activity %}
-            <li class="leaf"><a href="/page.php?path=aktivity" title="{{ texts.ActivitiesDesc }}">{{ texts.Activities }}</a></li>
+            <li class="leaf"><a href="{{ links.ActivitiesSummary }}" title="{{ texts.ActivitiesDesc }}">{{ texts.Activities }}</a></li>
 {% endif %}
-            <li class="leaf"><a href="/shop.php" title="{{ texts.ShopDesc }}">{{ texts.Shop }}</a></li>
-            <li class="leaf"><a href="/download.php" title="{{ texts.DownloadDesc }}">{{ texts.Download }}</a></li>
-            <li class="leaf"><a href="/support.php" title="{{ texts.SupportDesc }}">{{ texts.Support }}</a></li>
+            <li class="leaf"><a href="{{ links.Shop }}" title="{{ texts.ShopDesc }}">{{ texts.Shop }}</a></li>
+            <li class="leaf"><a href="{{ links.Download }}" title="{{ texts.DownloadDesc }}">{{ texts.Download }}</a></li>
+            <li class="leaf"><a href="{{ links.Support }}" title="{{ texts.SupportDesc }}">{{ texts.Support }}</a></li>
 {% if session.administrator %}
-            <li class="leaf"><a href="/page.php?path=administrace" title="{{ texts.AdministrationDesc }}">{{ texts.Administration }}</a></li>
+            <li class="leaf"><a href="{{ links.AdminSummary }}" title="{{ texts.AdministrationDesc }}">{{ texts.Administration }}</a></li>
 {% endif %}
           </ul>
         <div class="clear"></div>

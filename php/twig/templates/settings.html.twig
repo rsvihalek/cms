@@ -1,3 +1,16 @@
+{% if session.lang == 'en' %}
+{%   set OldPassword = 'Current Password' %}
+{%   set NewPassword1 = 'New Password' %}
+{%   set NewPassword2 = 'New password again' %}
+{%   set ChangePassword = 'Change Password' %}
+{%   set UpdateContact = 'Update Contact Information' %}
+{% else %}
+{%   set OldPassword = 'Stávající heslo' %}
+{%   set NewPassword1 = 'Nové heslo' %}
+{%   set NewPassword2 = 'Nové heslo znovu' %}
+{%   set ChangePassword = 'Změnit heslo' %}
+{%   set UpdateContact = 'Aktualizovat kontaktní údaje' %}
+{% endif %}
 {% if errormsg|length > 0 %}
 <p>{{ errormsg|raw }}</p>
 {% endif %}
@@ -5,17 +18,17 @@
   <input type="hidden" id="action" name="action" value="changepwd" />
 
   <table>
-    <tr><td>{{ texts.OldPassword }}:</td>
+    <tr><td>{{ OldPassword }}:</td>
     <td><input type="password" name="password" id="password" /></td></tr>
 
-    <tr><td>{{ texts.NewPassword1 }}:</td>
+    <tr><td>{{ NewPassword1 }}:</td>
     <td><input type="password" name="newpassword1" id="newpassword1" /></td></tr>
 
-    <tr><td>{{ texts.NewPassword2 }}:</td>
+    <tr><td>{{ NewPassword2 }}:</td>
     <td><input type="password" name="newpassword2" id="newpassword2" /></td></tr>
   </table>
 
-  <input type="submit" value="{{ texts.ChangePassword }}" />
+  <input type="submit" value="{{ ChangePassword }}" />
 </form>
 
 <br /><br />
@@ -23,5 +36,5 @@
 <form id="contact" name="contact" action="/settings.php" method="post">
   <input type="hidden" id="action" name="action" value="updatecontact" />
 {{ contact|raw }}
-  <input type="submit" value="{{ texts.UpdateContact }}" />
+  <input type="submit" value="{{ UpdateContact }}" />
 </form>

@@ -26,7 +26,7 @@ class TextComparator(Comparator):
         unifiedDiff = difflib.unified_diff(firstContent, secondContent)
         diffContent = []
         for line in unifiedDiff:
-            diffContent.append(line)
+            diffContent.append(line.replace('\n', ''))
 
         if len(diffContent) > 0:
             self.details.append('  !!! Text files are different: {}, {}'.format(self.firstFile, self.secondFile))

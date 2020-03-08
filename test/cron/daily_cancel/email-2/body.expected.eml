@@ -1,14 +1,14 @@
-Date: Sat, 22 Feb 2020 16:47:28 +0000
+Date: Wed, 26 Feb 2020 21:53:01 +0000
 From: ActivityMon Software <info@ActivityMon.com>
 Bcc: svihalek@activitymon.com
-Message-ID: <qujkUuYiA6cQDtybYLPlJVJBhc4KEqWLiU0kpIw45k@Win10Develop>
+Message-ID: <RsDqs2YjHZKSFkHgHdgP0oC8HIKYLnbSRAztVxL4HU@Win10Develop>
 X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
 MIME-Version: 1.0
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 To: =?UTF-8?Q?David_ko=C4=8D=C3=AD?= <david.koci@umgr.eu>
-Subject: =?UTF-8?Q?Zru=C5=A1en=C3=AD_objedn=C3=A1vky_v_obchod=C4=9B_d?=
- =?UTF-8?Q?ev.activitymon.com?=
+Subject: =?UTF-8?Q?Zru=C5=A1en=C3=AD_objedn=C3=A1vky_v_obchod=C4=9B_A?=
+ =?UTF-8?Q?ctivityMon.com?=
 
 <!doctype html>
 <html>
@@ -22,7 +22,7 @@ Subject: =?UTF-8?Q?Zru=C5=A1en=C3=AD_objedn=C3=A1vky_v_obchod=C4=9B_d?=
   <p>Vážený zákazníku,</p>
 
   <p>vzhledem k tomu, že jsme dosud neobdrželi Vaši platbu za objednávku na našem online obchodě
-  <a href="https://dev.activitymon.com">dev.activitymon.com</a>, byla tato objednávka zrušena.</p>
+  <a href="https://Account.ActivityMon.com">ActivityMon.com</a>, byla tato objednávka zrušena.</p>
 
   <p>Variabilní symbol zrušené objednávky: 10010<br />
   Celková částka zrušené objednávky: 1 899,00 Kč</p>

@@ -3,7 +3,7 @@ include_once '../../pageobsolete.php';
 include_once '../../invoice.php';
 include_once '../../confirmation.php';
 
-class frontendShop extends PageContact
+class frontendShop extends PageObsoleteContact
 {
   private $show = '';
   private $pricelistid = 0;
@@ -30,9 +30,12 @@ class frontendShop extends PageContact
     $this->texts['IssueDate'] = '';
 //      'VatDate'         => '',
     $this->texts['ExpireDate'] = '';
+
+    $this->links['DownloadInvoice'] = '';
+    $this->links['TermsConditions'] = '';
   }
 
-  public function title()
+  protected function title(): string
   {
     return $this->texts['Shop'];
   }
@@ -221,7 +224,7 @@ class frontendShop extends PageContact
       }
 
       // create purchase record
-      $purchaseguid = actmonPurchase('activitymon.com', 0, $account['id']);
+      $purchaseguid = actmonPurchase('ActivityMon.com', 0, $account['id']);
 
       // obtain invoice identifier
       $invoiceid = sqlSelectCount("SELECT MAX(Id) AS Count FROM Invoice");
@@ -247,7 +250,7 @@ class frontendShop extends PageContact
                 "UNHEX('" . $purchaseguid . "'), " .
                 $invoiceid . ", " .
                 "1, " . // proforma
-                $GLOBALS['sessionlangid'] . ", " .
+                $session['langid'] . ", " .
                 "'" . $issuedate->format('Y-m-d') . "', " .
                 "'" . $expiredate->format('Y-m-d') . "', " .
                 sqlNullString($email) . ", " .
@@ -335,7 +338,7 @@ class frontendShop extends PageContact
       $params['%SYMBOL%'] = $invoiceid;
       $params['%PRICE%'] = frontendMoney($pricetotalvat);
       $attachments['proforma-' . $invoiceid . '.pdf'] = $pdf;
-      mailSendTemplate($to, 'order', $GLOBALS['sessionlangid'], $params, $attachments);
+      mailSendTemplate($to, 'order', $session['langid'], $params, $attachments);
   
       $this->show = 'invoice';
       return;
@@ -368,7 +371,7 @@ class frontendShop extends PageContact
     return $name . ", " . $this->licenseType($subscription, $months);
   }
   
-  public function generateBody(): string
+  protected function generateBody(): string
   {
     global $environment;
 
@@ -432,7 +435,7 @@ class frontendShop extends PageContact
   
   private function productCategory(int $categoryid)
   {
-    global $sessionlangid;
+    global $session;
 
     $categoryrows = [];
     
@@ -514,7 +517,7 @@ class frontendShop extends PageContact
             'min' => $minlicenses,
             'max' => $maxlicenses,
             'units' => $this->texts[frontendUnits($maxlicenses, $unitid)],
-            'amount' => $this->generatePrice($price, $sessionlangid)
+            'amount' => $this->generatePrice($price, $session['langid'])
           ];
           array_push($pricelist, $pricelistrow);
 
@@ -720,17 +723,17 @@ class frontendShop extends PageContact
     }
     sqlFreeResult($result);
 
-    $url = '/generator.php?action=invoice&guid=' . $this->invoiceguid;
+    $url = $this->links['DownloadInvoice'] . '/' . strtolower($this->invoiceguid);
     $this->downloadurl = $url;
 
     $invoice = [
-      'id' => $invoiceid,
-      'issuedate' => frontendDate($issuedate),
+      'id' =>         $invoiceid,
+      'issuedate' =>  frontendDate($issuedate),
       'expiredate' => frontendDate($expiredate),
-      'total' => frontendMoney($pricetotal),
-      'totalvat' => frontendMoney($pricetotalvat),
-      'url' => $url,
-      'items' => $items
+      'total' =>      frontendMoney($pricetotal),
+      'totalvat' =>   frontendMoney($pricetotalvat),
+      'items' =>      $items,
+      'url' =>        $url
     ];
 
     $args = [

@@ -321,9 +321,11 @@ function frontendNews($visibility, $langid)
 
 function frontendMoney($money, $langid = null)
 {
+  global $session;
+
   if (!isset($langid))
   {
-    $langid = $GLOBALS['sessionlangid'];
+    $langid = $session['langid'];
   }
 
   switch ($langid) {
@@ -338,9 +340,11 @@ function frontendMoney($money, $langid = null)
 
 function frontendQuantity($quantity, $langid = null)
 {
+  global $session;
+
   if (!isset($langid))
   {
-    $langid = $GLOBALS['sessionlangid'];
+    $langid = $session['langid'];
   }
 
   switch ($langid) {
@@ -355,9 +359,11 @@ function frontendQuantity($quantity, $langid = null)
 
 function frontendDate($date, $langid = null)
 {
+  global $session;
+
   if (!isset($langid))
   {
-    $langid = $GLOBALS['sessionlangid'];
+    $langid = $session['langid'];
   }
 
   $year =  strtok($date, '-');
@@ -416,7 +422,7 @@ function frontendDuration($duration)
 
 function frontendLoadHtml(&$html, $langid = NULL)
 {
-  global $sessionlangid;
+  global $session;
 
   if (sizeof($html) == 0)
   {
@@ -425,7 +431,7 @@ function frontendLoadHtml(&$html, $langid = NULL)
 
   if (!isset($langid))
   {
-    $langid = $sessionlangid;
+    $langid = $session['langid'];
   }
 
   // create loading query

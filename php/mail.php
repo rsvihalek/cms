@@ -1,7 +1,5 @@
 <?php
 
-//include_once(__DIR__ . '/environment.php');
-
 function mailSendTemplate($to, $template, $langid, $params=array(), $attachments=NULL)
 {
   global $environment;
@@ -26,7 +24,7 @@ function mailSendTemplate($to, $template, $langid, $params=array(), $attachments
   }
 
   // add generic parameters
-  $params['%SITE%'] =      $environment->getHttpHost();
+  $params['%SITE%'] = $environment->getHttpHost();
   $params['%ACCOUNTCZ%'] = ACCOUNT_CZ;
 //  $params['%ACCOUNTSK%'] = ACCOUNT_SK;
   $params['%IBAN%'] =      IBAN;

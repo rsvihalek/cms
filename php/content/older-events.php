@@ -1,0 +1,31 @@
+<?php
+include_once(__DIR__ . '/../page.php');
+
+class PageOlderEvents extends Page
+{
+  public function __construct ()
+  {
+    parent::__construct();
+
+    $this->texts['OlderEvents'] = '';
+  }
+
+  protected function title(): string
+  {
+    return $this->texts['OlderEvents'];
+  }
+
+  protected function generateBody(): string
+  {
+    global $session;
+
+    // TODO: generate page header
+
+    $output = "<img src='https://static.activitymon.com/img/event.png' width='64' height='64' align='right' />\n";
+    $output .= frontendNews(2, $session['langid']);
+
+    return $output;
+  }
+}
+$page = new PageOlderEvents();
+?>

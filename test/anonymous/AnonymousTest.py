@@ -18,54 +18,30 @@ class AnonymousTest(PhpTest):
         self.Home()
 
         self.Page(
-            path='aktivity',
+            path='cs/aktivity',
             subDirectory='activities'
         )
         self.Page(
-            path='starsi-udalosti',
+            path='cs/starsi-udalosti',
             subDirectory='older_events'
         )
 
-        self.Download('download')
-        self.Download('download_parental', 'parental')
-        self.Download('download_commercial', 'commercial')
-        self.Download('download_network', 'network')
+        self.Page('cs/ke-stazeni', 'download')
+        self.Page('cs/ke-stazeni/rodicovska-kontrola', 'download_parental')
+        self.Page('cs/ke-stazeni/sledovani-zamestnancu', 'download_commercial')
+        self.Page('cs/ke-stazeni/sledovani-site', 'download_network')
 
-        # try SQL injection
-        for injection in context.sqlInjection:
-            self.Download('download', injection)
+        self.Page('cs/podpora', 'support')
 
-        testSupport = {
-            'directory': 'support',
-            'uri':       'support.php',
-        }
-        self.InvokePhpTest(testSupport)
+        self.Settings()
 
-        testSettings = {
-            'directory': 'settings',
-            'uri':       'settings.php',
-        }
-        self.InvokePhpTest(testSettings)
-
-        testLoginForm = {
-            'directory': 'login_form',
-            'uri':       'user.php',
-        }
-        self.InvokePhpTest(testLoginForm)
+        self.Page(
+            path='cs/ucet',
+            subDirectory='login_form'
+        )
 
         self.Host('rodicovska-kontrola.cz')
         self.Home('rkcz_home')
 
         self.Host('www.rodicovska-kontrola.cz')
         self.Home('wwwrkcz_home')
-
-    def Download(self, subDirectory, product=None):
-        definition = {
-            'directory': subDirectory,
-            'uri':       'download.php',
-        }
-        if not product is None:
-            definition['get'] = [
-                'product=' + product
-            ]
-        self.InvokePhpTest(definition)

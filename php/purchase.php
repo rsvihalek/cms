@@ -6,7 +6,7 @@ include_once 'actkey.php';
 function purchasePayed($purchaseguid)
 {
   global $environment;
-  global $sessionlangid;
+  global $session;
 
   // TODO: use transaction
 
@@ -172,7 +172,7 @@ function purchasePayed($purchaseguid)
   // send e-mail to the customer if requested
   if (count($to) > 0)
   {
-    mailSendTemplate($to, 'payment', $sessionlangid, $params, $attachments);
+    mailSendTemplate($to, 'payment', $session['langid'], $params, $attachments);
   }
 }
 
@@ -183,6 +183,17 @@ function purchaseCancel($purchaseguid, $sendmail)
   $canceldate = $environment->getCurrentDateTime();
   $update = "UPDATE Purchase SET Canceled='" . $canceldate->format('Y-m-d H:i:s') . "' WHERE Guid=UNHEX('" . $purchaseguid . "') AND Canceled IS NULL AND Payed IS NULL";
   sqlExecute($update);
+
+  $select = "SELECT ps.Name, ps.Url " .
+            "FROM Purchase p LEFT OUTER JOIN PurchaseSource ps ON p.SourceId=ps.Id " .
+            "WHERE p.Guid=0x" . $purchaseguid;
+  $result = sqlSelect($select);
+  $row = sqlFetchRow($result);
+  sqlFreeResult($result);
+  $params = [
+    '%SHOPNAME%' => $row['Name'],
+    '%SHOPURL%' =>  $row['Url']
+  ];
 
   // send e-mail to the customer if requested
   if ($sendmail)

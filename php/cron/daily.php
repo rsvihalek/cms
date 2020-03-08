@@ -1,9 +1,164 @@
 <?php
-include_once(__DIR__ . '/../actmon.php');
-include_once(__DIR__ . '/../sql.php');
+include_once(__DIR__ . '/cron.php');
 include_once(__DIR__ . '/../purchase.php');
 include_once(__DIR__ . '/../notification.php');
 
+class ScriptCronDaily extends ScriptCron
+{
+  public function invoke(): void
+  {
+    parent::invoke();
+
+    logInformation('Starting cron actions...');
+
+//  updateOSLabels();
+//  updateSetupVersion();
+    
+    $this->cleanupActivities();
+    $this->cleanupLogs();
+    $this->cleanupScriptsOutput();
+    $this->cleanupSessions();
+  
+    $this->cancelOrders();
+  
+    $this->mailYesterdayIssues();
+  
+    logInformation('Cron actions successfully finished...');
+  }
+
+  private function cleanupActivities(): void
+  {
+    // delete processed older activities XML
+    // TODO: take current time from the $environment
+    $delete = sprintf("DELETE FROM ActivityXml WHERE (Received<'%s') AND (Processed=1)",
+                      $this->weekAgoDateString);
+    sqlExecute($delete);
+  }
+
+  private function cleanupLogs(): void
+  {
+    global $environment;
+
+    // delete debug logs older than 1 month
+    $delete = sprintf("DELETE FROM Log WHERE (DATE(Timestamp) < '%s') AND (Severity <= 1)",
+                      $this->monthAgoDateString);
+    sqlExecute($delete);
+
+    $delete = sprintf("DELETE FROM SiteRequestLog WHERE (DATE(Timestamp) < '%s') AND (Severity <= 1)",
+                      $this->monthAgoDateString);
+    sqlExecute($delete);
+
+    // delete logs older than 1 year
+    $delete = sprintf("DELETE FROM Log WHERE DATE(Timestamp) < '%s'",
+                      $this->yearAgoDateString);
+    sqlExecute($delete);
+
+    $delete = sprintf("DELETE FROM SiteRequestLog WHERE DATE(Timestamp) < '%s'",
+                      $this->yearAgoDateString);
+    sqlExecute($delete);
+
+    $delete = sprintf("DELETE FROM SiteRequest WHERE DATE(Timestamp) < '%s'",
+                      $this->yearAgoDateString);
+    sqlExecute($delete);
+  }
+
+  private function cleanupScriptsOutput(): void
+  {
+    // delete scripts' output older than 1 week
+    $delete = sprintf("DELETE sro FROM SiteRequestOutput sro LEFT OUTER JOIN SiteRequest sr ON sro.RequestId=sr.Id " .
+                      "WHERE DATE(Timestamp) < '%s'",
+                      $this->weekAgoDateString);
+    sqlExecute($delete);
+  }
+
+  private function cleanupSessions(): void
+  {
+    // delete session records
+    $delete = sprintf("DELETE FROM AccountUserSession WHERE DATE(LastAccess) < '%s'",
+                      $this->nowDateString);
+    sqlExecute($delete);
+
+    // delete cart items of deleted sessions
+    $delete = "DELETE FROM CartItem WHERE NOT UserSessionGuid IN (SELECT Guid FROM AccountUserSession)";
+    sqlExecute($delete);
+  }
+
+  private function cancelOrders(): void
+  {
+    $select = sprintf("SELECT HEX(i.PurchaseGuid) AS PurchaseGuid " .
+                      "FROM Invoice i LEFT OUTER JOIN Purchase p ON i.PurchaseGuid=p.Guid " .
+                      "WHERE (i.Type=1) AND (p.Payed IS NULL) AND (p.Canceled IS NULL) AND (i.ExpireDate < '%s')",
+                      $this->nowDateString);
+    $result = sqlSelect($select);
+
+    $row = sqlFetchRow($result);
+    while (!empty($row))
+    {
+      $purchaseguid = $row['PurchaseGuid'];
+
+      logInformation('Canceling ' . $purchaseguid . ' purchase...');
+      purchaseCancel($purchaseguid, true);
+
+      $row = sqlFetchRow($result);
+    }
+    sqlFreeResult($result);
+  }
+
+  private function mailYesterdayIssues(): void
+  {
+    $issues = '';
+    $sql = sprintf("SELECT * FROM Log WHERE (DATE(Timestamp)='%s') AND (Severity >= 3) ORDER BY Timestamp",
+                   $this->yesterdayDateString);
+    $this->appendIssues($sql, $issues);
+
+    $sql = sprintf("SELECT Severity, Timestamp, Text FROM SiteRequestLog WHERE (DATE(Timestamp)='%s') AND (Severity >= 3) ORDER BY Id",
+                   $this->yesterdayDateString);
+    $this->appendIssues($sql, $issues);
+
+    // send e-mail when issued were found
+    if (!empty($issues))
+    {
+      $mail = "<!DOCTYPE html>\n" .
+              "<html>\n" .
+              "<head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /></head>\n" .
+              "<body>\n" .
+              $issues .
+              "</body>\n" .
+              "</html>\n";
+      notificationMail('Cron: issues found', $mail);
+    }
+  }
+
+  private function appendIssues($sql, &$issues): void
+  {
+    $result = sqlSelect($sql);
+    $row = sqlFetchRow($result);
+    if (!empty($row))
+    {
+      // generate table header
+      $issues .= "<table>\n";
+      // TODO: generate header row
+
+      // generate issues as table
+      do {
+        $issues .= "<tr>";
+        foreach ($row as $name => $value)
+        {
+          $issues .= "<td>";
+          $issues .= $value;
+          $issues .= "</td>";
+        }
+        $issues .= "</tr>\n";
+
+        $row = sqlFetchRow($result);
+      } while (!empty($row));
+      sqlFreeResult($result);
+
+      // generate end of table
+      $issues .= "</table>\n";
+    }
+  }
+}
 /*function updateOSLabels()
 {
   $select = 'SELECT osv.Id, os.Name AS OSName, osa.Name AS Architecture, osr.Name AS Role, Major, Minor, Build FROM ' .
@@ -53,169 +208,4 @@ include_once(__DIR__ . '/../notification.php');
   }
   sqlFreeResult($result);
 }*/
-
-function cleanupActivities()
-{
-  // delete processed older activities XML
-  // TODO: take current time from the $environment
-  $delete = "DELETE FROM ActivityXml WHERE (Received<DATE_SUB(CURDATE(), INTERVAL 7 DAY)) AND (Processed=1)";
-  sqlExecute($delete);
-}
-
-function cleanupSessions()
-{
-  // delete session records
-  // TODO: take current time from the $environment
-  $delete = "DELETE FROM AccountUserSession WHERE LastAccess < CURDATE()";
-  sqlExecute($delete);
-
-  // delete cart items of deleted sessions
-  // TODO: take current time from the $environment
-  $delete = "DELETE FROM CartItem WHERE NOT UserSessionGuid IN (SELECT Guid FROM AccountUserSession)";
-  sqlExecute($delete);
-}
-
-function cleanupScriptsOutput()
-{
-  global $environment;
-
-  $currentdate = $environment->getCurrentDateTime();
-  $weekago = clone $currentdate;
-  $weekago->sub(DateInterval::createFromDateString('7 day'));
-
-  // delete scripts' output older than 1 week
-  // TODO: implement this
-  $delete = "DELETE FROM ScriptRequestOutput WHERE (DATE(Timestamp) < '" . $weekago->format('Y-m-d') . "') AND (Severity <= 1)";
-  #sqlExecute($delete);
-}
-
-function cleanupLogs()
-{
-  global $environment;
-
-  $currentdate = $environment->getCurrentDateTime();
-  $monthago = clone $currentdate;
-  $monthago->sub(DateInterval::createFromDateString('1 month'));
-
-  // delete debug logs older than 1 month
-  $delete = "DELETE FROM Log WHERE (DATE(Timestamp) < '" . $monthago->format('Y-m-d') . "') AND (Severity <= 1)";
-  sqlExecute($delete);
-
-  $delete = "DELETE FROM SiteRequestLog WHERE (DATE(Timestamp) < '" . $monthago->format('Y-m-d') . "') AND (Severity <= 1)";
-  sqlExecute($delete);
-
-  $yearago = clone $currentdate;
-  $yearago->sub(DateInterval::createFromDateString('1 year'));
-
-  // delete logs older than 1 year
-  $delete = "DELETE FROM Log WHERE DATE(Timestamp) < '" . $yearago->format('Y-m-d') . "'";
-  sqlExecute($delete);
-
-  $delete = "DELETE FROM SiteRequestLog WHERE DATE(Timestamp) < '" . $yearago->format('Y-m-d') . "'";
-  sqlExecute($delete);
-
-  $delete = "DELETE FROM SiteRequest WHERE DATE(Timestamp) < '" . $yearago->format('Y-m-d') . "'";
-  sqlExecute($delete);
-}
-
-function cancelOrders()
-{
-  global $environment;
-
-  $curdatetime = $environment->getCurrentDateTime();
-  $select = "SELECT HEX(i.PurchaseGuid) AS PurchaseGuid " .
-            "FROM Invoice i LEFT OUTER JOIN Purchase p ON i.PurchaseGuid=p.Guid " .
-            "WHERE (i.Type=1) AND (p.Payed IS NULL) AND (p.Canceled IS NULL) AND (i.ExpireDate < '" . $curdatetime->format('Y-m-d') . "')";
-  $result = sqlSelect($select);
-
-  $row = sqlFetchRow($result);
-  while (!empty($row))
-  {
-    $purchaseguid = $row['PurchaseGuid'];
-
-    logInformation('Canceling ' . $purchaseguid . ' purchase...');
-    purchaseCancel($purchaseguid, true);
-
-    $row = sqlFetchRow($result);
-  }
-  sqlFreeResult($result);
-}
-
-function appendIssues($sql, &$issues)
-{
-  $result = sqlSelect($sql);
-  $row = sqlFetchRow($result);
-  if (!empty($row))
-  {
-    // generate table header
-    $issues .= "<table>\n";
-    // TODO: generate header row
-
-    // generate issues as table
-    do {
-      $issues .= "<tr>";
-      foreach ($row as $name => $value)
-      {
-        $issues .= "<td>";
-        $issues .= $value;
-        $issues .= "</td>";
-      }
-      $issues .= "</tr>\n";
-
-      $row = sqlFetchRow($result);
-    } while (!empty($row));
-    sqlFreeResult($result);
-
-    // generate end of table
-    $issues .= "</table>\n";
-  }
-}
-
-function mailIssues()
-{
-  global $environment;
-
-  $issues = '';
-
-  $yesterday = $environment->getCurrentDateTime();
-  $yesterday->sub(DateInterval::createFromDateString('1 day'));
-
-  $sql = "SELECT * FROM Log WHERE (DATE(Timestamp) = '" . $yesterday->format('Y-m-d') . "') AND (Severity >= 3) ORDER BY Timestamp";
-  appendIssues($sql, $issues);
-
-  $sql = "SELECT Severity, Timestamp, Text FROM SiteRequestLog WHERE (DATE(Timestamp) = '" . $yesterday->format('Y-m-d') . "') AND (Severity >= 3) ORDER BY Id";
-  appendIssues($sql, $issues);
-
-  // send e-mail when issued were found
-  if (!empty($issues))
-  {
-    $mail = "<!DOCTYPE html>\n" .
-            "<html>\n" .
-            "<head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /></head>\n" .
-            "<body>\n" .
-            $issues .
-            "</body>\n" .
-            "</html>\n";
-     notificationMail('Cron: issues found', $mail);
-  }
-}
-
-function cron()
-{
-  logInformation('Starting cron actions...');
-
-//  updateOSLabels();
-//  updateSetupVersion();
-
-  cleanupActivities();
-  cleanupLogs();
-  cleanupScriptsOutput();
-  cleanupSessions();
-
-  cancelOrders();
-
-  mailIssues();
-
-  logInformation('Cron actions successfully finished...');
-}
 ?>

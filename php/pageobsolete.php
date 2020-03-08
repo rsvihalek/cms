@@ -12,7 +12,7 @@ class PageObsolete extends Page
   }
 }
 
-class PageContact extends PageObsolete
+class PageObsoleteContact extends PageObsolete
 {
   public function __construct(int $scriptid)
   {

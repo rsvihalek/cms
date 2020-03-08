@@ -1,6 +1,14 @@
 <?php
 include_once('../../page.php');
 
+class PageNotFoundException extends Exception
+{
+  public function __construct($pathNotFound)
+  {
+    parent::__construct('Requested page not found: '. $pathNotFound);
+  }
+}
+
 class PageStatic extends Page
 {
   private $title = '';
@@ -11,15 +19,15 @@ class PageStatic extends Page
     parent::__construct();
 
     $this->title = $title;
-    $this->body = $body;
+    $this->body =  $body;
   }
 
-  public function title()
+  protected function title(): string
   {
     return $this->title;
   }
   
-  public function generateBody()
+  protected function generateBody(): string
   {
     $output = "<h1 class='page-title'>" . $this->title . "</h1>\n";
     $output .= $this->body;
@@ -27,45 +35,120 @@ class PageStatic extends Page
   }
 }
 
+class PageStaticInternal extends PageStatic
+{
+  public function __construct($name, $langid)
+  {
+    $select = "SELECT sph.Title, sph.Html FROM SitePageHtml sph LEFT OUTER JOIN SitePage sp ON sph.PageId=sp.Id " .
+              "WHERE sp.Name='" . $name . "' AND sph.LanguageId=" . sqlEscapeString($langid);
+    $result = sqlSelect($select);
+    $row = sqlFetchRow($result);
+    if (empty($row))
+    {
+      logCritical('Internal page not found: ' . $name);
+      // TODO: throw exception
+    }
+    sqlFreeResult($result);
+
+    // call parent implementation
+    parent::__construct($row['Title'], $row['Html']);
+  }
+}
+
 function pageCreate()
 {
   global $environment;
 
-  // default language is Czech
-  // TODO: obtain identifier of the really used language
-  $langid = 1;
-
-  $path = $environment->getParam('path');
-  $select = "SELECT spg.Script, sph.Title, sph.Html FROM SitePath sp " .
-            "LEFT OUTER JOIN SitePage spg ON sp.PageId=spg.Id " .
-            "LEFT OUTER JOIN SitePageHtml sph ON (spg.Id=sph.PageId AND sph.LanguageId=" . sqlEscapeString($langid) . ") " .
-            "WHERE sp.Path='" . sqlEscapeString($path) . "'";
-  $result = sqlSelect($select);
-  $row = sqlFetchRow($result);
-  sqlFreeResult($result);
-
-  if (!empty($row))
+  try
   {
-    $script = $row['Script'];
-    if (empty($script))
+    $path = $environment->getParam('path');
+    // TODO: check path for invalid characters
+
+    // check for language in the path
+    $langid = 1; // default language is Czech
+    $items = explode('/', $path);
+    if (count($items) > 0)
     {
-      $title = $row['Title'];
-      $html =  $row['Html'];
-      $page = new PageStatic($title, $html);
+      $languages = [
+        'cs' => '',
+        'en' => ''
+      ];
+      $language = $items[0];
+      if (array_key_exists($language, $languages))
+      {
+        //logDebug('Language path: ' . $language);
+
+        // TODO: obtain identifier from the language
+        array_splice($items, 0, 1);
+      }
+    }
+
+    // obtain name of page 
+    $count = count($items);
+    if ($count > 0)
+    {
+      $conditions = [];
+      $maxparams = ($count > 1) ? 1 : ($count - 1);
+      for ($params = 0; $params <= $maxparams; ++$params)
+      {
+        // create page path without parameters
+        $pathitems = $items;
+        if ($params > 0)
+        {
+          array_splice($pathitems, -$params);
+        }
+        $path = implode('/', $pathitems);
+
+        $condition = "sph.Path='" . sqlEscapeString($path) . "' AND sp.Parameters=" . $params;
+        array_push($conditions, $condition);
+      }
+      $select = "SELECT sp.Name FROM SitePath sph LEFT OUTER JOIN SitePage sp ON sph.PageId=sp.Id " .
+                "WHERE (sph.LanguageId=" . $langid . ") AND ((" . implode(') OR (', $conditions) . "))";
+      $result = sqlSelect($select);
+      $row = sqlFetchRow($result);
+      sqlFreeResult($result);
+
+      $pagename = empty($row) ? 'PageNotFound' : $row['Name'];
     }
     else
     {
-      $scriptpath = '../../' . $script;
-      include_once($scriptpath);
+      $pagename = 'PageHome';
+    }
+
+    // obtain page definition
+    $select = "SELECT spg.Script, spg.Parameters, sph.Title, sph.Html FROM " .
+              "SitePage spg LEFT OUTER JOIN SitePageHtml sph ON (spg.Id=sph.PageId AND sph.LanguageId=" . $langid . ") " .
+              "WHERE spg.Name='" . $pagename . "'";
+    $result = sqlSelect($select);
+    $row = sqlFetchRow($result);
+    sqlFreeResult($result);
+
+    if (!empty($row))
+    {
+      $script = $row['Script'];
+      if (empty($script))
+      {
+        $title = $row['Title'];
+        $html =  $row['Html'];
+        $page = new PageStatic($title, $html);
+      }
+      else
+      {
+        $params = $row['Parameters'];
+        $parameters = $items;
+        array_splice($parameters, 0, -$params);
+
+        $scriptpath = '../../content/' . $script;
+        include_once($scriptpath);
+      }
     }
   }
-
-  if (empty($page))
+  catch(PageNotFoundException $exception)
   {
     // load unknown page
     $name = 'UnknownPage';
     $select = "SELECT sph.Title, sph.Html FROM SitePageHtml sph LEFT OUTER JOIN SitePage sp ON sph.PageId=sp.Id " .
-              "WHERE sp.Name='" . sqlEscapeString($name) . "' AND sph.LanguageId=" . sqlEscapeString($langid);
+              "WHERE sp.Name='" . $name . "' AND sph.LanguageId=" . sqlEscapeString($langid);
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
     sqlFreeResult($result);

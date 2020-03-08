@@ -11,41 +11,33 @@ class AdminTest(PhpTest):
         self.LoginAsAdmin('login')
 
         self.Home()
+        self.DownloadActivationKeyPdf(
+            activationKeyUuid='80a774326f8b46659f56f197b3d108a5',
+            subDirectory='actkey_parental'
+        )
 
-        self.Page('administrace', 'admin_summary')
+        self.Page('cs/administrace', 'admin_summary')
 
-        self.Page('administrace/objednavky', 'admin_orders')
+        self.Page('cs/administrace/objednavky', 'admin_orders')
 
-        testAdminOrdersDownloadPdfPre = {
-            'directory': 'admin_orders_downloadpdf_pre',
-            'uri':       'generator.php',
-            'get':       [
-                'action=invoice',
-                'guid=233C68A59ED4473BBAE3F861D5677505',
-            ],
-            'extension': 'pdf',
-        }
-        self.InvokePhpTest(testAdminOrdersDownloadPdfPre)
+        self.DownloadInvoicePdf(
+            invoiceUuid='233C68A59ED4473BBAE3F861D5677505',
+            subDirectory='admin_orders_downloadpdf_pre'
+        )
 
-        get = [
+        post = [
             'purchase=48CF75E0DCAB474BBAC9F0324F210756',
         ]
         self.Page(
             path='administrace/objednavky',
             subDirectory='admin_orders_regeneratepdf',
             action='updatepdf',
-            get=get)
+            post=post)
 
-        testAdminOrdersDownloadPdfPost = {
-            'directory': 'admin_orders_downloadpdf_post',
-            'uri':       'generator.php',
-            'get':       [
-                'action=invoice',
-                'guid=233C68A59ED4473BBAE3F861D5677505',
-            ],
-            'extension': 'pdf',
-        }
-        self.InvokePhpTest(testAdminOrdersDownloadPdfPost)
+        self.DownloadInvoicePdf(
+            invoiceUuid='233C68A59ED4473BBAE3F861D5677505',
+            subDirectory='admin_orders_downloadpdf_post'
+        )
 
         self.PrepareUuids([
             'ac4eb8cc68ad44e186b6b9992570ea22', # purchase
@@ -98,3 +90,17 @@ class AdminTest(PhpTest):
         )
 
         self.Logout()
+
+    def DownloadInvoicePdf(self, invoiceUuid, subDirectory):
+        self.Page(
+            path='cs/ke-stazeni/faktura/' + invoiceUuid,
+            subDirectory=subDirectory,
+            extension='pdf'
+        )
+
+    def DownloadActivationKeyPdf(self, activationKeyUuid, subDirectory):
+        self.Page(
+            path='cs/ke-stazeni/aktivacni-klic/' + activationKeyUuid,
+            subDirectory=subDirectory,
+            extension='pdf'
+        )

@@ -1,5 +1,12 @@
+{% if session.lang == 'en' %}
+{%   set LoginName = 'Login Name (E-mail Address)' %}
+{%   set Password = 'Password' %}
+{% else %}
+{%   set LoginName = 'Přihlašovací jméno (e-mailová adresa)' %}
+{%   set Password = 'Heslo' %}
+{% endif %}
 {% if errormsg|length > 0 %}
-{{ errormsg|raw }}
+<p>{{ errormsg|raw }}</p>
 {% endif %}
 {% if email|length > 0 %}
 {{ texts.AccountMail|raw }}
@@ -9,8 +16,8 @@
 
   <table class="invisible">
     <tr class="invisible"><td class="invisible"><table class="invisible">
-      <tr class="invisible"><td class="invisible">{{ texts.LoginName }}:</td><td class="invisible"><input type="text" name="user" /></td></tr>
-      <tr class="invisible"><td class="invisible">{{ texts.Password }}:</td><td class="invisible"><input type="password" name="password" /></td></tr>
+      <tr class="invisible"><td class="invisible">{{ LoginName }}:</td><td class="invisible"><input type="text" name="user" /></td></tr>
+      <tr class="invisible"><td class="invisible">{{ Password }}:</td><td class="invisible"><input type="password" name="password" /></td></tr>
       <tr class="invisible"><td class="invisible">{{ texts.Password2 }}:</td><td class="invisible"><input type="password" name="password2" /></td></tr>
     </table></td></tr>
 

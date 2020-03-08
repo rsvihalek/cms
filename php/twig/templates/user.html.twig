@@ -1,3 +1,12 @@
+{% if session.lang == 'en' %}
+{%   set LoginName = 'Login Name (E-mail Address)' %}
+{%   set Password = 'Password' %}
+{%   set Login = 'Login' %}
+{% else %}
+{%   set LoginName = 'Přihlašovací jméno (e-mailová adresa)' %}
+{%   set Password = 'Heslo' %}
+{%   set Login = 'Přihlásit se' %}
+{% endif %}
 <table class="invisible">
   <tr class="invisible">
     <td class="invisible"><img src="{{STATIC_ROOT}}login.png" width="92" height="92" /></td>
@@ -6,10 +15,10 @@
         <input type="hidden" id="action" name="action" value="login" />
         <table class="invisible">
           <tr class="invisible"><td class="invisible"><table class="invisible">
-            <tr><td class="invisible">{{ texts.LoginName }}:</td><td class="invisible"><input type="email" name="user" /></td></tr>
-            <tr><td class="invisible">{{ texts.Password }}:</td><td class="invisible"><input type="password" name="password" /></td></tr>
+            <tr><td class="invisible">{{ LoginName }}:</td><td class="invisible"><input type="email" name="user" /></td></tr>
+            <tr><td class="invisible">{{ Password }}:</td><td class="invisible"><input type="password" name="password" /></td></tr>
           </table></td></tr>
-          <tr class="invisible"><td class="invisible"><input type="submit" value="{{ texts.Login }}" /></td></tr>
+          <tr class="invisible"><td class="invisible"><input type="submit" value="{{ Login }}" /></td></tr>
         </table>
       </form>
     </td>

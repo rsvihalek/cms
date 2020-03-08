@@ -67,6 +67,16 @@ class Page extends ScriptOutput
     'News' => '',
   );
   protected $links = array(
+    'PageHome' => '',
+    'ActivitiesSummary' => '',
+    'Shop' => '',
+    'Download' => '',
+    'Support' => '',
+    'AdminSummary' => '',
+    'Account' => '',
+    'AccountLogout' => '',
+    'AccountRegistration' => '',
+    'AccountSettings' => '',
     'OlderEvents' => ''
   );
 
@@ -77,10 +87,62 @@ class Page extends ScriptOutput
   
   public function invoke()
   {
+    global $environment;
+
     $head = $this->generateHead();
     $body = $this->generateBody();
     $leftpane = $this->generateLeftPane();
     $footer = $this->generateFooter();
+
+    // create top level menu
+/*    $menu = [];
+    $item = [
+      'url' =>         $this->links['PageHome'],
+      'label' =>       $this->texts['Summary'],
+      'description' => $this->texts['SummaryDesc']
+    ];
+    array_push($menu, $item);
+
+    if ($environment->hasActivity())
+    {
+      $item = [
+        'url' =>         $this->links['ActivitiesSummary'],
+        'label' =>       $this->texts['Activities'],
+        'description' => $this->texts['ActivitiesDesc']
+      ];
+      array_push($menu, $item);
+    }
+
+    $item = [
+      'url' =>         $this->links['Shop'],
+      'label' =>       $this->texts['Shop'],
+      'description' => $this->texts['ShopDesc']
+    ];
+    array_push($menu, $item);
+
+    $item = [
+      'url' =>         $this->links['Download'],
+      'label' =>       $this->texts['Download'],
+      'description' => $this->texts['DownloadDesc']
+    ];
+    array_push($menu, $item);
+
+    $item = [
+      'url' =>         $this->links['Support'],
+      'label' =>       $this->texts['Support'],
+      'description' => $this->texts['SupportDesc']
+    ];
+    array_push($menu, $item);
+
+    if (sessionIsAdministrator())
+    {
+      $item = [
+        'url' =>         $this->links['AdminSummary'],
+        'label' =>       $this->texts['Administration'],
+        'description' => $this->texts['AdministrationDesc']
+      ];
+      array_push($menu, $item);
+    }*/
 
     // render resulting page
     $args = [
@@ -88,6 +150,7 @@ class Page extends ScriptOutput
       'body' =>     $body,
       'leftpane' => $leftpane,
       'footer' =>   $footer,
+//      'menu' =>     $menu
     ];
     $this->renderTemplateToOutput('page.html.twig', $args);
   }
@@ -95,13 +158,13 @@ class Page extends ScriptOutput
   public function loadLocalizedTexts()
   {
     global $environment;
-    global $sessionlangid;
+    global $session;
 
     frontendLoadHtml($this->texts);
 
     $select = "SELECT Variable, Text FROM " .
               "ScriptText st " .
-              "WHERE (st.ScriptId IS NULL OR st.ScriptId=" . $this->scriptid . ") AND (LanguageId IS NULL OR LanguageId=" . $sessionlangid . ")";
+              "WHERE (st.ScriptId IS NULL OR st.ScriptId=" . $this->scriptid . ") AND (LanguageId IS NULL OR LanguageId=" . $session['langid'] . ")";
     $result = sqlSelect($select);
 
     $row = sqlFetchRow($result);
@@ -118,16 +181,18 @@ class Page extends ScriptOutput
     sqlFreeResult($result);
   }
 
-  protected function title()
+  protected function title(): string
   {
     return $this->texts['PageTitle'];
   }
 
   protected function generateHead()
   {
+    global $session;
+
     if (sizeof($this->links) > 0)
     {
-      $langid = $GLOBALS['sessionlangid'];
+      $langid = $session['langid'];
     
       // create loading query
       $names = "";
@@ -140,7 +205,12 @@ class Page extends ScriptOutput
         $names .= "'" . $name . "'";
       }
     
-      $select = "SELECT sp.Name, spth.Path FROM " .
+      $languages = [
+        0 => 'en',
+        1 => 'cs'
+      ];
+
+      $select = "SELECT sp.Name, spth.Path, spth.LanguageId FROM " .
                 "SitePage sp LEFT OUTER JOIN SitePath spth ON ((sp.Id = spth.PageId) AND (LanguageId=" . $langid . " OR (LanguageId IS NULL))) " .
                 "WHERE sp.Name IN (" . $names . ")";
       $result = sqlSelect($select);
@@ -148,8 +218,18 @@ class Page extends ScriptOutput
       $row = sqlFetchRow($result);
       while (!empty($row))
       {
-        $name = $row['Name'];
-        $path = $row['Path'];
+        $name =   $row['Name'];
+        $path =   $row['Path'];
+        $langid = $row['LanguageId'];
+
+        if (array_key_exists($langid, $languages))
+        {
+          $path = '/' . $languages[$langid] . '/' . $path;
+        }
+        else
+        {
+          $path = '/' . $path;
+        }
     
         $this->links[$name] = $path;
     
@@ -167,7 +247,7 @@ class Page extends ScriptOutput
     return $this->renderTemplate('head.html.twig', $args);
   }
 
-  protected function linkUrl ($name, $params=null)
+/*  protected function linkUrl ($name, $params=null)
   {
     $link = '/page.php?path=' . $this->links[$name];
 
@@ -177,30 +257,31 @@ class Page extends ScriptOutput
     }
 
     return $link;
-  }
+  }*/
 
-  protected function generateALink($name, $label, $params=null)
+  protected function generateALink($name, $label): string
   {
-    $atag = '<a href="' . $this->linkUrl($name, $params) . '">' . $label . '</a>';
+    $atag = '<a href="' . $this->links[$name] . '">' . $label . '</a>';
     return $atag;
   }
 
   protected function generateLeftPane()
   {
-    global $sessionlangid;
+    global $session;
     $news = "<h2>" . $this->texts['News'] . "</h2>\n" .
             "<div class='content'>\n" .
-            frontendNews(1, $sessionlangid) . "\n" .
+            frontendNews(1, $session['langid']) . "\n" .
             $this->generateALink('OlderEvents', $this->texts['OlderEventsLink']) . "\n" .
             "</div>";
     return $news;
   }
 
-  protected function generateBody()
+  protected function generateBody(): string
   {
+    return '';
   }
 
-  public function generateFooter()
+  protected function generateFooter(): string
   {
     global $environment;
     global $version;
@@ -222,24 +303,55 @@ class Page extends ScriptOutput
     return $this->renderTemplate('footer.html.twig', $args);
   }
 
-  protected function renderTemplate($template, $args=[])
+  protected function renderTemplate($template, $args=[]): string
   {
     global $session;
-    global $sessionuser; // TODO: isn't it part of $session variable?
 
     $argsession['administrator'] = sessionIsAdministrator();
     $argsession['anonymous'] =     sessionIsAnonymous();
-    $argsession['user'] =          $sessionuser;
+    $argsession['user'] =          $session['user'];
     $argsession['carttotal'] =     frontendMoney($session['carttotal']);
     $argsession['carttotalvat'] =  frontendMoney($session['carttotal'] * (1 + VAT));
 
     $args['session'] = $argsession;
     $args['texts'] =   $this->texts;
+    $args['links'] =   $this->links;
 
     // call parent implementation
     return parent::renderTemplate($template, $args);
   }
 }
+
+class PageContact extends Page
+{
+  public function __construct()
+  {
+    parent::__construct();
+
+    $this->texts['InvoiceEmail'] = '';
+    $this->texts['InvoicePhone'] = '';
+    $this->texts['InvoiceFirstName'] = '';
+    $this->texts['InvoiceLastName'] = '';
+    $this->texts['InvoiceCompany'] = '';
+    $this->texts['InvoiceStreet'] = '';
+    $this->texts['InvoiceCity'] = '';
+    $this->texts['InvoiceZip'] = '';
+    $this->texts['InvoiceState'] = '';
+    $this->texts['InvoiceCountry'] = '';
+    $this->texts['InvoiceRegistrationId'] = '';
+    $this->texts['InvoiceVatId'] = '';
+  }
+
+  protected function invoiceContact($row, $required='')
+  {
+    $args = [
+      'contact' => $row,
+      'required' => $required
+    ];
+    return $this->renderTemplate('contact.html.twig', $args);
+  }
+}
+
 function pageProcess()
 {
   scriptProcess();

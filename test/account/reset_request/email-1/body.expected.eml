@@ -1,7 +1,7 @@
-Date: Sat, 22 Feb 2020 16:40:28 +0000
+Date: Tue, 3 Mar 2020 22:26:08 +0000
 From: ActivityMon Software <info@ActivityMon.com>
 Bcc: svihalek@activitymon.com
-Message-ID: <iXXGrCzerInzNLUsFDYqZ9qbfSHPaMCxXOw2iNuMgc@Win10Develop>
+Message-ID: <LZWJLJpGRRSY4Nts6ZiuGyaiJAa2RXZZ6ovUmlSois@Win10Develop>
 X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
 MIME-Version: 1.0
 Content-Type: text/html; charset=UTF-8
@@ -25,7 +25,7 @@ Subject: =?UTF-8?Q?Resetov=C3=A1n=C3=AD_hesla_=C3=BA=C4=8Dtu_port?=
     na portálu <a href="https://dev.activitymon.com">dev.activitymon.com</a>. Pokud jste tuto žádost zaslal(a)
     Vy klepněte pro potvrzení změny hesla na tento odkaz:</p>
 
-  <p><a href="https://dev.activitymon.com/confirmation.php?guid=38cd5ad687fa4fe98015870b6e877df3">https://dev.activitymon.com/confirmation.php?guid=38cd5ad687fa4fe98015870b6e877df3</a></p>
+  <p><a href="https://dev.activitymon.com/cs/potvrzeni/38cd5ad687fa4fe98015870b6e877df3">https://dev.activitymon.com/cs/potvrzeni/38cd5ad687fa4fe98015870b6e877df3</a></p>
 
   <p>V případě, že jste o vytvoření uživatelského účtu nezažádali, se omlouváme za nevyžádanou poštu. Tento
     e-mail prostě ignorujte a smažte jej, žádná další akce z Vaší strany není potřeba - heslo k Vašemu účtu zůstane nezměněno.</p>

@@ -138,7 +138,7 @@ class PhpTest(object):
     def RemoteAddr(self, remoteAddr):
         self.groupDefinition['remoteaddr'] = remoteAddr
 
-    def Page(self, path, subDirectory, action=None, get=None, post=None):
+    def Page(self, path, subDirectory, action=None, get=None, post=None, extension='htm'):
 
         testGet = [
             'path=' + path
@@ -162,31 +162,31 @@ class PhpTest(object):
             'hostpath':  'php\\sites\\activitymon.com\\',
             'uri':       'page.php',
             'get':       testGet,
+            'extension': extension
         }
         if not post is None:
             definition['post'] = testPost
 
         self.InvokePhpTest(definition)
 
-    def Home(self, subDirectory='home'):
-        definition = {
-            'directory': subDirectory,
-            'uri':       'summary.php',
-        }
-        self.InvokePhpTest(definition)
+    def Home(self, subDirectory='home', post=None):
+        self.Page(
+            path='cs/uvod',
+            subDirectory=subDirectory,
+            post=post
+        )
 
     def Login(self, user, password, subDirectory='login'):
-        definition = {
-            'directory': subDirectory,
-            'hostpath':  'php\\sites\\activitymon.com\\',
-            'uri':       'user.php',
-            'post':      [
-                'action=login',
-                'user=' + user,
-                'password=' + password,
-            ],
-        }
-        self.InvokePhpTest(definition)
+        post = [
+            'action=login',
+            'user=' + user,
+            'password=' + password
+        ]
+        self.Page(
+            path='cs/ucet',
+            subDirectory=subDirectory,
+            post=post
+        )
 
     def LoginAsAdmin(self, subDirectory='admin_login'):
         self.Login(
@@ -196,15 +196,10 @@ class PhpTest(object):
         )
 
     def Logout(self, subDirectory='logout'):
-        definition = {
-            'directory': subDirectory,
-            'hostpath':  'php\\sites\\activitymon.com\\',
-            'uri':       'user.php',
-            'get':       [
-                'action=logout',
-            ],
-        }
-        self.InvokePhpTest(definition)
+        self.Page(
+            path='cs/ucet/odhlasit',
+            subDirectory=subDirectory
+        )
 
     def ApiTest(self, action, subDirectory, definition, userAgent='ActivityMon'):
         definition['hostpath'] =  'php\\sites\\api.activitymon.com\\'
@@ -263,30 +258,44 @@ class PhpTest(object):
         self.ApiTest('activate', subDirectory, definition)
 
     def MarkPurchaseAsTest(self, purchaseUuid, subDirectory):
-        definition = {
-            'directory': subDirectory,
-            'uri':       'page.php',
-            'hostpath':  'php\\sites\\activitymon.com\\',
-            'get':       [
-                'path=administrace/objednavky',
-                'action=marktest',
-                'purchase=' + purchaseUuid,
-            ],
-        }
-        self.InvokePhpTest(definition)
+        post = [
+            'purchase=' + purchaseUuid,
+        ]
+        self.Page(
+            path='administrace/objednavky',
+            subDirectory=subDirectory,
+            action='marktest',
+            post=post
+        )
 
     def MarkPurchaseAsPayed(self, purchaseUuid, subDirectory):
-        get = [
+        post = [
             'purchase=' + purchaseUuid,
         ]
         self.Page(
             path='administrace/objednavky',
             subDirectory=subDirectory,
             action='payed',
-            get=get)
+            post=post
+        )
 
     def DeleteTestPurchases(self, subDirectory='admin_orders_deletetests'):
         self.Page(
             path='administrace/objednavky',
             subDirectory=subDirectory,
-            action='deltests')
+            action='deltests'
+        )
+
+    def Confirmation(self, confirmationUuid, subDirectory, post=None):
+        self.Page(
+            path='cs/potvrzeni/' + confirmationUuid,
+            subDirectory=subDirectory,
+            post=post
+        )
+        
+    def Settings(self, subDirectory='settings', post=None):
+        self.Page(
+            path='cs/ucet/nastaveni',
+            subDirectory=subDirectory,
+            post=post
+        )

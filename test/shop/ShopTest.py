@@ -30,6 +30,7 @@ class ShopTest(PhpTest):
         self.Account('account')
 
         # TODO: try different password
+        confirmationUuid='579e8966b45d4a2f801891a154b3fede'
         testRegister = {
             'directory': 'register',
             'uri':       'shop.php',
@@ -41,19 +42,23 @@ class ShopTest(PhpTest):
             ],
         }
         self.PrepareUuids([
-            '579e8966b45d4a2f801891a154b3fede', # confirmation
+            confirmationUuid # confirmation
         ])
         self.InvokePhpTest(testRegister)
 
-        testConfirmation = {
-            'directory': 'confirmation',
-            'uri':       'confirmation.php',
-            'get':       [
-                'guid=579e8966b45d4a2f801891a154b3fede',
-                'session=32fcb30f78df4241b768f6507cd2db82',
-            ],
-        }
-        self.InvokePhpTest(testConfirmation)
+        self.Confirmation(
+            confirmationUuid=confirmationUuid,
+            subDirectory='confirmation'
+        )
+        #testConfirmation = {
+        #    'directory': 'confirmation',
+        #    'uri':       'confirmation.php',
+        #    'get':       [
+        #        'guid=579e8966b45d4a2f801891a154b3fede',
+        #        'session=32fcb30f78df4241b768f6507cd2db82',
+        #    ],
+        #}
+        #self.InvokePhpTest(testConfirmation)
 
         testContact = {
             'directory': 'contact',
@@ -83,15 +88,12 @@ class ShopTest(PhpTest):
 
         # cancel the order from the home page
         self.Home()
-        testHomeCancel = {
-            'directory': 'home_cancel',
-            'uri':       'summary.php',
-            'get':       [
-                'action=cancelorder',
-                'purchase=c61a2cb47b0348b89f639441df4d7a62',
-            ],
-        }
-        self.InvokePhpTest(testHomeCancel)
+
+        post = [
+            'action=cancelorder',
+            'purchase=c61a2cb47b0348b89f639441df4d7a62'
+        ]
+        self.Home('home_cancel', post)
 
         # test successfull ActivityMon Parental Control activation key purchase
         parentalKeyPurchaseUuid='ce1a12bfc5d1493eba29ebf5c6102024'

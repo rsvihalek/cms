@@ -1,0 +1,58 @@
+{{ header|raw }}
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='purchase' />
+  <input type='number' id='quantity' name='quantity' value='160' />
+  <select id='customer' name='customer' >
+{% for customer in customers %}
+    <option value='{{ customer.uuid }}'>{{ customer.label }}</option>
+{% endfor %}
+  </select>
+  <input type='submit' value='{{ texts.CreatePurchase }}' />
+</form>
+
+<table>
+  <tr>
+    <th width='300'>{{ texts.Timestamp }}</th>
+    <th width='300'>{{ texts.OrderInvoices }}</th>
+    <th width='400'>{{ texts.OrderOperations }}</th>
+  </tr>
+{% for purchase in purchases %}
+  <tr>
+    <td>
+{% if purchase.canceled %}
+      <img src='https://static.activitymon.com/img/na/32.png' align='left' />
+{% elseif purchase.payed %}
+      <img src='https://static.activitymon.com/img/check/32.png' align='left' />
+{% endif %}
+      {{ texts.OrderCreated }}: {{ purchase.created }}<br />
+{% if purchase.canceled %}
+      {{ texts.OrderCanceled }}: {{ purchase.canceled }}
+{% elseif purchase.payed %}
+      {{ texts.OrderPayed }}: {{ purchase.payed }}
+{% else %}
+      {{ texts.OrderNotPayed }}
+{% endif %}
+    </td><td>
+{% if purchase.invoices|length == 0 %}
+      {{ purchase.source }}
+{% else %}
+{% for invoice in purchase.invoices %}
+      <a href='/cs/ke-stazeni/faktura/{{ invoice.uuid|lower }}'>{{ invoice.id }}-{{ invoice.label }}</a>{% if not loop.last %}<br />{% endif %} 
+{% endfor %}
+{% endif %}
+    </td><td><form method='post' style='display: inline-block;'>
+{% for action in purchase.actions %}
+      <input type='hidden' name='action' value='{{ action.name }}' /><input type='hidden' name='purchase' value='{{ purchase.uuid }}' /><input type='submit' value='{{ action.label }}' />
+{% if not loop.last %}
+    </form><form method='post' style='display: inline-block;'>
+{% endif %}
+{% endfor %}
+    </form></td>
+  </tr>
+{% endfor %}
+</table>
+
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='deltests' />
+  <input type='submit' value='{{ texts.DeleteTests }}' />
+</form>

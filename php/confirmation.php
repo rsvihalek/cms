@@ -20,7 +20,7 @@ function confirmAccount($user, $password, $type, $mailtemplate)
   $params['%EMAIL%'] =            $user;
 
   // send e-mail to the user
-  $mailid = mailSendTemplate($to, $mailtemplate, $GLOBALS['sessionlangid'], $params);
+  $mailid = mailSendTemplate($to, $mailtemplate, $session['langid'], $params);
 
   // create generic confirmation record
   $insert = "INSERT INTO Confirmation (Guid, Type, RemoteAddrId, MailSentId) VALUES (" .

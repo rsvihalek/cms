@@ -168,7 +168,7 @@ class ShareItScript extends Script
       sqlFreeResult($result);
 
       // create purchase record
-      $purchaseguid = actmonPurchase('shareit.com', $test);
+      $purchaseguid = actmonPurchase('ShareIt.de', $test);
 
       // store ShareIt purchase information
       $insert = "INSERT INTO PurchaseShareIt (PurchaseGuid, PURCHASE_ID, " .
