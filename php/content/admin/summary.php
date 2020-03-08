@@ -39,7 +39,7 @@ class frontendAdminSummary extends PageAdmin
     $select = "SELECT osv.Label AS Label, COUNT(*) AS Count FROM " .
               "UpdateRequest ur LEFT OUTER JOIN OSVersion osv ON ur.OSVersionId=osv.Id " .
               "GROUP BY ur.OSVersionId " .
-              "ORDER BY osv.Major DESC, osv.Minor DESC, osv.Build DESC, osv.ArchitectureId DESC";
+              "ORDER BY osv.Major DESC, osv.Minor DESC, osv.RoleId ASC, osv.Build DESC, osv.ArchitectureId DESC";
     $chartos = 'chart_os';
     $result = sqlSelect($select);
     $chart1 = [

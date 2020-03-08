@@ -32,7 +32,7 @@ class BackEndScript extends Script
         // create SQL statement
         if (empty($keyid))
         {
-          $sql = 'INSERT INTO ActivationKeyShop (Full, Type, CustomerNo, Licenses, Hash, UpdateUntil, Expiration) VALUES (' .
+          $sql = 'INSERT INTO ShopActivationKey (Full, Type, CustomerNo, Licenses, Hash, UpdateUntil, Expiration) VALUES (' .
             '"' . $key . '", ' .
             '"' . $type . '", ' .
             $customerno . ', ' .
@@ -44,7 +44,7 @@ class BackEndScript extends Script
         }
         else
         {
-          $sql = 'UPDATE ActivationKeyShop SET ' .
+          $sql = 'UPDATE ShopActivationKey SET ' .
             'Full="' . $key . '", ' .
             'Type="' . $type . '", ' .
             'CustomerNo=' . $customerno . ', ' .
@@ -60,7 +60,7 @@ class BackEndScript extends Script
 
       // check for another expired activation key
       $currentdatetime = $environment->getCurrentDateTime();
-      $select = "SELECT Id AS KeyId, Full FROM ActivationKeyShop WHERE " .
+      $select = "SELECT Id AS KeyId, Full FROM ShopActivationKey WHERE " .
                 "(DATE(Expiration) <= '" . $currentdatetime->format('Y-m-d') . "') OR (Expiration IS NULL) LIMIT 1";
       $result = sqlSelect($select);
 

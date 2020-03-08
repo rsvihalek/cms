@@ -44,22 +44,23 @@ class AdminTest(PhpTest):
             'a5a89e4f84594aabbbf7c5193f696582', # invoice
         ])
         post = [
-            'quantity=160',
-            'customer=ba48cc22687c43dba65fbc9ff61363e8',
+            'quantity=20',
+            'customer=eb725d85c3fb4ff7b87ff82bdf4e9a2b',
         ]
         self.Page(
             path='administrace/objednavky',
-            subDirectory='admin_orders_altersis',
+            subDirectory='admin_orders_coolpeople',
             action='purchase',
-            post=post)
+            post=post
+        )
 
         self.MarkPurchaseAsPayed(
             purchaseUuid='ac4eb8cc68ad44e186b6b9992570ea22',
-            subDirectory='admin_orders_altersispayed'
+            subDirectory='admin_orders_coolpeoplepayed'
         )
         self.MarkPurchaseAsTest(
             purchaseUuid='ac4eb8cc68ad44e186b6b9992570ea22',
-            subDirectory='admin_orders_altersismarktest'
+            subDirectory='admin_orders_coolpeoplemarktest'
         )
         self.DeleteTestPurchases()
 

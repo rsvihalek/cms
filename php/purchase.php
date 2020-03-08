@@ -61,7 +61,7 @@ function purchasePayed($purchaseguid)
     // create invoice record items from the proforma ones
     $insert = "INSERT INTO InvoiceItem (InvoiceGuid, Label, Quantity, Price, Vat) " .
               "SELECT UNHEX('" . $invoiceguid . "'), Label, Quantity, Price, Vat FROM InvoiceItem " .
-              "WHERE InvoiceGuid=UNHEX('" . $proformaguid . "')";
+              "WHERE InvoiceGuid=UNHEX('" . $proformaguid . "') ORDER BY Id ASC";
     sqlExecute($insert);
 
     $invoicepdf = new invoice($invoiceguid);
@@ -113,7 +113,7 @@ function purchasePayed($purchaseguid)
       $activationkeyguid = $environment->generateUuid();
 
       // find appropriate activation key
-      $select = "SELECT Id, Full, CustomerNo, Hash, ValidUntil, UpdateUntil FROM ActivationKeyShop " .
+      $select = "SELECT Id, Full, CustomerNo, Hash, ValidUntil, UpdateUntil FROM ShopActivationKey " .
                 "WHERE Type='" . $type . "' AND Licenses=" . $quantity . " " .
                 "ORDER BY CustomerNo ASC " .
                 "LIMIT 1";
@@ -152,7 +152,7 @@ function purchasePayed($purchaseguid)
       sqlExecute($insert);
 
       // delete activation key from the shop
-      $delete = "DELETE FROM ActivationKeyShop WHERE Id=" . $keyid;
+      $delete = "DELETE FROM ShopActivationKey WHERE Id=" . $keyid;
       sqlExecute($delete);
 
       // generate activation key card

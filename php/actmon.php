@@ -238,6 +238,8 @@ function actmonOSVersionId($os)
   case 'dc':  $roleid = 3; break;
   }
 
+  sqlBeginTransaction();
+
   $select = 'SELECT Id, CorrectId FROM OSVersion WHERE ' .
             '(OSId=' . $osid . ') AND ' .
             '(ArchitectureId=' . $architectureid . ') AND ' .
@@ -275,6 +277,8 @@ function actmonOSVersionId($os)
 
     $osversionid = sqlInsertId();
   }
+
+  sqlCommitTransaction();
 
   return $osversionid;
 }

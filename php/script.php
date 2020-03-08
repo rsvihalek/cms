@@ -90,6 +90,8 @@ class Script extends ScriptOUtput
       $useragent = $environment->getHttpUserAgent();
       if (!empty($useragent))
       {
+        sqlBeginTransaction();
+
         $useragentesc = sqlEscapeString($useragent);
         $select = "SELECT Id, Bot FROM UserAgent WHERE Name='" . $useragentesc . "'";
         $result = sqlSelect($select, sqlConnection());
@@ -111,6 +113,8 @@ class Script extends ScriptOUtput
           $bot = $row['Bot'];
         }
         sqlFreeResult($result);
+
+        sqlCommitTransaction();
       }
   
       // create script request record

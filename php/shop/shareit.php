@@ -142,7 +142,7 @@ class ShareItScript extends Script
       }
       $select = "SELECT Id, Full, Type, CustomerNo, " .
     //          "Licenses, " .
-                "Hash, ValidUntil, UpdateUntil FROM ActivationKeyShop " .
+                "Hash, ValidUntil, UpdateUntil FROM ShopActivationKey " .
                 "WHERE Type='" . $type . "' AND Licenses=" . $licenses . " " .
                 "ORDER BY CustomerNo ASC " .
                 "LIMIT 1";
@@ -219,7 +219,7 @@ class ShareItScript extends Script
       sqlExecute($insert);
 
       // delete activation key from the shop
-      $delete = "DELETE FROM ActivationKeyShop WHERE Id=" . $keyid;
+      $delete = "DELETE FROM ShopActivationKey WHERE Id=" . $keyid;
       sqlExecute($delete);
 
       // generate backend request to generate the new activation key for the shop

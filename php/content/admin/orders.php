@@ -71,7 +71,7 @@ class PageAdminOrders extends PageAdmin
       $day = intval($issuedate->format('d'));
       $vatdate->sub(DateInterval::createFromDateString($day . ' day'));
       $expiredate = clone $issuedate;
-      $expiredate->add(DateInterval::createFromDateString('15 day'));
+      $expiredate->add(DateInterval::createFromDateString('30 day'));
 
       // create purchase record
       // TODO: rework purchase source concept and do not use any hardcoded values
@@ -115,8 +115,8 @@ class PageAdminOrders extends PageAdmin
       sqlExecute($insert);
 
       // create hardcoded invoice item
-      $label = "Altersis, programování C++";
-      $price = 1000;
+      $label = "CoolPeople.cz, programování C++";
+      $price = 9500;
       $vat = 0.21;
       $insert = "INSERT INTO InvoiceItem (InvoiceGuid, Label, Quantity, Price, Vat) VALUES (" .
                 "UNHEX('" . $invoiceguid . "'), " .
@@ -223,7 +223,7 @@ class PageAdminOrders extends PageAdmin
     // obtain list of customers
     $customers = [];
     $select = "SELECT HEX(Guid) AS Guid, Email, Company, FirstName, LastName FROM AccountCustomer " .
-              "WHERE AccountId=" . $account['id'];
+              "WHERE AccountId=" . $account['id'] . " ORDER BY Email DESC";
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
     while (!empty($row))
@@ -415,7 +415,7 @@ class PageAdminOrders extends PageAdmin
     }
 
     // copy test purchases activation keys back into the shop
-    $insert = "INSERT INTO ActivationKeyShop (Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, Expiration) " .
+    $insert = "INSERT INTO ShopActivationKey (Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, Expiration) " .
               "SELECT Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, '" . $expiration->format('Y-m-d') . "' FROM ActivationKey " .
               "WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)";
     sqlExecute($insert);

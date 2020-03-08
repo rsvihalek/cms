@@ -243,23 +243,41 @@ function sessionUpdateCart()
   $select = 'SELECT Id FROM Pricelist WHERE ValidFrom<=CURDATE() ORDER BY ValidFrom DESC LIMIT 1';
   $pricelistid = sqlSelectId($select);
 
-  $select = "SELECT SUM(ci.Quantity * pp.Price) AS CartTotal, COUNT(*) AS CartItems FROM " .
+  $total = 0.0;
+  $items = 0;
+  $discount = 0.0;
+  $select = "SELECT HEX(ci.Guid) AS Uuid, HEX(ci.ProductShopGuid) AS ProductShopUuid, ci.Quantity, pp.Price FROM " .
             "CartItem ci LEFT OUTER JOIN ProductShop ps ON ci.ProductShopGuid=ps.Guid " .
             "LEFT OUTER JOIN Product p ON ps.ProductId=p.Id " .
             "LEFT OUTER JOIN ProductPrice pp ON (pp.PricelistId=" . $pricelistid . " AND ps.Guid=pp.ProductShopGuid AND pp.MinLicenses<=ci.Quantity AND pp.MaxLicenses>=ci.Quantity) " .
             "WHERE ci.UserSessionGuid=UNHEX('" . $session['id'] . "')";
   $result = sqlSelect($select);
   $row = sqlFetchRow($result);
-  if (!empty($row))
+  while (!empty($row))
   {
-    $total = $row['CartTotal'];
-    $items = $row['CartItems'];
-  }
-  if (empty($total))
-  {
-    $total = 0.0;
+    //$uuid =        $row['Uuid'];
+    $productUuid = strtolower($row['ProductShopUuid']);
+    $quantity =    $row['Quantity'];
+    $price =       $row['Price'];
+
+    // check for discount coupon
+    if ($productUuid == '87a5b7a4700b417394a78c32eb73b90a')
+    {
+      $discount = 0.3;
+      //$couponUuid = $uuid;
+    }
+    else
+    {
+      $total += $quantity * $price;
+      $items += 1;
+    }
+
+    $row = sqlFetchRow($result);
   }
   sqlFreeResult($result);
+
+  // apply discount
+  $total *= (1 - $discount);
 
   $update = "UPDATE AccountUserSession SET CartTotal=" . $total . ", CartItems=" . $items . " " .
             "WHERE Guid=UNHEX('" . $session['id'] . "')";
