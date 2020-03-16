@@ -1,25 +1,18 @@
 <?php
-include_once '../../pageobsolete.php';
-include_once '../../invoice.php';
-include_once '../../confirmation.php';
+include_once(__DIR__ . '/page.php');
+include_once(__DIR__ . '/../../invoice.php');
+include_once(__DIR__ . '/../../confirmation.php');
 
-class frontendShop extends PageObsoleteContact
+class PageShopOrder extends PageShopBase
 {
   private $show = '';
-  private $pricelistid = 0;
   private $invoiceguid = '';
   private $errormsg = '';
 
   public function __construct()
   {
-    parent::__construct(11);
+    parent::__construct();
 
-    // obtain id of the current pricelist
-    $select = 'SELECT Id FROM Pricelist WHERE ValidFrom<=CURDATE() ORDER BY ValidFrom DESC LIMIT 1';
-    $this->pricelistid = sqlSelectId($select);
-
-    $this->texts['AgreeTerms'] = '';
-    $this->texts['ApplyCoupon'] = '';
 //    'Invoice'         => '',
     $this->texts['InvoiceProforma'] = '';
     $this->texts['Provider'] = '';
@@ -46,101 +39,6 @@ class frontendShop extends PageObsoleteContact
     global $account;
     global $session;
     global $environment;
-
-    // handle "add to cart" action
-    if ($action == 'tocart')
-    {
-      // obtain request parameters
-      $productUuid = $environment->getParam('product');
-      $quantity = $environment->getParam('quantity');
-
-      $this->addProductToCart($productUuid, $quantity);
-      return;
-    }
-
-    // handle "remove from cart" action
-    if ($action == 'delete')
-    {
-      // obtain request parameters
-      $item = $environment->getParam('item');
-
-      $delete = "DELETE FROM CartItem WHERE Guid=UNHEX('" . $item . "')";
-      sqlExecute($delete);
-
-      // update cart total
-      sessionUpdateCart();
-//      $this->updateCartTotal();
-
-      $this->show = 'cart';
-      return;
-    }
-
-    // handle account action
-    if ($action == 'account')
-    {
-      if (sessionIsAnonymous())
-      {
-        $this->show = 'account';
-      }
-      else
-      {
-        $this->show = 'contact';
-      }
-      return;
-    }
-
-    // handle login action
-    if ($action == 'login')
-    {
-      $user =     $environment->getParam('user');
-      $password = $environment->getParam('password');
-
-      if (sessionLogin($user, $password))
-      {
-        $this->show = 'contact';
-      }
-      else
-      {
-        $this->show = 'account';
-      }
-      return;
-    }
-
-    // handle register action
-    if ($action == 'register')
-    {
-      $user =      $environment->getParam('user');
-      $password =  $environment->getParam('password');
-      $password2 = $environment->getParam('password2');
-
-      $this->show = 'account';
-
-      // check for already existing user
-      $select = "SELECT Id FROM AccountUser WHERE Login='" . strtolower($user) . "'";
-      $result = sqlSelect($select);
-
-      $row = sqlFetchRow($result);
-      if (empty($row))
-      {
-        if ($password == $password2)
-        {
-          confirmAccount($user, $password, 2, 'account-shop');
-
-          $this->show = 'accountsent';
-        }
-        else
-        {
-          // TODO: show error to the user
-        }
-      }
-      else
-      {
-//        echo('User already registered<br />');
-      }
-      sqlFreeResult($result);
-
-      return;
-    }
 
     // handle order action
     if ($action == 'invoice')
@@ -360,77 +258,10 @@ class frontendShop extends PageObsoleteContact
       return;
     }
 
-    if ($action == 'coupon')
-    {
-      $coupon = $environment->getParam('coupon');
-
-      $accountid = sessionIsAnonymous() ? 0 : $account['id'];
-      $select = "SELECT HEX(Uuid) AS Uuid FROM ShopCoupon WHERE " .
-                "(Coupon='" . sqlEscapeString($coupon) . "') AND ((AccountId=" . $accountid . ") OR (AccountId IS NULL))";
-      $result = sqlSelect($select);
-      $row = sqlFetchRow($result);
-      sqlFreeResult($result);
-
-      if (empty($row))
-      {
-        logWarning('Unknown coupon applied: ' . $coupon);
-        $this->show = 'cart';
-      }
-      else
-      {
-        $couponUuid = $row['Uuid'];
-        $this->addProductToCart($couponUuid, 1);
-      }
-      return;
-    }
-
     // call parent implementation
     parent::handleAction($action);
   }
 
-  private function addProductToCart(string $productUuid, int $quantity): void
-  {
-    global $environment;
-    global $session;
-
-    // insert record into the cart
-    $guid = $environment->generateUuid();
-    $insert = "INSERT INTO CartItem (Guid, UserSessionGuid, ProductShopGuid, Quantity) VALUES (" .
-              "UNHEX('" . $guid . "'), " .
-              "UNHEX('" . $session['id'] . "'), " .
-              "UNHEX('" . $productUuid . "'), " .
-              ((string) $quantity) . ")";
-    sqlExecute($insert);
-
-    // update cart total
-    sessionUpdateCart();
-
-    $this->show = 'cart';
-  }
-
-  private function licenseType($subscription, $months): string
-  {
-    if ($subscription)
-    {
-      switch ($months) {
-      case 12: return $this->texts['Subscription12'];
-      case 6:  return $this->texts['Subscription6'];
-      case 3:  return $this->texts['Subscription3'];
-      case 1:  return $this->texts['Subscription1'];
-      }
-  
-      // TODO: terminate processing
-      return "";
-    }
-  
-    return $this->texts['ActivationKey'];
-  }
-  
-  private function productLabel($name, $subscription, $months): string
-  {
-    return $name . ", " . $this->licenseType($subscription, $months);
-  }
-  
   protected function generateBody(): string
   {
     global $environment;
@@ -448,10 +279,6 @@ class frontendShop extends PageObsoleteContact
 
     case 'account':
       $output = $this->account();
-      break;
-
-    case 'accountsent':
-      $output = $this->texts['ConfirmationSent'];
       break;
 
     case 'contact':
@@ -842,10 +669,5 @@ class frontendShop extends PageObsoleteContact
     return $this->renderTemplate('shop/invoice.html.twig', $args);
   }
 }
-function pageCreate()
-{
-  return new frontendShop();
-}
-
-pageProcess();
+$page = new PageShopOrder();
 ?>

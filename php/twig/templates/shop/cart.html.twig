@@ -1,4 +1,14 @@
+{% if session.lang == 'en' %}
+{%   set BackToShop = '< Back To Shop' %}
+{%   set InvoiceContacts = 'Enter Invoicing Information >' %}
+{%   set ApplyCoupon = 'Apply Coupon' %}
+{% else %}
+{%   set BackToShop = '< Zpět do obchodu' %}
+{%   set InvoiceContacts = 'Zadat fakturační údaje >' %}
+{%   set ApplyCoupon = 'Aplikovat kupón' %}
+{% endif %}
 {{ texts.ShareIt|raw }}
+
 <img src='https://static.activitymon.com/img/cart/128.png' align='left' width='60' />
 {% if cart.items|length == 0 %}
 <h3>{{ texts.EmptyCart }}</h3>
@@ -18,17 +28,17 @@
 </table></div>
 
     <table class="invisible"><tr class="invisible"><td class="invisible" width="10"><form action="/shop.php" method="get">
-      <input type="submit" value="{{ texts.BackToShop }}" />
+      <input type="submit" value="{{ BackToShop }}" />
     </form></td>
     <td class="invisible" width="100" /></td>
     <td class="invisible" width="600"><form method='post'>
       <input type='hidden' name='action' id='action' value='coupon' />
       <input type='text' name='coupon' id='coupon' maxlength='20' value='' />
-      <input type='submit' value='{{ texts.ApplyCoupon }}' />
+      <input type='submit' value='{{ ApplyCoupon }}' />
     </form></td>
     <td class="invisible" width="100" /></td>
     <td class="invisible" width="10"><form action="/shop.php" method="get">
       <input type="hidden" name="action" id="action" value="account" />
-      <input type="submit" value="{{ texts.InvoiceContacts }}" />
+      <input type="submit" value="{{ InvoiceContacts }}" />
     </form></td></tr></table>
 {% endif %}

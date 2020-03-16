@@ -16,11 +16,10 @@ class ShopTest(PhpTest):
 
         sessionUuid = '32fcb30f78df4241b768f6507cd2db82'
         self.PrepareSessionUuid(sessionUuid)
-        testMain = {
-            'directory': 'main',
-            'uri':       'shop.php',
-        }
-        self.InvokePhpTest(testMain)
+        self.Page(
+            path='cs/obchod',
+            subDirectory='main'
+        )
 
         self.AddToCart(
             productUuid=parentalKeyProductUuid,
@@ -35,20 +34,20 @@ class ShopTest(PhpTest):
 
         # TODO: try different password
         confirmationUuid='579e8966b45d4a2f801891a154b3fede'
-        testRegister = {
-            'directory': 'register',
-            'uri':       'shop.php',
-            'post':      [
-                'action=register',
-                'user=' + self._user,
-                'password=' + self._password,
-                'password2=' + self._password,
-            ],
-        }
+        post = [
+            'user=' + self._user,
+            'password=' + self._password,
+            'password2=' + self._password
+        ]
         self.PrepareUuids([
             confirmationUuid # confirmation
         ])
-        self.InvokePhpTest(testRegister)
+        self.Page(
+            path='cs/obchod/2-ze-3-fakturacni-udaje',
+            subDirectory='register',
+            action='register',
+            post=post
+        )
 
         self.Confirmation(
             confirmationUuid=confirmationUuid,
@@ -64,23 +63,15 @@ class ShopTest(PhpTest):
         #}
         #self.InvokePhpTest(testConfirmation)
 
-        testContact = {
-            'directory': 'contact',
-            'uri':       'shop.php',
-            'get':       [
-                'show=contact',
-            ],
-        }
-        self.InvokePhpTest(testContact)
+        self.Page(
+            path='cs/obchod/2-ze-3-fakturacni-udaje',
+            subDirectory='contact'
+        )
 
-        testTerms = {
-            'directory': 'terms',
-            'uri':       'page.php',
-            'get':       [
-                'path=obchod/obchodni-podminky',
-            ],
-        }
-        self.InvokePhpTest(testTerms)
+        self.Page(
+            path='cs/obchod/obchodni-podminky',
+            subDirectory='terms'
+        )
 
         # TODO: test to not post all needed data
 
@@ -277,72 +268,68 @@ class ShopTest(PhpTest):
         self.Logout()
 
     def AddToCart(self, productUuid, cartItemUuid, subDirectory, quantity=1):
-        definition = {
-            'directory': subDirectory,
-            'uri':       'shop.php',
-            'post':      [
-                'action=tocart',
-                'product=' + productUuid,
-                'quantity=' + str(quantity),
-            ],
-        }
         self.PrepareUuids([
             cartItemUuid, # cart item
         ])
-        self.InvokePhpTest(definition)
+
+        post = [
+            'action=tocart',
+            'product=' + productUuid,
+            'quantity=' + str(quantity)
+        ]
+        self.Page(
+            path='cs/obchod/1-ze-3-nakupni-kosik',
+            subDirectory=subDirectory,
+            post=post
+        )
 
     def ApplyCoupon(self, discountCoupon, subDirectory, cartItemUuid=None):
-        definition = {
-            'directory': subDirectory,
-            'uri':       'shop.php',
-            'post':      [
-                'action=coupon',
-                'coupon=' + discountCoupon
-            ],
-        }
+        post = [
+            'action=coupon',
+            'coupon=' + discountCoupon
+        ]
         if cartItemUuid is not None:
             self.PrepareUuids([
                 cartItemUuid, # cart item
             ])
-        self.InvokePhpTest(definition)
+        self.Page(
+            path='cs/obchod/1-ze-3-nakupni-kosik',
+            subDirectory=subDirectory,
+            post=post
+        )
 
     def Account(self, subDirectory):
-        definition = {
-            'directory': subDirectory,
-            'uri':       'shop.php',
-            'get':       [
-                'action=account',
-            ],
-        }
-        self.InvokePhpTest(definition)
+        self.Page(
+            path='cs/obchod/2-ze-3-fakturacni-udaje',
+            subDirectory=subDirectory
+        )
 
     def Order(self, purchaseUuid, proformaUuid, subDirectory, email='invoice@shop.act', phone='602123456',
         firstName='First', lastName='Last', company='', street='Street 35', city='City', zip='123 00', state='',
         country='Ceska Republika', registrationId='', vatId='', terms='agree'):
-        definition = {
-            'directory': subDirectory,
-            'uri':       'shop.php',
-            'get':       [
-                'action=invoice',
-            ],
-            'post':      [
-                'email=' + email,
-                'phone=' + phone,
-                'firstname=' + firstName,
-                'lastname=' + lastName,
-                'company=' + company,
-                'street=' + street,
-                'city=' + city,
-                'zip=' + zip,
-                'state=' + state,
-                'country=' + country,
-                'registrationid=' + registrationId,
-                'vatid=' + vatId,
-                'terms=' + terms,
-            ],
-        }
+
+        post = [
+            'email=' + email,
+            'phone=' + phone,
+            'firstname=' + firstName,
+            'lastname=' + lastName,
+            'company=' + company,
+            'street=' + street,
+            'city=' + city,
+            'zip=' + zip,
+            'state=' + state,
+            'country=' + country,
+            'registrationid=' + registrationId,
+            'vatid=' + vatId,
+            'terms=' + terms
+        ]
         self.PrepareUuids([
             purchaseUuid, # purchase
             proformaUuid, # proforma invoice
         ])
-        self.InvokePhpTest(definition)
+        self.Page(
+            path='cs/obchod/3-ze-3-objednavka',
+            subDirectory=subDirectory,
+            action='invoice',
+            post=post
+        )

@@ -1,36 +1,62 @@
-<form action="/shop.php?action=login" method="post"><table class="invisible"><tr class="invisible">
+{% if session.lang == 'en' %}
+{%   set LoginName = 'Login name (e-mail address)' %}
+{%   set Password = 'Password' %}
+{%   set Password2 = 'Password again' %}
+{%   set Register = 'Register Account' %}
+{% else %}
+{%   set LoginName = 'Přihlašovací jméno (e-mailová adresa):' %}
+{%   set Password = 'Heslo' %}
+{%   set Password2 = 'Heslo znovu' %}
+{%   set Register = 'Vytvořit účet' %}
+{% endif %}
+<form action='{{ links.ShopContact }}' method='post'>
+  <input type='hidden' name='action' value='login' />
 
-<td class="invisible"><img src="{{ STATIC_ROOT }}login.png" width="92" height="92" /></td>
-
-<td class="invisible">
-  <table class="invisible">
-    <tr class="invisible"><td class="invisible">{{ texts.LoginName }}:</td><td class="invisible"><input type="text" name="user" /></td></tr>
-    <tr class="invisible"><td class="invisible">{{ texts.Password }}:</td><td class="invisible"><input type="password" name="password" /></td></tr>
+  <table class='invisible'>
+    <tr class='invisible'>
+      <td class="invisible"><img src="{{ STATIC_ROOT }}login.png" width="92" height="92" /></td>
+      <td class="invisible">
+        <table class="invisible">
+          <tr class="invisible"><td class="invisible">{{ LoginName }}:</td><td class="invisible"><input type="text" name="user" /></td></tr>
+          <tr class="invisible"><td class="invisible">{{ Password }}:</td><td class="invisible"><input type="password" name="password" /></td></tr>
+        </table>
+      </td>
+    </tr>
   </table>
 
-</td></tr></table>
-
-<table class="invisible"><tr class="invisible"><td class="invisible" width="10"><input type="submit" value="{{ texts.BackToCart }}" formaction="/shop.php?show=cart" /></td>
-<td class="invisible" width="800"></td>
-<td class="invisible" width="10"><input type="submit" value="{{ texts.Login }}" /></td></tr></table>
+  <table class="invisible">
+    <tr class="invisible">
+      <td class="invisible" width="10"><input type="submit" value="{{ texts.BackToCart }}" formaction="/shop.php?show=cart" /></td>
+      <td class="invisible" width="800"></td>
+      <td class="invisible" width="10"><input type="submit" value="{{ texts.Login }}" /></td>
+    </tr>
+  </table>
 </form>
 
 <br /><br />
 {{ texts.RegisterDescription|raw }}
 
-<form action="/shop.php?action=register" method="post"><table class="invisible"><tr class="invisible">
+<form action='{{ links.ShopContact }}' method='post'>
+  <input type='hidden' name='action' value='register' />
 
-<td class="invisible"><img src="{{ STATIC_ROOT }}login.png" width="92" height="92" /></td>
-
-<td class="invisible">
   <table class="invisible">
-    <tr class="invisible"><td class="invisible"><table class="invisible">
-      <tr class="invisible"><td class="invisible">{{ texts.LoginName }}:</td><td class="invisible"><input type="text" name="user" /></td></tr>
-      <tr class="invisible"><td class="invisible">{{ texts.Password }}:</td><td class="invisible"><input type="password" name="password" /></td></tr>
-      <tr class="invisible"><td class="invisible">{{ texts.Password2 }}:</td><td class="invisible"><input type="password" name="password2" /></td></tr>
-    </table></td></tr>
+    <tr class="invisible">
+      <td class="invisible"><img src="{{ STATIC_ROOT }}login.png" width="92" height="92" /></td>
+      <td class="invisible">
+        <table class="invisible">
+          <tr class="invisible">
+            <td class="invisible">
+              <table class="invisible">
+                <tr class="invisible"><td class="invisible">{{ LoginName }}:</td><td class="invisible"><input type="text" name="user" /></td></tr>
+                <tr class="invisible"><td class="invisible">{{ Password }}:</td><td class="invisible"><input type="password" name="password" /></td></tr>
+                <tr class="invisible"><td class="invisible">{{ Password2 }}:</td><td class="invisible"><input type="password" name="password2" /></td></tr>
+              </table>
+            </td>
+          </tr>
 
-    <tr><td class="invisible"><input type="submit" value="{{ texts.Register }}" /></td></tr>
+          <tr><td class="invisible"><input type="submit" value="{{ Register }}" /></td></tr>
+        </table>
+      </td>
+    </tr>
   </table>
-
-</td></tr></table>
+</form>

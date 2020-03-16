@@ -1,13 +1,25 @@
-{{ texts.EnterContacts|raw }}
+{% if session.lang == 'en' %}
+{%   set EnterContacts = 'Enter your contact information for the invoice to be generated. This contact information will be also associated with your account.' %}
+{%   set Order = 'Order' %}
+{%   set BackToCart = '< Back To Cart' %}
+{%   set FieldRequired = 'This field is required and must be filled' %}
+{% else %}
+{%   set EnterContacts = 'Zadejte kontaktní informace, které chcete aby byly použity pro vytvoření faktury. Zadané údaje budou také uloženy u Vašeho účtu pro další použití, např. pro další nákupy.' %}
+{%   set Order = 'Závazně objednat' %}
+{%   set BackToCart = '< Zpět do košíku' %}
+{%   set FieldRequired = 'Toto pole je povinné a musí být vyplněno' %}
+{% endif %}
+<p>{{ EnterContacts|raw }}</p>
 {% if errormsg|length > 0 %}
 {{ errormsg|raw }}
 {% endif %}
-<form action="/shop.php?action=invoice" method="post">
+<form action='{{ links.ShopOrder }}' method='post'>
+  <input type='hidden' name='action' value='invoice' />
 {{ contact|raw }}
 <input type='checkbox' name='terms' id='terms' value='agree' /><a href='{{ links.TermsConditions }}' target='_blank'>{{ texts.AgreeTerms }}</a>*<br />
-{{ texts.FieldRequired|raw }}
-<table class="invisible"><tr class="invisible"><td class="invisible" width="10"><input type="submit" value="{{ texts.BackToCart }}" formaction="/shop.php?show=cart" /></td>
+<p>* {{ FieldRequired|raw }}</p>
+<table class="invisible"><tr class="invisible"><td class="invisible" width="10"><input type="submit" value="{{ BackToCart }}" formaction="{{ links.ShopCart }}" /></td>
 <td class="invisible" width="800"></td>
-<td class="invisible" width="10"><input type="submit" value="{{ texts.Order }}" /></td></tr></table>
+<td class="invisible" width="10"><input type="submit" value="{{ Order }}" /></td></tr></table>
 <!-- <input type="hidden" name="action" id="action" value="invoice" /> -->
 </form>

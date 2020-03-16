@@ -70,6 +70,7 @@ class Page extends ScriptOutput
     'PageHome' => '',
     'ActivitiesSummary' => '',
     'Shop' => '',
+    'ShopCart' => '',
     'Download' => '',
     'Support' => '',
     'AdminSummary' => '',

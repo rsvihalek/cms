@@ -1,3 +1,8 @@
+{% if session.lang == 'en' %}
+{%   set DownloadPdf = 'Download PDF' %}
+{% else %}
+{%   set DownloadPdf = 'Stáhnout PDF' %}
+{% endif %}
 {{ texts.InvoiceProforma }} {{ invoice.id }}<br />
 <table>
 
@@ -46,4 +51,4 @@ BIC: {{ issuer.BIC }}<br />
 {% endfor %}
 
 {{ invoice.total }} {{ invoice.totalvat }}<br />
-<a href='{{ invoice.url|raw }}'>{{ texts.DownloadPdf }}</a>
+<a href='{{ invoice.url|raw }}'>{{ DownloadPdf }}</a>

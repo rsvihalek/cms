@@ -273,7 +273,95 @@ UPDATE SitePage SET Name='DownloadCategory1' WHERE Id=19;
 UPDATE SitePage SET Name='DownloadCategory2' WHERE Id=20;
 UPDATE SitePage SET Name='DownloadCategory3' WHERE Id=21;
 
-INSERT INTO AccountCustomer (`Guid`, `AccountId`, `Email`, `Phone`, `FirstName`, `LastName`, `Company`, `Street`, `City`, `Zip`, `State`, `Country`, `RegistrationId`, `VatId`) VALUES
+INSERT INTO AccountCustomer (Guid, AccountId, Email, Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) VALUES
 (0xeb725d85c3fb4ff7b87ff82bdf4e9a2b, 1, 'tatiana.kralovic@coolpeople.cz', '731 889 295', '', '', 'CoolPeople a.s.', 'Na Strži 2102/61a', 'Praha 4 – Krč', '140 00', NULL, 'Česká Republika', '29034400', 'CZ29034400');
 
 RENAME TABLE ActivationKeyShop TO ShopActivationKey;
+
+UPDATE SitePage SET Script='shop/main.php' WHERE Id=30;
+
+INSERT INTO SitePage (Name, Script, Parameters) VALUES ('ShopCart', 'shop/1-cart.php', '0');
+INSERT INTO SitePath (Path, PageId, LanguageId, Published) VALUES ('shop/1-of-3-cart', '31', '0', '1');
+INSERT INTO SitePath (Path, PageId, LanguageId, Published) VALUES ('obchod/1-ze-3-nakupni-kosik', '31', '1', '1');
+
+INSERT INTO SitePage (Name, Script, Parameters) VALUES ('ShopContact', 'shop/2-contact.php', '0');
+INSERT INTO SitePath (Path, PageId, LanguageId, Published) VALUES ('shop/2-of-3-invoicing-information', '32', '0', '1');
+INSERT INTO SitePath (Path, PageId, LanguageId, Published) VALUES ('obchod/2-ze-3-fakturacni-udaje', '32', '1', '1');
+
+INSERT INTO SitePage (Name, Script, Parameters) VALUES ('ShopOrder', 'shop/3-order.php', '0');
+INSERT INTO SitePath (Path, PageId, LanguageId, Published) VALUES ('shop/3-of-3-order', '33', '0', '1');
+INSERT INTO SitePath (Path, PageId, LanguageId, Published) VALUES ('obchod/3-ze-3-objednavka', '33', '1', '1');
+
+INSERT INTO Html (LanguageId, Name, Content) VALUES (0, 'Subscription12', '12 months subscription');
+INSERT INTO Html (LanguageId, Name, Content) VALUES (1, 'Subscription12', 'roční předplatné');
+INSERT INTO Html (LanguageId, Name, Content) VALUES (0, 'Subscription6', '6 months subscription');
+INSERT INTO Html (LanguageId, Name, Content) VALUES (1, 'Subscription6', 'půlroční předplatné');
+INSERT INTO Html (LanguageId, Name, Content) VALUES (0, 'Subscription3', '3 months subscription');
+INSERT INTO Html (LanguageId, Name, Content) VALUES (1, 'Subscription3', 'čtvrtletní předplatné');
+INSERT INTO Html (LanguageId, Name, Content) VALUES (0, 'Subscription1', '1 month subscription');
+INSERT INTO Html (LanguageId, Name, Content) VALUES (1, 'Subscription1', 'měsíční předplatné');
+DELETE FROM ScriptText WHERE Id=101;
+DELETE FROM ScriptText WHERE Id=102;
+DELETE FROM ScriptText WHERE Id=103;
+DELETE FROM ScriptText WHERE Id=104;
+DELETE FROM ScriptText WHERE Id=105;
+DELETE FROM ScriptText WHERE Id=106;
+DELETE FROM ScriptText WHERE Id=107;
+DELETE FROM ScriptText WHERE Id=108;
+
+INSERT INTO Html (LanguageId, Name, Content) VALUES (0, 'Validity', 'License validity: %VALIDITY%');
+INSERT INTO Html (LanguageId, Name, Content) VALUES (1, 'Validity', 'Platnost licence: %VALIDITY%');
+INSERT INTO Html (LanguageId, Name, Content) VALUES (0, 'Updates', 'Updates: %UPDATES%');
+INSERT INTO Html (LanguageId, Name, Content) VALUES (1, 'Updates', 'Aktualizace: %UPDATES%');
+DELETE FROM ScriptText WHERE Id=49;
+DELETE FROM ScriptText WHERE Id=50;
+DELETE FROM ScriptText WHERE Id=51;
+DELETE FROM ScriptText WHERE Id=52;
+INSERT INTO Html (LanguageId, Name, Content) VALUES (0, 'Months', '%MONTHS% months');
+INSERT INTO Html (LanguageId, Name, Content) VALUES (1, 'Months', '%MONTHS% měsíců');
+DELETE FROM ScriptText WHERE Id=165;
+DELETE FROM ScriptText WHERE Id=166;
+INSERT INTO Html (LanguageId, Name, Content) VALUES (0, 'ActivationKey', 'activation key');
+INSERT INTO Html (LanguageId, Name, Content) VALUES (1, 'ActivationKey', 'aktivační klíč');
+DELETE FROM ScriptText WHERE Id=109;
+DELETE FROM ScriptText WHERE Id=110;
+DELETE FROM ScriptText WHERE Id=161;
+DELETE FROM ScriptText WHERE Id=162;
+DELETE FROM ScriptText WHERE Id=65;
+DELETE FROM ScriptText WHERE Id=66;
+DELETE FROM ScriptText WHERE Id=179;
+DELETE FROM ScriptText WHERE Id=180;
+DELETE FROM ScriptText WHERE Id=267;
+DELETE FROM ScriptText WHERE Id=268;
+DELETE FROM ScriptText WHERE Id=3;
+DELETE FROM ScriptText WHERE Id=4;
+INSERT INTO Html (LanguageId, Name, Content) VALUES (1, 'ShareIt', '<p>Po přidání zboží do košíku a zadání fakturačních údajů obdržíte na svůj e-mail proforma fakturu s platebními údaji. Po uhrazení proforma faktury a připsání částky na náš bankovní účet bude vygenerována výsledná faktura (daňový doklad) a zakoupené předplatné, popř. aktivační klíč.</p>\r\n<p>Chcete-li pro platbu použít platební kartu, PayPal, atd. použijte prosím online obchod provozovaný společností Digital River: <a href="http://www.shareit.com/product.html?cart=1&productid=300337380">zakoupit ActivityMon online</a>.</p>\r\n<p><center><a href="http://www.shareit.com/product.html?cart=1&productid=300337380"><img src="https://static.activitymon.com/img/creditcards.png" /></center></p></a>');
+DELETE FROM ScriptText WHERE Id=181;
+DELETE FROM ScriptText WHERE Id=182;
+DELETE FROM Html WHERE Id=127;
+DELETE FROM Html WHERE Id=128;
+
+ALTER TABLE SitePage
+	ADD UNIQUE INDEX `Name` (`Name`);
+
+INSERT INTO Html (LanguageId, Name, Content) VALUES (0, 'ConfirmationSent', '<p>Confirmation email sent to your e-mail address.</p>');
+INSERT INTO Html (LanguageId, Name, Content) VALUES (1, 'ConfirmationSent', '<p>Na Vámi zadanou e-mailovou adresu byl odeslán e-mail s odkazem. Pro potvrzení zadané e-mailové adresy, a dokončení objednávky, klepněte na odkaz uvedený v zaslaném mailu.</p>\r\n\r\n<p>Jenom upozorňujeme, že doručení odeslaného e-mailu může trvat několik minut.</p>\r\n');
+DELETE FROM ScriptText WHERE Id=193;
+DELETE FROM ScriptText WHERE Id=194;
+
+-- INSERT INTO Html (LanguageId, Name, Content) VALUES (0, 'EnterContacts', '<p>Enter your contact information for the invoice to be generated. This contact information will be also associated with your account.</p>');
+-- INSERT INTO Html (LanguageId, Name, Content) VALUES (1, 'EnterContacts', '<p>Zadejte kontaktní informace, které chcete aby byly použity pro vytvoření faktury. Zadané údaje budou také uloženy u Vašeho účtu pro další použití, např. pro další nákupy.</p>');
+DELETE FROM ScriptText WHERE Id=201;
+DELETE FROM ScriptText WHERE Id=202;
+DELETE FROM ScriptText WHERE Id=111;
+DELETE FROM ScriptText WHERE Id=112;
+DELETE FROM ScriptText WHERE Id=185;
+DELETE FROM ScriptText WHERE Id=186;
+DELETE FROM ScriptText WHERE Id=197;
+DELETE FROM ScriptText WHERE Id=198;
+DELETE FROM ScriptText WHERE Id=205;
+DELETE FROM ScriptText WHERE Id=206;
+DELETE FROM ScriptText WHERE Id=190;
+DELETE FROM ScriptText WHERE Id=189;
+DELETE FROM ScriptText WHERE Id=195;
+DELETE FROM ScriptText WHERE Id=196;
