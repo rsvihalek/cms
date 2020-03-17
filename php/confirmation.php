@@ -42,8 +42,11 @@ function confirmAccount($user, $password, $type, $mailtemplate)
 
 function confirmTimestamp($confirmation)
 {
+  global $environment;
+  
   // store confirmation timestamp
-  $update = "UPDATE Confirmation SET Confirmed=CURRENT_TIMESTAMP " .
+  $currentdatetime = $environment->getCurrentDateTime();
+  $update = "UPDATE Confirmation SET Confirmed='" . $currentdatetime->format('Y-m-d') . "' " .
             "WHERE Guid=UNHEX('" . $confirmation . "') AND (Confirmed IS NULL)";
   sqlExecute($update);
 }

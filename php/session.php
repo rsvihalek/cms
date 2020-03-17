@@ -204,7 +204,9 @@ function sessionHandle()
   // TODO: delete expired sessions
 
   // update last access timestamp
-  $update = "UPDATE AccountUserSession SET LastAccess=CURRENT_TIMESTAMP WHERE Guid=UNHEX('" . $session . "')";
+  $currentdatetime = $environment->getCurrentDateTime();
+  $update = "UPDATE AccountUserSession SET LastAccess='" . $currentdatetime->format('Y-m-d') . "' " .
+            "WHERE Guid=UNHEX('" . $session . "')";
   sqlExecute($update);
 
   if (!sessionUpdate($session))
@@ -237,10 +239,13 @@ function sessionIsAdministrator()
 
 function sessionUpdateCart()
 {
+  global $environment;
   global $session;
 
   // TODO: obtain pricelist in better way, shop.php it already has
-  $select = 'SELECT Id FROM Pricelist WHERE ValidFrom<=CURDATE() ORDER BY ValidFrom DESC LIMIT 1';
+  $currentdatetime = $environment->getCurrentDateTime();
+  $select = "SELECT Id FROM Pricelist WHERE ValidFrom<='" . $currentdatetime->format('Y-m-d') . "' " .
+            "ORDER BY ValidFrom DESC LIMIT 1";
   $pricelistid = sqlSelectId($select);
 
   $total = 0.0;

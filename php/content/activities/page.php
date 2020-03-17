@@ -223,6 +223,11 @@ class frontendActivitiesPage extends Page
 
   protected function getFilterWhere()
   {
+    global $environment;
+
+    $currentdatetime = $environment->getCurrentDateTime();
+    $curdate = $currentdatetime->format('Y-m-d');
+
     // append date range filter
     $where = "";
     switch ($this->daterange) {
@@ -231,15 +236,15 @@ class frontendActivitiesPage extends Page
       // continue
 
     case 0: // today
-      $where = "(Date=CURDATE())";
+      $where = "(Date='" . $curdate . "')";
       break;
 
     case 1: // yesterday
-      $where = "(Date=DATE_SUB(CURDATE(), INTERVAL 1 DAY))";
+      $where = "(Date=DATE_SUB('" . $curdate . "', INTERVAL 1 DAY))";
       break;
 
     case 20: // last 7 days
-      $where = "(Date>=DATE_SUB(CURDATE(), INTERVAL 6 DAY))";
+      $where = "(Date>=DATE_SUB('" . $curdate . "', INTERVAL 6 DAY))";
       break;
 
     }
