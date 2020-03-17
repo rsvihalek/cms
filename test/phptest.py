@@ -64,6 +64,7 @@ class PhpTest(object):
                 definition['cookies'] = ['session=' + self.sessionUuid]
 
         directory = 'test\\{}\\{}'.format(definition['name'], definition['directory'])
+        scriptPath = definition['script'] if 'script' in definition else definition['uri']
         queryString = definition['get'] if 'get' in definition else []
         postData = definition['post'] if 'post' in definition else []
         cookies = definition['cookies'] if 'cookies' in definition else []
@@ -82,7 +83,8 @@ class PhpTest(object):
         test = PhpTestRequest(
             self.context, directory,
             basePath=definition['hostpath'],
-            scriptPath=definition['uri'],
+            requestUri=definition['uri'],
+            scriptPath=scriptPath,
             queryString=queryString,
             postData=postData,
             cookies=cookies,
@@ -138,53 +140,53 @@ class PhpTest(object):
     def RemoteAddr(self, remoteAddr):
         self.groupDefinition['remoteaddr'] = remoteAddr
 
-    def Page(self, path, subDirectory, action=None, get=None, post=None, extension='htm'):
+    def Page(self, resource, subDirectory, action=None, get=None, post=None, extension='htm'):
 
-        testGet = [
-            'path=' + path
-        ]
-
-        if not post is None:
-            testPost = []
+        testGet = []
+        if get is not None:
             if not action is None:
+                testGet.append('action=' + action)
+                action = None
+            testGet.extend(get)
+
+        testPost = []
+        if post is not None or action is not None:
+            if action is not None:
                 testPost.append('action=' + action)
                 action = None
-            testPost.extend(post)
-
-        if not action is None:
-            testGet.append('action=' + action)
-
-        if not get is None:
-            testGet.extend(get)
+            if post is not None:
+                testPost.extend(post)
 
         definition = {
             'directory': subDirectory,
             'hostpath':  'php\\sites\\activitymon.com\\',
-            'uri':       'page.php',
-            'get':       testGet,
+            'uri':       resource,
+            'script':    'index.php',
             'extension': extension
         }
-        if not post is None:
+        if len(testGet) > 0:
+            definition['get'] = testGet
+        if len(testPost) > 0:
             definition['post'] = testPost
 
         self.InvokePhpTest(definition)
 
     def Home(self, subDirectory='home', post=None):
         self.Page(
-            path='cs/uvod',
+            resource='/cs/uvod',
             subDirectory=subDirectory,
             post=post
         )
 
     def Login(self, user, password, subDirectory='login'):
         post = [
-            'action=login',
             'user=' + user,
             'password=' + password
         ]
         self.Page(
-            path='cs/ucet',
+            resource='/cs/ucet',
             subDirectory=subDirectory,
+            action='login',
             post=post
         )
 
@@ -197,7 +199,7 @@ class PhpTest(object):
 
     def Logout(self, subDirectory='logout'):
         self.Page(
-            path='cs/ucet/odhlasit',
+            resource='/cs/ucet/odhlasit',
             subDirectory=subDirectory
         )
 
@@ -262,7 +264,7 @@ class PhpTest(object):
             'purchase=' + purchaseUuid,
         ]
         self.Page(
-            path='administrace/objednavky',
+            resource='/cs/administrace/objednavky',
             subDirectory=subDirectory,
             action='marktest',
             post=post
@@ -273,7 +275,7 @@ class PhpTest(object):
             'purchase=' + purchaseUuid,
         ]
         self.Page(
-            path='administrace/objednavky',
+            resource='/cs/administrace/objednavky',
             subDirectory=subDirectory,
             action='payed',
             post=post
@@ -281,21 +283,21 @@ class PhpTest(object):
 
     def DeleteTestPurchases(self, subDirectory='admin_orders_deletetests'):
         self.Page(
-            path='administrace/objednavky',
+            resource='/cs/administrace/objednavky',
             subDirectory=subDirectory,
             action='deltests'
         )
 
     def Confirmation(self, confirmationUuid, subDirectory, post=None):
         self.Page(
-            path='cs/potvrzeni/' + confirmationUuid,
+            resource='/cs/potvrzeni/' + confirmationUuid,
             subDirectory=subDirectory,
             post=post
         )
         
     def Settings(self, subDirectory='settings', post=None):
         self.Page(
-            path='cs/ucet/nastaveni',
+            resource='/cs/ucet/nastaveni',
             subDirectory=subDirectory,
             post=post
         )

@@ -29,7 +29,7 @@ class AdminTest(PhpTest):
             'purchase=48CF75E0DCAB474BBAC9F0324F210756',
         ]
         self.Page(
-            path='administrace/objednavky',
+            resource='/cs/administrace/objednavky',
             subDirectory='admin_orders_regeneratepdf',
             action='updatepdf',
             post=post)
@@ -48,7 +48,7 @@ class AdminTest(PhpTest):
             'customer=eb725d85c3fb4ff7b87ff82bdf4e9a2b',
         ]
         self.Page(
-            path='administrace/objednavky',
+            resource='/cs/administrace/objednavky',
             subDirectory='admin_orders_coolpeople',
             action='purchase',
             post=post
@@ -68,13 +68,13 @@ class AdminTest(PhpTest):
             'purchase=0A9A2754B5F711E992D6E353F5D54CFA',
         ]
         self.Page(
-            path='administrace/objednavky',
+            resource='/cs/administrace/objednavky',
             subDirectory='admin_orders_cancel',
             action='cancel',
             get=get)
 
         self.Page(
-            path='administrace/import-webu',
+            resource='/cs/administrace/import-webu',
             subDirectory='admin_import',
         )
 
@@ -84,7 +84,7 @@ class AdminTest(PhpTest):
             'category=',
         ]
         self.Page(
-            path='administrace/import-webu',
+            resource='/cs/administrace/import-webu',
             subDirectory='admin_import_nocategory',
             action='import',
             post=post
@@ -94,14 +94,14 @@ class AdminTest(PhpTest):
 
     def DownloadInvoicePdf(self, invoiceUuid, subDirectory):
         self.Page(
-            path='cs/ke-stazeni/faktura/' + invoiceUuid,
+            resource='/cs/ke-stazeni/faktura/' + invoiceUuid,
             subDirectory=subDirectory,
             extension='pdf'
         )
 
     def DownloadActivationKeyPdf(self, activationKeyUuid, subDirectory):
         self.Page(
-            path='cs/ke-stazeni/aktivacni-klic/' + activationKeyUuid,
+            resource='/cs/ke-stazeni/aktivacni-klic/' + activationKeyUuid,
             subDirectory=subDirectory,
             extension='pdf'
         )

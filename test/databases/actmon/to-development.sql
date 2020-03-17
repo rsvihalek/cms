@@ -225,8 +225,8 @@ UPDATE SitePage SET Script='support.php' WHERE Id=18;
 
 INSERT INTO Html (LanguageId, Name, Content) VALUES (0, 'LoginTitle', 'Login');
 INSERT INTO Html (LanguageId, Name, Content) VALUES (1, 'LoginTitle', 'Přihlášení');
-INSERT INTO Html (LanguageId, Name, Content) VALUES (0, 'CreateAccount', 'Do not have an account? <a href="/registration.php">Create it</a>, it is free.<br />\r\nForgot your password? <a href="/password-reset.php">Try to reset it</a>.<br />\r\n');
-INSERT INTO Html (LanguageId, Name, Content) VALUES (1, 'CreateAccount', 'Nemáte dosud účet? <a href="/registration.php">Vytvořte si jej</a>, je to zdarma.<br />\r\nZapomněli jste své heslo? Zažádejte o <a href="/password-reset.php">resetování hesla</a>.<br />\r\n');
+-- INSERT INTO Html (LanguageId, Name, Content) VALUES (0, 'CreateAccount', 'Do not have an account? <a href="/registration.php">Create it</a>, it is free.<br />\r\nForgot your password? <a href="/password-reset.php">Try to reset it</a>.<br />\r\n');
+-- INSERT INTO Html (LanguageId, Name, Content) VALUES (1, 'CreateAccount', 'Nemáte dosud účet? <a href="/registration.php">Vytvořte si jej</a>, je to zdarma.<br />\r\nZapomněli jste své heslo? Zažádejte o <a href="/password-reset.php">resetování hesla</a>.<br />\r\n');
 DELETE FROM ScriptText WHERE ScriptId=3;
 
 INSERT INTO SitePage (Name, Script, Parameters) VALUES ('AccountLogout', 'account/logout.php', '0');

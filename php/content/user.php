@@ -9,6 +9,10 @@ class PageUser extends Page
 
     $this->texts['LoginTitle'] = '';
     $this->texts['CreateAccount'] = '';
+
+    $this->links['PageHome'] = '';
+    $this->links['Account'] = '';
+    $this->links['AccountPasswordReset'] = '';
   }
 
   public function handleAction($action)
@@ -29,9 +33,7 @@ class PageUser extends Page
           $userid =    $session['userid'];
 
           // redirect to the account summary
-          // TODO: create localized link
-          $url = '/cs/uvod';
-          //$url = '/summary.php?session=' . $sessionid;
+          $url = $this->links['PageHome'];
           $this->setHttpHeader('Location: ' . $url, TRUE, 303);
 
           logInformation('Session ' . $sessionid . ' created for ' . $user . ' user (' . $userid . ')');
@@ -39,15 +41,8 @@ class PageUser extends Page
       return;
     }
 
-    // handle logout action
-/*    if ($action == 'logout')
-    {
-      sessionLogout();
-      return;
-    }*/
-
     // call parent implementation
-    super::handleAction($action);
+    parent::handleAction($action);
   }
 
   protected function title(): string

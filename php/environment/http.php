@@ -7,14 +7,16 @@ class HttpEnvironment extends Environment
 {
   public function __construct()
   {
+    parent::__construct();
+
     $this->httpHost =      $_SERVER['HTTP_HOST'];
     $this->remoteAddr =    $_SERVER['REMOTE_ADDR'];
     $this->phpSelf =       $_SERVER['PHP_SELF'];
     $this->https =         empty($_SERVER['HTTPS']) ? false : true;
     $this->requestMethod = $_SERVER['REQUEST_METHOD'];
+    $this->requestUri =    $_SERVER['REQUEST_URI'];
     $this->httpUserAgent = $_SERVER['HTTP_USER_AGENT'];
     $this->authUser =      $_SERVER['PHP_AUTH_USER'];
-//    $this->allHeaders =    getallheaders();
   }
 
   public function getParam($param)

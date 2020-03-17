@@ -11,27 +11,26 @@ class AccountTest(PhpTest):
         session1Uuid = '8376ab91733e4a69a3f059b4c1483850'
         self.PrepareSessionUuid(session1Uuid)
         self.Page(
-            path='ucet/registrace',
+            resource='/cs/ucet/registrace',
             subDirectory='registration_form'
         )
         self.SessionUuid(session1Uuid)
 
         post = [
-            'action=register',
             'user=' + userEmail,
             'password=first',
-            'password2=second',
+            'password2=second'
         ]
         self.Page(
-            path='cs/ucet/registrace',
+            resource='/cs/ucet/registrace',
             subDirectory='registration_diffpassword',
+            action='register',
             post=post
         )
 
         # TODO: create test for already used e-mail address
 
         post = [
-            'action=register',
             'user=' + userEmail,
             'password=second',
             'password2=second'
@@ -41,8 +40,9 @@ class AccountTest(PhpTest):
             confirmationUuid, # confirmation
         ])
         self.Page(
-            path='cs/ucet/registrace',
+            resource='/cs/ucet/registrace',
             subDirectory='registration',
+            action='register',
             post=post
         )
 
@@ -117,7 +117,7 @@ class AccountTest(PhpTest):
 
         # try to reset account password
         self.Page(
-            path='cs/ucet/obnova-hesla',
+            resource='/cs/ucet/obnova-hesla',
             subDirectory='reset_form'
         )
 
@@ -136,7 +136,7 @@ class AccountTest(PhpTest):
             confirmationUuid, # confirmation
         ])
         self.Page(
-            path='cs/ucet/obnova-hesla',
+            resource='/cs/ucet/obnova-hesla',
             subDirectory='reset_request',
             post=post
         )

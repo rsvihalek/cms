@@ -124,7 +124,7 @@ class Script extends ScriptOUtput
                 $methodid . ", " .
                 $schemeid . ", " .
                 "UNHEX('" . $site['id'] . "'), " .
-                "'" . $environment->getPhpSelf() . "', " .
+                "'" . $environment->getRequestUri() . "', " .
                 sqlNull($useragentid) . ", " .
                 sqlNullString($environment->getQueryString()) . ", " .
                 sqlNullString(sqlEscapeString($environment->getPostData())) . ", " .

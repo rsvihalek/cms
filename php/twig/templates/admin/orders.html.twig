@@ -1,7 +1,7 @@
 {{ header|raw }}
 <form method='post'>
   <input type='hidden' id='action' name='action' value='purchase' />
-  <input type='number' id='quantity' name='quantity' value='160' />
+  <input type='number' id='quantity' name='quantity' value='20' />
   <select id='customer' name='customer' >
 {% for customer in customers %}
     <option value='{{ customer.uuid }}'>{{ customer.label }}</option>

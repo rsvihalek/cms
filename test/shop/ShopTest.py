@@ -17,7 +17,7 @@ class ShopTest(PhpTest):
         sessionUuid = '32fcb30f78df4241b768f6507cd2db82'
         self.PrepareSessionUuid(sessionUuid)
         self.Page(
-            path='cs/obchod',
+            resource='/cs/obchod',
             subDirectory='main'
         )
 
@@ -43,7 +43,7 @@ class ShopTest(PhpTest):
             confirmationUuid # confirmation
         ])
         self.Page(
-            path='cs/obchod/2-ze-3-fakturacni-udaje',
+            resource='/cs/obchod/2-ze-3-fakturacni-udaje',
             subDirectory='register',
             action='register',
             post=post
@@ -64,12 +64,12 @@ class ShopTest(PhpTest):
         #self.InvokePhpTest(testConfirmation)
 
         self.Page(
-            path='cs/obchod/2-ze-3-fakturacni-udaje',
+            resource='/cs/obchod/2-ze-3-fakturacni-udaje',
             subDirectory='contact'
         )
 
         self.Page(
-            path='cs/obchod/obchodni-podminky',
+            resource='/cs/obchod/obchodni-podminky',
             subDirectory='terms'
         )
 
@@ -273,19 +273,18 @@ class ShopTest(PhpTest):
         ])
 
         post = [
-            'action=tocart',
             'product=' + productUuid,
             'quantity=' + str(quantity)
         ]
         self.Page(
-            path='cs/obchod/1-ze-3-nakupni-kosik',
+            resource='/cs/obchod/1-ze-3-nakupni-kosik',
             subDirectory=subDirectory,
+            action='tocart',
             post=post
         )
 
     def ApplyCoupon(self, discountCoupon, subDirectory, cartItemUuid=None):
         post = [
-            'action=coupon',
             'coupon=' + discountCoupon
         ]
         if cartItemUuid is not None:
@@ -293,14 +292,15 @@ class ShopTest(PhpTest):
                 cartItemUuid, # cart item
             ])
         self.Page(
-            path='cs/obchod/1-ze-3-nakupni-kosik',
+            resource='/cs/obchod/1-ze-3-nakupni-kosik',
             subDirectory=subDirectory,
+            action='coupon',
             post=post
         )
 
     def Account(self, subDirectory):
         self.Page(
-            path='cs/obchod/2-ze-3-fakturacni-udaje',
+            resource='/cs/obchod/2-ze-3-fakturacni-udaje',
             subDirectory=subDirectory
         )
 
@@ -328,7 +328,7 @@ class ShopTest(PhpTest):
             proformaUuid, # proforma invoice
         ])
         self.Page(
-            path='cs/obchod/3-ze-3-objednavka',
+            resource='/cs/obchod/3-ze-3-objednavka',
             subDirectory=subDirectory,
             action='invoice',
             post=post

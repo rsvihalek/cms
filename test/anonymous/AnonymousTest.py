@@ -8,35 +8,33 @@ class AnonymousTest(PhpTest):
 
         sessionUuid = '473ffa69badb4980987a904c3da021a0'
         self.PrepareSessionUuid(sessionUuid)
-        testPageNotFound = {
-            'directory': 'page_not_found',
-            'uri':       'page.php',
-            'uuid':      [sessionUuid],
-        }
-        self.InvokePhpTest(testPageNotFound)
+        self.Page(
+            resource='/neznama/stranka',
+            subDirectory='page_not_found'
+        )
 
         self.Home()
 
         self.Page(
-            path='cs/aktivity',
+            resource='/cs/aktivity',
             subDirectory='activities'
         )
         self.Page(
-            path='cs/starsi-udalosti',
+            resource='/cs/starsi-udalosti',
             subDirectory='older_events'
         )
 
-        self.Page('cs/ke-stazeni', 'download')
-        self.Page('cs/ke-stazeni/rodicovska-kontrola', 'download_parental')
-        self.Page('cs/ke-stazeni/sledovani-zamestnancu', 'download_commercial')
-        self.Page('cs/ke-stazeni/sledovani-site', 'download_network')
+        self.Page('/cs/ke-stazeni', 'download')
+        self.Page('/cs/ke-stazeni/rodicovska-kontrola', 'download_parental')
+        self.Page('/cs/ke-stazeni/sledovani-zamestnancu', 'download_commercial')
+        self.Page('/cs/ke-stazeni/sledovani-site', 'download_network')
 
-        self.Page('cs/podpora', 'support')
+        self.Page('/cs/podpora', 'support')
 
         self.Settings()
 
         self.Page(
-            path='cs/ucet',
+            resource='/cs/ucet',
             subDirectory='login_form'
         )
 

@@ -2,11 +2,15 @@
 {%   set LoginName = 'Login name (e-mail address)' %}
 {%   set Password = 'Password' %}
 {%   set Password2 = 'Password again' %}
+{%   set Login = 'Login' %}
+{%   set BackToCart = '< Back To Cart' %}
 {%   set Register = 'Register Account' %}
 {% else %}
 {%   set LoginName = 'Přihlašovací jméno (e-mailová adresa):' %}
 {%   set Password = 'Heslo' %}
 {%   set Password2 = 'Heslo znovu' %}
+{%   set Login = 'Přihlásit' %}
+{%   set BackToCart = '< Zpět do košíku' %}
 {%   set Register = 'Vytvořit účet' %}
 {% endif %}
 <form action='{{ links.ShopContact }}' method='post'>
@@ -26,9 +30,9 @@
 
   <table class="invisible">
     <tr class="invisible">
-      <td class="invisible" width="10"><input type="submit" value="{{ texts.BackToCart }}" formaction="/shop.php?show=cart" /></td>
+      <td class="invisible" width="10"><input type="submit" value="{{ BackToCart }}" formaction="{{ links.ShopCart }}" /></td>
       <td class="invisible" width="800"></td>
-      <td class="invisible" width="10"><input type="submit" value="{{ texts.Login }}" /></td>
+      <td class="invisible" width="10"><input type="submit" value="{{ Login }}" /></td>
     </tr>
   </table>
 </form>

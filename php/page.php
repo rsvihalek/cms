@@ -180,16 +180,6 @@ class Page extends ScriptOutput
         $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
-  }
-
-  protected function title(): string
-  {
-    return $this->texts['PageTitle'];
-  }
-
-  protected function generateHead()
-  {
-    global $session;
 
     if (sizeof($this->links) > 0)
     {
@@ -238,6 +228,16 @@ class Page extends ScriptOutput
       }
       sqlFreeResult($result);
     }
+  }
+
+  protected function title(): string
+  {
+    return $this->texts['PageTitle'];
+  }
+
+  protected function generateHead()
+  {
+    global $session;
 
     // render head template to the output
     $args = [

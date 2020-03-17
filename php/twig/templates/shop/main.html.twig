@@ -18,7 +18,7 @@
     <tr><td>{{ product.validity }}</td></tr>
     <tr><td>{{ product.updates }}</td></tr>
     <tr><td>
-    <form action="/shop.php" method="post">
+    <form action="{{ links.ShopCart }}" method="post">
       <input type="hidden" id="action" name="action" value="tocart" />
       <input type="hidden" id="product" name="product" value="{{ product.guid }}" />
       <input type="number" id="quantity" name="quantity" min="{{ product.min }}" max="{{ product.max }}" value="{{ product.min }}" />

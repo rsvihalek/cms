@@ -11,9 +11,13 @@ class Environment
   protected $phpSelf       = '/unknown.php';
   protected $https         = 1;
   protected $requestMethod = '';
+  protected $requestUri    = '';
   protected $httpUserAgent = 'unknown';
   protected $authUser      = '';
-//  protected $allHeaders    = array();
+
+  public function __construct()
+  {
+  }
 
   public function getHttpHost()
   {
@@ -38,6 +42,11 @@ class Environment
   public function getRequestMethod()
   {
     return $this->requestMethod;
+  }
+
+  public function getRequestUri(): string
+  {
+    return $this->requestUri;
   }
 
   public function getHttpUserAgent()

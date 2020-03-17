@@ -398,7 +398,7 @@ class PageAdminOrders extends PageAdmin
     return $this->renderTemplate('admin/orders.html.twig', $args);
   }
 
-  private function deleteTestPurchases()
+  private function deleteTestPurchases(): void
   {
     global $environment;
 

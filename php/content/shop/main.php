@@ -27,6 +27,7 @@ class PageShop extends PageShopBase
 //    'VatDate'         => '',
     $this->texts['ExpireDate'] = '';
 
+    $this->links['ShopCart'] = '';
     $this->links['DownloadInvoice'] = '';
     $this->links['TermsConditions'] = '';
   }
