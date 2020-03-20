@@ -2,6 +2,7 @@
 include_once(__DIR__ . '/page.php');
 include_once(__DIR__ . '/../../invoice.php');
 include_once(__DIR__ . '/../../confirmation.php');
+include_once(__DIR__ . '/../../sequence.php');
 
 class PageShopOrder extends PageShopBase
 {
@@ -109,18 +110,12 @@ class PageShopOrder extends PageShopBase
       }
 
       // create purchase record
+      sqlBeginTransaction();
       $purchaseguid = actmonPurchase('ActivityMon.com', 0, $account['id']);
 
-      // obtain invoice identifier
-      $invoiceid = sqlSelectCount("SELECT MAX(Id) AS Count FROM Invoice");
-      if (empty($invoiceid))
-      {
-        $invoiceid = 10000;
-      }
-      else
-      {
-        $invoiceid += 1;
-      }
+      // obtain proforma invoice identifier
+      $orderSequence = new SequenceOrder();
+      $orderId = $orderSequence->getCurrentAndIncrement();
 
       # calculate dates
       $issuedate = $environment->getCurrentDateTime();
@@ -133,7 +128,7 @@ class PageShopOrder extends PageShopBase
                 "LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) VALUES (" .
                 "UNHEX('" . $this->invoiceguid . "'), " .
                 "UNHEX('" . $purchaseguid . "'), " .
-                $invoiceid . ", " .
+                "'" . $orderId . "', " .
                 "1, " . // proforma
                 $session['langid'] . ", " .
                 "'" . $issuedate->format('Y-m-d') . "', " .
@@ -242,6 +237,7 @@ class PageShopOrder extends PageShopBase
       $delete = "DELETE FROM CartItem WHERE UserSessionGuid=UNHEX('" . $session['id'] . "')";
       sqlExecute($delete);
       sessionUpdateCart();
+      sqlCommitTransaction();
 
       // generate invoice PDF
       $pdfgenerator = new invoice($this->invoiceguid);
@@ -249,9 +245,9 @@ class PageShopOrder extends PageShopBase
 
       // send e-mail to the customer
       $to[$email] = $firstname . " " . $lastname;
-      $params['%SYMBOL%'] = $invoiceid;
+      $params['%SYMBOL%'] = $orderId;
       $params['%PRICE%'] = frontendMoney($pricetotalvat);
-      $attachments['proforma-' . $invoiceid . '.pdf'] = $pdf;
+      $attachments['proforma-' . $orderId . '.pdf'] = $pdf;
       mailSendTemplate($to, 'order', $session['langid'], $params, $attachments);
   
       $this->show = 'invoice';

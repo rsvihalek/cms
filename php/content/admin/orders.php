@@ -2,6 +2,7 @@
 include_once(__DIR__ . '/page.php');
 include_once(__DIR__ . '/../../invoice.php');
 include_once(__DIR__ . '/../../purchase.php');
+include_once(__DIR__ . '/../../sequence.php');
 
 class PageAdminOrders extends PageAdmin
 {
@@ -34,8 +35,9 @@ class PageAdminOrders extends PageAdmin
     // handle "create purchase" action
     if ($action == 'purchase')
     {
-      // TODO: create transaction
       // TODO: use some shared code, this is copy of shop.php
+
+      sqlBeginTransaction();
 
       // obtain request parameters
       $customerguid = $environment->getParam('customer');
@@ -77,24 +79,17 @@ class PageAdminOrders extends PageAdmin
       // TODO: rework purchase source concept and do not use any hardcoded values
       $purchaseguid = actmonPurchase('Roman Švihálek', 0, $account['id']);
 
-      // obtain invoice identifier
-      $invoiceid = sqlSelectCount("SELECT MAX(Id) AS Count FROM Invoice");
-      if (empty($invoiceid))
-      {
-        $invoiceid = 10000;
-      }
-      else
-      {
-        $invoiceid += 1;
-      }
+      // obtain invoice identifier from the sequence
+      $invoiceSequence = new SequenceInvoice();
+      $invoiceId = $invoiceSequence->getCurrentAndIncrement();
 
       // create invoice record
-      $invoiceguid = $environment->generateUuid();
+      $invoiceUuid = $environment->generateUuid();
       $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, Type, LanguageId, IssueDate, VatDate, ExpireDate, Email, Phone, FirstName, " .
                 "LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) VALUES (" .
-                "UNHEX('" . $invoiceguid . "'), " .
+                "UNHEX('" . $invoiceUuid . "'), " .
                 "UNHEX('" . $purchaseguid . "'), " .
-                $invoiceid . ", " .
+                "'" . $invoiceId . "', " .
                 "2, " . // invoice
                 $session['langid'] . ", " .
                 "'" . $issuedate->format('Y-m-d') . "', " .
@@ -119,7 +114,7 @@ class PageAdminOrders extends PageAdmin
       $price = 9500;
       $vat = 0.21;
       $insert = "INSERT INTO InvoiceItem (InvoiceGuid, Label, Quantity, Price, Vat) VALUES (" .
-                "UNHEX('" . $invoiceguid . "'), " .
+                "UNHEX('" . $invoiceUuid . "'), " .
                 sqlNullString($label) . ", " .
                 $quantity . ", " .
                 $price . ", " .
@@ -128,16 +123,18 @@ class PageAdminOrders extends PageAdmin
       $pricetotalvat = $quantity * $price * (1 + $vat);
 
       // generate invoice PDF
-      $pdfgenerator = new invoice($invoiceguid);
+      $pdfgenerator = new invoice($invoiceUuid);
       $pdf = $pdfgenerator->updatePdf();
 
       // send e-mail to the customer
       $to[$email] = (empty($firstname) && empty($lastname)) ? '' : $firstname . ' ' . $lastname;
-      $params['%SYMBOL%'] = $invoiceid;
+      $params['%SYMBOL%'] = $invoiceId;
       $params['%PRICE%'] = frontendMoney($pricetotalvat);
-      $attachments[$invoiceid . '-faktura.pdf'] = $pdf;
+      $attachments[$invoiceId . '-faktura.pdf'] = $pdf;
       mailSendTemplate($to, 'custom-invoice', $session['langid'], $params, $attachments);
   
+      sqlCommitTransaction();
+
       return true;
     }
 

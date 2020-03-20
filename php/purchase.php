@@ -1,14 +1,15 @@
 <?php
-include_once 'invoice.php';
-include_once 'mail.php';
-include_once 'actkey.php';
+include_once(__DIR__ . '/invoice.php');
+include_once(__DIR__ . '/mail.php');
+include_once(__DIR__ . '/actkey.php');
+include_once(__DIR__ . '/sequence.php');
 
 function purchasePayed($purchaseguid)
 {
   global $environment;
   global $session;
 
-  // TODO: use transaction
+  sqlBeginTransaction();
 
   // obtain purchase information
   $select = "SELECT Payed FROM Purchase WHERE Guid=UNHEX('" . $purchaseguid . "')";
@@ -18,6 +19,7 @@ function purchasePayed($purchaseguid)
   sqlFreeResult($result);
   if (empty($row))
   {
+    sqlRollbackTransaction();
     logWarning('Purchase ' . $purchaseguid . ' not found');
     return;
   }
@@ -27,6 +29,7 @@ function purchasePayed($purchaseguid)
   // do nothing for already payed purchases
   if ($payed)
   {
+    sqlRollbackTransaction();
     logWarning('Purchase ' . $purchaseguid . ' already marked as payed');
     return;
   }
@@ -44,12 +47,15 @@ function purchasePayed($purchaseguid)
   {
     $proformaguid = $row['Id'];
 
+    $invoiceSequence = new SequenceInvoice();
+    $invoiceId = $invoiceSequence->getCurrentAndIncrement();
+
     // create invoice record
     $invoiceguid = $environment->generateUuid();
     $currentdatetime = $environment->getCurrentDateTime();
     $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, Type, Payed, LanguageId, IssueDate, VatDate, ExpireDate, Email, " .
               "Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) " .
-              "SELECT UNHEX('" . $invoiceguid . "'), PurchaseGuid, Id, 2, 1, LanguageId, " .
+              "SELECT UNHEX('" . $invoiceguid . "'), PurchaseGuid, '" . $invoiceId . "', 2, 1, LanguageId, " .
               "'" . $currentdatetime->format('Y-m-d') . "', " .
               "'" . $currentdatetime->format('Y-m-d') . "', " .
               "'" . $currentdatetime->format('Y-m-d') . "', " .
@@ -168,6 +174,7 @@ function purchasePayed($purchaseguid)
   $paymentdate = $environment->getCurrentDateTime();
   $update = "UPDATE Purchase SET Payed='" . $paymentdate->format('Y-m-d H:i:s') . "', Canceled=NULL WHERE Guid=UNHEX('" . $purchaseguid . "')";
   sqlExecute($update);
+  sqlCommitTransaction();
 
   // send e-mail to the customer if requested
   if (count($to) > 0)
