@@ -5,7 +5,10 @@ include_once 'pdf.php';
 
 class invoice extends pdf
 {
-  public $id = 0;
+  public $id = '';
+  public $variablesymbol = '';
+  public $issuer = [];
+  public $receiver = [];
   public $email = '';
   public $firstname = '';
   public $lastname = '';
@@ -41,7 +44,7 @@ class invoice extends pdf
     $this->guid = $invoiceguid;
 
     $select = "SELECT Id, Type, LanguageId, IssueDate, VatDate, ExpireDate, Payed, Email, Phone, FirstName, LastName, Company, " .
-              "Street, City, Zip, State, Country, RegistrationId, VatId " .
+              "Street, City, Zip, State, Country, RegistrationId, VatId, VariableSymbol " .
               "FROM Invoice WHERE Guid=UNHEX('" . $this->guid . "')";
     $result = sqlSelect($select);
 
@@ -50,24 +53,29 @@ class invoice extends pdf
     {
       // obtain invoice details
       $this->id =             $row['Id'];
+      $this->variablesymbol = $row['VariableSymbol'];
       $this->type =           $row['Type'];
       $this->langid =         $row['LanguageId'];
       $this->issuedate =      $row['IssueDate'];
       $this->vatdate =        $row['VatDate'];
       $this->expiredate =     $row['ExpireDate'];
       $this->payed =          $row['Payed'];
-      $this->email =          $row['Email'];
-      $this->phone =          $row['Phone'];
-      $this->firstname =      $row['FirstName'];
-      $this->lastname =       $row['LastName'];
-      $this->company =        $row['Company'];
-      $this->street =         $row['Street'];
-      $this->city =           $row['City'];
-      $this->zip =            $row['Zip'];
-      $this->addrstate =      $row['State'];
-      $this->country =        $row['Country'];
-      $this->registrationid = $row['RegistrationId'];
-      $this->vatid =          $row['VatId'];
+
+      $this->receiver = [
+        'FirstName' =>      $row['FirstName'],
+        'LastName' =>       $row['LastName'],
+        'Name' =>           $row['FirstName'] . " " . $row['LastName'],
+        'Company' =>        $row['Company'],
+        'Street' =>         $row['Street'],
+        'Zip' =>            $row['Zip'],
+        'City' =>           $row['City'],
+        'State' =>          $row['State'],
+        'Country' =>        $row['Country'],
+        'RegistrationId' => $row['RegistrationId'],
+        'VatId' =>          $row['VatId'],
+        'Email' =>          $row['Email'],
+        'Phone' =>          $row['Phone']
+      ];
     }
     sqlFreeResult($result);
 
@@ -106,6 +114,23 @@ class invoice extends pdf
     }
     sqlFreeResult($result);
 
+    // fill issuer
+    $this->issuer = [
+      'FirstName' =>      FIRST_NAME,
+      'LastName' =>       LAST_NAME,
+      'Name' =>           FIRST_NAME . " " . LAST_NAME . ", " . COMPANY,
+      'Company' =>        '',
+      'Street' =>         STREET,
+      'Zip' =>            ZIP,
+      'City' =>           CITY,
+      'State' =>          STATE,
+      'Country' =>        COUNTRY,
+      'RegistrationId' => REGISTRATION_ID,
+      'VatId' =>          VAT_ID,
+      'Email' =>          E_MAIL,
+      'Phone' =>          PHONE
+    ];
+
     // load language dependent texts
     $this->texts = array (
       'Invoice'         => '',
@@ -143,6 +168,8 @@ class invoice extends pdf
 
   public function generatePdf()
   {
+    global $twig;
+
     $this->SetCreator('www.ActivityMon.com', true);
     $this->SetAuthor('Roman Švihálek, ActivityMon Software', true);
     $this->SetTitle($this->label, true);
@@ -161,30 +188,20 @@ class invoice extends pdf
     // ActivityMon Software contact
     $x = $this->GetX();
     $y = $this->GetY();
-    $svihalek = FIRST_NAME . " " . LAST_NAME . ", " . COMPANY . "\n";
-    $svihalek .= "\n";
-    $svihalek .= STREET . "\n";
-    $svihalek .= ZIP . " " . CITY . "\n";
-    $svihalek .= STATE . "\n";
-    $svihalek .= COUNTRY . "\n";
-    $svihalek .= "IČ: " . REGISTRATION_ID . "\n";
-    $svihalek .= "DIČ: " . VAT_ID . "\n";
-    $svihalek .= $this->texts['InvoiceEmail'] . ": " . E_MAIL . "\n";
-    $svihalek .= $this->texts['InvoicePhone'] . ": " . PHONE . "\n";
+    $args = [
+      'lang' => 'cz', // TODO: take it from the database
+      'contact' => $this->issuer
+    ];
+    $svihalek = $twig->render('invoice/contact.html.twig', $args);
     $this->MultiCell(90, 5, pdf_string($svihalek), 1, 'L', 0);
 
     // customer contact
     $this->SetXY($x + 100, $y);
-    $customer = $this->firstname . " " . $this->lastname . "\n";
-    $customer .= $this->company . "\n";
-    $customer .= $this->street . "\n";
-    $customer .= $this->zip . " " . $this->city . "\n";
-    $customer .= $this->addrstate . "\n";
-    $customer .= $this->country . "\n";
-    $customer .= "IČ: " . $this->registrationid . "\n";
-    $customer .= "DIČ: " . $this->vatid . "\n";
-    $customer .= $this->texts['InvoiceEmail'] . ": " . $this->email . "\n";
-    $customer .= $this->texts['InvoicePhone'] . ": " . $this->phone . "\n";
+    $args = [
+      'lang' => 'cz', // TODO: take it from the database
+      'contact' => $this->receiver
+    ];
+    $customer = $twig->render('invoice/contact.html.twig', $args);
     $this->MultiCell(90, 5, pdf_string($customer), 1, 'L', 0);
 //    $this->Ln();
 
@@ -197,7 +214,7 @@ class invoice extends pdf
 //    $payment .= $this->texts['BankAccountSK'] . ": " . ACCOUNT_SK . "\n";
     $payment .= "IBAN: " . IBAN . "\n";
     $payment .= "BIC: " . BIC . "\n";
-    $payment .= $this->texts['VariableSymbol'] . ": " . $this->id . "\n";
+    $payment .= $this->texts['VariableSymbol'] . ": " . $this->variablesymbol . "\n";
     $this->MultiCell(90, 5, pdf_string($payment), 1, 'L', 0);
     $itemsy = $this->GetY() + $x;
 
@@ -288,7 +305,8 @@ class invoice extends pdf
     $this->Ln();
 
     // no VAT information
-    if (isset($this->vatid) && (strtoupper(substr($this->vatid, 0, 2)) != 'CZ'))
+    $vatid = $this->receiver['VatId'];
+    if (isset($vatid) && (strtoupper(substr($vatid, 0, 2)) != 'CZ'))
     {
       $this->SetFont(FONT_NAME, '', 10);
       $this->MultiCell(190, 5, pdf_string($this->texts['ForeignVat']), 0, 'L', 0);

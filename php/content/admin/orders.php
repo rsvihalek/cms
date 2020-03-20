@@ -85,10 +85,11 @@ class PageAdminOrders extends PageAdmin
 
       // create invoice record
       $invoiceUuid = $environment->generateUuid();
-      $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, Type, LanguageId, IssueDate, VatDate, ExpireDate, Email, Phone, FirstName, " .
-                "LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) VALUES (" .
+      $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, VariableSymbol, Type, LanguageId, IssueDate, VatDate, ExpireDate, " .
+                "Email, Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) VALUES (" .
                 "UNHEX('" . $invoiceUuid . "'), " .
                 "UNHEX('" . $purchaseguid . "'), " .
+                "'" . $invoiceId . "', " .
                 "'" . $invoiceId . "', " .
                 "2, " . // invoice
                 $session['langid'] . ", " .

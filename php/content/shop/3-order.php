@@ -124,10 +124,11 @@ class PageShopOrder extends PageShopBase
       
       // create proforma invoice record
       $this->invoiceguid = $environment->generateUuid();
-      $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, Type, LanguageId, IssueDate, ExpireDate, Email, Phone, FirstName, " .
-                "LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) VALUES (" .
+      $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, VariableSymbol, Type, LanguageId, IssueDate, ExpireDate, Email, " .
+                "Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) VALUES (" .
                 "UNHEX('" . $this->invoiceguid . "'), " .
                 "UNHEX('" . $purchaseguid . "'), " .
+                "'" . $orderId . "', " .
                 "'" . $orderId . "', " .
                 "1, " . // proforma
                 $session['langid'] . ", " .

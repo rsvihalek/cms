@@ -53,9 +53,9 @@ function purchasePayed($purchaseguid)
     // create invoice record
     $invoiceguid = $environment->generateUuid();
     $currentdatetime = $environment->getCurrentDateTime();
-    $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, Type, Payed, LanguageId, IssueDate, VatDate, ExpireDate, Email, " .
-              "Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) " .
-              "SELECT UNHEX('" . $invoiceguid . "'), PurchaseGuid, '" . $invoiceId . "', 2, 1, LanguageId, " .
+    $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, VariableSymbol, Type, Payed, LanguageId, IssueDate, VatDate, ExpireDate, " .
+              "Email, Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) " .
+              "SELECT UNHEX('" . $invoiceguid . "'), PurchaseGuid, '" . $invoiceId . "', VariableSymbol, 2, 1, LanguageId, " .
               "'" . $currentdatetime->format('Y-m-d') . "', " .
               "'" . $currentdatetime->format('Y-m-d') . "', " .
               "'" . $currentdatetime->format('Y-m-d') . "', " .
@@ -71,9 +71,10 @@ function purchasePayed($purchaseguid)
     sqlExecute($insert);
 
     $invoicepdf = new invoice($invoiceguid);
-    $to[$invoicepdf->email] = $invoicepdf->firstname . " " . $invoicepdf->lastname;
-    $params['%EMAIL%'] = $invoicepdf->email;
-    $params['%SYMBOL%'] = $invoicepdf->id;
+    $email = $invoicepdf->receiver['Email'];
+    $to[$email] = $invoicepdf->receiver['FirstName'] . " " . $invoicepdf->receiver['LastName'];
+    $params['%EMAIL%'] = $email;
+    $params['%SYMBOL%'] = $invoicepdf->variablesymbol;
     $params['%PRICE%'] = frontendMoney($invoicepdf->pricetotalvat);
 
     // generate invoice PDF
@@ -218,8 +219,9 @@ function purchaseCancel($purchaseguid, $sendmail)
 
       $attachments['proforma-' . $invoicepdf->id . '.pdf'] = $pdf;
 
-      $to[$invoicepdf->email] = $invoicepdf->firstname . " " . $invoicepdf->lastname;
-      $params['%EMAIL%'] = $invoicepdf->email;
+      $email = $invoicepdf->receiver['Email'];
+      $to[$email] = $invoicepdf->receiver['FirstName'] . " " . $invoicepdf->receiver['LastName'];
+      $params['%EMAIL%'] = $email;
       $params['%SYMBOL%'] = $invoicepdf->id;
       $params['%PRICE%'] = frontendMoney($invoicepdf->pricetotalvat, $invoicepdf->langid);
       mailSendTemplate($to, 'order-cancel', $invoicepdf->langid, $params, $attachments);
