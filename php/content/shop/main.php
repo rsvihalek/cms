@@ -5,7 +5,6 @@ include_once(__DIR__ . '/../../confirmation.php');
 
 class PageShop extends PageShopBase
 {
-  private $show = '';
   private $invoiceguid = '';
   private $errormsg = '';
 
@@ -15,7 +14,6 @@ class PageShop extends PageShopBase
 
     $this->texts['AgreeTerms'] = '';
     $this->texts['ApplyCoupon'] = '';
-//    'Invoice'         => '',
     $this->texts['InvoiceProforma'] = '';
     $this->texts['Provider'] = '';
     $this->texts['Customer'] = '';
@@ -24,7 +22,6 @@ class PageShop extends PageShopBase
     $this->texts['BankAccountSK'] = '';
     $this->texts['VariableSymbol'] = '';
     $this->texts['IssueDate'] = '';
-//    'VatDate'         => '',
     $this->texts['ExpireDate'] = '';
 
     $this->links['ShopCart'] = '';
@@ -35,26 +32,6 @@ class PageShop extends PageShopBase
   protected function title(): string
   {
     return $this->texts['Shop'];
-  }
-
-  private function addProductToCart(string $productUuid, int $quantity): void
-  {
-    global $environment;
-    global $session;
-
-    // insert record into the cart
-    $guid = $environment->generateUuid();
-    $insert = "INSERT INTO CartItem (Guid, UserSessionGuid, ProductShopGuid, Quantity) VALUES (" .
-              "UNHEX('" . $guid . "'), " .
-              "UNHEX('" . $session['id'] . "'), " .
-              "UNHEX('" . $productUuid . "'), " .
-              ((string) $quantity) . ")";
-    sqlExecute($insert);
-
-    // update cart total
-    sessionUpdateCart();
-
-    $this->show = 'cart';
   }
 
   protected function generateBody(): string

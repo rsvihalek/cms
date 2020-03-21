@@ -540,7 +540,7 @@ class PageShopOrder extends PageShopBase
   private function account(): string
   {
     $args = [];
-    return $this->renderTemplate('shop/account.html.twig', $args);
+    return $this->renderTemplate('shop/2-account.html.twig', $args);
   }
 
   private function contact(): string
@@ -558,7 +558,7 @@ class PageShopOrder extends PageShopBase
       'errormsg' => $this->errormsg, // TODO: mark the text as the error
       'contact' => $this->invoiceContact($row, ' *')
     ];
-    return $this->renderTemplate('shop/contact.html.twig', $args);
+    return $this->renderTemplate('shop/2-contact.html.twig', $args);
   }
 
   private function invoice(): string
@@ -663,7 +663,7 @@ class PageShopOrder extends PageShopBase
       'contact' => $contact
     ];
 
-    return $this->renderTemplate('shop/invoice.html.twig', $args);
+    return $this->renderTemplate('shop/3-order.html.twig', $args);
   }
 }
 $page = new PageShopOrder();

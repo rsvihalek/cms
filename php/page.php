@@ -165,7 +165,7 @@ class Page extends ScriptOutput
 
     $select = "SELECT Variable, Text FROM " .
               "ScriptText st " .
-              "WHERE (st.ScriptId IS NULL OR st.ScriptId=" . $this->scriptid . ") AND (LanguageId IS NULL OR LanguageId=" . $session['langid'] . ")";
+              "WHERE LanguageId IS NULL OR LanguageId=" . $session['langid'];
     $result = sqlSelect($select);
 
     $row = sqlFetchRow($result);

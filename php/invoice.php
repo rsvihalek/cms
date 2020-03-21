@@ -138,8 +138,6 @@ class invoice extends pdf
 //      'Page'            => '',
       'Provider'        => '',
       'Customer'        => '',
-      'InvoiceEmail'    => '',
-      'InvoicePhone'    => '',
       'PaymentTransfer' => '',
       'BankAccountCZ'   => '',
       'BankAccountSK'   => '',

@@ -2,23 +2,25 @@
 {%   set BackToShop = '< Back To Shop' %}
 {%   set InvoiceContacts = 'Enter Invoicing Information >' %}
 {%   set ApplyCoupon = 'Apply Coupon' %}
+{%   set EmptyCart = 'Your cart is empty.' %}
 {% else %}
 {%   set BackToShop = '< Zpět do obchodu' %}
 {%   set InvoiceContacts = 'Zadat fakturační údaje >' %}
 {%   set ApplyCoupon = 'Aplikovat kupón' %}
+{%   set EmptyCart = 'Váš nákupní košík je prázdný.' %}
 {% endif %}
 {{ texts.ShareIt|raw }}
 
 <img src='https://static.activitymon.com/img/cart/128.png' align='left' width='60' />
 {% if cart.items|length == 0 %}
-<h3>{{ texts.EmptyCart }}</h3>
+<h3>{{ EmptyCart }}</h3>
 {% else %}
 <h3>{{ cart.totalvat }} {{ texts.WithVat }}<br />
 {{ cart.total }} {{ texts.WithoutVat }}</h3><br />
 
 <div class='cart'><table class='cart'>
 {% for item in cart.items %}
-  <tr class='cart'><td><div class='delcart'><a href='/shop.php?action=delete&item={{ item.guid }}'>
+  <tr class='cart'><td><div class='delcart'><a href='{{ links.ShopCartRemove }}/{{ item.guid|lower }}'>
     <img src='https://static.activitymon.com/img/delete.png' alt='{{ item.name }}' /></a></td></div>
     <td><img class='cart' src='{{ item.boxurl }}' /></td>
     <td>{{ item.name }}</td><td>{{ item.quantity }}</td>
@@ -27,7 +29,7 @@
 {% endfor %}
 </table></div>
 
-    <table class="invisible"><tr class="invisible"><td class="invisible" width="10"><form action="/shop.php" method="get">
+    <table class="invisible"><tr class="invisible"><td class="invisible" width="10"><form action='{{ links.Shop }}' method='get'>
       <input type="submit" value="{{ BackToShop }}" />
     </form></td>
     <td class="invisible" width="100" /></td>
@@ -37,7 +39,7 @@
       <input type='submit' value='{{ ApplyCoupon }}' />
     </form></td>
     <td class="invisible" width="100" /></td>
-    <td class="invisible" width="10"><form action="/shop.php" method="get">
+    <td class="invisible" width="10"><form action="{{ links.ShopContact }}" method="get">
       <input type="hidden" name="action" id="action" value="account" />
       <input type="submit" value="{{ InvoiceContacts }}" />
     </form></td></tr></table>

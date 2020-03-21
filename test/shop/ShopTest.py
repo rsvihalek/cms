@@ -11,8 +11,9 @@ class ShopTest(PhpTest):
 
     def _Invoke(self, context):
 
-        parentalKeyProductUuid =    'C111B4F7AA9343429E5F7220CC63DBD7'
+        parentalKeyProductUuid =           'C111B4F7AA9343429E5F7220CC63DBD7'
         parentalControl1MonthProductUuid = '8db4f56f92ed4b1a9cd426668cd42e8a'
+        workstationKeyProductUuid =        '6ea884bebf5e4b69912dd642f4b58d66'
 
         sessionUuid = '32fcb30f78df4241b768f6507cd2db82'
         self.PrepareSessionUuid(sessionUuid)
@@ -21,10 +22,24 @@ class ShopTest(PhpTest):
             subDirectory='main'
         )
 
+        # test cart item removal
+        cartItemUuid='cbc1a74cf05c4749bab09b03799c6392'
+        self.AddToCart(
+            productUuid=workstationKeyProductUuid,
+            quantity=3,
+            cartItemUuid=cartItemUuid,
+            subDirectory='cancel_tocart'
+        )
+        self.RemoveFromCart(
+            cartItemUuid=cartItemUuid,
+            subDirectory='cancel_cartremove'
+        )
+
         self.AddToCart(
             productUuid=parentalKeyProductUuid,
+            quantity=1,
             cartItemUuid='880ef8355c8d4914a53e1f0120e4b927',
-            subDirectory='cancel_tocart'
+            subDirectory='cancel_tocart2'
         )
         self.ApplyCoupon(
             discountCoupon='',
@@ -147,7 +162,7 @@ class ShopTest(PhpTest):
         self.LoginAndPurchaseActivationKey(
             subDirectoryPrefix='workstationkey',
             dateTime=dateTime,
-            productUuid='6ea884bebf5e4b69912dd642f4b58d66', # ActivityMon Workstation
+            productUuid=workstationKeyProductUuid, # ActivityMon Workstation
             quantity=6,
             customerNumber=10055,
             activationKeyHash=20615651532,
@@ -283,6 +298,12 @@ class ShopTest(PhpTest):
             post=post
         )
 
+    def RemoveFromCart(self, cartItemUuid, subDirectory):
+        self.Page(
+            resource='/cs/obchod/1-ze-3-nakupni-kosik/odstranit/' + cartItemUuid,
+            subDirectory=subDirectory
+        )
+            
     def ApplyCoupon(self, discountCoupon, subDirectory, cartItemUuid=None):
         post = [
             'coupon=' + discountCoupon

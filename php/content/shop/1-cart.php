@@ -5,13 +5,15 @@ include_once(__DIR__ . '/../../confirmation.php');
 
 class PageShopCart extends PageShopBase
 {
-  private $invoiceguid = '';
   private $errormsg = '';
 
   public function __construct()
   {
     parent::__construct();
 
+    $this->links['Shop'] = '';
+    $this->links['ShopCartRemove'] = '';
+    $this->links['ShopContact'] = '';
     $this->links['DownloadInvoice'] = '';
     $this->links['TermsConditions'] = '';
   }
@@ -38,23 +40,6 @@ class PageShopCart extends PageShopBase
       return;
     }
 
-    // handle "remove from cart" action
-    if ($action == 'delete')
-    {
-      // obtain request parameters
-      $item = $environment->getParam('item');
-
-      $delete = "DELETE FROM CartItem WHERE Guid=UNHEX('" . $item . "')";
-      sqlExecute($delete);
-
-      // update cart total
-      sessionUpdateCart();
-//      $this->updateCartTotal();
-
-      $this->show = 'cart';
-      return;
-    }
-
     if ($action == 'coupon')
     {
       $coupon = $environment->getParam('coupon');
@@ -69,7 +54,6 @@ class PageShopCart extends PageShopBase
       if (empty($row))
       {
         logWarning('Unknown coupon applied: ' . $coupon);
-        $this->show = 'cart';
       }
       else
       {
@@ -99,8 +83,6 @@ class PageShopCart extends PageShopBase
 
     // update cart total
     sessionUpdateCart();
-
-    $this->show = 'cart';
   }
 
   protected function generateBody(): string
@@ -197,7 +179,7 @@ class PageShopCart extends PageShopBase
     $args = [
       'cart' => $cart
     ];
-    return $this->renderTemplate('shop/cart.html.twig', $args);
+    return $this->renderTemplate('shop/1-cart.html.twig', $args);
   }
 }
 $page = new PageShopCart();

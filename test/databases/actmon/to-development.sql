@@ -379,4 +379,11 @@ ALTER TABLE Invoice
 	CHANGE COLUMN Id Id VARCHAR(30) NOT NULL DEFAULT '' AFTER PurchaseGuid;
 ALTER TABLE Invoice
 	ADD COLUMN VariableSymbol VARCHAR(30) NULL DEFAULT NULL AFTER LanguageId;
-UPDATE Invoice SET VariableSymbol=Id
+UPDATE Invoice SET VariableSymbol=Id;
+DELETE FROM ScriptText WHERE NOT ScriptId IS NULL;
+ALTER TABLE ScriptText
+	DROP COLUMN ScriptId;
+
+INSERT INTO SitePage (Name, Script, Parameters) VALUES ('ShopCartRemove', 'shop/1-cart-remove.php', 1);
+INSERT INTO SitePath (Path, PageId, LanguageId) VALUES ('shop/1-of-3-cart/remove', 34, 0);
+INSERT INTO SitePath (Path, PageId, LanguageId) VALUES ('obchod/1-ze-3-nakupni-kosik/odstranit', 34, 1);
