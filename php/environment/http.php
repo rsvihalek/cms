@@ -100,7 +100,7 @@ class HttpEnvironment extends Environment
   public function getVersion()
   {
     global $version;
-    return $version;
+    return clone $version;
   }
 }
 ?>

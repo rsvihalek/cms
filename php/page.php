@@ -285,7 +285,6 @@ class Page extends ScriptOutput
   protected function generateFooter(): string
   {
     global $environment;
-    global $version;
 
     $version = $environment->getVersion();
     $label = $version['label'];

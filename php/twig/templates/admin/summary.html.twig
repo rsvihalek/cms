@@ -1,5 +1,21 @@
-<p>Databáze: {{ info.database }}<br />
-Adresář na serveru: {{ info.serverpath }}</p>
+{% if lang == 'en' %}
+{%   set Database = 'Database' %}
+{%   set ServerPath = 'Path on the server' %}
+{%   set PhpVersion = 'PHP version' %}
+{%   set DbVersion = 'Database version' %}
+{%   set CmsVersion = 'CMS version' %}
+{% else %}
+{%   set Database = 'Databáze' %}
+{%   set ServerPath = 'Adresář na serveru' %}
+{%   set PhpVersion = 'Verze PHP' %}
+{%   set DbVersion = 'Verze databáze' %}
+{%   set CmsVersion = 'Verze CMS' %}
+{% endif %}
+<p>{{ Database }}: {{ info.database }}<br />
+{{ ServerPath }}: {{ info.serverpath }}<br />
+{{ PhpVersion }}: {{ info.phpversion }}<br />
+{{ DbVersion }}: {{ info.dbversion }}<br />
+{{ CmsVersion }}: {{ info.cmsversion }}</p>
 
 <script type="text/javascript">
 var data;

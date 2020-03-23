@@ -1,4 +1,5 @@
 <?php
+//include_once(__DIR__ . '/../../version.php');
 include_once(__DIR__ . '/../../chart.php');
 include_once(__DIR__ . '/page.php');
 
@@ -127,14 +128,14 @@ class frontendAdminSummary extends PageAdmin
     $category['total'] = frontendMoney($category['total']);
     $category['accounts'] = $accounts;
     array_push($categories, $category);
-/*    echo("<tr><th>" . $categoryname . "</th><th>" . frontendMoney($categorytotal) . "</th><th></th><th></th></tr>\n");
-    echo($categoryrows . "\n");
 
-    echo("</table>\n");*/
-
+    $version = $environment->getVersion();
     $info = [
-      'database' => $dbcredentials['database'],
+      'database' =>   $dbcredentials['database'],
       'serverpath' => $environment->getPathOnServer(),
+      'phpversion' => phpversion(),
+      'dbversion' =>  mysqli_get_server_info(sqlConnection()),
+      'cmsversion' => $version['label'] . ', ' . frontendDate($version['released']),
     ];
 
     $args = [
