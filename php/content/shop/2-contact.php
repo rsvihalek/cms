@@ -86,6 +86,77 @@ class PageShopContact extends PageShopBase
       return;
     }
 
+    if ($action == 'contact')
+    {
+      // obtain invoicing information
+      $email =          $environment->getParam('email');
+      $phone =          $environment->getParam('phone');
+      $firstname =      $environment->getParam('firstname');
+      $lastname =       $environment->getParam('lastname');
+      $company =        $environment->getParam('company');
+      $street =         $environment->getParam('street');
+      $city =           $environment->getParam('city');
+      $zip =            $environment->getParam('zip');
+      $state =          $environment->getParam('state');
+      $country =        $environment->getParam('country');
+      $registrationid = $environment->getParam('registrationid');
+      $vatid =          $environment->getParam('vatid');
+      $terms =          $environment->getParam('terms');
+
+      // update account invoice information
+      $update = "UPDATE Account SET InvoiceEmail=" . sqlNullString($email) . ", " .
+                "InvoiceEmail=" . sqlNullString($email) . ", " .
+                "InvoicePhone=" . sqlNullString($phone) . ", " .
+                "InvoiceFirstName=" . sqlNullString($firstname) . ", " .
+                "InvoiceLastName=" . sqlNullString($lastname) . ", " .
+                "InvoiceCompany=" . sqlNullString($company) . ", " .
+                "InvoiceStreet=" . sqlNullString($street) . ", " .
+                "InvoiceCity=" . sqlNullString($city) . ", " .
+                "InvoiceZip=" . sqlNullString($zip) . ", " .
+                "InvoiceState=" . sqlNullString($state) . ", " .
+                "InvoiceCountry=" . sqlNullString($country) . ", " .
+                "InvoiceRegistrationId=" . sqlNullString($registrationid) . ", " .
+                "InvoiceVatId=" . sqlNullString($vatid) . " " .
+                "WHERE Id=" . $account['id'];
+      sqlExecute($update);
+
+      // do nothing for empty cart
+      if ($session['cartitems'] == 0)
+      {
+        $this->errormsg = frontendText('ErrorEmptyCart');
+        $this->show = 'contact';
+        return;
+      }
+
+      // check for the agreement with terms and conditions
+      if (empty($terms))
+      {
+        $this->errormsg = frontendText('MustAgree');
+        $this->show = 'contact';
+        return;
+      }
+
+      // check for the required fields
+      if (empty($email) || empty($firstname) || empty($lastname) || empty($street) || empty($city) || 
+          empty($zip)   || empty($country))
+      {
+        $this->errormsg = frontendText('EmptyField');
+        $this->show = 'contact';
+        return;
+      }
+
+      // validate VAT Id, if provided
+      if (!empty($vatid) && !actmonIsVatIdValid($vatid))
+      {
+        $this->errormsg = frontendText('InvalidVatId');
+        $this->show = 'contact';
+        return;
+      }
+
+      // generate redirect
+      throw new RedirectException($this->links['ShopOrder']);
+    }
+
     // call parent implementation
     parent::handleAction($action);
   }

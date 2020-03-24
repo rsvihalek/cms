@@ -1,6 +1,7 @@
 <?php
-include_once(__DIR__ . '/environment/current.php');
 include_once(__DIR__ . '/vendor/autoload.php');
+
+include_once(__DIR__ . '/environment/current.php');
 include_once(__DIR__ . '/actmon.php');
 
 // initialize twig templating engine stuff

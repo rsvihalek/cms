@@ -80,7 +80,7 @@ class ShopTest(PhpTest):
 
         self.Page(
             resource='/cs/obchod/2-ze-3-fakturacni-udaje',
-            subDirectory='contact'
+            subDirectory='contact_form'
         )
 
         self.Page(
@@ -89,6 +89,8 @@ class ShopTest(PhpTest):
         )
 
         # TODO: test to not post all needed data
+
+        self.Contact('contact')
 
         self.Order(
             purchaseUuid='c61a2cb47b0348b89f639441df4d7a62',
@@ -262,6 +264,8 @@ class ShopTest(PhpTest):
 
         self.Account(subDirectoryPrefix + 'account')
 
+        self.Contact(subDirectoryPrefix + 'contact')
+
         self.Order(
             purchaseUuid=purchaseUuid,
             proformaUuid=proformaUuid,
@@ -325,7 +329,7 @@ class ShopTest(PhpTest):
             subDirectory=subDirectory
         )
 
-    def Order(self, purchaseUuid, proformaUuid, subDirectory, email='invoice@shop.act', phone='602123456',
+    def Contact(self, subDirectory, email='invoice@shop.act', phone='602123456',
         firstName='First', lastName='Last', company='', street='Street 35', city='City', zip='123 00', state='',
         country='Ceska Republika', registrationId='', vatId='', terms='agree'):
 
@@ -344,13 +348,20 @@ class ShopTest(PhpTest):
             'vatid=' + vatId,
             'terms=' + terms
         ]
+        self.Page(
+            resource='/cs/obchod/2-ze-3-fakturacni-udaje',
+            subDirectory=subDirectory,
+            action='contact',
+            post=post
+        )
+
+    def Order(self, purchaseUuid, proformaUuid, subDirectory):
+
         self.PrepareUuids([
             purchaseUuid, # purchase
             proformaUuid, # proforma invoice
         ])
         self.Page(
             resource='/cs/obchod/3-ze-3-objednavka',
-            subDirectory=subDirectory,
-            action='invoice',
-            post=post
+            subDirectory=subDirectory
         )

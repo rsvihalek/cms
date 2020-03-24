@@ -54,8 +54,6 @@ function actmonRemoteAddrId()
   global $environment;
   $addr = $environment->getRemoteAddr();
 
-  sqlBeginTransaction();
-
   // try to find existing record
   $escapedAddr = sqlEscapeString($addr);
   $select = "SELECT Id, Blacklisted FROM RemoteAddr WHERE IpAddress='" . $escapedAddr . "'";
@@ -84,6 +82,13 @@ function actmonRemoteAddrId()
     $remoteaddrid = sqlInsertId();
   }
 
+  return $remoteaddrid;
+}
+
+function actmonRemoteAddrIdTransaction()
+{
+  sqlBeginTransaction();
+  $remoteaddrid = actmonRemoteAddrId();
   sqlCommitTransaction();
 
   return $remoteaddrid;

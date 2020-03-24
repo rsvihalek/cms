@@ -64,8 +64,9 @@ function pageCreate()
     $path = $environment->getParam('path');
     if (empty($path))
     {
-      $path = $environment->getRequestUri();
-      logDebug('Uri: ' . $path);
+      $uri = $environment->getRequestUri();
+      logDebug('Uri: ' . $uri);
+      $path = strtok($uri, '?');
     }
     $path = ltrim($path, '/');
     // TODO: check path for invalid characters

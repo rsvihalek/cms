@@ -20,7 +20,25 @@ class ExitException extends Exception
   }
 }
 
-class Script extends ScriptOUtput
+class RedirectException extends ExitException
+{
+  private $httpStatus = 303;
+  private $url = '';
+
+  public function __construct(string $url, int $status = 303)
+  {
+    parent::__construct($status);
+
+    $this->url = $url;
+  }
+
+  public function getUrl(): string
+  {
+    return $this->url;
+  }
+}
+
+class Script extends ScriptOutput
 {
   public function __construct()
   {
@@ -120,7 +138,7 @@ class Script extends ScriptOUtput
       // create script request record
       $insert = "INSERT INTO SiteRequest (RemoteAddrId, MethodId, SchemeId, SiteHash, Resource, UserAgentId, QueryString, Post, " .
                 "Cookies) VALUES(" .
-                actmonRemoteAddrId() . ", " .
+                actmonRemoteAddrIdTransaction() . ", " .
                 $methodid . ", " .
                 $schemeid . ", " .
                 "UNHEX('" . $site['id'] . "'), " .
@@ -175,6 +193,16 @@ function scriptProcess()
     $output =  $script->getOutput();
     $status =  $script->getHttpStatus();
     $headers = $script->getHttpHeaders();
+  }
+  catch(RedirectException $exception)
+  {
+    $status = $exception->getHttpStatus();
+    $url = $exception->getUrl();
+    logDebug('Redirect exception to URL: ' . $url . ', status ' . $status);
+
+    $headers = [
+      'Location: ' . $url
+    ];
   }
   catch(ExitException $exception)
   {

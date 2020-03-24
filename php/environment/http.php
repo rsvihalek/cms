@@ -66,7 +66,7 @@ class HttpEnvironment extends Environment
 
   public function createMailer()
   {
-    $mailer = new PHPMailer();
+    $mailer = new PHPMailer\PHPMailer\PHPMailer();
     $mailer->CharSet = 'UTF-8';
     $mailer->IsHTML(true);
     return $mailer;
@@ -100,7 +100,7 @@ class HttpEnvironment extends Environment
   public function getVersion()
   {
     global $version;
-    return clone $version;
+    return $version;
   }
 }
 ?>
