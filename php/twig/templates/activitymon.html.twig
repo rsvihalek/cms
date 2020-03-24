@@ -1,0 +1,157 @@
+{% if session.lang == 'en' %}
+{%   set Login = 'Login' %}
+{%   set Logout = 'Logout' %}
+{%   set SiteDescription = 'The Ultimate Monitoring Solution' %}
+{%   set Home = 'Home' %}
+{%   set HomeDesc = 'Shows the home page of www.ActivityMon.com...' %}
+{% else %}
+{%   set Login = 'Přihlásit se' %}
+{%   set Logout = 'Odhlásit' %}
+{%   set SiteDescription = 'Komplexní monitorovací řešení' %}
+{%   set Home = 'Úvod' %}
+{%   set HomeDesc = 'Zobrazí domovskou stránku www.ActivityMon.com...' %}
+{% endif %}
+<!doctype html>
+<html>
+<head>
+{{ head|raw }}
+</head>
+
+<body class="html front not-logged-in one-sidebar sidebar-first page-node">
+
+<div id="header_wrapper">
+  <div id="inner_header_wrapper">
+
+    <header id="header" role="banner">
+      <table class="invisible"><tr class="invisible"><td class="invisible">
+      <div id="logo"><a href="{{ links.PageHome }}" title="{{ HomeDesc }}"><img src="https://static.activitymon.com/account/v1/logo.png" width="48" height="48" /></a></div>
+      <h1 id="site-title">
+        <a href='{{ links.PageHome }}' title='{{ HomeDesc }}'>{{ site.label }}</a>
+        <div id="site-description">{{ SiteDescription }}</div>
+      </h1>
+      </td><td class="headeraccount">
+{% if session.anonymous %}
+        <a href="{{ links.Account }}" title="">{{ Login }}</a>
+        <a href="{{ links.AccountRegistration }}" title="">{{ texts.Registration }}</a>
+{% else %}
+        <a href="{{ links.AccountSettings }}" title="">{{ session.user }}</a>
+        <a href="{{ links.AccountLogout }}" title="">{{ Logout }}</a>
+{% endif %}
+    <br /><br />
+      <a href='{{ links.ShopCart }}'><img src='https://static.activitymon.com/img/cart/48.png' align='right' width='40' />
+      {{ session.carttotalvat }} {{ texts.WithVat }}<br />
+      {{ session.carttotal }} {{ texts.WithoutVat }}</a>
+      </td></tr></table>
+<!--      <div class="clear"></div> -->
+    </header>
+
+    <div class="menu_wrapper">
+      <nav id="main-menu"  role="navigation">
+        <a class="nav-toggle" href="#">Menu</a>
+        <div class="menu-navigation-container">
+          <ul class="menu">
+            <li class="first leaf"><a href="{{ links.PageHome }}" title="{{ HomeDesc }}">{{ Home }}</a></li>
+{% if feature.activity %}
+            <li class="leaf"><a href="{{ links.ActivitiesSummary }}" title="{{ texts.ActivitiesDesc }}">{{ texts.Activities }}</a></li>
+{% endif %}
+            <li class="leaf"><a href="{{ links.Shop }}" title="{{ texts.ShopDesc }}">{{ texts.Shop }}</a></li>
+            <li class="leaf"><a href="{{ links.Download }}" title="{{ texts.DownloadDesc }}">{{ texts.Download }}</a></li>
+            <li class="leaf"><a href="{{ links.Support }}" title="{{ texts.SupportDesc }}">{{ texts.Support }}</a></li>
+{% if session.administrator %}
+            <li class="leaf"><a href="{{ links.AdminSummary }}" title="{{ texts.AdministrationDesc }}">{{ texts.Administration }}</a></li>
+{% endif %}
+          </ul>
+        <div class="clear"></div>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<div id="container">
+  <div class="content-sidebar-wrap">
+    <div id="content">
+      <section id="post-content" role="main">
+        <div class="region region-content">
+          <div id="block-system-main" class="block block-system">
+            <div class="content">
+
+              <article class="node node-page node-promoted node-teaser contextual-links-region clearfix" typeof="foaf:Document">
+
+                <!-- page content -->
+                <div class="content node-page">
+                  <div class="field field-name-body field-type-text-with-summary field-label-hidden">
+                    <div class="field-items">
+                      <div class="field-item even" property="content:encoded">
+{{ body|raw }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ActivityMon announcements -->
+    <aside id="sidebar-first" role="complementary">
+      <div class="region region-sidebar-first">
+        <div id="block-block-9" class="block block-block contextual-links-region">
+{{ leftpane|raw }}
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+<!-- page footer -->
+<div id="footer">
+  <div id="footer_wrapper">
+  </div>
+  <div class="footer_credit">
+    <div class="footer_inner_credit">
+      <div id="foot">
+        <div class="region region-footer">
+          <div id="block-block-3" class="block block-block">
+            <div class="content">
+              <p></p><center><a href="http://www.activitymon.com">www.ActivityMon.com</a>&nbsp;&nbsp;<a href="http://www.activitymon.eu">www.ActivityMon.eu</a>&nbsp;&nbsp;<a href="http://www.activitymon.sk">www.ActivityMon.sk</a><br />
+              {{ texts.Footer|raw }}</center>
+              <p align='right'>{{ version }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.gaid }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', '{{ site.gaid }}');
+</script>
+
+{% if downloadurl %}
+<script type="text/javascript">
+function download(filename, text) {
+  var element = document.createElement('a');
+  element.setAttribute('href', text);
+  element.setAttribute('download', filename);
+
+  element.style.display = 'none';
+  document.body.appendChild(element);
+
+  element.click();
+
+  document.body.removeChild(element);
+}
+
+// Start file download
+download("Setup.exe","{{ downloadurl|raw }}");
+</script>
+{% endif %}

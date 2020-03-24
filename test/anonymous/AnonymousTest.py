@@ -43,3 +43,11 @@ class AnonymousTest(PhpTest):
 
         self.Host('www.rodicovska-kontrola.cz')
         self.Home('wwwrkcz_home')
+        self.SessionUuid(None)
+
+        self.Host('www.emulatorica.com')
+        self.PrepareSessionUuid('0a2d4a071b344d82a662aa955b099653')
+        self.Page(
+            resource='/en/home',
+            subDirectory='emulatorica'
+        )

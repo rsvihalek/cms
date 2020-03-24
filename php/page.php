@@ -89,71 +89,26 @@ class Page extends ScriptOutput
   public function invoke()
   {
     global $environment;
+    global $site;
 
     $head = $this->generateHead();
     $body = $this->generateBody();
     $leftpane = $this->generateLeftPane();
-    $footer = $this->generateFooter();
 
-    // create top level menu
-/*    $menu = [];
-    $item = [
-      'url' =>         $this->links['PageHome'],
-      'label' =>       $this->texts['Summary'],
-      'description' => $this->texts['SummaryDesc']
-    ];
-    array_push($menu, $item);
-
-    if ($environment->hasActivity())
-    {
-      $item = [
-        'url' =>         $this->links['ActivitiesSummary'],
-        'label' =>       $this->texts['Activities'],
-        'description' => $this->texts['ActivitiesDesc']
-      ];
-      array_push($menu, $item);
-    }
-
-    $item = [
-      'url' =>         $this->links['Shop'],
-      'label' =>       $this->texts['Shop'],
-      'description' => $this->texts['ShopDesc']
-    ];
-    array_push($menu, $item);
-
-    $item = [
-      'url' =>         $this->links['Download'],
-      'label' =>       $this->texts['Download'],
-      'description' => $this->texts['DownloadDesc']
-    ];
-    array_push($menu, $item);
-
-    $item = [
-      'url' =>         $this->links['Support'],
-      'label' =>       $this->texts['Support'],
-      'description' => $this->texts['SupportDesc']
-    ];
-    array_push($menu, $item);
-
-    if (sessionIsAdministrator())
-    {
-      $item = [
-        'url' =>         $this->links['AdminSummary'],
-        'label' =>       $this->texts['Administration'],
-        'description' => $this->texts['AdministrationDesc']
-      ];
-      array_push($menu, $item);
-    }*/
+    $version = $environment->getVersion();
+    $label = $version['label'];
+    $label .= ', ';
+    $label .= frontendDate($version['released']);
 
     // render resulting page
     $args = [
-      'head' =>     $head,
-      'body' =>     $body,
-      'leftpane' => $leftpane,
-      'footer' =>   $footer,
-//      'menu' =>     $menu
+      'head' =>        $head,
+      'body' =>        $body,
+      'leftpane' =>    $leftpane,
+      'version' =>     $label,
+      'downloadurl' => $this->downloadurl,
     ];
-    $this->renderTemplateToOutput('page.html.twig', $args);
+    $this->renderTemplateToOutput($site['pagetemplate'], $args);
   }
 
   public function loadLocalizedTexts()
@@ -201,9 +156,9 @@ class Page extends ScriptOutput
         1 => 'cs'
       ];
 
-      $select = "SELECT sp.Name, spth.Path, spth.LanguageId FROM " .
-                "SitePage sp LEFT OUTER JOIN SitePath spth ON ((sp.Id = spth.PageId) AND (LanguageId=" . $langid . " OR (LanguageId IS NULL))) " .
-                "WHERE sp.Name IN (" . $names . ")";
+      $select = "SELECT c.Name, scp.Path, scp.LanguageId FROM " .
+                "Content c LEFT OUTER JOIN SiteContentPath scp ON ((c.Id = scp.ContentId) AND (LanguageId=" . $langid . " OR (LanguageId IS NULL))) " .
+                "WHERE c.Name IN (" . $names . ")";
       $result = sqlSelect($select);
     
       $row = sqlFetchRow($result);
@@ -282,27 +237,6 @@ class Page extends ScriptOutput
     return '';
   }
 
-  protected function generateFooter(): string
-  {
-    global $environment;
-
-    $version = $environment->getVersion();
-    $label = $version['label'];
-    $label .= ', ';
-    $label .= frontendDate($version['released']);
-
-    // render head template to the output
-    $args = array(
-      'version' => $label
-    );
-    if (!empty($this->downloadurl))
-    {
-      $args['downloadurl'] = $this->downloadurl;
-    }
-
-    return $this->renderTemplate('footer.html.twig', $args);
-  }
-
   protected function renderTemplate($template, $args=[]): string
   {
     global $session;
@@ -312,6 +246,7 @@ class Page extends ScriptOutput
     $argsession['user'] =          $session['user'];
     $argsession['carttotal'] =     frontendMoney($session['carttotal']);
     $argsession['carttotalvat'] =  frontendMoney($session['carttotal'] * (1 + VAT));
+    $argsession['lang'] =          $session['lang'];
 
     $args['session'] = $argsession;
     $args['texts'] =   $this->texts;

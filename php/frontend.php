@@ -296,7 +296,10 @@ function frontendEchoText($variable, $params = null)
 
 function frontendNews($visibility, $langid)
 {
-  $select = "SELECT Created, Text FROM Announcement WHERE LanguageId=" . $langid . " AND Visible=" . $visibility . " " .
+  global $site;
+
+  $select = "SELECT Created, Text FROM Announcement " .
+            "WHERE CategoryId=" . $site['categoryid'] . " AND LanguageId=" . $langid . " AND Visible=" . $visibility . " " .
             "ORDER BY Created DESC";
   $result = sqlSelect($select);
  

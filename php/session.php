@@ -20,13 +20,14 @@ function sessionHandleInvalid($error)
 function sessionCreate()
 {
   global $environment;
+  global $site;
 
   // obtain user session identifier
   $sessionuuid = $environment->generateUuid();
 
   // obtain default language
   // TODO: obtain language from browser or something similar
-  $langid = 1;
+  $langid = $site['deflangid'];
 
   global $site;
   $insert = "INSERT INTO AccountUserSession(Guid, SiteFrontendHash, RemoteAddrId, LanguageId) VALUES (" .

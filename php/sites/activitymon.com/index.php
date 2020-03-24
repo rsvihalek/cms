@@ -58,6 +58,7 @@ class PageStaticInternal extends PageStatic
 function pageCreate()
 {
   global $environment;
+  global $site;
 
   try
   {
@@ -71,21 +72,23 @@ function pageCreate()
     $path = ltrim($path, '/');
     // TODO: check path for invalid characters
 
+    // obtain language
+    $langid = $site['deflangid'];
+
     // check for language in the path
-    $langid = 1; // default language is Czech
     $items = explode('/', $path);
     if (count($items) > 0)
     {
       $languages = [
-        'cs' => '',
-        'en' => ''
+        'cs' => 1,
+        'en' => 0
       ];
       $language = $items[0];
       if (array_key_exists($language, $languages))
       {
         //logDebug('Language path: ' . $language);
 
-        // TODO: obtain identifier from the language
+        $langid = $languages[$language];
         array_splice($items, 0, 1);
       }
     }
@@ -106,11 +109,11 @@ function pageCreate()
         }
         $path = implode('/', $pathitems);
 
-        $condition = "sph.Path='" . sqlEscapeString($path) . "' AND sp.Parameters=" . $params;
+        $condition = "scp.Path='" . sqlEscapeString($path) . "' AND c.Parameters=" . $params;
         array_push($conditions, $condition);
       }
-      $select = "SELECT sp.Name FROM SitePath sph LEFT OUTER JOIN SitePage sp ON sph.PageId=sp.Id " .
-                "WHERE (sph.LanguageId=" . $langid . ") AND ((" . implode(') OR (', $conditions) . "))";
+      $select = "SELECT c.Id, c.Name FROM SiteContentPath scp LEFT OUTER JOIN Content c ON scp.ContentId=c.Id " .
+                "WHERE (scp.CategoryId=" . $site['categoryid'] . ") AND (scp.LanguageId=" . $langid . ") AND ((" . implode(') OR (', $conditions) . "))";
       $result = sqlSelect($select);
       $row = sqlFetchRow($result);
       sqlFreeResult($result);
@@ -123,9 +126,10 @@ function pageCreate()
     }
 
     // obtain page definition
-    $select = "SELECT spg.Script, spg.Parameters, sph.Title, sph.Html FROM " .
-              "SitePage spg LEFT OUTER JOIN SitePageHtml sph ON (spg.Id=sph.PageId AND sph.LanguageId=" . $langid . ") " .
-              "WHERE spg.Name='" . $pagename . "'";
+    // TODO: use content id
+    $select = "SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM " .
+              "Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=" . $langid . ")) " .
+              "WHERE c.Name='" . $pagename . "'";
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
     sqlFreeResult($result);
@@ -136,7 +140,7 @@ function pageCreate()
       if (empty($script))
       {
         $title = $row['Title'];
-        $html =  $row['Html'];
+        $html =  $row['Content'];
         $page = new PageStatic($title, $html);
       }
       else
@@ -154,14 +158,14 @@ function pageCreate()
   {
     // load unknown page
     $name = 'UnknownPage';
-    $select = "SELECT sph.Title, sph.Html FROM SitePageHtml sph LEFT OUTER JOIN SitePage sp ON sph.PageId=sp.Id " .
-              "WHERE sp.Name='" . $name . "' AND sph.LanguageId=" . sqlEscapeString($langid);
+    $select = "SELECT ct.Title, ct.Content FROM ContentTemplate ct LEFT OUTER JOIN Content c ON ct.ContentId=c.Id " .
+              "WHERE c.Name='" . $name . "' AND ct.LanguageId=" . sqlEscapeString($langid);
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
     sqlFreeResult($result);
 
     $title = $row['Title'];
-    $html =  $row['Html'];
+    $html =  $row['Content'];
     $page = new PageStatic($title, $html);
   }
 

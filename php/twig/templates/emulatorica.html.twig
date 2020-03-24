@@ -1,15 +1,15 @@
 {% if session.lang == 'en' %}
 {%   set Login = 'Login' %}
 {%   set Logout = 'Logout' %}
-{%   set SiteDescription = 'The Ultimate Monitoring Solution' %}
+{%   set SiteDescription = 'The Ultimate Emulator Solution' %}
 {%   set Home = 'Home' %}
-{%   set HomeDesc = 'Shows the home page of www.ActivityMon.com...' %}
+{%   set HomeDesc = 'Shows the home page of www.Emulatorica.com...' %}
 {% else %}
 {%   set Login = 'Přihlásit se' %}
 {%   set Logout = 'Odhlásit' %}
-{%   set SiteDescription = 'Komplexní monitorovací řešení' %}
+{%   set SiteDescription = 'Ráj emulátorů' %}
 {%   set Home = 'Úvod' %}
-{%   set HomeDesc = 'Zobrazí domovskou stránku www.ActivityMon.com...' %}
+{%   set HomeDesc = 'Zobrazí domovskou stránku www.Emulatorica.com...' %}
 {% endif %}
 <!doctype html>
 <html>
@@ -29,7 +29,7 @@
         <a href='{{ links.PageHome }}' title='{{ HomeDesc }}'>{{ site.label }}</a>
         <div id="site-description">{{ SiteDescription }}</div>
       </h1>
-      </td><td class="headeraccount">
+      </td><!-- <td class="headeraccount">
 {% if session.anonymous %}
         <a href="{{ links.Account }}" title="">{{ Login }}</a>
         <a href="{{ links.AccountRegistration }}" title="">{{ texts.Registration }}</a>
@@ -41,7 +41,7 @@
       <a href='{{ links.ShopCart }}'><img src='https://static.activitymon.com/img/cart/48.png' align='right' width='40' />
       {{ session.carttotalvat }} {{ texts.WithVat }}<br />
       {{ session.carttotal }} {{ texts.WithoutVat }}</a>
-      </td></tr></table>
+      </td>--></tr></table>
 <!--      <div class="clear"></div> -->
     </header>
 
@@ -51,12 +51,9 @@
         <div class="menu-navigation-container">
           <ul class="menu">
             <li class="first leaf"><a href="{{ links.PageHome }}" title="{{ HomeDesc }}">{{ Home }}</a></li>
-{% if feature.activity %}
-            <li class="leaf"><a href="{{ links.ActivitiesSummary }}" title="{{ texts.ActivitiesDesc }}">{{ texts.Activities }}</a></li>
-{% endif %}
-            <li class="leaf"><a href="{{ links.Shop }}" title="{{ texts.ShopDesc }}">{{ texts.Shop }}</a></li>
+<!--            <li class="leaf"><a href="{{ links.Shop }}" title="{{ texts.ShopDesc }}">{{ texts.Shop }}</a></li>
             <li class="leaf"><a href="{{ links.Download }}" title="{{ texts.DownloadDesc }}">{{ texts.Download }}</a></li>
-            <li class="leaf"><a href="{{ links.Support }}" title="{{ texts.SupportDesc }}">{{ texts.Support }}</a></li>
+            <li class="leaf"><a href="{{ links.Support }}" title="{{ texts.SupportDesc }}">{{ texts.Support }}</a></li>-->
 {% if session.administrator %}
             <li class="leaf"><a href="{{ links.AdminSummary }}" title="{{ texts.AdministrationDesc }}">{{ texts.Administration }}</a></li>
 {% endif %}
@@ -106,4 +103,33 @@
 
   </div>
 </div>
-{{ footer|raw }}
+<!-- page footer -->
+<div id="footer">
+  <div id="footer_wrapper">
+  </div>
+  <div class="footer_credit">
+    <div class="footer_inner_credit">
+      <div id="foot">
+        <div class="region region-footer">
+          <div id="block-block-3" class="block block-block">
+            <div class="content">
+              <p></p><center><center><a href="http://www.emulatorica.com">www.Emulatorica.com</a><br />
+                Copyright &copy; 2020 Roman Svihalek, All Rights Reserved<br />
+                This web site uses cookies - by browsing this website you acknowledge cookies using and confirming it</center>
+              <p align='right'>{{ version }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.gaid }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', '{{ site.gaid }}');
+</script>

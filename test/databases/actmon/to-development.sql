@@ -129,7 +129,7 @@ DELETE FROM ScriptText WHERE Id=152;
 DELETE FROM ScriptText WHERE Id=153;
 DELETE FROM ScriptText WHERE Id=154;
 
-INSERT INTO Html (Name, LanguageId, Content) VALUES ('ProblemAv', '0', 'Do you use any of the following problemation antivirus? Click on the name you use to show guide how to set-up it...');
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('ProblemAv', '0', 'Do you use any of the following problematic antivirus? Click on the name you use to show guide how to set-up it...');
 INSERT INTO Html (Name, LanguageId, Content) VALUES ('ProblemAv', '1', 'Používáte některý z následujících problémových antivirů? Pokud ano klepněte na jméno příslušného výtvoru pro zobrazení návodu jak jej nastavit...');
 DELETE FROM ScriptText WHERE Id=157;
 DELETE FROM ScriptText WHERE Id=158;
@@ -387,3 +387,64 @@ ALTER TABLE ScriptText
 INSERT INTO SitePage (Name, Script, Parameters) VALUES ('ShopCartRemove', 'shop/1-cart-remove.php', 1);
 INSERT INTO SitePath (Path, PageId, LanguageId) VALUES ('shop/1-of-3-cart/remove', 34, 0);
 INSERT INTO SitePath (Path, PageId, LanguageId) VALUES ('obchod/1-ze-3-nakupni-kosik/odstranit', 34, 1);
+
+DELETE FROM Site WHERE Hash=0x2D14AB97CC3DC294C51C0D6814F4EA45F4B4E312;
+DELETE FROM Site WHERE Hash=0x86F7E437FAA5A7FCE15D1DDCB9EAEAEA377667B8;
+
+ALTER TABLE SiteFrontend
+	ADD COLUMN CategoryId INT NULL AFTER Label;
+ALTER TABLE SiteFrontend
+	ADD COLUMN DefaultLanguageId TINYINT NULL AFTER CategoryId;
+ALTER TABLE SiteFrontend
+	ADD COLUMN PageTemplate VARCHAR(30) NULL DEFAULT NULL COLLATE 'ascii_general_ci' AFTER DefaultLanguageId;
+INSERT INTO Site (Hash, Dns, CategoryId) VALUES (0x4575a3009c3d44a5811097120d358623b57cd57d, 'emulatorica.com', NULL);
+INSERT INTO SiteFrontend (SiteHash, Label, CategoryId, DefaultLanguageId, PageTemplate)	VALUES (0x4575a3009c3d44a5811097120d358623b57cd57d, 'Emulatorica.com', 2, 0, 'emulatorica.html.twig');
+UPDATE SiteFrontend SET CategoryId=1, DefaultLanguageId=1, PageTemplate='activitymon.html.twig' WHERE SiteHash=0xBE058D58089E0529ACAE1549F12A48343AAEA971;
+UPDATE SiteFrontend SET CategoryId=1, DefaultLanguageId=1, PageTemplate='activitymon.html.twig' WHERE SiteHash=0xAB64F1E6E57FA1C39DB22503D35E0024FAB34AAF;
+UPDATE SiteFrontend SET CategoryId=1, DefaultLanguageId=1, PageTemplate='activitymon.html.twig' WHERE SiteHash=0x149DE592FD57B66CB29B1C769F4A34EF2BDF2192;
+
+CREATE TABLE ContentCategory (
+	Id INT NOT NULL AUTO_INCREMENT,
+	Name VARCHAR(20) NOT NULL,
+	PRIMARY KEY (`Id`)
+)
+COLLATE='utf8_general_ci';
+INSERT INTO ContentCategory (Name) VALUES ('ActivityMon');
+INSERT INTO ContentCategory (Name) VALUES ('Emulatorica');
+
+RENAME TABLE SitePage TO Content;
+RENAME TABLE SitePageHtml TO ContentTemplate;
+ALTER TABLE ContentTemplate
+	CHANGE COLUMN `PageId` `ContentId` INT(11) NOT NULL AFTER `Id`,
+	CHANGE COLUMN `Html` `Content` TEXT(65535) NOT NULL COLLATE 'utf8_unicode_ci' AFTER `Title`;
+
+CREATE TABLE SiteContentPath (
+  Path varchar(50) CHARACTER SET ascii NOT NULL,
+  ContentId int(11) NOT NULL,
+  LanguageId tinyint(4) DEFAULT NULL,
+  Published tinyint(1) NOT NULL DEFAULT '1'
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
+ALTER TABLE SiteContentPath
+	ADD COLUMN `Id` INT NOT NULL AUTO_INCREMENT FIRST,
+	ADD PRIMARY KEY (`Id`);
+ALTER TABLE SiteContentPath
+	ADD COLUMN `CategoryId` INT NOT NULL AFTER `Id`;
+INSERT INTO SiteContentPath(CategoryId, Path, ContentId, LanguageId, Published)
+	SELECT 1, Path, PageId, LanguageId, Published FROM SitePath;
+DROP TABLE SitePath;
+ALTER TABLE ContentTemplate
+	CHANGE COLUMN LanguageId LanguageId TINYINT(4) NULL AFTER ContentId;
+
+INSERT INTO Content (Name) VALUES ('emulHome');
+INSERT INTO ContentTemplate (ContentId, Title, Content) VALUES (35, 'Home', '<p>Under construction</p>');
+INSERT INTO SiteContentPath (CategoryId, Path, ContentId, LanguageId) VALUES
+(2, 'home', 35, 0),
+(2, 'older-events', 12, 0);
+
+ALTER TABLE Announcement
+	ADD COLUMN CategoryId INT NULL AFTER Id;
+UPDATE Announcement SET CategoryId=1;
+ALTER TABLE Announcement
+	CHANGE COLUMN CategoryId CategoryId INT(11) NOT NULL AFTER Id;
+INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (2, 1, '2020-04-01', 0, 'Emulatorica.com site created');
+INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (2, 1, '2020-04-01', 1, 'Stránky Emulatorica.com vytvořeny');
