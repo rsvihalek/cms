@@ -17,6 +17,8 @@ class PageAccountPasswordReset extends Page
     $this->texts['DifferentPswd'] = '';
     $this->texts['InvalidUser'] = '';
     $this->texts['ResetMailSent'] = '';
+
+    $this->links['AccountPasswordReset'] = '';
   }
 
   protected function title(): string

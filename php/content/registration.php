@@ -16,6 +16,8 @@ class PageRegistration extends Page
     $this->texts['DiffPasswords'] = '';
     $this->texts['EmailRegistered'] = '';
     $this->texts['AccountMail'] = '';
+
+    $this->texts['AccountRegistration'] = '';
   }
 
   protected function title(): string

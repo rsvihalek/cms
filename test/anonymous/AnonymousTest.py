@@ -24,6 +24,11 @@ class AnonymousTest(PhpTest):
             subDirectory='older_events'
         )
 
+        self.Page(
+            resource='/cs/obchod/fakturacni-udaje',
+            subDirectory='billing'
+        )
+
         self.Page('/cs/ke-stazeni', 'download')
         self.Page('/cs/ke-stazeni/rodicovska-kontrola', 'download_parental')
         self.Page('/cs/ke-stazeni/sledovani-zamestnancu', 'download_commercial')

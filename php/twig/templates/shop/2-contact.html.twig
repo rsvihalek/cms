@@ -13,8 +13,8 @@
 {% if errormsg|length > 0 %}
 {{ errormsg|raw }}
 {% endif %}
-<form action='{{ links.ShopOrder }}' method='post'>
-  <input type='hidden' name='action' value='invoice' />
+<form action='{{ links.ShopContact }}' method='post'>
+  <input type='hidden' name='action' value='contact' />
 {{ contact|raw }}
 <input type='checkbox' name='terms' id='terms' value='agree' /><a href='{{ links.TermsConditions }}' target='_blank'>{{ texts.AgreeTerms }}</a>*<br />
 <p>* {{ FieldRequired|raw }}</p>

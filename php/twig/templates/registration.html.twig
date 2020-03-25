@@ -15,7 +15,7 @@
 {% if email|length > 0 %}
 {{ texts.AccountMail|raw }}
 {% else %}
-<form action="/registration.php" method="post">
+<form action='{{ links.AccountRegistration }}' method='post'>
   <input type="hidden" name="action" id="action" value="register" />
 
   <table class="invisible">

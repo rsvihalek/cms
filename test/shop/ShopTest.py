@@ -9,6 +9,21 @@ class ShopTest(PhpTest):
         self._user =     'parental@shop.act'
         self._password = 'kukurice'
 
+        self._contact = {
+            'Email' :          '',
+            'Phone' :          '',
+            'FirstName' :      '',
+            'LastName' :       '',
+            'Company' :        '',
+            'Street' :         '',
+            'City' :           '',
+            'Zip' :            '',
+            'State' :          '',
+            'Country' :        '',
+            'RegistrationId' : '',
+            'VatId' :          '',
+        }
+
     def _Invoke(self, context):
 
         parentalKeyProductUuid =           'C111B4F7AA9343429E5F7220CC63DBD7'
@@ -88,9 +103,59 @@ class ShopTest(PhpTest):
             subDirectory='terms'
         )
 
-        # TODO: test to not post all needed data
+        # test form without the e-mail address
+        # TODO: enable this when empty e-mail address will be handled by the script
+        #self.Contact(
+        #    subDirectory='contact_email'
+        #)
+        self._contact['Email'] = 'invoice@shop.act'
 
-        self.Contact('contact')
+        # test form without agreement
+        self.Contact(
+            subDirectory='contact_agree',
+            terms=None
+        )
+
+        # test form without the first name
+        self.Contact(
+            subDirectory='contact_firstname'
+        )
+
+        # test form without the last name
+        self._contact['FirstName'] = 'First'
+        self.Contact(
+            subDirectory='contact_lastname'
+        )
+
+        # test form without the street
+        self._contact['LastName'] = 'Last'
+        self.Contact(
+            subDirectory='contact_street'
+        )
+
+        # test form without the city
+        self._contact['Street'] = 'Street 35'
+        self.Contact(
+            subDirectory='contact_city'
+        )
+
+        # test form without the ZIP code
+        self._contact['City'] = 'City'
+        self.Contact(
+            subDirectory='contact_zip'
+        )
+
+        # test form without the country
+        self._contact['Zip'] = '123 00'
+        self.Contact(
+            subDirectory='contact_country'
+        )
+
+        self._contact['Phone'] = '602123456'
+        self._contact['Country'] = 'Ceska Republika'
+        self.Contact(
+            subDirectory='contact'
+        )
 
         self.Order(
             purchaseUuid='c61a2cb47b0348b89f639441df4d7a62',
@@ -329,25 +394,25 @@ class ShopTest(PhpTest):
             subDirectory=subDirectory
         )
 
-    def Contact(self, subDirectory, email='invoice@shop.act', phone='602123456',
-        firstName='First', lastName='Last', company='', street='Street 35', city='City', zip='123 00', state='',
-        country='Ceska Republika', registrationId='', vatId='', terms='agree'):
+    def Contact(self, subDirectory, terms='agree'):
 
         post = [
-            'email=' + email,
-            'phone=' + phone,
-            'firstname=' + firstName,
-            'lastname=' + lastName,
-            'company=' + company,
-            'street=' + street,
-            'city=' + city,
-            'zip=' + zip,
-            'state=' + state,
-            'country=' + country,
-            'registrationid=' + registrationId,
-            'vatid=' + vatId,
-            'terms=' + terms
+            'email=' + self._contact['Email'],
+            'phone=' + self._contact['Phone'],
+            'firstname=' + self._contact['FirstName'],
+            'lastname=' + self._contact['LastName'],
+            'company=' + self._contact['Company'],
+            'street=' + self._contact['Street'],
+            'city=' + self._contact['City'],
+            'zip=' + self._contact['Zip'],
+            'state=' + self._contact['State'],
+            'country=' + self._contact['Country'],
+            'registrationid=' + self._contact['RegistrationId'],
+            'vatid=' + self._contact['VatId']
         ]
+        if terms is not None:
+            post.append('terms=' + terms)
+
         self.Page(
             resource='/cs/obchod/2-ze-3-fakturacni-udaje',
             subDirectory=subDirectory,

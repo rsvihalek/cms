@@ -13,11 +13,16 @@ class PageShopContact extends PageShopBase
   {
     parent::__construct();
 
+    $this->texts['ErrorEmptyCart'] = '';
+    $this->texts['EmptyField'] = '';
+    $this->texts['MustAgree'] = '';
+    $this->texts['InvalidVatId'] = '';
     $this->texts['ConfirmationSent'] = '';
     $this->texts['EnterContacts'] = '';
     $this->texts['AgreeTerms'] = '';
 
     $this->links['ShopCart'] = '';
+    $this->links['ShopContact'] = '';
     $this->links['ShopOrder'] = '';
     $this->links['TermsConditions'] = '';
   }
@@ -104,7 +109,7 @@ class PageShopContact extends PageShopBase
       $terms =          $environment->getParam('terms');
 
       // update account invoice information
-      $update = "UPDATE Account SET InvoiceEmail=" . sqlNullString($email) . ", " .
+      $update = "UPDATE Account SET " .
                 "InvoiceEmail=" . sqlNullString($email) . ", " .
                 "InvoicePhone=" . sqlNullString($phone) . ", " .
                 "InvoiceFirstName=" . sqlNullString($firstname) . ", " .
@@ -123,7 +128,7 @@ class PageShopContact extends PageShopBase
       // do nothing for empty cart
       if ($session['cartitems'] == 0)
       {
-        $this->errormsg = frontendText('ErrorEmptyCart');
+        $this->errormsg = $this->texts['ErrorEmptyCart'];
         $this->show = 'contact';
         return;
       }
@@ -131,7 +136,7 @@ class PageShopContact extends PageShopBase
       // check for the agreement with terms and conditions
       if (empty($terms))
       {
-        $this->errormsg = frontendText('MustAgree');
+        $this->errormsg = $this->texts['MustAgree'];
         $this->show = 'contact';
         return;
       }
@@ -140,7 +145,7 @@ class PageShopContact extends PageShopBase
       if (empty($email) || empty($firstname) || empty($lastname) || empty($street) || empty($city) || 
           empty($zip)   || empty($country))
       {
-        $this->errormsg = frontendText('EmptyField');
+        $this->errormsg = $this->texts['EmptyField'];
         $this->show = 'contact';
         return;
       }
@@ -148,7 +153,7 @@ class PageShopContact extends PageShopBase
       // validate VAT Id, if provided
       if (!empty($vatid) && !actmonIsVatIdValid($vatid))
       {
-        $this->errormsg = frontendText('InvalidVatId');
+        $this->errormsg = $this->texts['InvalidVatId'];
         $this->show = 'contact';
         return;
       }
