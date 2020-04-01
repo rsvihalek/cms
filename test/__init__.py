@@ -34,6 +34,7 @@ def Invoke(dbConnectionInfo, tests):
         'anonymous',
         'account',
         'admin',
+        'cart',
         'shop',
         'cron',
         'shareit',

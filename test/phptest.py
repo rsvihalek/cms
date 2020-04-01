@@ -18,6 +18,12 @@ class PhpTest(object):
             #'authuser': 'keygen',
         }
 
+        self.productUuid = {
+            'parentalkey':    'C111B4F7AA9343429E5F7220CC63DBD7',
+            'parental1month': '8db4f56f92ed4b1a9cd426668cd42e8a',
+            'workstationkey': '6ea884bebf5e4b69912dd642f4b58d66'
+        }
+
         self.sessionUuid = None
         self.sessionUuidAfterTest = None
         self.uuids = None
@@ -299,5 +305,44 @@ class PhpTest(object):
         self.Page(
             resource='/cs/ucet/nastaveni',
             subDirectory=subDirectory,
+            post=post
+        )
+
+    def AddToCart(self, productUuid, cartItemUuid, subDirectory, quantity=1, newCartUuid=None):
+        uuids = []
+        if newCartUuid is not None:
+            uuids.append(newCartUuid)
+        uuids.append(cartItemUuid)
+        self.PrepareUuids(uuids)
+
+        post = [
+            'product=' + productUuid,
+            'quantity=' + str(quantity)
+        ]
+        self.Page(
+            resource='/cs/obchod/1-ze-3-nakupni-kosik',
+            subDirectory=subDirectory,
+            action='tocart',
+            post=post
+        )
+
+    def RemoveFromCart(self, cartItemUuid, subDirectory):
+        self.Page(
+            resource='/cs/obchod/1-ze-3-nakupni-kosik/odstranit/' + cartItemUuid,
+            subDirectory=subDirectory
+        )
+            
+    def ApplyCoupon(self, discountCoupon, subDirectory, cartItemUuid=None):
+        post = [
+            'coupon=' + discountCoupon
+        ]
+        if cartItemUuid is not None:
+            self.PrepareUuids([
+                cartItemUuid, # cart item
+            ])
+        self.Page(
+            resource='/cs/obchod/1-ze-3-nakupni-kosik',
+            subDirectory=subDirectory,
+            action='coupon',
             post=post
         )

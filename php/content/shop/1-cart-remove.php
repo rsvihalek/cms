@@ -17,13 +17,11 @@ class PageShopCartRemove extends PageShopCart
 
   protected function generateBody(): string
   {
-    // TODO: do not allow to access the cart of another account
-    $delete = "DELETE FROM CartItem WHERE Guid=UNHEX('" . $this->itemuuid . "')";
-    sqlExecute($delete);
-    // TODO: generate action result
+    global $cart;
 
-    // update cart total
-    sessionUpdateCart();
+    // TODO: do not allow to access the cart of another account
+    $cart->removeItem($this->itemuuid);
+    // TODO: generate action result
 
     return parent::generateBody();
   }

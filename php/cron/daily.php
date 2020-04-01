@@ -16,8 +16,8 @@ class ScriptCronDaily extends ScriptCron
     
     $this->cleanupActivities();
     $this->cleanupLogs();
-    $this->cleanupScriptsOutput();
     $this->cleanupSessions();
+    $this->cleanupShopLists();
   
     $this->cancelOrders();
   
@@ -38,6 +38,8 @@ class ScriptCronDaily extends ScriptCron
   private function cleanupLogs(): void
   {
     global $environment;
+
+    sqlBeginTransaction();
 
     // delete debug logs older than 1 month
     $delete = sprintf("DELETE FROM Log WHERE (DATE(Timestamp) < '%s') AND (Severity <= 1)",
@@ -60,15 +62,14 @@ class ScriptCronDaily extends ScriptCron
     $delete = sprintf("DELETE FROM SiteRequest WHERE DATE(Timestamp) < '%s'",
                       $this->yearAgoDateString);
     sqlExecute($delete);
-  }
 
-  private function cleanupScriptsOutput(): void
-  {
     // delete scripts' output older than 1 week
     $delete = sprintf("DELETE sro FROM SiteRequestOutput sro LEFT OUTER JOIN SiteRequest sr ON sro.RequestId=sr.Id " .
                       "WHERE DATE(Timestamp) < '%s'",
                       $this->weekAgoDateString);
     sqlExecute($delete);
+
+    sqlCommitTransaction();
   }
 
   private function cleanupSessions(): void
@@ -77,10 +78,20 @@ class ScriptCronDaily extends ScriptCron
     $delete = sprintf("DELETE FROM AccountUserSession WHERE DATE(LastAccess) < '%s'",
                       $this->nowDateString);
     sqlExecute($delete);
+  }
+
+  private function cleanupShopLists(): void
+  {
+    sqlBeginTransaction();
+
+    $delete = "DELETE FROM ShopList WHERE NOT Uuid IN (SELECT CartUuid FROM AccountUserSession)";
+    sqlExecute($delete);
 
     // delete cart items of deleted sessions
-    $delete = "DELETE FROM CartItem WHERE NOT UserSessionGuid IN (SELECT Guid FROM AccountUserSession)";
+    $delete = "DELETE FROM ShopListItem WHERE NOT ShopListUuid IN (SELECT Uuid FROM ShopList)";
     sqlExecute($delete);
+
+    sqlCommitTransaction();
   }
 
   private function cancelOrders(): void

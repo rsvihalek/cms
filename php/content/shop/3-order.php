@@ -37,8 +37,16 @@ class PageShopOrder extends PageShopBase
   protected function generateBody(): string
   {
     global $account;
+    global $cart;
     global $session;
     global $environment;
+
+    // TODO: implement some better handling for the form re-submitting
+    if ($cart->isEmpty())
+    {
+      // TODO: show some error message
+      return '';
+    }
 
     // create purchase record
     sqlBeginTransaction();
@@ -68,26 +76,6 @@ class PageShopOrder extends PageShopBase
               "InvoiceEmail, InvoicePhone, InvoiceFirstName, InvoiceLastName, InvoiceCompany, InvoiceStreet, " .
               "InvoiceCity, InvoiceZip, InvoiceState, InvoiceCountry, InvoiceRegistrationId, InvoiceVatId " .
               "FROM Account WHERE Id=" . $account['id'];
-/*              "UNHEX('" . $this->invoiceguid . "'), " .
-              "UNHEX('" . $purchaseguid . "'), " .
-              "'" . $orderId . "', " .
-              "'" . $orderId . "', " .
-              "1, " . // proforma
-              $session['langid'] . ", " .
-              "'" . $issuedate->format('Y-m-d') . "', " .
-              "'" . $expiredate->format('Y-m-d') . "', " .
-              sqlNullString($email) . ", " .
-              sqlNullString($phone) . ", " .
-              sqlNullString($firstname) . ", " .
-              sqlNullString($lastname) . ", " .
-              sqlNullString($company) . ", " .
-              sqlNullString($street) . ", " .
-              sqlNullString($city) . ", " .
-              sqlNullString($zip) . ", " .
-              sqlNullString($state) . ", " .
-              sqlNullString($country) . ", " .
-              sqlNullString($registrationid) . ", " .
-              sqlNullString($vatid) . ")";*/
     sqlExecute($insert);
 
     // obtain VAT to be used
@@ -98,7 +86,49 @@ class PageShopOrder extends PageShopBase
     }
 
     // obtain cart items and their price
-    $select = "SELECT ci.Quantity AS Quantity, HEX(ci.ProductShopGuid) AS ProductShopGuid, p.Name, p.BoxUrl, ps.Subscription, " .
+    $items = $cart->getItems();
+    $pricetotal = 0;
+    $pricetotalvat = 0;
+    foreach($items as $item)
+    {
+      $productuuid =  $item['productuuid'];
+      $name =         $item['name'];
+      $subscription = $item['subscription'];
+      $months =       $item['months'];
+      $quantity =     $item['quantity'];
+      $price =        $item['rawprice'];
+      $rowprice =     $item['rawpricerow'];
+
+      $pricetotal += $rowprice;
+      $pricetotalvat += $rowprice * (1 + $vat);
+
+      if (empty($months))
+      {
+        $label = $name;
+      }
+      else
+      {
+        // create invoice item label
+        $label = $this->productLabel($name, $subscription, $months);
+
+        // create purchase item
+        $insert = "INSERT INTO PurchaseItem (PurchaseGuid, ProductShopGuid, Quantity) VALUES (" .
+                  "UNHEX('" . $purchaseguid . "'), " .
+                  "UNHEX('" . $productuuid . "'), " .
+                  $quantity . ")";
+        sqlExecute($insert);
+      }
+
+      // create proforma invoice item
+      $insert = "INSERT INTO InvoiceItem (InvoiceGuid, Label, Quantity, Price, Vat) VALUES (" .
+                "UNHEX('" . $this->invoiceguid . "'), " .
+                "'" . $label . "', " .
+                $quantity . ", " .
+                $price . ", " .
+                $vat . ")";
+      sqlExecute($insert);
+  }
+/*    $select = "SELECT ci.Quantity AS Quantity, HEX(ci.ProductShopGuid) AS ProductShopGuid, p.Name, p.BoxUrl, ps.Subscription, " .
               "ps.Months AS Months, pp.Price FROM " .
               "CartItem ci LEFT OUTER JOIN ProductShop ps ON ci.ProductShopGuid=ps.Guid " .
               "LEFT OUTER JOIN Product p ON ps.ProductId=p.Id " .
@@ -185,12 +215,10 @@ class PageShopOrder extends PageShopBase
 
       $pricetotal += $price;
       $pricetotalvat += $price * (1 + $vat);
-    }
+    }*/
 
     // remove cart content
-    $delete = "DELETE FROM CartItem WHERE UserSessionGuid=UNHEX('" . $session['id'] . "')";
-    sqlExecute($delete);
-    sessionUpdateCart();
+    $cart->empty();
     sqlCommitTransaction();
 
     // generate invoice PDF

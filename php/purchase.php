@@ -129,6 +129,7 @@ function purchasePayed($purchaseguid)
       $keyrow = sqlFetchRow($keyresult);
       if (empty($keyrow))
       {
+        sqlRollbackTransaction();
         logError('No activation key is available for purchase for product '. $type . ' and ' . $quantity . 'licenses');
         $environment->exitScript(400);
       }

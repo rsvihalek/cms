@@ -1,7 +1,7 @@
 <?php
 include_once 'mail.php';
 
-function confirmAccount($user, $password, $type, $mailtemplate)
+function confirmAccount($user, $password, $type, $mailtemplate, $cartUuid=null)
 {
   global $environment;
   global $session;
@@ -31,10 +31,11 @@ function confirmAccount($user, $password, $type, $mailtemplate)
   sqlExecute($insert);
 
   // create account confirmation record
-  $insert = "INSERT INTO ConfirmationAccount (ConfirmationGuid, Email, PasswordMd5) VALUES (" .
+  $insert = "INSERT INTO ConfirmationAccount (ConfirmationGuid, Email, PasswordMd5, CartUuid) VALUES (" .
             "UNHEX('" . $confirmation . "'), " .
             "'" . strtolower($user) . "', " .
-            "UNHEX('" . md5($password) . "'))";
+            "UNHEX('" . md5($password) . "'), " .
+            sqlNullUuid($cartUuid) . ")";
   sqlExecute($insert);
 
   return $confirmation;

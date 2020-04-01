@@ -17,6 +17,9 @@ class PageConfirmation extends Page
     $this->texts['InvalidConfirmation'] = '';
     $this->texts['AccountCreated'] = '';
     $this->texts['PasswordReset'] = '';
+
+    $this->links['PageHome'] = '';
+    $this->links['ShopContact'] = '';
   }
 
   protected function title(): string
@@ -52,7 +55,7 @@ class PageConfirmation extends Page
       {
         if ($this->typeAccount())
         {
-          $url = 'https://' . $environment->getHttpHost() . '/summary.php';
+          $url = 'https://' . $environment->getHttpHost() . $this->links['PageHome'];
         }
       }
 
@@ -60,7 +63,7 @@ class PageConfirmation extends Page
       {
         if ($this->typeAccount())
         {
-          $url = 'https://' . $environment->getHttpHost() . '/shop.php?show=contact';
+          $url = 'https://' . $environment->getHttpHost() . $this->links['ShopContact'];
         }
       }
 
@@ -85,7 +88,7 @@ class PageConfirmation extends Page
           sessionLoginMd5($email, $pswdmd5);
 
           $this->message = $this->texts['PasswordReset'];
-          $url = 'https://' . $environment->getHttpHost() . '/summary.php';
+          $url = 'https://' . $environment->getHttpHost() . $this->links['PageHome'];
         }
       }
 
@@ -115,7 +118,7 @@ class PageConfirmation extends Page
   private function confirmAccountUserPswd()
   {
     // obtain account confirmation details
-    $select = "SELECT Email, HEX(PasswordMd5) AS PasswordMd5 " .
+    $select = "SELECT Email, HEX(PasswordMd5) AS PasswordMd5, HEX(CartUuid) AS CartUuid " .
               "FROM ConfirmationAccount ca LEFT OUTER JOIN Confirmation c ON ca.ConfirmationGuid=c.Guid " .
               "WHERE ConfirmationGuid=UNHEX('" . sqlEscapeString($this->uuid) . "') AND (c.Confirmed IS NULL)";
     $result = sqlSelect($select);
@@ -142,21 +145,9 @@ class PageConfirmation extends Page
       // TODO: generate some message to the user
       return false;
     }
-    $email =   $row['Email'];
-    $pswdmd5 = $row['PasswordMd5'];
-/*    $select = "SELECT Email, HEX(PasswordMd5) AS PasswordMd5 FROM ConfirmationAccount WHERE ConfirmationGuid=UNHEX('" . $confirmation . "')";
-    $result = sqlSelect($select);
-    $row = sqlFetchRow($result);
-    if (empty($row))
-    {
-      // TODO: terminate processing, the request must be there
-    }
-    $email = $row['Email'];
-    $pswdmd5 = $row['PasswordMd5'];
-    sqlFreeResult($result);
-
-    // store confirmation timestamp
-    confirmTimestamp($confirmation);*/
+    $email =    $row['Email'];
+    $pswdmd5 =  $row['PasswordMd5'];
+    $cartUuid = $row['CartUuid'];
 
     // create account
     $insert = "INSERT INTO Account (Status, Administrator, InvoiceEmail) VALUES (" .
@@ -175,6 +166,23 @@ class PageConfirmation extends Page
     sqlExecute($insert);
 
     sessionLoginMd5($email, $pswdmd5);
+
+    if (!empty($cartUuid))
+    {
+      $update = sprintf("UPDATE AccountUserSession SET CartUuid=0x%s " .
+                        "WHERE Guid=0x%s",
+                        $cartUuid,
+                        $session['id']);
+      sqlExecute($update);
+
+      $cart = new Cart($cartUuid);
+
+      $update = sprintf("UPDATE ConfirmationAccount SET CartUuid=NULL " .
+                        "WHERE ConfirmationGuid=0x%s",
+                        $session['id']);
+      sqlExecute($update);
+    }
+    confirmTimestamp($this->uuid);
 
     $this->message = $this->texts['AccountCreated'];
     return true;

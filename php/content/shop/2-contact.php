@@ -35,7 +35,7 @@ class PageShopContact extends PageShopBase
   public function handleAction($action)
   {
     global $account;
-    global $session;
+    global $cart;
     global $environment;
 
     // handle login action
@@ -64,6 +64,8 @@ class PageShopContact extends PageShopBase
 
       $this->show = 'account';
 
+      sqlBeginTransaction();
+
       // check for already existing user
       $select = "SELECT Id FROM AccountUser WHERE Login='" . strtolower($user) . "'";
       $result = sqlSelect($select);
@@ -74,7 +76,8 @@ class PageShopContact extends PageShopBase
       {
         if ($password == $password2)
         {
-          confirmAccount($user, $password, 2, 'account-shop');
+          $cartUuid = $cart->createCopy();
+          confirmAccount($user, $password, 2, 'account-shop', $cartUuid);
 
           $this->show = 'accountsent';
         }
@@ -87,6 +90,7 @@ class PageShopContact extends PageShopBase
       {
 //        echo('User already registered<br />');
       }
+      sqlCommitTransaction();
 
       return;
     }
@@ -126,7 +130,7 @@ class PageShopContact extends PageShopBase
       sqlExecute($update);
 
       // do nothing for empty cart
-      if ($session['cartitems'] == 0)
+      if ($cart->isEmpty())
       {
         $this->errormsg = $this->texts['ErrorEmptyCart'];
         $this->show = 'contact';

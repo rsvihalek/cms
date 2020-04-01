@@ -26,10 +26,6 @@ class ShopTest(PhpTest):
 
     def _Invoke(self, context):
 
-        parentalKeyProductUuid =           'C111B4F7AA9343429E5F7220CC63DBD7'
-        parentalControl1MonthProductUuid = '8db4f56f92ed4b1a9cd426668cd42e8a'
-        workstationKeyProductUuid =        '6ea884bebf5e4b69912dd642f4b58d66'
-
         sessionUuid = '32fcb30f78df4241b768f6507cd2db82'
         self.PrepareSessionUuid(sessionUuid)
         self.Page(
@@ -37,28 +33,12 @@ class ShopTest(PhpTest):
             subDirectory='main'
         )
 
-        # test cart item removal
-        cartItemUuid='cbc1a74cf05c4749bab09b03799c6392'
         self.AddToCart(
-            productUuid=workstationKeyProductUuid,
-            quantity=3,
-            cartItemUuid=cartItemUuid,
-            subDirectory='cancel_tocart'
-        )
-        self.RemoveFromCart(
-            cartItemUuid=cartItemUuid,
-            subDirectory='cancel_cartremove'
-        )
-
-        self.AddToCart(
-            productUuid=parentalKeyProductUuid,
+            productUuid=self.productUuid['parentalkey'],
             quantity=1,
+            newCartUuid='715ec9d8f6b14378b04bfc06e1858d5e',
             cartItemUuid='880ef8355c8d4914a53e1f0120e4b927',
-            subDirectory='cancel_tocart2'
-        )
-        self.ApplyCoupon(
-            discountCoupon='',
-            subDirectory='cancel_invalidcoupon'
+            subDirectory='cancel_tocart'
         )
         self.Account('account')
 
@@ -70,6 +50,8 @@ class ShopTest(PhpTest):
             'password2=' + self._password
         ]
         self.PrepareUuids([
+            '331d40cb1f0b4383aca5abd6918fa79c', # cart
+            '3c928f1551fc431fbcd814b3aaf7aab4', # cart item
             confirmationUuid # confirmation
         ])
         self.Page(
@@ -78,7 +60,9 @@ class ShopTest(PhpTest):
             action='register',
             post=post
         )
+        self.SessionUuid(None)
 
+        self.PrepareSessionUuid('8f07ab728b0049f9aa62962d06b33703')
         self.Confirmation(
             confirmationUuid=confirmationUuid,
             subDirectory='confirmation'
@@ -178,7 +162,7 @@ class ShopTest(PhpTest):
         self.PurchaseActivationKey(
             subDirectoryPrefix='parentalkey',
             dateTime=dateTime,
-            productUuid=parentalKeyProductUuid, # ActivityMon Parental Control
+            productUuid=self.productUuid['parentalkey'], # ActivityMon Parental Control
             quantity=1,
             customerNumber=10128,
             activationKeyHash=4572876256,
@@ -198,7 +182,7 @@ class ShopTest(PhpTest):
         parentalControl1MonthProformaUuid='3cf1af345a6b4880bdcaca39cc5b2bf3'
         parentalControl1MonthInvoiceUuid='92f00e587b5d41e985af7662fe4f97ea'
         self.AddToCart(
-            productUuid=parentalControl1MonthProductUuid,
+            productUuid=self.productUuid['parental1month'],
             cartItemUuid='d93da6b8be2b4d1f99a96516db2f77e9',
             subDirectory='parental1month_tocart'
         )
@@ -229,7 +213,7 @@ class ShopTest(PhpTest):
         self.LoginAndPurchaseActivationKey(
             subDirectoryPrefix='workstationkey',
             dateTime=dateTime,
-            productUuid=workstationKeyProductUuid, # ActivityMon Workstation
+            productUuid=self.productUuid['workstationkey'], # ActivityMon Workstation
             quantity=6,
             customerNumber=10055,
             activationKeyHash=20615651532,
@@ -350,43 +334,6 @@ class ShopTest(PhpTest):
         ])
         self.ActivateKey(customerNumber, activationKeyHash, subDirectoryPrefix + 'activation')
         self.Logout()
-
-    def AddToCart(self, productUuid, cartItemUuid, subDirectory, quantity=1):
-        self.PrepareUuids([
-            cartItemUuid, # cart item
-        ])
-
-        post = [
-            'product=' + productUuid,
-            'quantity=' + str(quantity)
-        ]
-        self.Page(
-            resource='/cs/obchod/1-ze-3-nakupni-kosik',
-            subDirectory=subDirectory,
-            action='tocart',
-            post=post
-        )
-
-    def RemoveFromCart(self, cartItemUuid, subDirectory):
-        self.Page(
-            resource='/cs/obchod/1-ze-3-nakupni-kosik/odstranit/' + cartItemUuid,
-            subDirectory=subDirectory
-        )
-            
-    def ApplyCoupon(self, discountCoupon, subDirectory, cartItemUuid=None):
-        post = [
-            'coupon=' + discountCoupon
-        ]
-        if cartItemUuid is not None:
-            self.PrepareUuids([
-                cartItemUuid, # cart item
-            ])
-        self.Page(
-            resource='/cs/obchod/1-ze-3-nakupni-kosik',
-            subDirectory=subDirectory,
-            action='coupon',
-            post=post
-        )
 
     def Account(self, subDirectory):
         self.Page(

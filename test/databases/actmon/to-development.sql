@@ -471,3 +471,28 @@ UPDATE MailTemplate SET Html='<!doctype html>\r\n<html>\r\n<head>\r\n  <meta cha
 UPDATE MailTemplate SET Html='<!doctype html>\r\n<html>\r\n<head>\r\n  <meta charset="UTF-8" />\r\n  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">\r\n</head>\r\n\r\n<body>\r\n\r\n  <h1>Account.ActivityMon.com User Account Confirmation</h1>\r\n\r\n  <p>Dear user,</p>\r\n\r\n  <p>we have received request to create an user account for this e-mail address on our online\r\n  shop <a href="https://Account.ActivityMon.com/shop.php?session=%2">Account.ActivityMon.com</a>.\r\n  If the request has been made by you confirm it by click on the following link, please:</p>\r\n\r\n  <p><a href="https://%SITE%/en/confirmation/%CONFIRMATIONGUID%">https://%SITE%/en/confirmation/%CONFIRMATIONGUID%</a></p>\r\n\r\n  <table><tr>\r\n    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>\r\n    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>\r\n    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>\r\n    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>\r\n  </tr></table>\r\n\r\n  <p>In case you have not requested the user account we apologize for this e-mail. Please, ignore and delete it, no further\r\n  actions are needed - no user account will be created.</p>\r\n\r\n  <p>Best Regards<br />\r\n  ActivityMon Software team</p>\r\n\r\n</body>\r\n</html>\r\n' WHERE Id=3;
 UPDATE MailTemplate SET Html='<!doctype html>\r\n<html>\r\n<head>\r\n  <meta charset="UTF-8" />\r\n  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">\r\n</head>\r\n\r\n<body>\r\n\r\n  <p>Vážený uživateli,</p>\r\n\r\n  <p>obdrželi jsme žádost o resetování hesla pro uživatelský účet <a href="mailto:%EMAIL%">%EMAIL%</a>\r\n    na portálu <a href="https://Account.ActivityMon.com">Account.ActivityMon.com</a>. Pokud jste tuto žádost zaslal(a)\r\n    Vy klepněte pro potvrzení změny hesla na tento odkaz:</p>\r\n\r\n  <p><a href="https://%SITE%/cs/potvrzeni/%CONFIRMATIONGUID%">https://%SITE%/cs/potvrzeni/%CONFIRMATIONGUID%</a></p>\r\n\r\n  <p>V případě, že jste o vytvoření uživatelského účtu nezažádali, se omlouváme za nevyžádanou poštu. Tento\r\n    e-mail prostě ignorujte a smažte jej, žádná další akce z Vaší strany není potřeba - heslo k Vašemu účtu zůstane nezměněno.</p>\r\n    \r\n  <table><tr>\r\n    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>\r\n    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>\r\n    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>\r\n    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>\r\n  </tr></table>\r\n\r\n  <p>S pozdravem a přáním hezkého dne<br />\r\n  ActivityMon Software tým</p>\r\n\r\n</body>\r\n</html>\r\n' WHERE Id=7;
 UPDATE MailTemplate SET Html='<!doctype html>\r\n<html>\r\n<head>\r\n  <meta charset="UTF-8" />\r\n  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">\r\n</head>\r\n\r\n<body>\r\n\r\n  <p>Vážený uživateli,</p>\r\n\r\n  <p>obdrželi jsme žádost o resetování hesla pro uživatelský účet <a href="mailto:%EMAIL%">%EMAIL%</a>\r\n    na portálu <a href="https://Account.ActivityMon.com">Account.ActivityMon.com</a>. Pokud jste tuto žádost zaslal(a)\r\n    Vy klepněte pro potvrzení změny hesla na tento odkaz:</p>\r\n\r\n  <p><a href="https://%SITE%/en/confirmation/%CONFIRMATIONGUID%">https://%SITE%/en/confirmation/%CONFIRMATIONGUID%</a></p>\r\n\r\n  <p>V případě, že jste o vytvoření uživatelského účtu nezažádali, se omlouváme za nevyžádanou poštu. Tento\r\n    e-mail prostě ignorujte a smažte jej, žádná další akce z Vaší strany není potřeba - heslo k Vašemu účtu zůstane nezměněno.</p>\r\n    \r\n  <table><tr>\r\n    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>\r\n    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>\r\n    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>\r\n    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>\r\n  </tr></table>\r\n\r\n  <p>S pozdravem a přáním hezkého dne<br />\r\n  ActivityMon Software tým</p>\r\n\r\n</body>\r\n</html>\r\n' WHERE Id=7;
+
+CREATE TABLE ShopList (
+	Uuid BINARY(16) NOT NULL,
+	PRIMARY KEY (Uuid)
+)
+COLLATE='utf8_general_ci';
+ALTER TABLE ShopList
+	ADD COLUMN Items TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER Uuid,
+	ADD COLUMN Total DECIMAL(10,3) UNSIGNED NOT NULL DEFAULT 0 AFTER Items;
+ALTER TABLE AccountUserSession
+	ADD COLUMN CartUuid BINARY(16) NULL DEFAULT NULL AFTER LanguageId,
+	DROP COLUMN CartItems,
+	DROP COLUMN CartTotal;
+ALTER TABLE CartItem
+	CHANGE COLUMN `Guid` `Uuid` BINARY(16) NOT NULL FIRST,
+	CHANGE COLUMN `UserSessionGuid` `ShopListUuid` BINARY(16) NOT NULL AFTER `Uuid`,
+	DROP PRIMARY KEY,
+	ADD PRIMARY KEY (`Uuid`) USING BTREE;
+RENAME TABLE CartItem TO ShopListItem;
+
+ALTER TABLE ShopList
+	ADD COLUMN TotalVat DECIMAL(10,3) UNSIGNED NOT NULL DEFAULT 0.0 AFTER Total;
+
+ALTER TABLE ConfirmationAccount
+	ADD COLUMN CartUuid BINARY(16) NULL AFTER PasswordMd5;

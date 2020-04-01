@@ -8,7 +8,8 @@ UPDATE AccountUser SET PasswordMd5=UNHEX('dcd9e8f9a88f48220b1eea4773890537') WHE
 
 -- remove all user sessions
 DELETE FROM AccountUserSession;
-DELETE FROM CartItem;
+DELETE FROM ShopList;
+DELETE FROM ShopListItem;
 
 -- remove all pending confirmations
 DELETE FROM Confirmation;

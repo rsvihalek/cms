@@ -1,6 +1,6 @@
 <?php
-
-include_once('db.php');
+include_once(__DIR__ . '/db.php');
+include_once(__DIR__ . '/Cart.php');
 
 // session cookies
 define('COOKIE_SESSION', 'session');
@@ -48,17 +48,20 @@ function sessionCreate()
 function sessionUpdate($sessionid)
 {
   global $account;
+  global $cart;
   global $session;
   global $environment;
 
   // obtain session record
-  $select = "SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, " .
-            "l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, aus.CartTotal, aus.CartItems " .
+  $select = sprintf("SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, " .
+            "l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid " .
             "FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id " .
             "LEFT OUTER JOIN Account a ON au.AccountId=a.Id " .
             "LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id " .
             "LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id " .
-            "WHERE aus.Guid=UNHEX('" . $sessionid . "')";
+            //"LEFT OUTER JOIN ShopList sl ON aus.CartUuid=sl.Uuid " .
+            "WHERE aus.Guid=0x%s",
+            $sessionid);
   $result = sqlSelect($select);
   $row = sqlFetchRow($result);
   if (empty($row))
@@ -76,8 +79,9 @@ function sessionUpdate($sessionid)
   $lang =          $row['Language'];
   $accountid =     $row['AccountId'];
   $administrator = $row['Administrator'];
-  $carttotal =     $row['CartTotal'];
-  $cartitems =     $row['CartItems'];
+  $cartuuid =      $row['CartUuid'];
+  //$carttotal =     $row['CartTotal'];
+  //$cartitems =     $row['CartItems'];
   $dbid =          $row['DatabaseId'];
   sqlFreeResult($result);
 
@@ -89,10 +93,13 @@ function sessionUpdate($sessionid)
     sessionHandleInvalid('Trying to access ' . $session . ' session from ' . $remoteaddr . ' while the session has been created from ' . $serverRemoteAddr);
   }
 
+  $cart = new Cart($cartuuid);
+
   // store session data in the globals
   $session['id'] = $sessionid;
-  $session['carttotal'] = $carttotal;
-  $session['cartitems'] = $cartitems;
+  //$session['cartuuid'] = $cartuuid;
+  //$session['carttotal'] = $carttotal;
+  //$session['cartitems'] = $cartitems;
   $session['langid'] = $langid;
   $session['lang'] = $lang;
   if (empty($userid))
@@ -236,60 +243,5 @@ function sessionIsAdministrator()
 {
   global $account;
   return $account['administrator'];
-}
-
-function sessionUpdateCart()
-{
-  global $environment;
-  global $session;
-
-  // TODO: obtain pricelist in better way, shop.php it already has
-  $currentdatetime = $environment->getCurrentDateTime();
-  $select = "SELECT Id FROM Pricelist WHERE ValidFrom<='" . $currentdatetime->format('Y-m-d') . "' " .
-            "ORDER BY ValidFrom DESC LIMIT 1";
-  $pricelistid = sqlSelectId($select);
-
-  $total = 0.0;
-  $items = 0;
-  $discount = 0.0;
-  $select = "SELECT HEX(ci.Guid) AS Uuid, HEX(ci.ProductShopGuid) AS ProductShopUuid, ci.Quantity, pp.Price FROM " .
-            "CartItem ci LEFT OUTER JOIN ProductShop ps ON ci.ProductShopGuid=ps.Guid " .
-            "LEFT OUTER JOIN Product p ON ps.ProductId=p.Id " .
-            "LEFT OUTER JOIN ProductPrice pp ON (pp.PricelistId=" . $pricelistid . " AND ps.Guid=pp.ProductShopGuid AND pp.MinLicenses<=ci.Quantity AND pp.MaxLicenses>=ci.Quantity) " .
-            "WHERE ci.UserSessionGuid=UNHEX('" . $session['id'] . "')";
-  $result = sqlSelect($select);
-  $row = sqlFetchRow($result);
-  while (!empty($row))
-  {
-    //$uuid =        $row['Uuid'];
-    $productUuid = strtolower($row['ProductShopUuid']);
-    $quantity =    $row['Quantity'];
-    $price =       $row['Price'];
-
-    // check for discount coupon
-    if ($productUuid == '87a5b7a4700b417394a78c32eb73b90a')
-    {
-      $discount = 0.3;
-      //$couponUuid = $uuid;
-    }
-    else
-    {
-      $total += $quantity * $price;
-      $items += 1;
-    }
-
-    $row = sqlFetchRow($result);
-  }
-  sqlFreeResult($result);
-
-  // apply discount
-  $total *= (1 - $discount);
-
-  $update = "UPDATE AccountUserSession SET CartTotal=" . $total . ", CartItems=" . $items . " " .
-            "WHERE Guid=UNHEX('" . $session['id'] . "')";
-  sqlExecute($update);
-
-  $session['carttotal'] = $total;
-  $session['cartitems'] = $items;
 }
 ?>

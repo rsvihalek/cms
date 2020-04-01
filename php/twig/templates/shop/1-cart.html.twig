@@ -20,7 +20,7 @@
 
 <div class='cart'><table class='cart'>
 {% for item in cart.items %}
-  <tr class='cart'><td><div class='delcart'><a href='{{ links.ShopCartRemove }}/{{ item.guid|lower }}'>
+  <tr class='cart'><td><div class='delcart'><a href='{{ links.ShopCartRemove }}/{{ item.uuid|lower }}'>
     <img src='https://static.activitymon.com/img/delete.png' alt='{{ item.name }}' /></a></td></div>
     <td><img class='cart' src='{{ item.boxurl }}' /></td>
     <td>{{ item.name }}</td><td>{{ item.quantity }}</td>

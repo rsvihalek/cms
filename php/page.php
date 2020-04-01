@@ -239,13 +239,14 @@ class Page extends ScriptOutput
 
   protected function renderTemplate($template, $args=[]): string
   {
+    global $cart;
     global $session;
 
     $argsession['administrator'] = sessionIsAdministrator();
     $argsession['anonymous'] =     sessionIsAnonymous();
     $argsession['user'] =          $session['user'];
-    $argsession['carttotal'] =     frontendMoney($session['carttotal']);
-    $argsession['carttotalvat'] =  frontendMoney($session['carttotal'] * (1 + VAT));
+    $argsession['carttotal'] =     frontendMoney($cart->total);
+    $argsession['carttotalvat'] =  frontendMoney($cart->totalvat);
     $argsession['lang'] =          $session['lang'];
 
     $args['session'] = $argsession;

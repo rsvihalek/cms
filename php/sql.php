@@ -126,6 +126,11 @@ function sqlNullString($string)
   return empty($string) ? "NULL" : ("'" . sqlEscapeString($string) . "'");
 }
 
+function sqlNullUuid($uuid)
+{
+  return empty($uuid) ? "NULL" : ("0x" . sqlEscapeString($uuid));
+}
+
 function sqlBeginTransaction()
 {
   $sql = "START TRANSACTION";
