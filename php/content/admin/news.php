@@ -1,34 +1,39 @@
 <?php
 include_once(__DIR__ . '/page.php');
+include_once(__DIR__ . '/../../frontend.php');
 
 function newsBlock($visibility, $langid)
 {
   return '<textarea cols="60" rows="20">' . htmlentities(frontendNews($visibility, $langid)) . '</textarea>';
 }
 
-class frontendNews extends frontendAdminPage
+class PageAdminNews extends PageAdmin
 {
-  function title()
+  public function __construct()
   {
-    return frontendText('News');
+    parent::__construct();
   }
 
-  function generateAdminBody()
+  public function title(): string
+  {
+    return $this->texts['News'];
+  }
+
+  protected function generateAdminBody()
   {
     // call parent implementation
-    parent::generateAdminBody();
-    
-?>
-<table>
-<tr><th></th><th></th></tr>
-<tr><td><?php echo(newsBlock(1, 0)); ?></td>
-<td><?php echo(newsBlock(1, 1)); ?></td></tr>
-<tr><td><?php echo(newsBlock(2, 0)); ?></td>
-<td><?php echo(newsBlock(2, 1)); ?></td></tr>
-</table>
-<?php
-  }
+    $output = parent::generateAdminBody();
   
+    $output .= "<table>\n";
+    $output .= "<tr><th></th><th></th></tr>\n";
+    $output .= "<tr><td>" . newsBlock(1, 0) . "</td>\n";
+    $output .= "<td>" . newsBlock(1, 1) . "</td></tr>\n";
+    $output .= "<tr><td>" . newsBlock(2, 0) . "</td>\n";
+    $output .= "<td>" . newsBlock(2, 1) . "</td></tr>\n";
+    $output .= "</table>\n";
+
+    return $output;
+  }
 }
-$page = new frontendNews();
+$page = new PageAdminNews();
 ?>

@@ -179,6 +179,7 @@ class Script extends ScriptOutput
 function scriptProcess()
 {
   global $environment;
+  global $loglevel;
   global $requestid; // TODO: this should be probably taken from script object
 
   $status = 500;
@@ -229,6 +230,7 @@ function scriptProcess()
   // store script output if requested
   if ($environment->storeOutput())
   {
+    $loglevel = 2;
     $sql = sprintf('INSERT INTO SiteRequestOutput(RequestId, Status, Output) ' .
                    'VALUES (%u, %u, "%s")',
                    $requestid,

@@ -74,6 +74,11 @@ class AdminTest(PhpTest):
             get=get)
 
         self.Page(
+            resource='/cs/administrace/novinky',
+            subDirectory='admin_news',
+        )
+
+        self.Page(
             resource='/cs/administrace/import-webu',
             subDirectory='admin_import',
         )
