@@ -102,5 +102,15 @@ class HttpEnvironment extends Environment
     global $version;
     return $version;
   }
+
+  public function getFiles()
+  {
+    return $_FILES;
+  }
+
+  public function moveUploadedFile($uploadedFile, $destPath): void
+  {
+    move_uploaded_file($uploadedFile, $destPath);
+  }
 }
 ?>

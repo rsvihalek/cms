@@ -8,7 +8,7 @@ class PageAdminImportSites extends PageAdmin
     return $this->texts['AdminImportSites'];
   }
 
-  public function handleAdminAction($action)
+  public function handleAdminAction(string $action): bool
   {
     global $environment;
 

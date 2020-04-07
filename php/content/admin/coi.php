@@ -3,7 +3,7 @@ include_once(__DIR__ . '/page.php');
 
 class frontendAdminCoi extends frontendAdminPage
 {
-  public function handleAdminAction($action)
+  public function handleAdminAction(string $action): bool
   {
     global $environment;
 
@@ -25,7 +25,7 @@ class frontendAdminCoi extends frontendAdminPage
       return true;
     }
 
-    return parent::handleAction($action);
+    return parent::handleAdminAction($action);
   }
   
 /*  function title()

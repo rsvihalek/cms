@@ -90,12 +90,13 @@ class CmdLineMailer
 class CmdLineEnvironment extends Environment
 {
   protected $testPath =        '';
-  protected $queryString =     array();
-  protected $postData =        array();
-  protected $cookies =         array();
-  protected $uuids =           array();
+  protected $queryString =     [];
+  protected $postData =        [];
+  protected $files =           [];
+  protected $cookies =         [];
+  protected $uuids =           [];
   protected $currentDateTime = null;
-  protected $responseHeaders = array();
+  protected $responseHeaders = [];
   protected $responseStatus =  200;
 
   private $mailerCount = 0;
@@ -112,6 +113,7 @@ class CmdLineEnvironment extends Environment
     $this->requestUri =    $args['requesturi'];
     $this->httpUserAgent = 'cmdline';
     $this->authUser =      array_key_exists('authuser', $args) ? $args['authuser'] : '';
+    $this->testPath =      $args['path'];
 
     $this->buildArray($args, 'get', $this->queryString);
     $this->buildArray($args, 'post', $this->postData);
@@ -133,11 +135,12 @@ class CmdLineEnvironment extends Environment
       $this->httpUserAgent = $args['useragent'];
     }
 
+    $this->buildArray($args, 'file', $this->files);
+    $this->rebuildFiles();
+
     $this->currentDateTime = array_key_exists('curtime', $args) ?
       DateTime::createFromFormat("Y-m-d H:i:s", $args["curtime"]) :
       new DateTime();
-
-    $this->testPath = $args['path'];
   }
 
   public function __destruct()
@@ -205,6 +208,30 @@ class CmdLineEnvironment extends Environment
         }
       }
     }
+  }
+
+  private function rebuildFiles(): void
+  {
+    $files = [];
+    foreach($this->files as $tag => $fileName)
+    {
+      // create temporary file
+      $filePath = $this->testPath . '/' . $fileName;
+      $info = pathinfo($filePath);
+      $tmpFilePath = ($info['dirname'] ? $info['dirname'] . DIRECTORY_SEPARATOR : '') . $info['filename'] . '.nocompare.generated.tmp';
+      //logDebug($filePath . ' => ' . $tmpFilePath);
+      copy($filePath, $tmpFilePath);
+
+      $file = [
+        'name' =>     $filePath,
+        'size' =>     filesize($tmpFilePath),
+        'tmp_name' => $tmpFilePath,
+        'error' =>    UPLOAD_ERR_OK
+      ];
+      $files[$tag] = $file;
+    }
+
+    $this->files = $files;
   }
 
   public function getParam($param)
@@ -342,6 +369,16 @@ class CmdLineEnvironment extends Environment
     $version['released'] = '2020-01-01';
     return $version;
   }
+
+  public function getFiles()
+  {
+    return $this->files;
+  }
+
+  public function moveUploadedFile($uploadedFile, $destPath): void
+  {
+    rename($uploadedFile, $destPath);
+  }
 }
 
 // obtain command line arguments
@@ -355,20 +392,21 @@ $options = array(
   'remoteaddr:',
   'get:',
   'post:',
+  'file:',
   'cookie:',
   'uuid:',
 );
 $args = getopt(null, $options);
 
 $testPath = $args['path'];
-$environmentPath = $testPath . '/environment.php';
+/*$environmentPath = $testPath . '/environment.php';
 if (file_exists($environmentPath))
 {
   include_once($environmentPath);
   $environment = new TestEnvironment($args);
 }
 else
-{
+{*/
   $environment = new CmdLineEnvironment($args);
-}
+//}
 ?>

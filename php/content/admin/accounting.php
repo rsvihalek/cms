@@ -12,7 +12,7 @@ class frontendAdminAccounting extends frontendAdminPage
     $this->texts['Quarter'] = '';
   }
 
-  public function handleAdminAction($action)
+  public function handleAdminAction(string $action): bool
   {
     return parent::handleAdminAction($action);
   }

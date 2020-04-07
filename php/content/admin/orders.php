@@ -26,7 +26,7 @@ class PageAdminOrders extends PageAdmin
     $this->texts['CreatePurchase'] = '';
   }
 
-  protected function handleAdminAction($action)
+  protected function handleAdminAction(string $action): bool
   {
     global $account;
     global $environment;
@@ -40,32 +40,33 @@ class PageAdminOrders extends PageAdmin
       sqlBeginTransaction();
 
       // obtain request parameters
-      $customerguid = $environment->getParam('customer');
+      $customeruuid = $environment->getParam('customer');
       $quantity =     $environment->getParam('quantity');
 
       // obtain customer data
-      $select = "SELECT Email, Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId " .
-                "FROM AccountCustomer " .
-                "WHERE Guid=UNHEX('" . $customerguid . "')";
+      $select = sprintf("SELECT Email, Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId " .
+                        "FROM SubjectBilling " .
+                        "WHERE SubjectUuid=0x%s AND Invalidated IS NULL",
+                        $customeruuid);
       $result = sqlSelect($select);
       $row = sqlFetchRow($result);
-      if (!empty($row))
-      {
-        $email =          $row['Email'];
-        $phone =          $row['Phone'];
-        $firstname =      $row['FirstName'];
-        $lastname =       $row['LastName'];
-        $company =        $row['Company'];
-        $street =         $row['Street'];
-        $city =           $row['City'];
-        $zip =            $row['Zip'];
-        $state =          $row['State'];
-        $country =        $row['Country'];
-        $registrationid = $row['RegistrationId'];
-        $vatid =          $row['VatId'];
-      }
-      // TODO: handle not found customer
       sqlFreeResult($result);
+      if (empty($row))
+      {
+        // TODO: handle not found customer
+      }
+      $email =          $row['Email'];
+      $phone =          $row['Phone'];
+      $firstname =      $row['FirstName'];
+      $lastname =       $row['LastName'];
+      $company =        $row['Company'];
+      $street =         $row['Street'];
+      $city =           $row['City'];
+      $zip =            $row['Zip'];
+      $state =          $row['State'];
+      $country =        $row['Country'];
+      $registrationid = $row['RegistrationId'];
+      $vatid =          $row['VatId'];
 
       # calculate dates
       $issuedate = $environment->getCurrentDateTime();
@@ -213,35 +214,8 @@ class PageAdminOrders extends PageAdmin
 
   protected function generateAdminBody(): string
   {
-    global $account;
-
     // call parent implementation
     $header = parent::generateAdminBody();
-
-    // obtain list of customers
-    $customers = [];
-    $select = "SELECT HEX(Guid) AS Guid, Email, Company, FirstName, LastName FROM AccountCustomer " .
-              "WHERE AccountId=" . $account['id'] . " ORDER BY Email DESC";
-    $result = sqlSelect($select);
-    $row = sqlFetchRow($result);
-    while (!empty($row))
-    {
-      $guid =      $row['Guid'];
-      $email =     $row['Email'];
-      $firstname = $row['FirstName'];
-      $lastname =  $row['LastName'];
-
-      $label = $email;
-
-      $customer = [
-        'uuid' => $guid,
-        'label' => $label
-      ];
-      array_push($customers, $customer);
-
-      $row = sqlFetchRow($result);
-    }
-    sqlFreeResult($result);
 
     // obtain purchases
     $purchases = [];
@@ -296,9 +270,6 @@ class PageAdminOrders extends PageAdmin
 
       // generate available actions
       $actions = [];
-/*      $params = array(
-        'purchase' => $purchaseguid
-      );*/
       if (empty($payed) && empty($canceled))
       {
         $action = [
@@ -306,16 +277,12 @@ class PageAdminOrders extends PageAdmin
           'name' => 'payed'
         ];
         array_push($actions, $action);
-/*        $params['action'] = 'payed';
-        $link = $this->generateALink('AdminOrders', $this->texts['OrderPayed'], $params);*/
 
         $action = [
           'label' => $this->texts['OrderCancel'],
           'name' => 'cancel'
         ];
         array_push($actions, $action);
-/*        $params['action'] = 'cancel';
-        $link = $this->generateALink('AdminOrders', $this->texts['OrderCancel'], $params) . "&nbsp;&nbsp;";*/
       }
       if ($test)
       {
@@ -327,8 +294,6 @@ class PageAdminOrders extends PageAdmin
           'name' => 'marktest'
         ];
         array_push($actions, $action);
-/*        $params['action'] = 'marktest';
-        $link = $this->generateALink('AdminOrders', $this->texts['MarkTest'], $params) . "&nbsp;&nbsp;";*/
       }
       if (isset($invoiceguid))
       {
@@ -337,8 +302,6 @@ class PageAdminOrders extends PageAdmin
           'name' => 'updatepdf'
         ];
         array_push($actions, $action);
-/*        $params['action'] = 'updatepdf';
-        $link = $this->generateALink('AdminOrders', $this->texts['UpdatePdf'], $params) . "&nbsp;&nbsp;";*/
       }
 
       $purchase = [
@@ -389,8 +352,8 @@ class PageAdminOrders extends PageAdmin
     $output .= "</table>\n";*/
 
     $args = [
-      'header' => $header,
-      'customers' => $customers,
+      'header' =>    $header,
+      'customers' => $this->subjectsList(1),
       'purchases' => $purchases
     ];
     return $this->renderTemplate('admin/orders.html.twig', $args);

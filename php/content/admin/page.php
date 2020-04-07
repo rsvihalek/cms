@@ -11,10 +11,12 @@ class PageAdmin extends Page
     $this->texts['Summary'] = '';
     $this->texts['Orders'] = '';
     $this->texts['Accounting'] = '';
+    $this->texts['AdminReceived'] = '';
     $this->texts['AdminImportSites'] = '';
 
     $this->links['AdminSummary'] = '';
     $this->links['AdminOrders'] = '';
+    $this->links['AdminReceived'] = '';
     $this->links['AdminAccounting'] = '';
     $this->links['AdminNews'] = '';
     $this->links['AdminWebSites'] = '';
@@ -36,7 +38,7 @@ class PageAdmin extends Page
     return parent::handleAction($action);
   }
 
-  protected function handleAdminAction($action)
+  protected function handleAdminAction(string $action): bool
   {
     return false;
   }
@@ -60,6 +62,7 @@ class PageAdmin extends Page
   {
     $output = $this->generateALink('AdminSummary', $this->texts['Summary']) . '&nbsp;&nbsp;';
     $output .= $this->generateALink('AdminOrders', $this->texts['Orders']) . '&nbsp;&nbsp;';
+    $output .= $this->generateALink('AdminReceived', $this->texts['AdminReceived']) . '&nbsp;&nbsp;';
     $output .= $this->generateALink('AdminAccounting', $this->texts['Accounting']) . '&nbsp;&nbsp;';
     $output .= $this->generateALink('AdminNews', 'Novinky') . '&nbsp;&nbsp;';
     $output .= $this->generateALink('AdminWebSites', 'Kategorizace webů') . '&nbsp;&nbsp;';
@@ -77,6 +80,37 @@ class PageAdmin extends Page
               "LEFT OUTER JOIN SiteCategory first ON second.ParentId=first.Id " .
               "ORDER BY FirstLabel, SecondLabel ASC";
     return sqlSelect($select);
+  }
+
+  protected function subjectsList(int $type)
+  {
+    global $account;
+
+    // obtain list of customers
+    $subjects = [];
+    $select = sprintf("SELECT HEX(Uuid) AS Uuid, Name FROM Subject " .
+                      "WHERE AccountId=%d AND Type=%d AND NOT Deleted " .
+                      "ORDER BY Name ASC",
+                      $account['id'],
+                      $type);
+    $result = sqlSelect($select);
+    $row = sqlFetchRow($result);
+    while (!empty($row))
+    {
+      $uuid = strtolower($row['Uuid']);
+      $name = $row['Name'];
+
+      $subject = [
+        'uuid' =>  $uuid,
+        'label' => $name
+      ];
+      array_push($subjects, $subject);
+
+      $row = sqlFetchRow($result);
+    }
+    sqlFreeResult($result);
+
+    return $subjects;
   }
 
   protected function getSiteHash($site)

@@ -7,7 +7,7 @@ import test.utils
 
 class PhpTestRequest(object):
 
-    def __init__(self, context, directory, basePath, requestUri, scriptPath, queryString, postData, cookies, uuids,
+    def __init__(self, context, directory, basePath, requestUri, scriptPath, queryString, postData, files, cookies, uuids,
         outputExtension, dateTime, authUser, userAgent, host, remoteAddr):
 
         self.context = context
@@ -17,6 +17,7 @@ class PhpTestRequest(object):
         self.scriptPath = scriptPath
         self.queryString = queryString
         self.postData = postData
+        self.files = files
         self.cookies = cookies
         self.uuids = uuids
         self.dateTime = dateTime
@@ -63,6 +64,7 @@ class PhpTestRequest(object):
         ]
         self._AppendCmdLineArgs(cmdLineArgs, 'get', self.queryString)
         self._AppendCmdLineArgs(cmdLineArgs, 'post', self.postData)
+        self._AppendCmdLineArgs(cmdLineArgs, 'file', self.files)
         self._AppendCmdLineArgs(cmdLineArgs, 'cookie', self.cookies)
         self._AppendCmdLineArgs(cmdLineArgs, 'uuid', self.uuids)
 
@@ -76,6 +78,9 @@ class PhpTestRequest(object):
             ])
 
         cmdLine = ' '.join(cmdLineArgs)
+
+        cmdLineFileName = os.path.join(self.directory, 'cmdline.nocompare.generated.txt')
+        open(cmdLineFileName, 'wt', encoding='utf-8').write(cmdLine)
 
         # invoke created PHP command line
         self.errorOutput.append('  ' + cmdLine)

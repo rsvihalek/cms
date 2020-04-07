@@ -1,0 +1,235 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<title>Přijaté faktury - ActivityMon Account</title>
+<link rel="stylesheet" type="text/css" href="https://static.activitymon.com/account/v1/styles.css" />
+<link rel="icon" type="image/png" href="https://static.activitymon.com/account/favicon.ico" />
+<meta name="copyright" content="(c) Copyright 2009 - 2020 Roman Svihalek, ActivityMon Software" />
+<meta name="author" content="Roman Svihalek, ActivityMon Software" />
+<meta name="keywords" content="activitymon,activity monitor,keylogger,employee monitor,surveillance,parental control,big brother,user monitor,activity watch,user watch,idle time,solitaire,odposlechy,Asistent,sledovaní zaměstnanců,ActivityMon Software,výpoveď,cancellation,audit,angestellte beobachtung,Terminal Server" />
+</head>
+
+<body class="html front not-logged-in one-sidebar sidebar-first page-node">
+
+<div id="header_wrapper">
+  <div id="inner_header_wrapper">
+
+    <header id="header" role="banner">
+      <table class="invisible"><tr class="invisible"><td class="invisible">
+      <div id="logo"><a href="/cs/uvod" title="Zobrazí domovskou stránku www.ActivityMon.com..."><img src="https://static.activitymon.com/account/v1/logo.png" width="48" height="48" /></a></div>
+      <h1 id="site-title">
+        <a href='/cs/uvod' title='Zobrazí domovskou stránku www.ActivityMon.com...'>dev.ActivityMon.com</a>
+        <div id="site-description">Komplexní monitorovací řešení</div>
+      </h1>
+      </td><td class="headeraccount">
+        <a href="/cs/ucet/nastaveni" title="">info@activitymon.com</a>
+        <a href="/cs/ucet/odhlasit" title="">Odhlásit</a>
+    <br /><br />
+      <a href='/cs/obchod/1-ze-3-nakupni-kosik'><img src='https://static.activitymon.com/img/cart/48.png' align='right' width='40' />
+      0,00 Kč včetně DPH<br />
+      0,00 Kč bez DPH</a>
+      </td></tr></table>
+<!--      <div class="clear"></div> -->
+    </header>
+
+    <div class="menu_wrapper">
+      <nav id="main-menu"  role="navigation">
+        <a class="nav-toggle" href="#">Menu</a>
+        <div class="menu-navigation-container">
+          <ul class="menu">
+            <li class="first leaf"><a href="/cs/uvod" title="Zobrazí domovskou stránku www.ActivityMon.com...">Úvod</a></li>
+            <li class="leaf"><a href="/cs/aktivity" title="Zobrazí zaznamenané aktivity...">Aktivity</a></li>
+            <li class="leaf"><a href="/cs/obchod" title="Zobrazí online obchod a umožní nákup našich produktů...">Koupit nyní</a></li>
+            <li class="leaf"><a href="/cs/ke-stazeni" title="Umožní stáhnout instalační balíky našich produktů...">Ke stažení</a></li>
+            <li class="leaf"><a href="/cs/podpora" title="Zobrazí informace o kontaktování naší podpory...">Podpora</a></li>
+            <li class="leaf"><a href="/cs/administrace" title="">Administrace</a></li>
+          </ul>
+        <div class="clear"></div>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<div id="container">
+  <div class="content-sidebar-wrap">
+    <div id="content">
+      <section id="post-content" role="main">
+        <div class="region region-content">
+          <div id="block-system-main" class="block block-system">
+            <div class="content">
+
+              <article class="node node-page node-promoted node-teaser contextual-links-region clearfix" typeof="foaf:Document">
+
+                <!-- page content -->
+                <div class="content node-page">
+                  <div class="field field-name-body field-type-text-with-summary field-label-hidden">
+                    <div class="field-items">
+                      <div class="field-item even" property="content:encoded">
+<a href="/cs/administrace">Souhrn</a>&nbsp;&nbsp;<a href="/cs/administrace/objednavky">Objednávky</a>&nbsp;&nbsp;<a href="/cs/administrace/prijate-faktury">Přijaté faktury</a>&nbsp;&nbsp;<a href="/cs/administrace/ucetnictvi">Účetnictví</a>&nbsp;&nbsp;<a href="/cs/administrace/novinky">Novinky</a>&nbsp;&nbsp;<a href="/cs/administrace/kategorizace-webu">Kategorizace webů</a>&nbsp;&nbsp;<a href="/cs/administrace/import-webu">Import webů</a>&nbsp;&nbsp;<a href="/cs/administrace/coi">ČOI</a>&nbsp;&nbsp;<a href="/cs/administrace/logy">Logy</a>&nbsp;&nbsp;<br />
+<form action='/cs/administrace/prijate-faktury/nova' enctype='multipart/form-data' method='post'>
+  <input type='hidden' name='action' value='insert' />
+
+  <label for='id'>Číslo faktury:</label>
+  <input type='text' id='id' name='id' value='' /><br />
+
+  <label for='varsym'>Variabilní symbol:</label>
+  <input type='text' id='varsym' name='varsym' value='' /><br />
+
+  <label for='issuer'>Dodavatel:</label>
+  <select id='issuer' name='issuer' >
+    <option value=''>&lt;neuveden&gt;</option>
+    <option value='7d2c50463e8348b0b65fb8910a58c80d'>alza.cz</option>
+    <option value='3be655488c7f4a89948497bf78630d67'>savana.cz</option>
+    <option value='af34ac86d6f34eddb0371028aa27b108'>UPC</option>
+  </select><br />
+      
+  <label for='receiver'>Odběratel:</label>
+  <select id='receiver' name='receiver' >
+    <option value=''>&lt;neuveden&gt;</option>
+    <option value='b6d7bc6fcead4b4b8d0780c1b2200dc6'>Roman Švihálek, ActivityMon Software</option>
+  </select><br />
+      
+  <label for='issuedate'>Datum vystavení:</label>
+  <input type='date' id='issuedate' name='issuedate' value='' /><br />
+
+  <label for='vatdate'>Datum uskutečněného zdanitelného plnění:</label>
+  <input type='date' id='vatdate' name='vatdate' value='' /><br />
+
+  <label for='duedate'>Datum splatnosti:</label>
+  <input type='date' id='duedate' name='duedate' value='' /><br />
+
+  <table>
+    <caption>Položky</caption>
+    <tr>
+      <th>Položka</th>
+      <th>Popis</th>
+      <th>Množství</th>
+      <th>Cena</th>
+      <th>DPH</th>
+      <th>Cena s DPH</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td><input type='text' id='label1' name='label1' value=''/></td>
+      <td><input type='number' id='quantity1' name='quantity1' min='1' max='100' value=''/></td>
+      <td><input type='text' id='price1' name='price1' size='15' maxlength='15' value=''/></td>
+      <td><input type='text' id='vat1' name='vat1' size='5' maxlength='5' value=''/></td>
+      <td><input type='text' id='pricevat1' name='pricevat1' size='15' maxlength='15' value=''/></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><input type='text' id='label2' name='label2' value=''/></td>
+      <td><input type='number' id='quantity2' name='quantity2' min='1' max='100' value=''/></td>
+      <td><input type='text' id='price2' name='price2' size='15' maxlength='15' value=''/></td>
+      <td><input type='text' id='vat2' name='vat2' size='5' maxlength='5' value=''/></td>
+      <td><input type='text' id='pricevat2' name='pricevat2' size='15' maxlength='15' value=''/></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><input type='text' id='label3' name='label3' value=''/></td>
+      <td><input type='number' id='quantity3' name='quantity3' min='1' max='100' value=''/></td>
+      <td><input type='text' id='price3' name='price3' size='15' maxlength='15' value=''/></td>
+      <td><input type='text' id='vat3' name='vat3' size='5' maxlength='5' value=''/></td>
+      <td><input type='text' id='pricevat3' name='pricevat3' size='15' maxlength='15' value=''/></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><input type='text' id='label4' name='label4' value=''/></td>
+      <td><input type='number' id='quantity4' name='quantity4' min='1' max='100' value=''/></td>
+      <td><input type='text' id='price4' name='price4' size='15' maxlength='15' value=''/></td>
+      <td><input type='text' id='vat4' name='vat4' size='5' maxlength='5' value=''/></td>
+      <td><input type='text' id='pricevat4' name='pricevat4' size='15' maxlength='15' value=''/></td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td><input type='text' id='label5' name='label5' value=''/></td>
+      <td><input type='number' id='quantity5' name='quantity5' min='1' max='100' value=''/></td>
+      <td><input type='text' id='price5' name='price5' size='15' maxlength='15' value=''/></td>
+      <td><input type='text' id='vat5' name='vat5' size='5' maxlength='5' value=''/></td>
+      <td><input type='text' id='pricevat5' name='pricevat5' size='15' maxlength='15' value=''/></td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td><input type='text' id='label6' name='label6' value=''/></td>
+      <td><input type='number' id='quantity6' name='quantity6' min='1' max='100' value=''/></td>
+      <td><input type='text' id='price6' name='price6' size='15' maxlength='15' value=''/></td>
+      <td><input type='text' id='vat6' name='vat6' size='5' maxlength='5' value=''/></td>
+      <td><input type='text' id='pricevat6' name='pricevat6' size='15' maxlength='15' value=''/></td>
+    </tr>
+  </table>
+
+  <input type='file' id='file1' name='file1' />
+<!--  <select id='filetype1' name='filetype1' >
+    <option value=''>&lt;neuveden&gt;</option>
+    <option value='1'>Acrobat PDF</option>
+    <option value='2'>JPEG picture</option>
+  </select>--><br />
+  <input type='file' id='file2' name='file2' />
+<!--  <select id='filetype1' name='filetype1' >
+    <option value=''>&lt;neuveden&gt;</option>
+    <option value='1'>Acrobat PDF</option>
+    <option value='2'>JPEG picture</option>
+  </select>--><br />
+
+  <input type='submit' value='Vložit fakturu' />
+</form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ActivityMon announcements -->
+    <aside id="sidebar-first" role="complementary">
+      <div class="region region-sidebar-first">
+        <div id="block-block-9" class="block block-block contextual-links-region">
+<h2>Novinky</h2>
+<div class='content'>
+<p>01.10. 2019 Česká událost ve sloupci</p>
+
+<a href="/cs/starsi-udalosti">Starší události...</a>
+</div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+<!-- page footer -->
+<div id="footer">
+  <div id="footer_wrapper">
+  </div>
+  <div class="footer_credit">
+    <div class="footer_inner_credit">
+      <div id="foot">
+        <div class="region region-footer">
+          <div id="block-block-3" class="block block-block">
+            <div class="content">
+              <p></p><center><a href="http://www.activitymon.com">www.ActivityMon.com</a>&nbsp;&nbsp;<a href="http://www.activitymon.eu">www.ActivityMon.eu</a>&nbsp;&nbsp;<a href="http://www.activitymon.sk">www.ActivityMon.sk</a><br />
+              Copyright &copy; 2008 - 2020 ActivityMon Software, veškerá práva vyhrazena<br />
+Tento webový server používá cookies a další nástroje pro sledování pohybu uživatele - používáním těchto stránek berete uvedené na vědomí a s použitím těchto nástrojů a cookies souhlasíte</center>
+              <p align='right'>cmdline, 01.01. 2020</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-10531605-4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-10531605-4');
+</script>
+

@@ -4,6 +4,25 @@ class AdminTest(PhpTest):
     def __init__(self):
         super(AdminTest, self).__init__('admin')
 
+        self.invoiceItems = [
+            'id',
+            'varsym',
+            'issuer',
+            'receiver',
+            'issuedate',
+            'vatdate',
+            'duedate'
+        ]
+        for index in range(1, 7):
+            item = [
+                'label' + str(index),
+                'quantity' + str(index),
+                'price' + str(index),
+                'vat' + str(index),
+                'pricevat' + str(index)
+            ]
+            self.invoiceItems.extend(item)
+
     def _Invoke(self, context):
 
         sessionUuid = '5e0499094a4944cc8573effc5a16d145'
@@ -73,9 +92,73 @@ class AdminTest(PhpTest):
             action='cancel',
             get=get)
 
+        # received invoices
+        self.Page(
+            resource='/cs/administrace/prijate-faktury',
+            subDirectory='received'
+        )
+
+        self.Page(
+            resource='/cs/administrace/prijate-faktury/nova',
+            subDirectory='received_newform'
+        )
+
+        # test invalid id of new received invoice
+        invoice = {}
+        for item in self.invoiceItems:
+            invoice[item] = ''
+        self.NewReceivedInvoice(
+            invoice=invoice,
+            subDirectory='received_invalidid'
+        )
+
+        # test invalid VAT date of new received invoice        
+        invoice['id'] = '2200003486'
+        self.NewReceivedInvoice(
+            invoice=invoice,
+            subDirectory='received_invalidvatdate'
+        )
+        # TODO: test more invalid items
+        # TODO: test no items
+
+        invoice['issuer'] = '7d2c50463e8348b0b65fb8910a58c80d'
+        invoice['receiver'] = 'b6d7bc6fcead4b4b8d0780c1b2200dc6'
+        invoice['vatdate'] = '2020-01-01'
+
+        invoice['label1'] =    'WD My Cloud'
+        invoice['quantity1'] = '1'
+        invoice['price1'] =    ''
+        invoice['vat1'] =      ''
+        invoice['pricevat1'] = '13990'
+
+        invoice['label2'] =    'Pinnacle Studio'
+        invoice['quantity2'] = '1'
+        invoice['price2'] =    '1817.36'
+        invoice['vat2'] =      '0.21'
+        invoice['pricevat2'] = ''
+
+        self.PrepareUuids([
+            'c66b9a964f7a4051bf07d1ed54dee5e3', # invoice
+            '4046049f28c94d428cf27cc607e9e9ae', # named file
+        ])
+        files = [
+            'file1=alza_cz.pdf'
+        ]
+        self.NewReceivedInvoice(
+            invoice=invoice,
+            subDirectory='received_new',
+            files=files
+        )
+
+        self.Page(
+            resource='/cs/administrace/prijate-faktury',
+            subDirectory='received2'
+        )
+
+        # news
         self.Page(
             resource='/cs/administrace/novinky',
-            subDirectory='admin_news',
+            subDirectory='news'
         )
 
         self.Page(
@@ -109,4 +192,18 @@ class AdminTest(PhpTest):
             resource='/cs/ke-stazeni/aktivacni-klic/' + activationKeyUuid,
             subDirectory=subDirectory,
             extension='pdf'
+        )
+
+    def NewReceivedInvoice(self, invoice, subDirectory, files=None):
+
+        post = []
+        for item in self.invoiceItems:
+            post.append('{}={}'.format(item, invoice[item]))
+
+        self.Page(
+            resource='/cs/administrace/prijate-faktury/nova',
+            subDirectory=subDirectory,
+            action='insert',
+            post=post,
+            files=files
         )

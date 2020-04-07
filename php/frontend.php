@@ -280,20 +280,6 @@ function frontendRedirect($title, $redirecturl)
   $environment->exitScript(307);
 }
 
-/*function frontendText($variable, $params = null)
-{
-  $text = $GLOBALS['fe_' . $variable];
-
-  actmonReplace($text, $params);
-
-  return $text;
-}
-
-function frontendEchoText($variable, $params = null)
-{
-  echo(frontendText($variable, $params));
-}*/
-
 function frontendNews($visibility, $langid)
 {
   global $site;

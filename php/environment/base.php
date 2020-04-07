@@ -14,17 +14,18 @@ class Environment
   protected $requestUri    = '';
   protected $httpUserAgent = 'unknown';
   protected $authUser      = '';
+  protected $binPath       = __DIR__ . '/../bin/';
 
   public function __construct()
   {
   }
 
-  public function getHttpHost()
+  public function getHttpHost(): string
   {
     return $this->httpHost;
   }
 
-  public function getRemoteAddr()
+  public function getRemoteAddr(): string
   {
     return $this->remoteAddr;
   }
@@ -85,9 +86,14 @@ class Environment
     return True;
   }
 
-  public function storeOutput()
+  public function storeOutput(): bool
   {
     return True;
+  }
+
+  public function getBinPath(): string
+  {
+    return $this->binPath;
   }
 }
 ?>

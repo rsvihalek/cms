@@ -1,0 +1,103 @@
+{% if session.lang == 'en' %}
+{%   set Id = 'Invoice Number' %}
+{%   set VariableSymbol = 'Variable Symbol' %}
+{%   set Issuer = 'Issuer' %}
+{%   set Receiver = 'Receiver' %}
+{%   set Unspecified = '<unspecified>' %}
+{%   set IssueDate = 'Issue Date' %}
+{%   set VatDate = 'VAT Date' %}
+{%   set DueDate = 'Due Date' %}
+{%   set Items = 'Items' %}
+{%   set Item = 'Item' %}
+{%   set Description = 'Description' %}
+{%   set Price = 'Price' %}
+{%   set PriceVat = 'Price including VAT' %}
+{%   set Quantity = 'Quantity' %}
+{%   set Vat = 'VAT' %}
+{%   set InsertInvoice = 'Insert Invoice' %}
+{% else %}
+{%   set Id = 'Číslo faktury' %}
+{%   set VariableSymbol = 'Variabilní symbol' %}
+{%   set Issuer = 'Dodavatel' %}
+{%   set Receiver = 'Odběratel' %}
+{%   set Unspecified = '<neuveden>' %}
+{%   set IssueDate = 'Datum vystavení' %}
+{%   set VatDate = 'Datum uskutečněného zdanitelného plnění' %}
+{%   set DueDate = 'Datum splatnosti' %}
+{%   set Items = 'Položky' %}
+{%   set Item = 'Položka' %}
+{%   set Description = 'Popis' %}
+{%   set Price = 'Cena' %}
+{%   set PriceVat = 'Cena s DPH' %}
+{%   set Quantity = 'Množství' %}
+{%   set Vat = 'DPH' %}
+{%   set InsertInvoice = 'Vložit fakturu' %}
+{% endif %}
+<form action='{{ links.AdminReceivedNew }}' enctype='multipart/form-data' method='post'>
+  <input type='hidden' name='action' value='insert' />
+
+  <label for='id'>{{ Id }}:</label>
+  <input type='text' id='id' name='id' value='{{ invoice.id }}' /><br />
+
+  <label for='varsym'>{{ VariableSymbol }}:</label>
+  <input type='text' id='varsym' name='varsym' value='{{ invoice.varsym }}' /><br />
+
+  <label for='issuer'>{{ Issuer }}:</label>
+  <select id='issuer' name='issuer' >
+    <option value=''>{{ Unspecified }}</option>
+{% for issuer in issuers %}
+    <option value='{{ issuer.uuid }}'>{{ issuer.label }}</option>
+{% endfor %}
+  </select><br />
+      
+  <label for='receiver'>{{ Receiver }}:</label>
+  <select id='receiver' name='receiver' >
+    <option value=''>{{ Unspecified }}</option>
+{% for receiver in receivers %}
+    <option value='{{ receiver.uuid }}'>{{ receiver.label }}</option>
+{% endfor %}
+  </select><br />
+      
+  <label for='issuedate'>{{ IssueDate }}:</label>
+  <input type='date' id='issuedate' name='issuedate' value='{{ invoice.issuedate }}' /><br />
+
+  <label for='vatdate'>{{ VatDate }}:</label>
+  <input type='date' id='vatdate' name='vatdate' value='{{ invoice.vatdate }}' /><br />
+
+  <label for='duedate'>{{ DueDate }}:</label>
+  <input type='date' id='duedate' name='duedate' value='{{ invoice.duedate }}' /><br />
+
+  <table>
+    <caption>{{ Items }}</caption>
+    <tr>
+      <th>{{ Item }}</th>
+      <th>{{ Description }}</th>
+      <th>{{ Quantity }}</th>
+      <th>{{ Price }}</th>
+      <th>{{ Vat }}</th>
+      <th>{{ PriceVat }}</th>
+    </tr>
+{% for item in 1..6 %}
+    <tr>
+      <td>{{ item }}</td>
+      <td><input type='text' id='label{{ item }}' name='label{{ item }}' value=''/></td>
+      <td><input type='number' id='quantity{{ item }}' name='quantity{{ item }}' min='1' max='100' value=''/></td>
+      <td><input type='text' id='price{{ item }}' name='price{{ item }}' size='15' maxlength='15' value=''/></td>
+      <td><input type='text' id='vat{{ item }}' name='vat{{ item }}' size='5' maxlength='5' value=''/></td>
+      <td><input type='text' id='pricevat{{ item }}' name='pricevat{{ item }}' size='15' maxlength='15' value=''/></td>
+    </tr>
+{% endfor %}
+  </table>
+
+{% for file in 1..2 %}
+  <input type='file' id='file{{ file }}' name='file{{ file }}' />
+<!--  <select id='filetype1' name='filetype1' >
+    <option value=''>{{ Unspecified }}</option>
+{% for filetype in filetypes %}
+    <option value='{{ filetype.id }}'>{{ filetype.name }}</option>
+{% endfor %}
+  </select>--><br />
+{% endfor %}
+
+  <input type='submit' value='{{ InsertInvoice }}' />
+</form>

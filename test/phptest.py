@@ -73,6 +73,7 @@ class PhpTest(object):
         scriptPath = definition['script'] if 'script' in definition else definition['uri']
         queryString = definition['get'] if 'get' in definition else []
         postData = definition['post'] if 'post' in definition else []
+        files = definition['files'] if 'files' in definition else []
         cookies = definition['cookies'] if 'cookies' in definition else []
         uuids = [] if self.uuids is None else self.uuids
         outputExtension = definition['extension'] if 'extension' in definition else 'htm'
@@ -93,6 +94,7 @@ class PhpTest(object):
             scriptPath=scriptPath,
             queryString=queryString,
             postData=postData,
+            files=files,
             cookies=cookies,
             uuids=uuids,
             outputExtension=outputExtension,
@@ -146,7 +148,7 @@ class PhpTest(object):
     def RemoteAddr(self, remoteAddr):
         self.groupDefinition['remoteaddr'] = remoteAddr
 
-    def Page(self, resource, subDirectory, action=None, get=None, post=None, extension='htm'):
+    def Page(self, resource, subDirectory, action=None, get=None, post=None, files=None, extension='htm'):
 
         testGet = []
         if get is not None:
@@ -174,6 +176,8 @@ class PhpTest(object):
             definition['get'] = testGet
         if len(testPost) > 0:
             definition['post'] = testPost
+        if files is not None:
+            definition['files'] = files
 
         self.InvokePhpTest(definition)
 
