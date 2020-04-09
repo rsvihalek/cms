@@ -10,6 +10,7 @@ class PageAdminReceived extends PageAdmin
     $this->texts['AdminReceived'] = '';
 
     $this->links['AdminReceivedNew'] = '';
+    $this->links['DownloadInvoice'] = '';
   }
 
 /*  protected function handleAdminAction(string $action): bool
@@ -25,13 +26,13 @@ class PageAdminReceived extends PageAdmin
   protected function generateAdminBody(): string
   {
     $invoices = [];
-    $select = sprintf("SELECT HEX(i.Uuid) AS Uuid, i.Id AS InvoiceId, isr.Name AS Issuer, i.VatDate, ii.Label, " .
+    $select = sprintf("SELECT HEX(i.Uuid) AS Uuid, i.Id AS InvoiceId, cp.Name AS Counterparty, i.VatDate, ii.Label, " .
                       "ii.Quantity, ii.Price, ii.Vat " .
                       "FROM Invoice2Item ii LEFT OUTER JOIN Invoice2 i ON ii.InvoiceUuid=i.Uuid " .
-                      "LEFT OUTER JOIN SubjectBilling isrb ON i.IssuerUuid=isrb.Uuid " .
-                      "LEFT OUTER JOIN Subject isr ON isrb.SubjectUuid=isr.Uuid " .
+                      "LEFT OUTER JOIN SubjectBilling cpb ON i.CounterpartyUuid=cpb.Uuid " .
+                      "LEFT OUTER JOIN Subject cp ON cpb.SubjectUuid=cp.Uuid " .
                       "WHERE i.Type=2 " .
-                      "ORDER BY i.IssueDate DESC, ii.Label ASC");
+                      "ORDER BY i.VatDate DESC, ii.Label ASC");
     $result = sqlSelect($select);
 
     $prevInvoiceId = null;
@@ -52,9 +53,8 @@ class PageAdminReceived extends PageAdmin
 
       if ($invoiceid != $prevInvoiceId)
       {
-        $issuer =   $row['Issuer'];
-        //$receiver = $row['Receiver'];
-        $vatdate =  $row['VatDate'];
+        $counterparty = $row['Counterparty'];
+        $vatdate =      $row['VatDate'];
 
         if (!empty($invoice))
         {
@@ -67,11 +67,10 @@ class PageAdminReceived extends PageAdmin
         }
 
         $invoice = [
-          'uuid' =>     $invoiceuuid,
-          'id' =>       $invoiceid,
-          'issuer' =>   $issuer,
-          //'receiver' => $receiver,
-          'vatdate' =>  frontendDate($vatdate)
+          'uuid' =>         $invoiceuuid,
+          'id' =>           $invoiceid,
+          'counterparty' => $counterparty,
+          'vatdate' =>      frontendDate($vatdate)
         ];
         $items = [];
         $total = 0;
@@ -98,7 +97,7 @@ class PageAdminReceived extends PageAdmin
       $invoice['items'] =    $items;
       $invoice['rawtotal'] = $total;
       $invoice['total'] =    frontendMoney($total);
-      $invoice['files'] =    $this->invoiceFiles($invoiceuuid);
+      $invoice['files'] =    $this->invoiceFiles($invoice['uuid']);
 
       array_push($invoices, $invoice);
     }
@@ -119,7 +118,7 @@ class PageAdminReceived extends PageAdmin
   {
     $files = [];
 
-    $select = sprintf("SELECT HEX(FileNamedUuid) AS Uuid, fn.Name FROM " .
+    $select = sprintf("SELECT HEX(invf.Uuid) AS Uuid, fn.Name FROM " .
                       "Invoice2File invf LEFT OUTER JOIN FileNamed fn ON invf.FileNamedUuid=fn.Uuid " .
                       "WHERE invf.InvoiceUuid=0x%s " .
                       "ORDER BY `Order` ASC",

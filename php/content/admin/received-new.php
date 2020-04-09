@@ -5,13 +5,13 @@ include_once(__DIR__ . '/../../File.php');
 class PageAdminReceivedInsert extends PageAdmin
 {
   private $invoice = [
-    'id' =>        '',
-    'varsym' =>    '',
-    'issuer' =>    '',
-    'receiver' =>  '',
-    'issuedate' => '',
-    'vatdate' =>   '',
-    'duedate' =>   ''
+    'id' =>           '',
+    'varsym' =>       '',
+    'subject' =>      '',
+    'counterparty' => '',
+    'issuedate' =>    '',
+    'vatdate' =>      '',
+    'duedate' =>      ''
   ];
 
   public function __construct ()
@@ -30,30 +30,30 @@ class PageAdminReceivedInsert extends PageAdmin
 
     if ($action == 'insert')
     {
-      $id =        $environment->getParam('id');
-      $varsym =    $environment->getParam('varsym');
-      $issuer =    $environment->getParam('issuer');
-      $receiver =  $environment->getParam('receiver');
-      $issuedate = $environment->getParam('issuedate');
-      $vatdate =   $environment->getParam('vatdate');
-      $duedate =   $environment->getParam('duedate');
+      $id =           $environment->getParam('id');
+      $varsym =       $environment->getParam('varsym');
+      $subject =      $environment->getParam('subject');
+      $counterparty = $environment->getParam('counterparty');
+      $issuedate =    $environment->getParam('issuedate');
+      $vatdate =      $environment->getParam('vatdate');
+      $duedate =      $environment->getParam('duedate');
 
       $this->invoice = [
-        'id' =>        $id,
-        'varsym' =>    $varsym,
-        'issuer' =>    $issuer,
-        'receiver' =>  $receiver,
-        'issuedate' => $issuedate,
-        'vatdate' =>   $vatdate,
-        'duedate' =>   $duedate
+        'id' =>           $id,
+        'varsym' =>       $varsym,
+        'subject' =>      $subject,
+        'counterparty' => $counterparty,
+        'issuedate' =>    $issuedate,
+        'vatdate' =>      $vatdate,
+        'duedate' =>      $duedate
       ];
 
-      if (empty($id))
+/*      if (empty($id))
       {
         logError('Empty id');
         // TODO: handle invalid id
         return true;
-      }
+      }*/
 
       if (empty($vatdate))
       {
@@ -76,6 +76,11 @@ class PageAdminReceivedInsert extends PageAdmin
 
         if (!empty($item['label']))
         {
+          if (empty($item['quantity']))
+          {
+            $item['quantity'] = 1;
+          }
+  
           if (empty($item['vat']))
           {
             $item['vat'] = 0.21;
@@ -99,14 +104,14 @@ class PageAdminReceivedInsert extends PageAdmin
 
       // create invoice record
       $invoiceUuid = $environment->generateUuid();
-      $insert = sprintf("INSERT INTO Invoice2 (Uuid, Type, Id, VariableSymbol, IssuerUuid, ReceiverUuid, IssueDate, " .
-                        "VatDate, DueDate) " .
+      $insert = sprintf("INSERT INTO Invoice2 (Uuid, Type, Id, VariableSymbol, SubjectAccountUuid, CounterpartyUuid, " .
+                        "IssueDate, VatDate, DueDate) " .
                         "VALUES (0x%s, 2, %s, %s, %s, %s, %s, %s, %s)",
                         $invoiceUuid,
                         $id,
                         sqlNullString($varsym),
-                        sqlNullUuid($issuer),
-                        sqlNullUuid($receiver),
+                        sqlNullUuid($subject),
+                        sqlNullUuid($counterparty),
                         sqlNullString($issuedate),
                         sqlNullString($vatdate),
                         sqlNullString($duedate));
@@ -142,8 +147,10 @@ class PageAdminReceivedInsert extends PageAdmin
 
           $file = new FileUploaded($name, $tmpFilePath, $type);
 
-          $insert = sprintf("INSERT INTO Invoice2File(FileNamedUuid, InvoiceUuid, `Order`) " .
-                            "VALUES(0x%s, 0x%s, %d)",
+          $uuid = $environment->generateUuid();
+          $insert = sprintf("INSERT INTO Invoice2File(Uuid, FileNamedUuid, InvoiceUuid, `Order`) " .
+                            "VALUES(0x%s, 0x%s, 0x%s, %d)",
+                            $uuid,
                             $file->getFileNamedUuid(),
                             $invoiceUuid,
                             ++$fileCount);
@@ -190,10 +197,10 @@ class PageAdminReceivedInsert extends PageAdmin
     sqlFreeResult($result);
 
     $args = [
-      'issuers' =>   $this->subjectsList(2),
-      'receivers' => $this->subjectsList(0),
-      'invoice' =>   $this->invoice,
-      'filetypes' => $filetypes
+      'counterparties' => $this->subjectsList(2),
+      'subjects' =>       $this->subjectsList(0),
+      'invoice' =>        $this->invoice,
+      'filetypes' =>      $filetypes
     ];
     $output .= "\n" . $this->renderTemplate('admin/received-new.html.twig', $args);
     return $output;

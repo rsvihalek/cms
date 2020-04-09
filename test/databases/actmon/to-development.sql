@@ -111,7 +111,10 @@ INSERT INTO SubjectBilling (Uuid, SubjectUuid, Email, Phone, FirstName, LastName
     NULL, NULL, 'savana.cz s.r.o.', 'Lounská 983/43', 'Děčín', '405 01', NULL, 'Česká Republika',
     '28750659', 'CZ28750659');
 
+ALTER TABLE InvoiceType
+	CHANGE COLUMN Name Name VARCHAR(15) NOT NULL COLLATE 'ascii_general_ci' AFTER `Id`;
 INSERT INTO InvoiceType (Id, Name) VALUES (3, 'received');
+INSERT INTO InvoiceType (Id, Name) VALUES (4, 'credit note');
 
 CREATE TABLE Invoice2 (
 	Uuid BINARY(16) NOT NULL,
@@ -128,6 +131,11 @@ ALTER TABLE Invoice2
 ALTER TABLE Invoice2
 	ADD COLUMN Id VARCHAR(30) NOT NULL AFTER Type,
 	ADD COLUMN VariableSymbol VARCHAR(30) NULL AFTER Id;
+ALTER TABLE Invoice2
+	CHANGE COLUMN Id Id VARCHAR(30) NULL COLLATE 'utf8_general_ci' AFTER `Type`;
+ALTER TABLE Invoice2
+	CHANGE COLUMN IssuerUuid SubjectAccountUuid BINARY(16) NOT NULL AFTER VariableSymbol,
+	CHANGE COLUMN ReceiverUuid CounterpartyUuid BINARY(16) NULL DEFAULT NULL AFTER SubjectAccountUuid;
 
 CREATE TABLE Invoice2Item (
   Id int(11) NOT NULL,
@@ -149,3 +157,15 @@ CREATE TABLE Invoice2File (
 	PRIMARY KEY (FileNamedUuid)
 )
 COLLATE='utf8_general_ci';
+ALTER TABLE Invoice2File
+	ADD COLUMN Uuid BINARY(16) NOT NULL FIRST,
+	CHANGE COLUMN InvoiceUuid InvoiceUuid BINARY(16) NOT NULL AFTER Uuid,
+	DROP PRIMARY KEY,
+	ADD PRIMARY KEY (Uuid);
+
+-- INSERT INTO Content (Name, Script, Parameters) VALUES ('AdminReceivedDownload', 'admin/received-download.php', 1);
+-- INSERT INTO SiteContentPath (CategoryId, Path, ContentId, LanguageId) VALUES (1, 'administrace/prijate-faktury/soubor', 39, 1);
+-- INSERT INTO SiteContentPath (CategoryId, Path, ContentId, LanguageId) VALUES (1, 'administration/received-invoiced/file', 39, 0);
+
+DELETE FROM Html WHERE Id=108;
+DELETE FROM Html WHERE Id=109;

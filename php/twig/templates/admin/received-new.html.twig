@@ -1,8 +1,8 @@
 {% if session.lang == 'en' %}
 {%   set Id = 'Invoice Number' %}
 {%   set VariableSymbol = 'Variable Symbol' %}
-{%   set Issuer = 'Issuer' %}
-{%   set Receiver = 'Receiver' %}
+{%   set Subject = 'Subject' %}
+{%   set Counterparty = 'Counterparty' %}
 {%   set Unspecified = '<unspecified>' %}
 {%   set IssueDate = 'Issue Date' %}
 {%   set VatDate = 'VAT Date' %}
@@ -18,8 +18,8 @@
 {% else %}
 {%   set Id = 'Číslo faktury' %}
 {%   set VariableSymbol = 'Variabilní symbol' %}
-{%   set Issuer = 'Dodavatel' %}
-{%   set Receiver = 'Odběratel' %}
+{%   set Subject = 'Osoba' %}
+{%   set Counterparty = 'Protistrana' %}
 {%   set Unspecified = '<neuveden>' %}
 {%   set IssueDate = 'Datum vystavení' %}
 {%   set VatDate = 'Datum uskutečněného zdanitelného plnění' %}
@@ -42,19 +42,18 @@
   <label for='varsym'>{{ VariableSymbol }}:</label>
   <input type='text' id='varsym' name='varsym' value='{{ invoice.varsym }}' /><br />
 
-  <label for='issuer'>{{ Issuer }}:</label>
-  <select id='issuer' name='issuer' >
-    <option value=''>{{ Unspecified }}</option>
-{% for issuer in issuers %}
-    <option value='{{ issuer.uuid }}'>{{ issuer.label }}</option>
+  <label for='subject'>{{ Subject }}:</label>
+  <select id='subject' name='subject' >
+{% for subject in subjects %}
+    <option value='{{ subject.uuid }}'>{{ subject.label }}</option>
 {% endfor %}
   </select><br />
       
-  <label for='receiver'>{{ Receiver }}:</label>
-  <select id='receiver' name='receiver' >
+  <label for='counterparty'>{{ Counterparty }}:</label>
+  <select id='counterparty' name='counterparty' >
     <option value=''>{{ Unspecified }}</option>
-{% for receiver in receivers %}
-    <option value='{{ receiver.uuid }}'>{{ receiver.label }}</option>
+{% for counterparty in counterparties %}
+    <option value='{{ counterparty.uuid }}'>{{ counterparty.label }}</option>
 {% endfor %}
   </select><br />
       

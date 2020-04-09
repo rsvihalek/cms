@@ -1,0 +1,11 @@
+{% if session.lang == 'en' %}
+{%   set Quarter = 'Quarter' %}
+{% else %}
+{%   set Quarter = 'čtvrtletí' %}
+{% endif %}
+{% for year in years %}
+<h2>{{ year.number }}</h2>
+{% for quarter in year.quarters %}
+    <h3>{{ quarter.number }}. {{ Quarter }}</h3>
+{% endfor %}
+{% endfor %}

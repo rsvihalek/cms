@@ -1,51 +1,67 @@
 <?php
 include_once(__DIR__ . '/page.php');
-include_once(__DIR__ . '/../invoice.php');
-include_once(__DIR__ . '/../purchase.php');
+include_once(__DIR__ . '/../../invoice.php');
+include_once(__DIR__ . '/../../purchase.php');
 
-class frontendAdminAccounting extends frontendAdminPage
+class PageAdminAccounting extends PageAdmin
 {
   public function __construct ()
   {
     parent::__construct();
-
-    $this->texts['Quarter'] = '';
   }
 
-  public function handleAdminAction(string $action): bool
+  protected function handleAdminAction(string $action): bool
   {
     return parent::handleAdminAction($action);
   }
   
-  function title()
+  protected function title(): string
   {
     return $this->texts['Accounting'];
   }
 
-  function generateAdminBody()
+  protected function generateAdminBody(): string
   {
-    // call parent implementation
-    parent::generateAdminBody();
+    global $environment;
 
-    // generate year data
-    $month = intval(date('m'));
-    $year = intval(date('Y'));
-    for (; $year >= 2019; --$year)
+    $currentDateTime = $environment->getCurrentDateTime();
+    $monthno = intval($currentDateTime->format('m'));
+    $yearno = intval($currentDateTime->format('Y'));
+
+    $years = [];
+    for (; $yearno >= 2020; --$yearno)
     {
-      echo("<h2>" . $year . "</h2>");
-
       // TODO: generate anual form
 
       // generate quarter data
-      $quarter = intval(($month - 1) / 3) + 1;
-      for (; $quarter > 0; --$quarter)
+      $quarters = [];
+      $quarterno = intval(($monthno - 1) / 3) + 1;
+      for (; $quarterno > 0; --$quarterno)
       {
-        echo("<h3>" . $quarter . ". " . $this->texts['Quarter'] . "</h3>");
+        $quarter = [
+          'number' => $quarterno
+        ];
+        array_push($quarters, $quarter);
       }
 
-      $month = 12;
+      $year = [
+        'number' =>   $yearno,
+        'quarters' => $quarters
+      ];
+      array_push($years, $year);
+
+      $monthno = 12;
     }
+
+    // call parent implementation
+    $output = parent::generateAdminBody();
+
+    $args = [
+      'years' => $years
+    ];
+    $output .= $this->renderTemplate('admin/accounting.html.twig', $args);
+    return $output;
   }
 }
-$page = new frontendAdminAccounting();
+$page = new PageAdminAccounting();
 ?>
