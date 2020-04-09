@@ -118,7 +118,12 @@ function pageCreate()
       $row = sqlFetchRow($result);
       sqlFreeResult($result);
 
-      $pagename = empty($row) ? 'PageNotFound' : $row['Name'];
+      if (empty($row))
+      {
+        throw new PageNotFoundException($uri);
+      }
+
+      $pagename = $row['Name'];
     }
     else
     {
@@ -157,7 +162,7 @@ function pageCreate()
   catch(PageNotFoundException $exception)
   {
     // load unknown page
-    $name = 'UnknownPage';
+    $name = 'PageNotFound';
     $select = "SELECT ct.Title, ct.Content FROM ContentTemplate ct LEFT OUTER JOIN Content c ON ct.ContentId=c.Id " .
               "WHERE c.Name='" . $name . "' AND ct.LanguageId=" . sqlEscapeString($langid);
     $result = sqlSelect($select);
@@ -167,6 +172,7 @@ function pageCreate()
     $title = $row['Title'];
     $html =  $row['Content'];
     $page = new PageStatic($title, $html);
+    $page->setHttpStatus(404);
   }
 
   return $page;
