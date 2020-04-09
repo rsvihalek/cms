@@ -21,7 +21,7 @@
 <div class='cart'><table class='cart'>
 {% for item in cart.items %}
   <tr class='cart'><td><div class='delcart'><a href='{{ links.ShopCartRemove }}/{{ item.uuid|lower }}'>
-    <img src='https://static.activitymon.com/img/delete.png' alt='{{ item.name }}' /></a></td></div>
+    <img src='https://static.activitymon.com/img/delete.png' alt='{{ item.name }}' /></a></div></td>
     <td><img class='cart' src='{{ item.boxurl }}' /></td>
     <td>{{ item.name }}</td><td>{{ item.quantity }}</td>
     <td>{{ item.price }}</td><td>{{ item.pricerow }}</td><td>{{ item.pricevat }}</td>
@@ -32,13 +32,13 @@
     <table class="invisible"><tr class="invisible"><td class="invisible" width="10"><form action='{{ links.Shop }}' method='post'>
       <input type="submit" value="{{ BackToShop }}" />
     </form></td>
-    <td class="invisible" width="100" /></td>
+    <td class="invisible" width="100"></td>
     <td class="invisible" width="600"><form method='post'>
       <input type='hidden' name='action' id='action' value='coupon' />
       <input type='text' name='coupon' id='coupon' maxlength='20' value='' />
       <input type='submit' value='{{ ApplyCoupon }}' />
     </form></td>
-    <td class="invisible" width="100" /></td>
+    <td class="invisible" width="100"></td>
     <td class="invisible" width="10"><form action='{{ links.ShopContact }}' method='post'>
       <input type="submit" value="{{ InvoiceContacts }}" />
     </form></td></tr></table>

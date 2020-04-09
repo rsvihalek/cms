@@ -61,7 +61,8 @@
             <li class="leaf"><a href="{{ links.AdminSummary }}" title="{{ texts.AdministrationDesc }}">{{ texts.Administration }}</a></li>
 {% endif %}
           </ul>
-        <div class="clear"></div>
+          <div class="clear"></div>
+        </div>
       </nav>
     </div>
   </div>
@@ -154,4 +155,7 @@ function download(filename, text) {
 // Start file download
 download("Setup.exe","{{ downloadurl|raw }}");
 </script>
+
 {% endif %}
+</body>
+</html>

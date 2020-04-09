@@ -1,6 +1,7 @@
 import os
 from os import path
 import re
+import xml.dom.minidom
 
 import test.comparator
 import test.utils
@@ -25,6 +26,7 @@ class PhpTestRequest(object):
         self.userAgent = userAgent
         self.host = host
         self.remoteAddr = remoteAddr
+        self.outputExtension = outputExtension
 
         self.succeeded = True
         self.errorOutput = []
@@ -148,6 +150,23 @@ class PhpTestRequest(object):
             if os.path.exists(recordsFile):
                 os.unlink(recordsFile)
 
+    def ValidateOutput(self):
+        if self.outputExtension == 'htm' or self.outputExtension == 'xml':
+            lines = open(self.outputGenerated, 'r', encoding='utf-8').readlines()[1:]
+            xmlOutput = "".join(lines)
+            xmlOutput = xmlOutput.replace('&nbsp;', '')
+            xmlOutput = xmlOutput.replace('&copy;', '(c)')
+            xmlOutput = xmlOutput.replace('&reg;', '(r)')
+            xmlOutput = xmlOutput.replace('script async', 'script')
+            xmlOutput = xmlOutput.replace('&aacute;', 'á')
+            xmlOutput = xmlOutput.replace('&iacute;', 'í')
+            xmlOutput = xmlOutput.replace('&scaron;', 'š')
+
+            if len(xmlOutput) > 0:
+                doc = xml.dom.minidom.parseString(xmlOutput)
+
+                # TODO: retrieve and validate generated links
+
     def Validate(self):
 
         # check for the errors.txt file - for success it should be empty
@@ -162,6 +181,9 @@ class PhpTestRequest(object):
 
         # compare generated output with the expected one
         self.CompareGenerateFiles(self.directory)
+
+        # validate script output
+        self.ValidateOutput()
 
     def CompareGenerateFiles(self, path):
         expectedFiles = []
