@@ -31,7 +31,7 @@ class PageAdminReceived extends PageAdmin
                       "FROM Invoice2Item ii LEFT OUTER JOIN Invoice2 i ON ii.InvoiceUuid=i.Uuid " .
                       "LEFT OUTER JOIN SubjectBilling cpb ON i.CounterpartyUuid=cpb.Uuid " .
                       "LEFT OUTER JOIN Subject cp ON cpb.SubjectUuid=cp.Uuid " .
-                      "WHERE i.Type=2 " .
+                      "WHERE i.Type=3 " .
                       "ORDER BY i.VatDate DESC, ii.Label ASC");
     $result = sqlSelect($select);
 
@@ -61,7 +61,7 @@ class PageAdminReceived extends PageAdmin
           $invoice['items'] =    $items;
           $invoice['rawtotal'] = $total;
           $invoice['total'] =    frontendMoney($total);
-          $invoice['files'] =    $this->invoiceFiles($invoiceuuid);
+          $invoice['files'] =    $this->invoiceFiles($invoice['uuid']);
 
           array_push($invoices, $invoice);
         }

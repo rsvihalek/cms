@@ -111,6 +111,41 @@ INSERT INTO SubjectBilling (Uuid, SubjectUuid, Email, Phone, FirstName, LastName
     NULL, NULL, 'savana.cz s.r.o.', 'Lounská 983/43', 'Děčín', '405 01', NULL, 'Česká Republika',
     '28750659', 'CZ28750659');
 
+INSERT INTO Subject(Uuid, AccountId, Type, Deleted, Name) VALUES (0x3050848154dc440cb0543d97f0fbe2f1, 1, 2, 0, 'czc.cz');
+INSERT INTO SubjectBilling (Uuid, SubjectUuid, Email, Phone, FirstName, LastName, Company, Street, City, Zip, State,
+    Country, RegistrationId, VatId)
+    VALUES (0x3050848154dc440cb0543d97f0fbe2f1, 0x3050848154dc440cb0543d97f0fbe2f1, 'obchod@czc.cz', '313110000',
+    NULL, NULL, 'CZC.cz s.r.o.', 'U Garáží 1611/1', 'Praha 7', '17000', NULL, 'Česká Republika',
+    '25655701', 'CZ25655701');
+
+INSERT INTO Subject(Uuid, AccountId, Type, Deleted, Name) VALUES (0x327f0b4073e144c296cd34643b0e1c29, 1, 2, 0, 'O2');
+INSERT INTO SubjectBilling (Uuid, SubjectUuid, Email, Phone, FirstName, LastName, Company, Street, City, Zip, State,
+    Country, RegistrationId, VatId)
+    VALUES (0x327f0b4073e144c296cd34643b0e1c29, 0x327f0b4073e144c296cd34643b0e1c29, NULL, NULL,
+    NULL, NULL, 'O2 Czech Republic a.s.', 'Za Brumlovkou 266/2', 'Praha 4 - Michle', '140 22', NULL, 'Česká Republika',
+    '60193336', 'CZ60193336');
+
+INSERT INTO Subject(Uuid, AccountId, Type, Deleted, Name) VALUES (0xc0a99746c65e48f1bab525ffd19cbb9f, 1, 2, 0, 'ShareIt.de');
+INSERT INTO SubjectBilling (Uuid, SubjectUuid, Email, Phone, FirstName, LastName, Company, Street, City, Zip, State,
+    Country, RegistrationId, VatId)
+    VALUES (0xc0a99746c65e48f1bab525ffd19cbb9f, 0xc0a99746c65e48f1bab525ffd19cbb9f, NULL, NULL,
+    NULL, NULL, 'Digital River GmbH', 'Scheidtweilerstr. 4', 'Cologne', '50933', NULL, 'Germany',
+    '223/5804/6905', 'DE194149069');
+
+INSERT INTO Subject(Uuid, AccountId, Type, Deleted, Name) VALUES (0x950029495b8b4c2baa6c857a9408117d, 1, 2, 0, 'Zebra Systems');
+INSERT INTO SubjectBilling (Uuid, SubjectUuid, Email, Phone, FirstName, LastName, Company, Street, City, Zip, State,
+    Country, RegistrationId, VatId)
+    VALUES (0x950029495b8b4c2baa6c857a9408117d, 0x950029495b8b4c2baa6c857a9408117d, NULL, '+420596912961',
+    NULL, NULL, 'ZEBRA SYSTEMS, s.r.o.', 'Opavská 6230/29a', 'Poruba', '70800', NULL, 'Česká Republika',
+    '47675462', 'CZ47675462');
+
+INSERT INTO Subject(Uuid, AccountId, Type, Deleted, Name) VALUES (0x0ff2feaadcda43e49d169d91562625c9, 1, 2, 0, 'kancelar24h.cz');
+INSERT INTO SubjectBilling (Uuid, SubjectUuid, Email, Phone, FirstName, LastName, Company, Street, City, Zip, State,
+    Country, RegistrationId, VatId)
+    VALUES (0x0ff2feaadcda43e49d169d91562625c9, 0x0ff2feaadcda43e49d169d91562625c9, NULL, '+420596912961',
+    NULL, NULL, 'EKOSTYREN s.r.o.', 'U Řeky 804', 'Ostrava-Hrabová', '720 00', NULL, 'Česká Republika',
+    '25850512', 'CZ25850512');
+
 ALTER TABLE InvoiceType
 	CHANGE COLUMN Name Name VARCHAR(15) NOT NULL COLLATE 'ascii_general_ci' AFTER `Id`;
 INSERT INTO InvoiceType (Id, Name) VALUES (3, 'received');

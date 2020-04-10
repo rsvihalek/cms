@@ -109,7 +109,7 @@ class AdminTest(PhpTest):
         invoice = {}
         for item in self.invoiceItems:
             invoice[item] = ''
-        invoice['type'] = '2'
+        invoice['type'] = '3'
         invoice['currency'] = '1'
 
         # test invalid id of new received invoice
@@ -138,7 +138,7 @@ class AdminTest(PhpTest):
 
         invoice['label2'] =    'Pinnacle Studio'
         invoice['quantity2'] = '1'
-        invoice['price2'] =    '1817.36'
+        invoice['price2'] =    '1 817.36'
         invoice['vat2'] =      '0.21'
         invoice['pricevat2'] = ''
 

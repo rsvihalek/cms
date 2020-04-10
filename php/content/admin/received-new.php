@@ -75,9 +75,9 @@ class PageAdminReceivedInsert extends PageAdmin
         $item = [
           'label' =>    $environment->getParam('label' . $i),
           'quantity' => $environment->getParam('quantity' . $i),
-          'price' =>    $environment->getParam('price' . $i),
+          'price' =>    str_replace(' ', '', $environment->getParam('price' . $i)),
           'vat' =>      $environment->getParam('vat' . $i),
-          'pricevat' => $environment->getParam('pricevat' . $i)
+          'pricevat' => str_replace(' ', '', $environment->getParam('pricevat' . $i))
         ];
 
         if (!empty($item['label']))
