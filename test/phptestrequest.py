@@ -158,6 +158,7 @@ class PhpTestRequest(object):
             xmlOutput = xmlOutput.replace('&copy;', '(c)')
             xmlOutput = xmlOutput.replace('&reg;', '(r)')
             xmlOutput = xmlOutput.replace('script async', 'script')
+            xmlOutput = xmlOutput.replace(' selected>', '>')
             xmlOutput = xmlOutput.replace('&aacute;', 'á')
             xmlOutput = xmlOutput.replace('&iacute;', 'í')
             xmlOutput = xmlOutput.replace('&scaron;', 'š')

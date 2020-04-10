@@ -180,3 +180,8 @@ UPDATE Html SET Content='<p>Po přidání zboží do košíku a zadání faktura
 
 ALTER TABLE Log
 	CHANGE COLUMN Script Resource VARCHAR(200) NOT NULL COLLATE 'ascii_general_ci' AFTER Timestamp;
+
+ALTER TABLE Invoice2
+	CHANGE COLUMN Type Type TINYINT NOT NULL AFTER Uuid;
+ALTER TABLE Invoice2
+	ADD COLUMN CurrencyId TINYINT NOT NULL DEFAULT 2 AFTER DueDate;

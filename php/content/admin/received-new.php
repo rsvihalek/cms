@@ -5,13 +5,15 @@ include_once(__DIR__ . '/../../File.php');
 class PageAdminReceivedInsert extends PageAdmin
 {
   private $invoice = [
+    'type' =>         '',
     'id' =>           '',
     'varsym' =>       '',
     'subject' =>      '',
     'counterparty' => '',
     'issuedate' =>    '',
     'vatdate' =>      '',
-    'duedate' =>      ''
+    'duedate' =>      '',
+    'currency' =>     1
   ];
 
   public function __construct ()
@@ -30,6 +32,7 @@ class PageAdminReceivedInsert extends PageAdmin
 
     if ($action == 'insert')
     {
+      $type =         $environment->getParam('type');
       $id =           $environment->getParam('id');
       $varsym =       $environment->getParam('varsym');
       $subject =      $environment->getParam('subject');
@@ -37,15 +40,18 @@ class PageAdminReceivedInsert extends PageAdmin
       $issuedate =    $environment->getParam('issuedate');
       $vatdate =      $environment->getParam('vatdate');
       $duedate =      $environment->getParam('duedate');
+      $currency =     $environment->getParam('currency');
 
       $this->invoice = [
+        'type' =>         $type,
         'id' =>           $id,
         'varsym' =>       $varsym,
         'subject' =>      $subject,
         'counterparty' => $counterparty,
         'issuedate' =>    $issuedate,
         'vatdate' =>      $vatdate,
-        'duedate' =>      $duedate
+        'duedate' =>      $duedate,
+        'currency' =>     $currency
       ];
 
 /*      if (empty($id))
@@ -100,15 +106,16 @@ class PageAdminReceivedInsert extends PageAdmin
         }
       }
 
-      sqlBeginTransaction();
+      //sqlBeginTransaction();
 
       // create invoice record
       $invoiceUuid = $environment->generateUuid();
       $insert = sprintf("INSERT INTO Invoice2 (Uuid, Type, Id, VariableSymbol, SubjectAccountUuid, CounterpartyUuid, " .
                         "IssueDate, VatDate, DueDate) " .
-                        "VALUES (0x%s, 2, %s, %s, %s, %s, %s, %s, %s)",
+                        "VALUES (0x%s, %d, %s, %s, %s, %s, %s, %s, %s)",
                         $invoiceUuid,
-                        $id,
+                        $type,
+                        sqlNullString($id),
                         sqlNullString($varsym),
                         sqlNullUuid($subject),
                         sqlNullUuid($counterparty),
@@ -158,7 +165,7 @@ class PageAdminReceivedInsert extends PageAdmin
         }
       }
 
-      sqlCommitTransaction();
+      //sqlCommitTransaction();
 
       // generate redirect
       throw new RedirectException($this->links['AdminReceived']);
@@ -172,12 +179,35 @@ class PageAdminReceivedInsert extends PageAdmin
     return $this->texts['AdminReceived'];
   }
 
-  protected function generateAdminBody(): string
+  private function getCurrencies()
   {
-    // call parent implementation
-    $output = parent::generateAdminBody();
+    $currencies = [];
 
+    $select = "SELECT Id, ISO FROM Currency ORDER BY ISO ASC";
+    $result = sqlSelect($select);
+    $row = sqlFetchRow($result);
+    while (!empty($row))
+    {
+      $id =  $row['Id'];
+      $iso = $row['ISO'];
+
+      $currency = [
+        'id' =>  $id,
+        'iso' => $iso
+      ];
+      array_push($currencies, $currency);
+
+      $row = sqlFetchRow($result);
+    }
+    sqlFreeResult($result);
+
+    return $currencies;
+  }
+
+  private function getFileTypes()
+  {
     $filetypes = [];
+
     $select = "SELECT Id, Name FROM FileType ORDER BY Name ASC";
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
@@ -196,11 +226,20 @@ class PageAdminReceivedInsert extends PageAdmin
     }
     sqlFreeResult($result);
 
+    return $filetypes;
+  }
+
+  protected function generateAdminBody(): string
+  {
+    // call parent implementation
+    $output = parent::generateAdminBody();
+
     $args = [
       'counterparties' => $this->subjectsList(2),
       'subjects' =>       $this->subjectsList(0),
       'invoice' =>        $this->invoice,
-      'filetypes' =>      $filetypes
+      'currencies' =>     $this->getCurrencies(),
+      'filetypes' =>      $this->getFileTypes()
     ];
     $output .= "\n" . $this->renderTemplate('admin/received-new.html.twig', $args);
     return $output;

@@ -7,6 +7,7 @@
 {%   set IssueDate = 'Issue Date' %}
 {%   set VatDate = 'VAT Date' %}
 {%   set DueDate = 'Due Date' %}
+{%   set Currency = 'Currency' %}
 {%   set Items = 'Items' %}
 {%   set Item = 'Item' %}
 {%   set Description = 'Description' %}
@@ -15,6 +16,10 @@
 {%   set Quantity = 'Quantity' %}
 {%   set Vat = 'VAT' %}
 {%   set InsertInvoice = 'Insert Invoice' %}
+{%   set Type = 'Type' %}
+{%   set Proforma = 'Proforma Invoice' %}
+{%   set Invoice = 'Invoice' %}
+{%   set Received = 'Received Invoice' %}
 {% else %}
 {%   set Id = 'Číslo faktury' %}
 {%   set VariableSymbol = 'Variabilní symbol' %}
@@ -24,6 +29,7 @@
 {%   set IssueDate = 'Datum vystavení' %}
 {%   set VatDate = 'Datum uskutečněného zdanitelného plnění' %}
 {%   set DueDate = 'Datum splatnosti' %}
+{%   set Currency = 'Měna' %}
 {%   set Items = 'Položky' %}
 {%   set Item = 'Položka' %}
 {%   set Description = 'Popis' %}
@@ -32,9 +38,20 @@
 {%   set Quantity = 'Množství' %}
 {%   set Vat = 'DPH' %}
 {%   set InsertInvoice = 'Vložit fakturu' %}
+{%   set Type = 'Typ' %}
+{%   set Proforma = 'Proforma faktura' %}
+{%   set Invoice = 'Vydaná faktura' %}
+{%   set Received = 'Přijatá faktura' %}
 {% endif %}
 <form action='{{ links.AdminReceivedNew }}' enctype='multipart/form-data' method='post'>
   <input type='hidden' name='action' value='insert' />
+
+  <label for='type'>{{ Type }}:</label>
+  <select id='type' name='type' >
+    <option value='1'>{{ Proforma }}</option>
+    <option value='2'>{{ Invoice }}</option>
+    <option value='3' selected>{{ Received }}</option>
+  </select><br />
 
   <label for='id'>{{ Id }}:</label>
   <input type='text' id='id' name='id' value='{{ invoice.id }}' /><br />
@@ -65,6 +82,13 @@
 
   <label for='duedate'>{{ DueDate }}:</label>
   <input type='date' id='duedate' name='duedate' value='{{ invoice.duedate }}' /><br />
+
+  <label for='currency'>{{ Currency }}:</label>
+  <select id='currency' name='currency' >
+{% for curr in currencies %}
+    <option value='{{ curr.id }}'{% if curr.id == invoice.currency %} selected{% endif %}>{{ curr.iso }}</option>
+{% endfor %}
+  </select><br />
 
   <table>
     <caption>{{ Items }}</caption>

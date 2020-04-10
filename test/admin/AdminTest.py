@@ -6,13 +6,15 @@ class AdminTest(PhpTest):
         super(AdminTest, self).__init__('admin')
 
         self.invoiceItems = [
+            'type',
             'id',
             'varsym',
             'subject',
             'counterparty',
             'issuedate',
             'vatdate',
-            'duedate'
+            'duedate',
+            'currency'
         ]
         for index in range(1, 7):
             item = [
@@ -107,6 +109,8 @@ class AdminTest(PhpTest):
         invoice = {}
         for item in self.invoiceItems:
             invoice[item] = ''
+        invoice['type'] = '2'
+        invoice['currency'] = '1'
 
         # test invalid id of new received invoice
         #self.NewReceivedInvoice(
@@ -115,7 +119,6 @@ class AdminTest(PhpTest):
         #)
 
         # test invalid VAT date of new received invoice        
-        invoice['id'] = '2200003486'
         self.NewReceivedInvoice(
             invoice=invoice,
             subDirectory='received_invalidvatdate'
@@ -166,7 +169,10 @@ class AdminTest(PhpTest):
         )
 
         # test submit the invoice with same file and name
+        invoice['id'] = '2200003486'
         invoice['vatdate'] = '2020-02-17'
+
+        invoice['quantity2'] = '2'
 
         self.PrepareUuids([
             '3beaad9fc79949f68b5bc441f2a69069', # invoice
@@ -180,6 +186,11 @@ class AdminTest(PhpTest):
             invoice=invoice,
             subDirectory='received_new2',
             files=files
+        )
+
+        self.Page(
+            resource='/cs/administrace/prijate-faktury',
+            subDirectory='received3'
         )
 
         # accounting

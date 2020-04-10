@@ -34,7 +34,7 @@ class PageDownloadInvoice extends Page
       return;
     }
 
-    $sha1 = $row['HashSha1'];
+    $sha1 = strtolower($row['HashSha1']);
     $name = $row['Name'];
     $size = $row['Size'];
     $mime = $row['Mime'];

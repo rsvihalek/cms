@@ -71,8 +71,15 @@
 <form action='/cs/administrace/prijate-faktury/nova' enctype='multipart/form-data' method='post'>
   <input type='hidden' name='action' value='insert' />
 
+  <label for='type'>Typ:</label>
+  <select id='type' name='type' >
+    <option value='1'>Proforma faktura</option>
+    <option value='2'>Vydaná faktura</option>
+    <option value='3' selected>Přijatá faktura</option>
+  </select><br />
+
   <label for='id'>Číslo faktury:</label>
-  <input type='text' id='id' name='id' value='2200003486' /><br />
+  <input type='text' id='id' name='id' value='' /><br />
 
   <label for='varsym'>Variabilní symbol:</label>
   <input type='text' id='varsym' name='varsym' value='' /><br />
@@ -98,6 +105,12 @@
 
   <label for='duedate'>Datum splatnosti:</label>
   <input type='date' id='duedate' name='duedate' value='' /><br />
+
+  <label for='currency'>Měna:</label>
+  <select id='currency' name='currency' >
+    <option value='1' selected>CZK</option>
+    <option value='2'>EUR</option>
+  </select><br />
 
   <table>
     <caption>Položky</caption>

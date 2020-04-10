@@ -35,7 +35,7 @@ class PageAdminReceived extends PageAdmin
                       "ORDER BY i.VatDate DESC, ii.Label ASC");
     $result = sqlSelect($select);
 
-    $prevInvoiceId = null;
+    $prevInvoiceUuid = null;
     $invoice = null;
     $items = [];
     $total = 0;
@@ -51,7 +51,7 @@ class PageAdminReceived extends PageAdmin
       $price =       $row['Price'];
       $vat =         $row['Vat'];
 
-      if ($invoiceid != $prevInvoiceId)
+      if ($invoiceuuid != $prevInvoiceUuid)
       {
         $counterparty = $row['Counterparty'];
         $vatdate =      $row['VatDate'];
@@ -75,23 +75,27 @@ class PageAdminReceived extends PageAdmin
         $items = [];
         $total = 0;
 
-        $prevInvoiceId = $invoiceid;
+        $prevInvoiceUuid = $invoiceuuid;
       }
 
-      $total += $price;
-      $supertotal += $price;
+      $pricerow = $quantity * $price;
+      $total += $pricerow;
+      $supertotal += $pricerow;
 
       $item = [
-        'label' =>    $label,
-        'quantity' => $quantity,
-        'rawprice' => $price,
-        'price' =>    frontendMoney($price),
-        'vat' =>      $vat
+        'label' =>       $label,
+        'quantity' =>    $quantity,
+        'rawprice' =>    $price,
+        'price' =>       frontendMoney($price),
+        'rawpricerow' => $pricerow,
+        'pricerow' =>    frontendMoney($pricerow),
+        'vat' =>         $vat
       ];
       array_push($items, $item);
 
       $row = sqlFetchRow($result);
     }
+    sqlFreeResult($result);
     if (count($items) > 0)
     {
       $invoice['items'] =    $items;
@@ -101,7 +105,6 @@ class PageAdminReceived extends PageAdmin
 
       array_push($invoices, $invoice);
     }
-    sqlFreeResult($result);
 
     // call parent implementation
     $output = parent::generateAdminBody();
