@@ -144,13 +144,13 @@ class Script extends ScriptOutput
                 $methodid . ", " .
                 $schemeid . ", " .
                 "UNHEX('" . $site['id'] . "'), " .
-                "'" . $environment->getRequestUri() . "', " .
+                "'" . sqlEscapeString($environment->getRequestUri()) . "', " .
                 sqlNull($useragentid) . ", " .
                 sqlNullString($environment->getQueryString()) . ", " .
                 sqlNullString(sqlEscapeString($environment->getPostData())) . ", " .
                 sqlNullString(sqlEscapeString($environment->getCookies())) . ")";
-      mysqli_query(sqlConnection(), $insert);
-//    sqlExecute($insert);
+      sqlExecute($insert);
+//      mysqli_query(sqlConnection(), $insert);
   
       $requestid = sqlInsertId();
       $GLOBALS['requestbot'] = $bot;

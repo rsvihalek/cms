@@ -8,7 +8,7 @@ class Environment
 {
   protected $httpHost      = 'undefined.cz';
   protected $remoteAddr    = '0.0.0.0';
-  protected $phpSelf       = '/unknown.php';
+//  protected $phpSelf       = '/unknown.php';
   protected $https         = 1;
   protected $requestMethod = '';
   protected $requestUri    = '';
@@ -30,10 +30,10 @@ class Environment
     return $this->remoteAddr;
   }
 
-  public function getPhpSelf()
+/*  public function getPhpSelf()
   {
     return $this->phpSelf;
-  }
+  }*/
 
   public function isHttps()
   {

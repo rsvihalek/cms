@@ -65,7 +65,7 @@ class ScriptCronDaily extends ScriptCron
 
     // delete scripts' output older than 1 week
     $delete = sprintf("DELETE sro FROM SiteRequestOutput sro LEFT OUTER JOIN SiteRequest sr ON sro.RequestId=sr.Id " .
-                      "WHERE DATE(Timestamp) < '%s'",
+                      "WHERE (sr.Timestamp IS NULL) OR (DATE(sr.Timestamp) < '%s')",
                       $this->weekAgoDateString);
     sqlExecute($delete);
 

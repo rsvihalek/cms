@@ -19,9 +19,9 @@ function logEvent($severity, $text)
 
     if (empty($requestid))
     {
-      $insert = 'INSERT INTO Log (Timestamp, Script, RemoteAddr, Severity, Text) VALUES (' .
+      $insert = 'INSERT INTO Log (Timestamp, Resource, RemoteAddr, Severity, Text) VALUES (' .
                 '"' . $timestamp . '", ' .
-                '"' . $environment->getPhpSelf() . '", ' .
+                '"' . mysqli_real_escape_string($db, $environment->getRequestUri()) . '", ' .
                 '"' . $environment->getRemoteAddr() . '", ' . $severity . ', ' .
                 '"' . mysqli_real_escape_string($db, $text) . '")';
     }
