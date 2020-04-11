@@ -32,7 +32,7 @@ class PageAdminReceived extends PageAdmin
                       "LEFT OUTER JOIN SubjectBilling cpb ON i.CounterpartyUuid=cpb.Uuid " .
                       "LEFT OUTER JOIN Subject cp ON cpb.SubjectUuid=cp.Uuid " .
                       "WHERE i.Type=3 " .
-                      "ORDER BY i.VatDate DESC, ii.Label ASC");
+                      "ORDER BY i.VatDate DESC, i.Uuid, ii.`Order` ASC, ii.Label ASC");
     $result = sqlSelect($select);
 
     $prevInvoiceUuid = null;

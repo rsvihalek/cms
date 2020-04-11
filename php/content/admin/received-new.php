@@ -106,7 +106,7 @@ class PageAdminReceivedInsert extends PageAdmin
         }
       }
 
-      //sqlBeginTransaction();
+      sqlBeginTransaction();
 
       // create invoice record
       $invoiceUuid = $environment->generateUuid();
@@ -124,17 +124,19 @@ class PageAdminReceivedInsert extends PageAdmin
                         sqlNullString($duedate));
       sqlExecute($insert);
 
+      $order = 0;
       foreach ($items as $item)
       {
         //$itemUuid = $environment->generateUuid();
-        $insert = sprintf("INSERT INTO Invoice2Item (InvoiceUuid, Label, Quantity, Price, Vat) " .
-                          "VALUES (%s, %s, %f, %f, %f)",
+        $insert = sprintf("INSERT INTO Invoice2Item (InvoiceUuid, Label, Quantity, Price, Vat, `Order`) " .
+                          "VALUES (%s, %s, %f, %f, %f, %d)",
                           //sqlNullUuid($itemUuid),
                           sqlNullUuid($invoiceUuid),
                           sqlNullString($item['label']),
                           $item['quantity'],
                           $item['price'],
-                          $item['vat']);
+                          $item['vat'],
+                          ++$order);
         sqlExecute($insert);
       }
 
@@ -165,7 +167,7 @@ class PageAdminReceivedInsert extends PageAdmin
         }
       }
 
-      //sqlCommitTransaction();
+      sqlCommitTransaction();
 
       // generate redirect
       throw new RedirectException($this->links['AdminReceived']);

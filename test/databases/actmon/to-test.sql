@@ -49,11 +49,11 @@ DELETE FROM InvoiceItem WHERE InvoiceGuid IN
 DELETE FROM Purchase WHERE Timestamp > '2019-10-02';
 DELETE FROM Invoice WHERE IssueDate > '2019-10-02';
 
-DELETE FROM `File`;
-DELETE FROM FileNamed;
-DELETE FROM Invoice2;
-DELETE FROM Invoice2Item;
-DELETE FROM Invoice2File;
+-- DELETE FROM `File`;
+-- DELETE FROM FileNamed;
+-- DELETE FROM Invoice2;
+-- DELETE FROM Invoice2Item;
+-- DELETE FROM Invoice2File;
 
 INSERT INTO ShopCoupon(Uuid, Coupon) VALUES (0x87a5b7a4700b417394a78c32eb73b90a, 'RTSOFTDISTRIBUTOR30')
 	ON DUPLICATE KEY UPDATE AccountId=NULL;
