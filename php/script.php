@@ -101,9 +101,10 @@ class Script extends ScriptOutput
       // obtain method
       $method = $environment->getRequestMethod();
       switch ($method) {
-      case 'GET':  $methodid = 0; break;
-      case 'POST': $methodid = 1; break;
-      case 'PUT':  $methodid = 2; break;
+      case 'GET':  $methodid = 0;    break;
+      case 'POST': $methodid = 1;    break;
+      case 'PUT':  $methodid = 2;    break;
+      default:     $methodid = null; break;
       }
   
       // obtain id of the user-agent
@@ -141,7 +142,7 @@ class Script extends ScriptOutput
       $insert = "INSERT INTO SiteRequest (RemoteAddrId, MethodId, SchemeId, SiteHash, Resource, UserAgentId, QueryString, Post, " .
                 "Cookies) VALUES(" .
                 actmonRemoteAddrIdTransaction() . ", " .
-                $methodid . ", " .
+                sqlNull($methodid) . ", " .
                 $schemeid . ", " .
                 "UNHEX('" . $site['id'] . "'), " .
                 "'" . sqlEscapeString($environment->getRequestUri()) . "', " .
@@ -154,6 +155,12 @@ class Script extends ScriptOutput
   
       $requestid = sqlInsertId();
       $GLOBALS['requestbot'] = $bot;
+
+      if (is_null($methodid) || ($methodid >= 2))
+      {
+        logWarning("Unknown method: $method");
+        $environment->exitScript(405);
+      }
     }
   }
 

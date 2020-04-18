@@ -6,11 +6,19 @@ class AnonymousTest(PhpTest):
 
     def _Invoke(self, context):
 
+        # test page not found (404)
         sessionUuid = '473ffa69badb4980987a904c3da021a0'
         self.PrepareSessionUuid(sessionUuid)
         self.Page(
             resource='/neznama/stranka',
             subDirectory='page_not_found'
+        )
+
+        # test unknown method (405)
+        self.Page(
+            resource='/cs/uvod',
+            subDirectory='unknown_method',
+            method="DELETEALL"
         )
 
         self.Home()

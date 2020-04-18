@@ -33,3 +33,6 @@ UPDATE Invoice2Item SET `Order`='3' WHERE  `Id`=44;
 UPDATE Invoice2Item SET `Order`='2' WHERE  `Id`=46;
 UPDATE Invoice2Item SET `Order`='3' WHERE  `Id`=47;
 UPDATE Invoice2Item SET `Order`='4' WHERE  `Id`=48;
+
+ALTER TABLE Siterequest
+	CHANGE COLUMN `MethodId` `MethodId` TINYINT(4) NULL AFTER `RemoteAddrId`;

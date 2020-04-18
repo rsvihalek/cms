@@ -8,12 +8,13 @@ import test.utils
 
 class PhpTestRequest(object):
 
-    def __init__(self, context, directory, basePath, requestUri, scriptPath, queryString, postData, files, cookies, uuids,
+    def __init__(self, context, directory, basePath, method, requestUri, scriptPath, queryString, postData, files, cookies, uuids,
         outputExtension, dateTime, authUser, userAgent, host, remoteAddr):
 
         self.context = context
         self.directory = directory
         self.basePath = basePath
+        self.method = method
         self.requestUri = requestUri
         self.scriptPath = scriptPath
         self.queryString = queryString
@@ -58,6 +59,7 @@ class PhpTestRequest(object):
         # create command line to generate PHP script output
         cmdLineArgs = [
             self.context.phpPath, self.scriptPath,
+            '--method', self.method,
             '--requesturi', self.requestUri,
             '--path', self.testPath,
             '--curtime', '"{}"'.format(self.dateTime),

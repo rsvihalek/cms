@@ -109,7 +109,7 @@ class CmdLineEnvironment extends Environment
     $this->remoteAddr =    $args['remoteaddr'];
     $this->phpSelf =       '/' . $_SERVER['PHP_SELF'];
     $this->https =         true;
-    $this->requestMethod = 'GET';
+    $this->requestMethod = $args['method'];
     $this->requestUri =    $args['requesturi'];
     $this->httpUserAgent = 'cmdline';
     $this->authUser =      array_key_exists('authuser', $args) ? $args['authuser'] : '';
@@ -384,6 +384,7 @@ class CmdLineEnvironment extends Environment
 // obtain command line arguments
 $options = array(
   'path:',
+  'method:',
   'requesturi:',
   'curtime:',
   'authuser:',

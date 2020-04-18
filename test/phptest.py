@@ -71,6 +71,7 @@ class PhpTest(object):
 
         directory = 'test\\{}\\{}'.format(definition['name'], definition['directory'])
         scriptPath = definition['script'] if 'script' in definition else definition['uri']
+        method = definition['method'] if 'method' in definition else []
         queryString = definition['get'] if 'get' in definition else []
         postData = definition['post'] if 'post' in definition else []
         files = definition['files'] if 'files' in definition else []
@@ -90,6 +91,7 @@ class PhpTest(object):
         test = PhpTestRequest(
             self.context, directory,
             basePath=definition['hostpath'],
+            method=method,
             requestUri=definition['uri'],
             scriptPath=scriptPath,
             queryString=queryString,
@@ -148,7 +150,8 @@ class PhpTest(object):
     def RemoteAddr(self, remoteAddr):
         self.groupDefinition['remoteaddr'] = remoteAddr
 
-    def Page(self, resource, subDirectory, action=None, get=None, post=None, files=None, extension='htm'):
+    def Page(self, resource, subDirectory, action=None, get=None, post=None, files=None, method=None,
+        extension='htm'):
 
         testGet = []
         if get is not None:
@@ -165,9 +168,16 @@ class PhpTest(object):
             if post is not None:
                 testPost.extend(post)
 
+            if method is None:
+                method = 'POST'
+
+        if method is None:
+            method = 'GET'
+
         definition = {
             'directory': subDirectory,
             'hostpath':  'php\\sites\\activitymon.com\\',
+            'method':    method,
             'uri':       resource,
             'script':    'index.php',
             'extension': extension

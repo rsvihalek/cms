@@ -1,0 +1,1 @@
+warning (3): Unknown method: DELETEALL
