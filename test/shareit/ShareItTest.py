@@ -1,10 +1,14 @@
 from test.phptest import PhpTest
+import datetime
 
 class ShareItTest(PhpTest):
     def __init__(self):
         super(ShareItTest, self).__init__('shareit')
 
     def _Invoke(self, context):
+
+        dateTime = datetime.datetime(2020, 4, 11, 16, 26, 14)
+        self.SetCurrentTime(dateTime)
 
         # ActivityMon Parental Control
         purchaseUuid = 'b9990c0772944803b3430047c2a66e6c'
@@ -43,7 +47,7 @@ class ShareItTest(PhpTest):
             'post':      [
                 'PURCHASE_ID=' + purchaseId,
                 'RUNNING_NO=1',
-                'PURCHASE_DATE=22/10/2019',
+                'PURCHASE_DATE=11/04/2020',
                 'PRODUCT_NAME=' + productName,
                 'PRODUCT_ID=' + productId,
                 'QUANTITY=' + str(quantity),

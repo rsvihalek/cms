@@ -10,7 +10,7 @@
 {{ texts.Provider }}<br />
 {{ issuer.Email }}<br />
 {{ issuer.Phone }}<br />
-{{ issuer.FirstName }} {{ issuer.LastName }}, {{ issuer.Company }}<br />
+{{ issuer.Name }}<br />
 <br />
 {{ issuer.Street }}<br />
 {{ issuer.Zip }} {{ issuer.City }}<br />
@@ -20,14 +20,14 @@
 
 <td width="50">
 {{ texts.Customer }}<br />
-{{ contact.Email }}<br />
-{{ contact.Phone }}<br />
-{{ contact.FirstName }} {{ contact.LastName }}<br />
-{{ contact.Company }}<br />
-{{ contact.Street }}<br />
-{{ contact.Zip }} {{ contact.City }}<br />
-{{ contact.State }}<br />
-{{ contact.Country }}<br />
+{{ receiver.Email }}<br />
+{{ receiver.Phone }}<br />
+{{ receiver.FirstName }} {{ receiver.LastName }}<br />
+{{ receiver.Company }}<br />
+{{ receiver.Street }}<br />
+{{ receiver.Zip }} {{ receiver.City }}<br />
+{{ receiver.State }}<br />
+{{ receiver.Country }}<br />
 </td></tr>
 
 <tr><td width="50">
@@ -35,19 +35,19 @@
 {{ texts.BankAccountCZ }}: {{ issuer.AccountCZ }}<br />
 IBAN: {{ issuer.IBAN }}<br />
 BIC: {{ issuer.BIC }}<br />
-{{ texts.VariableSymbol }}: {{ invoice.id }}
+{{ texts.VariableSymbol }}: {{ invoice.varsym }}
 </td>
 
 <td width="50">
 {{ texts.IssueDate }}: {{ invoice.issuedate }}<br />
 <br />
-{{ texts.ExpireDate }}: {{ invoice.expiredate }}<br />
+{{ texts.ExpireDate }}: {{ invoice.duedate }}<br />
 </td></tr>
 
 </table>
 
 {% for item in invoice.items %}
-{{ item.label }} {{ item.quantity }} {{ item.price }}<br />
+{{ item.Label }} {{ item.Quantity }} {{ item.Price }}<br />
 {% endfor %}
 
 {{ invoice.total }} {{ invoice.totalvat }}<br />

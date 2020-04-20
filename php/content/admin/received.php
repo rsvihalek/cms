@@ -122,7 +122,7 @@ class PageAdminReceived extends PageAdmin
     $files = [];
 
     $select = sprintf("SELECT HEX(invf.Uuid) AS Uuid, fn.Name FROM " .
-                      "Invoice2File invf LEFT OUTER JOIN FileNamed fn ON invf.FileNamedUuid=fn.Uuid " .
+                      "Invoice2File invf LEFT OUTER JOIN FileNamed fn ON invf.FileNamedId=fn.Id " .
                       "WHERE invf.InvoiceUuid=0x%s " .
                       "ORDER BY `Order` ASC",
                       $invoiceuuid);

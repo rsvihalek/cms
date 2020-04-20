@@ -2,50 +2,50 @@
 
   <!-- e-mail -->
   <tr><td>{{ texts.InvoiceEmail }}{{ required }}:</td>
-  <td><input type="text" name="email" value="{{ contact.InvoiceEmail }}" /></td></tr>
+  <td><input type="text" name="email" value="{{ contact.Email }}" /></td></tr>
 
   <!-- phone -->
   <tr><td>{{ texts.InvoicePhone }}:</td>
-  <td><input type="text" name="phone" value="{{ contact.InvoicePhone }}" /></td></tr>
+  <td><input type="text" name="phone" value="{{ contact.Phone }}" /></td></tr>
 
   <!-- first name -->
   <tr><td>{{ texts.InvoiceFirstName }}{{ required }}:</td>
-  <td><input type="text" name="firstname" value="{{ contact.InvoiceFirstName }}" /></td></tr>
+  <td><input type="text" name="firstname" value="{{ contact.FirstName }}" /></td></tr>
 
   <!-- last name -->
   <tr><td>{{ texts.InvoiceLastName }}{{ required }}:</td>
-  <td><input type="text" name="lastname" value="{{ contact.InvoiceLastName }}" /></td></tr>
+  <td><input type="text" name="lastname" value="{{ contact.LastName }}" /></td></tr>
 
   <!-- company -->
   <tr><td>{{ texts.InvoiceCompany }}:</td>
-  <td><input type="text" name="company" value="{{ contact.InvoiceCompany }}" /></td></tr>
+  <td><input type="text" name="company" value="{{ contact.Company }}" /></td></tr>
 
   <!-- street -->
   <tr><td>{{ texts.InvoiceStreet }}{{ required }}:</td>
-  <td><input type="text" name="street" value="{{ contact.InvoiceStreet }}" /></td></tr>
+  <td><input type="text" name="street" value="{{ contact.Street }}" /></td></tr>
 
   <!-- city -->
   <tr><td>{{ texts.InvoiceCity }}{{ required }}:</td>
-  <td><input type="text" name="city" value="{{ contact.InvoiceCity }}" /></td></tr>
+  <td><input type="text" name="city" value="{{ contact.City }}" /></td></tr>
 
   <!-- ZIP code -->
   <tr><td>{{ texts.InvoiceZip }}{{ required }}:</td>
-  <td><input type="text" name="zip" value="{{ contact.InvoiceZip }}" maxlength="6" /></td></tr>
+  <td><input type="text" name="zip" value="{{ contact.Zip }}" maxlength="6" /></td></tr>
 
   <!-- state -->
   <tr><td>{{ texts.InvoiceState }}:</td>
-  <td><input type="text" name="state" value="{{ contact.InvoiceState }}" /></td></tr>
+  <td><input type="text" name="state" value="{{ contact.State }}" /></td></tr>
 
   <!-- country -->
   <tr><td>{{ texts.InvoiceCountry }}{{ required }}:</td>
-  <td><input type="text" name="country" value="{{ contact.InvoiceCountry }}" /></td></tr>
+  <td><input type="text" name="country" value="{{ contact.Country }}" /></td></tr>
 
   <!-- registration id -->
   <tr><td>{{ texts.InvoiceRegistrationId }}:</td>
-  <td><input type="text" name="registrationid" value="{{ contact.InvoiceRegistrationId }}" maxlength="15" /></td></tr>
+  <td><input type="text" name="taxid" value="{{ contact.TaxId }}" maxlength="15" /></td></tr>
 
   <!-- VAT id -->
   <tr><td>{{ texts.InvoiceVatId }}:</td>
-  <td><input type="text" name="vatid" value="{{ contact.InvoiceVatId }}" maxlength="15" /></td></tr>
+  <td><input type="text" name="vatid" value="{{ contact.VatId }}" maxlength="15" /></td></tr>
 
 </table>

@@ -153,22 +153,28 @@ class PhpTestRequest(object):
                 os.unlink(recordsFile)
 
     def ValidateOutput(self):
-        if self.outputExtension == 'htm' or self.outputExtension == 'xml':
-            lines = open(self.outputGenerated, 'r', encoding='utf-8').readlines()[1:]
-            xmlOutput = "".join(lines)
-            xmlOutput = xmlOutput.replace('&nbsp;', '')
-            xmlOutput = xmlOutput.replace('&copy;', '(c)')
-            xmlOutput = xmlOutput.replace('&reg;', '(r)')
-            xmlOutput = xmlOutput.replace('script async', 'script')
-            xmlOutput = xmlOutput.replace(' selected>', '>')
-            xmlOutput = xmlOutput.replace('&aacute;', 'á')
-            xmlOutput = xmlOutput.replace('&iacute;', 'í')
-            xmlOutput = xmlOutput.replace('&scaron;', 'š')
 
-            if len(xmlOutput) > 0:
-                doc = xml.dom.minidom.parseString(xmlOutput)
+        try:
+            if self.outputExtension == 'htm' or self.outputExtension == 'xml':
+                lines = open(self.outputGenerated, 'r', encoding='utf-8').readlines()[1:]
 
-                # TODO: retrieve and validate generated links
+                xmlOutput = "".join(lines)
+                if len(xmlOutput) > 0:
+                    xmlOutput = xmlOutput.replace('&nbsp;', '')
+                    xmlOutput = xmlOutput.replace('&copy;', '(c)')
+                    xmlOutput = xmlOutput.replace('&reg;', '(r)')
+                    xmlOutput = xmlOutput.replace('script async', 'script')
+                    xmlOutput = xmlOutput.replace(' selected>', '>')
+                    xmlOutput = xmlOutput.replace('&aacute;', 'á')
+                    xmlOutput = xmlOutput.replace('&iacute;', 'í')
+                    xmlOutput = xmlOutput.replace('&scaron;', 'š')
+
+                    doc = xml.dom.minidom.parseString(xmlOutput)
+
+                    # TODO: retrieve and validate generated links
+        except:
+            self.errorOutput.append('  !!! XML parsing failed')
+            self.succeeded = False
 
     def Validate(self):
 

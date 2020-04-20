@@ -28,6 +28,9 @@ class AdminTest(PhpTest):
 
     def _Invoke(self, context):
 
+        dateTime = datetime.datetime(2020, 4, 8, 16, 6, 51)
+        self.SetCurrentTime(dateTime)
+
         sessionUuid = '5e0499094a4944cc8573effc5a16d145'
         self.PrepareSessionUuid(sessionUuid)
         self.LoginAsAdmin('login')
@@ -50,6 +53,9 @@ class AdminTest(PhpTest):
         post = [
             'purchase=48CF75E0DCAB474BBAC9F0324F210756',
         ]
+        self.PrepareUuids([
+            'e15050da62ed4760a493d8acd01e4cf2', # invoice file
+        ])
         self.Page(
             resource='/cs/administrace/objednavky',
             subDirectory='admin_orders_regeneratepdf',
@@ -58,12 +64,18 @@ class AdminTest(PhpTest):
 
         self.DownloadInvoicePdf(
             invoiceUuid='233C68A59ED4473BBAE3F861D5677505',
+            subDirectory='admin_orders_downloadpdf_invalid'
+        )
+
+        self.DownloadInvoicePdf(
+            invoiceUuid='e15050da62ed4760a493d8acd01e4cf2',
             subDirectory='admin_orders_downloadpdf_post'
         )
 
         self.PrepareUuids([
             'ac4eb8cc68ad44e186b6b9992570ea22', # purchase
             'a5a89e4f84594aabbbf7c5193f696582', # invoice
+            '9ad0493e625348e3821f0c8f465483d1', # invoice file
         ])
         post = [
             'quantity=20',
@@ -146,7 +158,6 @@ class AdminTest(PhpTest):
         self.SetCurrentTime(dateTime)
         self.PrepareUuids([
             'c66b9a964f7a4051bf07d1ed54dee5e3', # invoice
-            '4046049f28c94d428cf27cc607e9e9ae', # named file
             '78436d31a463487aa7b45316112f2ecd', # invoice file
         ])
         files = [
@@ -176,8 +187,7 @@ class AdminTest(PhpTest):
 
         self.PrepareUuids([
             '3beaad9fc79949f68b5bc441f2a69069', # invoice
-            'fa8ffe2c90194e82bd5e93504d86fe6c', # named file
-            '7ce39b233ed842b283d23a0256e59e8d', # invoice file
+            'fa8ffe2c90194e82bd5e93504d86fe6c', # invoice file
         ])
         files = [
             'file1=alza_cz.pdf'

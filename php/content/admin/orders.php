@@ -37,15 +37,24 @@ class PageAdminOrders extends PageAdmin
     {
       // TODO: use some shared code, this is copy of shop.php
 
-      sqlBeginTransaction();
+      //sqlBeginTransaction();
+
+      // obtain e-shop subject billing
+      $select = sprintf("SELECT HEX(sb.Uuid) AS Uuid " .
+                        "FROM SubjectBilling sb LEFT OUTER JOIN Subject s ON sb.SubjectUuid=s.Uuid " .
+                        "WHERE s.AccountId=%d AND Type=0",
+                        $account['id']);
+      $result = sqlSelect($select);
+      $row = sqlFetchRow($result);
+      sqlFreeResult($result);
+      $subjectAccountUuid = $row['Uuid'];
 
       // obtain request parameters
       $customeruuid = $environment->getParam('customer');
       $quantity =     $environment->getParam('quantity');
 
       // obtain customer data
-      $select = sprintf("SELECT Email, Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId " .
-                        "FROM SubjectBilling " .
+      $select = sprintf("SELECT HEX(Uuid) AS Uuid, Email FROM SubjectBilling " .
                         "WHERE SubjectUuid=0x%s AND Invalidated IS NULL",
                         $customeruuid);
       $result = sqlSelect($select);
@@ -55,30 +64,20 @@ class PageAdminOrders extends PageAdmin
       {
         // TODO: handle not found customer
       }
-      $email =          $row['Email'];
-      $phone =          $row['Phone'];
-      $firstname =      $row['FirstName'];
-      $lastname =       $row['LastName'];
-      $company =        $row['Company'];
-      $street =         $row['Street'];
-      $city =           $row['City'];
-      $zip =            $row['Zip'];
-      $state =          $row['State'];
-      $country =        $row['Country'];
-      $registrationid = $row['RegistrationId'];
-      $vatid =          $row['VatId'];
+      $counterpartyUuid = $row['Uuid'];
+      $email =            $row['Email'];
 
       # calculate dates
       $issuedate = $environment->getCurrentDateTime();
       $vatdate = clone $issuedate;
       $day = intval($issuedate->format('d'));
       $vatdate->sub(DateInterval::createFromDateString($day . ' day'));
-      $expiredate = clone $issuedate;
-      $expiredate->add(DateInterval::createFromDateString('30 day'));
+      $duedate = clone $issuedate;
+      $duedate->add(DateInterval::createFromDateString('30 day'));
 
       // create purchase record
       // TODO: rework purchase source concept and do not use any hardcoded values
-      $purchaseguid = actmonPurchase('Roman Švihálek', 0, $account['id']);
+      $orderUuid = actmonPurchase('Roman Švihálek', 0, $account['id']);
 
       // obtain invoice identifier from the sequence
       $invoiceSequence = new SequenceInvoice();
@@ -86,41 +85,34 @@ class PageAdminOrders extends PageAdmin
 
       // create invoice record
       $invoiceUuid = $environment->generateUuid();
-      $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, VariableSymbol, Type, LanguageId, IssueDate, VatDate, ExpireDate, " .
-                "Email, Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) VALUES (" .
-                "UNHEX('" . $invoiceUuid . "'), " .
-                "UNHEX('" . $purchaseguid . "'), " .
-                "'" . $invoiceId . "', " .
-                "'" . $invoiceId . "', " .
-                "2, " . // invoice
-                $session['langid'] . ", " .
-                "'" . $issuedate->format('Y-m-d') . "', " .
-                "'" . $vatdate->format('Y-m-d') . "', " .
-                "'" . $expiredate->format('Y-m-d') . "', " .
-                sqlNullString($email) . ", " .
-                sqlNullString($phone) . ", " .
-                sqlNullString($firstname) . ", " .
-                sqlNullString($lastname) . ", " .
-                sqlNullString($company) . ", " .
-                sqlNullString($street) . ", " .
-                sqlNullString($city) . ", " .
-                sqlNullString($zip) . ", " .
-                sqlNullString($state) . ", " .
-                sqlNullString($country) . ", " .
-                sqlNullString($registrationid) . ", " .
-                sqlNullString($vatid) . ")";
+      $insert = sprintf("INSERT INTO Invoice2 (Uuid, OrderUuid, Id, VariableSymbol, Type, LanguageId, CurrencyId, IssueDate, " .
+                        "VatDate, DueDate, SubjectAccountUuid, CounterpartyUuid) " .
+                        "VALUES (0x%s, 0x%s, '%s', '%s', %d, %d, %d, '%s', '%s', '%s', 0x%s, 0x%s)",
+                        $invoiceUuid,
+                        $orderUuid,
+                        $invoiceId,
+                        $invoiceId,
+                        2, // invoice
+                        $session['langid'],
+                        1, // CZK
+                        $issuedate->format('Y-m-d'),
+                        $vatdate->format('Y-m-d'),
+                        $duedate->format('Y-m-d'),
+                        $subjectAccountUuid,
+                        $counterpartyUuid);
       sqlExecute($insert);
 
       // create hardcoded invoice item
       $label = "CoolPeople.cz, programování C++";
       $price = 9500;
       $vat = 0.21;
-      $insert = "INSERT INTO InvoiceItem (InvoiceGuid, Label, Quantity, Price, Vat) VALUES (" .
-                "UNHEX('" . $invoiceUuid . "'), " .
-                sqlNullString($label) . ", " .
-                $quantity . ", " .
-                $price . ", " .
-                $vat . ")";
+      $insert = sprintf("INSERT INTO Invoice2Item (InvoiceUuid, Label, Quantity, Price, Vat) " .
+                        "VALUES (0x%s, %s, %f, %f, %f)",
+                        $invoiceUuid,
+                        sqlNullString($label),
+                        $quantity,
+                        $price,
+                        $vat);
       sqlExecute($insert);
       $pricetotalvat = $quantity * $price * (1 + $vat);
 
@@ -135,7 +127,7 @@ class PageAdminOrders extends PageAdmin
       $attachments[$invoiceId . '-faktura.pdf'] = $pdf;
       mailSendTemplate($to, 'custom-invoice', $session['langid'], $params, $attachments);
   
-      sqlCommitTransaction();
+      //sqlCommitTransaction();
 
       return true;
     }
@@ -183,18 +175,19 @@ class PageAdminOrders extends PageAdmin
     if ($action == 'updatepdf')
     {
       // obtain request parameters
-      $purchaseguid = $environment->getParam('purchase');
+      $orderUuid = $environment->getParam('purchase');
 
-      $select = "SELECT HEX(Guid) AS Guid FROM Invoice " .
-                "WHERE PurchaseGuid=UNHEX('" . $purchaseguid . "')";
+      $select = sprintf("SELECT HEX(Uuid) AS Uuid FROM Invoice2 i " .
+                        "WHERE OrderUuid=0x%s",
+                        $orderUuid);
       $result = sqlSelect($select);
 
       $row = sqlFetchRow($result);
       while (!empty($row))
       {
-        $invoiceguid = $row['Guid'];
+        $invoiceUuid = $row['Uuid'];
 
-        $invoicepdf = new invoice($invoiceguid);
+        $invoicepdf = new invoice($invoiceUuid);
         $invoicepdf->updatePdf();
 
         $row = sqlFetchRow($result);
@@ -236,32 +229,28 @@ class PageAdminOrders extends PageAdmin
       $test =         $row['Test'];
       $source =       $row['Source'];
 
-      $invoices = [];
+      $files = [];
       $invoiceguid = null;
 
-      // obtain purchase invoices
-      $select = "SELECT HEX(Guid) AS Guid, Id, Type FROM Invoice " .
-                "WHERE PurchaseGuid=UNHEX('" . $purchaseguid . "') " .
-                "ORDER BY Type ASC";
+      // obtain files of purchase invoices
+      $select = sprintf("SELECT HEX(invf.Uuid) AS Uuid, fn.Name " .
+                        "FROM Invoice2File invf LEFT OUTER JOIN Invoice2 i ON invf.InvoiceUuid=i.Uuid " .
+                        "LEFT OUTER JOIN FileNamed fn ON invf.FileNamedId=fn.Id " .
+                        "WHERE i.OrderUuid=0x%s " .
+                        "ORDER BY i.Type ASC",
+                        $purchaseguid);
       $invresult = sqlSelect($select);
       $invrow = sqlFetchRow($invresult);
       while (!empty($invrow))
       {
-        $invoiceguid = $invrow['Guid'];
-        $invoiceid =   $invrow['Id'];
-        $invoicetype = $invrow['Type'];
+        $fileUuid = $invrow['Uuid'];
+        $fileName = $invrow['Name'];
 
-        switch ($invoicetype) {
-        case 1:   $label = $this->texts['Proforma']; break;
-        case 2:   $label = $this->texts['Invoice'];  break;
-        }
-
-        $invoice = [
-          'uuid' => $invoiceguid,
-          'id' => $invoiceid,
-          'label' => $label
+        $file = [
+          'uuid' =>  $fileUuid,
+          'label' => $fileName
         ];
-        array_push($invoices, $invoice);
+        array_push($files, $file);
 
         $invrow = sqlFetchRow($invresult);
         $genspaces = 1;
@@ -295,7 +284,7 @@ class PageAdminOrders extends PageAdmin
         ];
         array_push($actions, $action);
       }
-      if (isset($invoiceguid))
+      if (count($files) > 0)
       {
         $action = [
           'label' => $this->texts['UpdatePdf'],
@@ -310,7 +299,7 @@ class PageAdminOrders extends PageAdmin
         'created' =>  $timestamp,
         'canceled' => $canceled,
         'payed' =>    $payed,
-        'invoices' => $invoices,
+        'files' =>    $files,
         'source' =>   $source,
         'actions' =>  $actions
       ];
@@ -319,37 +308,6 @@ class PageAdminOrders extends PageAdmin
       $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
-
-    // souhrnna hlaseni
-/*    $output .= "<table><caption>Souhrnné hlášení</caption>\n";
-    $output .= "<tr><th>Měsíc</th>\n";
-    $output .= "<th>Objem za měsíc</th></tr>\n";
-
-    $select = "SELECT (YEAR(i.VatDate) * 12 + MONTH(i.VatDate) - 1) AS Month, SUM(ii.Quantity * ii.Price) AS Price " .
-              "FROM InvoiceItem ii LEFT OUTER JOIN Invoice i ON ii.InvoiceGuid=i.Guid " .
-              "WHERE i.Type=2 AND ii.Vat=0 " .
-              "GROUP BY (YEAR(i.VatDate) * 12 + MONTH(i.VatDate)) " .
-              "ORDER BY Month DESC";
-    $result = sqlSelect($select);
-
-    $row = sqlFetchRow($result);
-    while (!empty($row))
-    {
-      $months = $row['Month'];
-      $price = $row['Price'];
-
-      $month = $months % 12;
-      $year = ($months - $month) / 12;
-      $month += 1;
-
-      $output .= "<tr><td>" . $year . "-" . $month . "</td>";
-      $output .= "<td>" . frontendMoney($price) . "</td></tr>\n";
-
-      $row = sqlFetchRow($result);
-    }
-    sqlFreeResult($result);
-
-    $output .= "</table>\n";*/
 
     $args = [
       'header' =>    $header,
@@ -380,6 +338,14 @@ class PageAdminOrders extends PageAdmin
               "SELECT Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, '" . $expiration->format('Y-m-d') . "' FROM ActivationKey " .
               "WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)";
     sqlExecute($insert);
+
+    // delete invoices items
+    $delete = 'DELETE FROM Invoice2Item WHERE InvoiceUuid IN (SELECT Uuid FROM Invoice2 WHERE OrderUuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0))';
+    sqlExecute($delete);
+
+    // delete order invoices
+    $delete = 'DELETE FROM Invoice2 WHERE OrderUuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
+    sqlExecute($delete);
 
     // delete invoices items
     $delete = 'DELETE FROM InvoiceItem WHERE InvoiceGuid IN (SELECT Guid FROM Invoice WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0))';

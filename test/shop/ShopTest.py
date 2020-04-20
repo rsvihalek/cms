@@ -10,21 +10,24 @@ class ShopTest(PhpTest):
         self._password = 'kukurice'
 
         self._contact = {
-            'Email' :          '',
-            'Phone' :          '',
-            'FirstName' :      '',
-            'LastName' :       '',
-            'Company' :        '',
-            'Street' :         '',
-            'City' :           '',
-            'Zip' :            '',
-            'State' :          '',
-            'Country' :        '',
-            'RegistrationId' : '',
-            'VatId' :          '',
+            'Email' :     '',
+            'Phone' :     '',
+            'FirstName' : '',
+            'LastName' :  '',
+            'Company' :   '',
+            'Street' :    '',
+            'City' :      '',
+            'Zip' :       '',
+            'State' :     '',
+            'Country' :   '',
+            'TaxId' :     '',
+            'VatId' :     '',
         }
 
     def _Invoke(self, context):
+
+        dateTime = datetime.datetime(2020, 4, 11, 16, 6, 51)
+        self.SetCurrentTime(dateTime)
 
         sessionUuid = '32fcb30f78df4241b768f6507cd2db82'
         self.PrepareSessionUuid(sessionUuid)
@@ -137,6 +140,10 @@ class ShopTest(PhpTest):
 
         self._contact['Phone'] = '602123456'
         self._contact['Country'] = 'Ceska Republika'
+        self.PrepareUuids([
+            '331d40cb1f0b4383aca5abd6918fa79c', # subject
+            '3c928f1551fc431fbcd814b3aaf7aab4' # subject billing
+        ])
         self.Contact(
             subDirectory='contact'
         )
@@ -144,6 +151,7 @@ class ShopTest(PhpTest):
         self.Order(
             purchaseUuid='c61a2cb47b0348b89f639441df4d7a62',
             proformaUuid='add7bf73fc46499899a63b4368eef000',
+            proformaPdfUuid='3bb0fefdde92498a83cdb75e7f36a23d',
             subDirectory='order'
         )
 
@@ -158,7 +166,7 @@ class ShopTest(PhpTest):
 
         # test successfull ActivityMon Parental Control activation key purchase
         parentalKeyPurchaseUuid='ce1a12bfc5d1493eba29ebf5c6102024'
-        dateTime = datetime.datetime(2019, 10, 18, 9, 31, 28)
+        dateTime = datetime.datetime(2020, 4, 11, 16, 9, 51)
         self.PurchaseActivationKey(
             subDirectoryPrefix='parentalkey',
             dateTime=dateTime,
@@ -169,13 +177,15 @@ class ShopTest(PhpTest):
             cartItemUuid='8dd4531b98334a8ebe3b09b1db30de21', # generated
             purchaseUuid=parentalKeyPurchaseUuid,
             proformaUuid='847b6bdb402448929180e24ed4da99af', # generated
+            proformaPdfUuid='538b9936c4974d66b6690c796de3413b',
             invoiceUuid='f645891cb33a4ff6be738a39170c3c5d', # generated
+            invoicePdfUuid='929961b7d1b446e1a7e1c994910d3c9e',
             activationKeyUuid='84009cbc2f8640ba828d626771d81384', # generated
             activationUuid='609e8421078547ae8dfb62fe4ac2f5eb', # generated
         )
 
         # test successfull ActivityMon Parental Control 1 month subscription purchase
-        dateTime = datetime.datetime(2019, 11, 8, 16, 0, 25)
+        dateTime = datetime.datetime(2020, 4, 11, 16, 26, 14)
         self.SetCurrentTime(dateTime)
         self.Login(self._user, self._password, 'parental1month_login')
         parentalControl1MonthPurchaseUuid='52f9aa66e339461e8aafb7dd4be8c281'
@@ -190,6 +200,7 @@ class ShopTest(PhpTest):
         self.Order(
             purchaseUuid=parentalControl1MonthPurchaseUuid,
             proformaUuid=parentalControl1MonthProformaUuid,
+            proformaPdfUuid='2308e748962c4219950579a34c8309d7',
             subDirectory='parental1month_order'
         )
         self.Logout()
@@ -198,6 +209,7 @@ class ShopTest(PhpTest):
 
         self.PrepareUuids([
             parentalControl1MonthInvoiceUuid,   # invoice
+            'd7f6702579e0425ba6a3e34c194033b3', # invoice PDF file
             '0dbf0671407844769a958f1cff332c7d', # subscription
         ])
         self.MarkPurchaseAsPayed(parentalControl1MonthPurchaseUuid, 'admin_parental1month_payed')
@@ -209,7 +221,7 @@ class ShopTest(PhpTest):
 
         # test successfull ActivityMon Workstation activation key purchase
         workstationKeyPurchaseUuid='ba1f73f0c10d4cfca0dd40cf5a312c4c'
-        dateTime = datetime.datetime(2019, 11, 9, 16, 0, 25)
+        dateTime = datetime.datetime(2020, 4, 11, 17, 1, 3)
         self.LoginAndPurchaseActivationKey(
             subDirectoryPrefix='workstationkey',
             dateTime=dateTime,
@@ -220,7 +232,9 @@ class ShopTest(PhpTest):
             cartItemUuid='93aa9e24539343fd9746cccdff278809', # generated
             purchaseUuid=workstationKeyPurchaseUuid,
             proformaUuid='a35e19c15b3341bca60b530cd3e321bc', # generated
+            proformaPdfUuid='91ece4e6004046bcbaa9056882ff9130',
             invoiceUuid='e7e8c2c0e5614e289ca0dd5d15853181', # generated
+            invoicePdfUuid='4451b31c103a4ef0a946e49b851624f7',
             activationKeyUuid='bf818a1208194675a9a5113adb397937', # generated
             activationUuid='ebc75cc059c349fb8255b9d47a3f685f', # generated
             discountCoupon='RTSOFTDISTRIBUTOR30'
@@ -228,7 +242,7 @@ class ShopTest(PhpTest):
 
         # test successfull ActivityMon Server activation key purchase
         serverKeyPurchaseUuid='3f5ebd226efa40edbe3d6d0098c236b0'
-        dateTime = datetime.datetime(2019, 11, 10, 11, 35, 14)
+        dateTime = datetime.datetime(2020, 4, 11, 17, 28, 43)
         self.LoginAndPurchaseActivationKey(
             subDirectoryPrefix='serverkey',
             dateTime=dateTime,
@@ -239,14 +253,16 @@ class ShopTest(PhpTest):
             cartItemUuid='ef00b94a4d2c42aeb0872e99beb32922', # generated
             purchaseUuid=serverKeyPurchaseUuid,
             proformaUuid='0f0effc0d40d46cdb20369486f068620', # generated
+            proformaPdfUuid='fdabfd0f2d214af3845398997273792f',
             invoiceUuid='826d7540b6334d4cbf4a7bbef67eb9ba', # generated
+            invoicePdfUuid='00e06d01365c4472994d79a306d2a0aa',
             activationKeyUuid='b0a29b1cb38e45cdbfb27b6a9ee39f64', # generated
             activationUuid='024b90e5deda4d488e764dff977f2a13', # generated
         )
 
         # test successfull ActivityMon Terminal Server activation key purchase
         terminalKeyPurchaseUuid='a6fe7511c74f4c7f9fca732ff8c06b06'
-        dateTime = datetime.datetime(2019, 11, 10, 19, 1, 2)
+        dateTime = datetime.datetime(2020, 4, 11, 17, 47, 27)
         self.LoginAndPurchaseActivationKey(
             subDirectoryPrefix='terminalkey',
             dateTime=dateTime,
@@ -257,7 +273,9 @@ class ShopTest(PhpTest):
             cartItemUuid='db28caec5a78475a97de0ae7c95ffc38', # generated
             purchaseUuid=terminalKeyPurchaseUuid,
             proformaUuid='d678825957bd413084741f0c21a9146e', # generated
+            proformaPdfUuid='b5c0fea9a048432db6342504944358f4',
             invoiceUuid='b2da7ad3668f4c7c82171bb696942936', # generated
+            invoicePdfUuid='b45b3541da3e42aeaf37739f5dca3565',
             activationKeyUuid='00f181d680604e7eaab77e946fac7e8a', # generated
             activationUuid='776905a3dde94ca6b6f6b6435a1b8f20', # generated
         )
@@ -276,22 +294,25 @@ class ShopTest(PhpTest):
     def LoginAndPurchaseActivationKey(self, subDirectoryPrefix, dateTime,
         productUuid, quantity,
         customerNumber, activationKeyHash,
-        cartItemUuid, purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid,
-        discountCoupon=None):
+        cartItemUuid, purchaseUuid,
+        proformaUuid, proformaPdfUuid, invoiceUuid, invoicePdfUuid,
+        activationKeyUuid, activationUuid, discountCoupon=None):
 
         self.Login(self._user, self._password, subDirectoryPrefix + '_login')
 
         self.PurchaseActivationKey(subDirectoryPrefix, dateTime,
             productUuid, quantity,
             customerNumber, activationKeyHash,
-            cartItemUuid, purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid,
+            cartItemUuid, purchaseUuid, proformaUuid, proformaPdfUuid, invoiceUuid, invoicePdfUuid,
+            activationKeyUuid, activationUuid,
             discountCoupon)
 
     def PurchaseActivationKey(self, subDirectoryPrefix, dateTime,
         productUuid, quantity,
         customerNumber, activationKeyHash,
-        cartItemUuid, purchaseUuid, proformaUuid, invoiceUuid, activationKeyUuid, activationUuid,
-        discountCoupon=None):
+        cartItemUuid, purchaseUuid,
+        proformaUuid, proformaPdfUuid, invoiceUuid, invoicePdfUuid,
+        activationKeyUuid, activationUuid, discountCoupon=None):
         subDirectoryPrefix += '_'
 
         self.SetCurrentTime(dateTime)
@@ -318,6 +339,7 @@ class ShopTest(PhpTest):
         self.Order(
             purchaseUuid=purchaseUuid,
             proformaUuid=proformaUuid,
+            proformaPdfUuid=proformaPdfUuid,
             subDirectory=subDirectoryPrefix + 'order'
         )
         self.Logout()
@@ -326,6 +348,7 @@ class ShopTest(PhpTest):
 
         self.PrepareUuids([
             invoiceUuid,       # invoice
+            invoicePdfUuid,    # invoice PDF file
             activationKeyUuid, # activation key
         ])
         self.MarkPurchaseAsPayed(purchaseUuid, 'admin_{}payed'.format(subDirectoryPrefix))
@@ -354,7 +377,7 @@ class ShopTest(PhpTest):
             'zip=' + self._contact['Zip'],
             'state=' + self._contact['State'],
             'country=' + self._contact['Country'],
-            'registrationid=' + self._contact['RegistrationId'],
+            'taxid=' + self._contact['TaxId'],
             'vatid=' + self._contact['VatId']
         ]
         if terms is not None:
@@ -367,11 +390,12 @@ class ShopTest(PhpTest):
             post=post
         )
 
-    def Order(self, purchaseUuid, proformaUuid, subDirectory):
+    def Order(self, purchaseUuid, proformaUuid, proformaPdfUuid, subDirectory):
 
         self.PrepareUuids([
             purchaseUuid, # purchase
             proformaUuid, # proforma invoice
+            proformaPdfUuid, # proforma PDF file
         ])
         self.Page(
             resource='/cs/obchod/3-ze-3-objednavka',

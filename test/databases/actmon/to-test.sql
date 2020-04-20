@@ -44,10 +44,12 @@ INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES
 
 UPDATE ActivityDatabase SET Name='testcloud', Password='actmontest' WHERE Id=1;
 
-DELETE FROM InvoiceItem WHERE InvoiceGuid IN
-	(SELECT Guid FROM Invoice WHERE IssueDate > '2019-10-02' GROUP BY Guid);
-DELETE FROM Purchase WHERE Timestamp > '2019-10-02';
-DELETE FROM Invoice WHERE IssueDate > '2019-10-02';
+DELETE FROM Invoice2Item WHERE InvoiceUuid IN
+	(SELECT Uuid FROM Invoice2 WHERE IssueDate > '2020-04-10' GROUP BY Uuid);
+DELETE FROM Invoice2File WHERE InvoiceUuid IN
+	(SELECT Uuid FROM Invoice2 WHERE IssueDate > '2020-04-10' GROUP BY Uuid);
+DELETE FROM Purchase WHERE Timestamp > '2020-04-10';
+DELETE FROM Invoice2 WHERE IssueDate > '2020-04-10';
 
 -- DELETE FROM `File`;
 -- DELETE FROM FileNamed;

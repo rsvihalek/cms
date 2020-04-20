@@ -203,18 +203,6 @@ class Page extends ScriptOutput
     return $this->renderTemplate('head.html.twig', $args);
   }
 
-/*  protected function linkUrl ($name, $params=null)
-  {
-    $link = '/page.php?path=' . $this->links[$name];
-
-    if (isset($params) && (sizeof($params) > 0))
-    {
-      $link .= "&" . http_build_query($params);
-    }
-
-    return $link;
-  }*/
-
   protected function generateALink($name, $label): string
   {
     $atag = '<a href="' . $this->links[$name] . '">' . $label . '</a>';
@@ -260,6 +248,12 @@ class Page extends ScriptOutput
 
 class PageContact extends Page
 {
+  protected $accountBilling = null;
+
+  private $billingDbToItems = [
+
+  ];
+
   public function __construct()
   {
     parent::__construct();
@@ -278,13 +272,136 @@ class PageContact extends Page
     $this->texts['InvoiceVatId'] = '';
   }
 
-  protected function invoiceContact($row, $required='')
+  protected function ensureAccountBilling()
   {
+    global $account;
+
+    if (empty($this->accountBilling))
+    {
+      $select = sprintf("SELECT HEX(s.Uuid) AS SubjectUuid, HEX(sb.Uuid) AS SubjectBillingUuid, a.Email AS AccountEmail, " .
+                        "sb.Email, sb.Phone, sb.FirstName, sb.LastName, sb.Company, sb.Street, sb.City, sb.Zip, sb.State, " .
+                        "sb.Country, sb.TaxId, sb.VatId " .
+                        "FROM Account a LEFT OUTER JOIN Subject s ON (a.Id=s.AccountId AND s.Type=0) " .
+                        "LEFT OUTER JOIN SubjectBilling sb ON (s.Uuid=sb.SubjectUuid AND sb.Invalidated IS NULL) " .
+                        "WHERE a.Id=%d",
+                        $account['id']);
+      $result = sqlSelect($select);
+      $row = sqlFetchRow($result);
+      sqlFreeResult($result);
+
+      if (empty($row['SubjectUuid']))
+      {
+        $row['Email'] = $row['AccountEmail'];
+      }
+
+      $this->accountBilling = $row;
+    }
+  }
+
+  protected function getBillingFromParams()
+  {
+    global $environment;
+
+    $billing = [
+      'Email' =>     $environment->getParam('email'),
+      'Phone' =>     $environment->getParam('phone'),
+      'FirstName' => $environment->getParam('firstname'),
+      'LastName' =>  $environment->getParam('lastname'),
+      'Company' =>   $environment->getParam('company'),
+      'Street' =>    $environment->getParam('street'),
+      'City' =>      $environment->getParam('city'),
+      'Zip' =>       $environment->getParam('zip'),
+      'State' =>     $environment->getParam('state'),
+      'Country' =>   $environment->getParam('country'),
+      'TaxId' =>     $environment->getParam('taxid'),
+      'VatId' =>     $environment->getParam('vatid')
+    ];
+    return $billing;
+  }
+
+  protected function invoiceContact($required='')
+  {
+    $this->ensureAccountBilling();
+
     $args = [
-      'contact' => $row,
+      'contact' =>  $this->accountBilling,
       'required' => $required
     ];
     return $this->renderTemplate('contact.html.twig', $args);
+  }
+
+  protected function updateAccountBilling($newAccountBilling)
+  {
+    global $account;
+    global $environment;
+
+    $this->ensureAccountBilling();
+
+    // detect account billing change
+    $changed = ($this->accountBilling['Email'] !=     $newAccountBilling['Email']) ||
+               ($this->accountBilling['Phone'] !=     $newAccountBilling['Phone']) ||
+               ($this->accountBilling['FirstName'] != $newAccountBilling['FirstName']) ||
+               ($this->accountBilling['LastName'] !=  $newAccountBilling['LastName']) ||
+               ($this->accountBilling['Company'] !=   $newAccountBilling['Company']) ||
+               ($this->accountBilling['Street'] !=    $newAccountBilling['Street']) ||
+               ($this->accountBilling['City'] !=      $newAccountBilling['City']) ||
+               ($this->accountBilling['Zip'] !=       $newAccountBilling['Zip']) ||
+               ($this->accountBilling['State'] !=     $newAccountBilling['State']) ||
+               ($this->accountBilling['Country'] !=   $newAccountBilling['Country']) ||
+               ($this->accountBilling['TaxId'] !=     $newAccountBilling['TaxId']) ||
+               ($this->accountBilling['VatId'] !=     $newAccountBilling['VatId']);
+
+    if ($changed)
+    {
+      // make sure the account subject exists
+      if (empty($this->accountBilling['SubjectUuid']))
+      {
+        $subjectUuid = $environment->generateUuid();
+        $insert = sprintf("INSERT INTO Subject(Uuid, AccountId) " .
+                          "VALUES(0x%s, %d)",
+                          $subjectUuid,
+                          $account['id']);
+        sqlExecute($insert);
+
+        $this->accountBilling['SubjectUuid'] = $subjectUuid;
+      }
+
+      // mark previous account billing as the invalid one
+      if (!empty($this->accountBilling['SubjectBillingUuid']))
+      {
+        $currentDateTime = $environment->getCurrentDateTime();
+        $update = sprintf("UPDATE SubjectBilling SET Invalidated='%s' " .
+                          "WHERE Uuid=0x%s",
+                          $currentDateTime->format('Y-m-d H:i:s'),
+                          $this->accountBilling['SubjectBillingUuid']);
+        sqlExecute($update);
+      }
+
+      // insert new account billing record
+      $subjectBillingUuid = $environment->generateUuid();
+      $insert = sprintf("INSERT INTO SubjectBilling(Uuid, SubjectUuid, Email, Phone, FirstName, LastName, Company, " .
+                        "Street, City, Zip, State, Country, TaxId, VatId) " .
+                        "VALUES(0x%s, 0x%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+                        $subjectBillingUuid,
+                        $this->accountBilling['SubjectUuid'],
+                        sqlNullString($newAccountBilling['Email']),
+                        sqlNullString($newAccountBilling['Phone']),
+                        sqlNullString($newAccountBilling['FirstName']),
+                        sqlNullString($newAccountBilling['LastName']),
+                        sqlNullString($newAccountBilling['Company']),
+                        sqlNullString($newAccountBilling['Street']),
+                        sqlNullString($newAccountBilling['City']),
+                        sqlNullString($newAccountBilling['Zip']),
+                        sqlNullString($newAccountBilling['State']),
+                        sqlNullString($newAccountBilling['Country']),
+                        sqlNullString($newAccountBilling['TaxId']),
+                        sqlNullString($newAccountBilling['VatId']));
+      sqlExecute($insert);
+
+      $newAccountBilling['SubjectUuid'] =        $this->accountBilling['SubjectUuid'];
+      $newAccountBilling['SubjectBillingUuid'] = $subjectBillingUuid;
+      $this->accountBilling = $newAccountBilling;
+    }
   }
 }
 

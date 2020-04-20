@@ -24,9 +24,11 @@ class actkey extends pdf
 
     $this->guid = $actkeyguid;
 
-    $select = "SELECT Full, Type, Licenses, UpdateUntil, ValidUntil, a.InvoiceEmail, a.InvoiceFirstName, a.InvoiceLastName, " .
-              "a.InvoiceCompany " .
+    $select = "SELECT ak.Full, ak.Type, ak.Licenses, ak.UpdateUntil, ak.ValidUntil, sb.Email, sb.FirstName, " .
+              "sb.LastName, sb.Company " .
               "FROM ActivationKey ak LEFT OUTER JOIN Account a ON ak.AccountId=a.Id " .
+              "LEFT OUTER JOIN Subject s ON ak.AccountId=s.AccountId " .
+              "LEFT OUTER JOIN SubjectBilling sb ON (s.Uuid=sb.SubjectUuid AND s.Type=0) " .
               "WHERE Guid=UNHEX('" . $this->guid . "')";
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
@@ -41,9 +43,9 @@ class actkey extends pdf
       $this->licenses =    $row['Licenses'];
       $this->updateuntil = $row['UpdateUntil'];
       $this->validuntil =  $row['ValidUntil'];
-      $this->email =       $row['InvoiceEmail'];
-      $this->user =        $row['InvoiceFirstName'] . " " . $row['InvoiceLastName'];
-      $this->company =     $row['InvoiceCompany'];
+      $this->email =       $row['Email'];
+      $this->user =        $row['FirstName'] . " " . $row['LastName'];
+      $this->company =     $row['Company'];
     }
 
     // load language dependent texts

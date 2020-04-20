@@ -93,6 +93,10 @@ class AccountTest(PhpTest):
         self.Login(userEmail, 'third')
 
         # change account's contact information
+        self.PrepareUuids([
+            'ebf7bbfeb4284aa79cf26aa40b001f20', # subject
+            '26fb43ea83194691be695c5d76ab4ff7' # subject billing
+        ])
         post = [
             'action=updatecontact',
             'email=new email',
@@ -105,7 +109,7 @@ class AccountTest(PhpTest):
             'zip=newzip',
             'state=new state',
             'country=new country',
-            'registrationid=123456789012345',
+            'taxid=123456789012345',
             'vatid=new vatid'
         ]
         self.Settings(

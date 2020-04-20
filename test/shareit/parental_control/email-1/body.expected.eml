@@ -1,6 +1,6 @@
-Date: Thu, 2 Apr 2020 19:35:39 +0000
+Date: Sun, 19 Apr 2020 18:13:53 +0000
 From: ActivityMon Software <info@ActivityMon.com>
-Message-ID: <UyzeokCEm2H7UMCSy5mYzZPGE7PJJ03QTemuohrMM@Win10Develop>
+Message-ID: <GZ0zMnjCNvwryQCfzxdDhos88I4Qbqc59LqJb5dLthA@Win10Develop>
 X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
 MIME-Version: 1.0
 Content-Type: text/html; charset=UTF-8
@@ -15,7 +15,7 @@ Subject: ShareIt notification
 <table>
 <tr><td>ShareIt Purchase Id:</td><td>300323950</td></tr>
 <tr><td>Request Retry:</td><td>1</td></tr>
-<tr><td>Purchase Date:</td><td>22/10/2019</td></tr>
+<tr><td>Purchase Date:</td><td>11/04/2020</td></tr>
 <tr><td>Product Name:</td><td>ActivityMon Parental Control</td></tr>
 <tr><td>Product It:</td><td>300323950</td></tr>
 <tr><td>Quantity:</td><td>1</td></tr>
@@ -32,7 +32,7 @@ Subject: ShareIt notification
 <tr><td>Country:</td><td>Czech Republic</td></tr>
 <tr><td>Testing Purchase:</td><td>yes</td></tr>
 <tr><td>Remote IP address:</td><td>1.2.3.4</td></tr>
-<tr><td>POST data:</td><td>PURCHASE_ID=300323950&amp;RUNNING_NO=1&amp;PURCHASE_DATE=22%2F10%2F2019&amp;PRODUCT_NAME=ActivityMon+Parental+Control&amp;PRODUCT_ID=300323950&amp;QUANTITY=1&amp;REG_NAME=Lojza+Podru%C5%BE%C3%A1k&amp;ADDITIONAL1=&amp;ADDITIONAL2=&amp;RESELLER=&amp;LASTNAME=Podru%C5%BE%C3%A1k&amp;FIRSTNAME=Lojza&amp;COMPANY=Lojzovic+spole%C4%8Dnost&amp;EMAIL=lojza%40company.cz&amp;PHONE=123+456+789&amp;FAX=&amp;STREET=Ulice+98%2F7&amp;CITY=Mesto+8+-+U+k%C5%99%C3%AD%C5%BEku&amp;ZIP=123+45&amp;STATE=St%C5%99edn%C3%AD+Morava&amp;COUNTRY=Czech+Republic&amp;ENCODING=&amp;LANGUAGE_ID=1&amp;IS_TEST=yes&amp;NLALLOW=YES&amp;PROMOTION_NAME=&amp;PROMOTION_COUPON_CODE=</td></tr>
+<tr><td>POST data:</td><td>PURCHASE_ID=300323950&amp;RUNNING_NO=1&amp;PURCHASE_DATE=11%2F04%2F2020&amp;PRODUCT_NAME=ActivityMon+Parental+Control&amp;PRODUCT_ID=300323950&amp;QUANTITY=1&amp;REG_NAME=Lojza+Podru%C5%BE%C3%A1k&amp;ADDITIONAL1=&amp;ADDITIONAL2=&amp;RESELLER=&amp;LASTNAME=Podru%C5%BE%C3%A1k&amp;FIRSTNAME=Lojza&amp;COMPANY=Lojzovic+spole%C4%8Dnost&amp;EMAIL=lojza%40company.cz&amp;PHONE=123+456+789&amp;FAX=&amp;STREET=Ulice+98%2F7&amp;CITY=Mesto+8+-+U+k%C5%99%C3%AD%C5%BEku&amp;ZIP=123+45&amp;STATE=St%C5%99edn%C3%AD+Morava&amp;COUNTRY=Czech+Republic&amp;ENCODING=&amp;LANGUAGE_ID=1&amp;IS_TEST=yes&amp;NLALLOW=YES&amp;PROMOTION_NAME=&amp;PROMOTION_COUPON_CODE=</td></tr>
 <tr><td>Internal Request Id:</td><td>1</td></tr>
 </table>
 Generated activation key: WHSFK-TLJJD-5SXZY-YDYJV-NFPJ4<br />

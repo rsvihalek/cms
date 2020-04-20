@@ -1,9 +1,9 @@
 {% if lang == 'en' %}
-{%   set RegistrationId = 'Registration Id' %}
+{%   set TaxId = 'Tax Id' %}
 {%   set VatId = 'VAT Id' %}
 {%   set Phone = 'Phone' %}
 {% else %}
-{%   set RegistrationId = 'IČ' %}
+{%   set TaxId = 'IČ' %}
 {%   set VatId = 'DIČ' %}
 {%   set Phone = 'Telefonní číslo' %}
 {% endif %}
@@ -13,7 +13,7 @@
 {{ contact.Zip }} {{ contact.City }}
 {{ contact.State }}
 {{ contact.Country }}
-{{ RegistrationId }}: {{ contact.RegistrationId }}
+{{ TaxId }}: {{ contact.TaxId }}
 {{ VatId }}: {{ contact.VatId }}
 E-mail: {{ contact.Email }}
 {{ Phone }}: {{ contact.Phone }}

@@ -1,6 +1,6 @@
 -- testConfirmation creates the following records
 DELETE FROM AccountUser WHERE Login='parental@shop.act';
-DELETE FROM Account WHERE InvoiceEmail='parental@shop.act';
+DELETE FROM Account WHERE Email='parental@shop.act';
 
 -- testOrder creates the following records
 DELETE FROM InvoiceItem WHERE InvoiceGuid=UNHEX('add7bf73fc46499899a63b4368eef000');
@@ -48,5 +48,5 @@ DELETE FROM InvoiceItem WHERE InvoiceGuid=UNHEX('b2da7ad3668f4c7c82171bb69694293
 DELETE FROM Invoice WHERE Guid=UNHEX('b2da7ad3668f4c7c82171bb696942936');
 DELETE FROM Purchase WHERE Guid=UNHEX('a6fe7511c74f4c7f9fca732ff8c06b06');
 
-UPDATE Sequence SET Counter=10023 WHERE Uuid=0x3b04f845b6c1415588cf25055c0c340c;
+UPDATE Sequence SET Counter=10025 WHERE Uuid=0x3b04f845b6c1415588cf25055c0c340c;
 UPDATE Sequence SET Counter=2000000 WHERE Uuid=0x09752a88a23a41e29781848cd0746997;

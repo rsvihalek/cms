@@ -33,11 +33,11 @@
       {{ texts.OrderNotPayed }}
 {% endif %}
     </td><td>
-{% if purchase.invoices|length == 0 %}
+{% if purchase.files|length == 0 %}
       {{ purchase.source }}
 {% else %}
-{% for invoice in purchase.invoices %}
-      <a href='/cs/ke-stazeni/faktura/{{ invoice.uuid|lower }}'>{{ invoice.id }}-{{ invoice.label }}</a>{% if not loop.last %}<br />{% endif %} 
+{% for file in purchase.files %}
+      <a href='/cs/ke-stazeni/faktura/{{ file.uuid|lower }}'>{{ file.label }}</a>{% if not loop.last %}<br />{% endif %} 
 {% endfor %}
 {% endif %}
     </td><td><form method='post' style='display: inline-block;'>

@@ -54,8 +54,8 @@ class File
 
 class FileNamed extends File
 {
-  protected $fileNamedUuid = '';
-  protected $name =          '';
+  protected $fileNamedId = 0;
+  protected $name =        '';
 
   public function __construct(string $name, string $sha1, int $size, int $type)
   {
@@ -65,7 +65,7 @@ class FileNamed extends File
     $this->name = $name;
 
     // try to find named file
-    $select = sprintf("SELECT HEX(Uuid) AS Uuid FROM FileNamed " .
+    $select = sprintf("SELECT Id FROM FileNamed " .
                       "WHERE FileId=%d AND Name='%s'",
                       $this->fileId,
                       sqlEscapeString($this->name));
@@ -75,23 +75,24 @@ class FileNamed extends File
 
     if (empty($row))
     {
-      $this->fileNamedUuid = $environment->generateUuid();
-      $insert = sprintf("INSERT INTO FileNamed(Uuid, Name, FileId) VALUES (" .
-                        "0x%s, %s, %d)",
-                        $this->fileNamedUuid,
+      //$this->fileNamedUuid = $environment->generateUuid();
+      $insert = sprintf("INSERT INTO FileNamed(Name, FileId) VALUES (" .
+                        "%s, %d)",
+                        //$this->fileNamedUuid,
                         sqlNullString($name),
                         $this->fileId);
       sqlExecute($insert);
+      $this->fileNamedId = sqlInsertId();
     }
     else
     {
-      $this->fileNamedUuid = $row['Uuid'];
+      $this->fileNamedId = $row['Id'];
     }
   }
 
-  public function getFileNamedUuid(): string
+  public function getFileNamedId(): int
   {
-    return $this->fileNamedUuid;
+    return $this->fileNamedId;
   }
 }
 
@@ -115,6 +116,27 @@ class FileUploaded extends FileNamed
     if (!file_exists($fileName))
     {
       $environment->moveUploadedFile($tmpFilePath, $fileName);
+    }
+  }
+}
+
+class FileContent extends FileNamed
+{
+  public function __construct(string $name, string $content, int $type)
+  {
+    $sha1 = sha1($content);
+    $size = strlen($content);
+
+    // obtain file id and uuid
+    parent::__construct($name, $sha1, $size, $type);
+
+    // store uploaded file
+    $fileName = $this->getFileName();
+    if (!file_exists($fileName))
+    {
+      $file = fopen($fileName, "wb");
+      fwrite($file, $content);
+      fclose($file);
     }
   }
 }

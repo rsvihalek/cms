@@ -24,7 +24,7 @@ class PageSettings extends PageContact
     if ($action == 'changepwd')
     {
       // obtain request parameters
-      $oldpassword = $environment->getParam('password');
+      $oldpassword =  $environment->getParam('password');
       $newpassword1 = $environment->getParam('newpassword1');
       $newpassword2 = $environment->getParam('newpassword2');
 
@@ -61,40 +61,14 @@ class PageSettings extends PageContact
     // handle "update contact information" action
     if ($action == 'updatecontact')
     {
-      // obtain invoicing information
-      $email = $environment->getParam('email');
-      $phone = $environment->getParam('phone');
-      $firstname = $environment->getParam('firstname');
-      $lastname = $environment->getParam('lastname');
-      $company = $environment->getParam('company');
-      $street = $environment->getParam('street');
-      $city = $environment->getParam('city');
-      $zip = $environment->getParam('zip');
-      $state = $environment->getParam('state');
-      $country = $environment->getParam('country');
-      $registrationid = $environment->getParam('registrationid');
-      $vatid = $environment->getParam('vatid');
+      // obtain billing information
+      $accountBilling = $this->getBillingFromParams();
 
       # TODO: check received data for its maximal length
-
       $valid = true;
 
       // update account invoice information
-      $update = "UPDATE Account SET InvoiceEmail=" . sqlNullString($email) . ", " .
-                "InvoiceEmail=" . sqlNullString($email) . ", " .
-                "InvoicePhone=" . sqlNullString($phone) . ", " .
-                "InvoiceFirstName=" . sqlNullString($firstname) . ", " .
-                "InvoiceLastName=" . sqlNullString($lastname) . ", " .
-                "InvoiceCompany=" . sqlNullString($company) . ", " .
-                "InvoiceStreet=" . sqlNullString($street) . ", " .
-                "InvoiceCity=" . sqlNullString($city) . ", " .
-                "InvoiceZip=" . sqlNullString($zip) . ", " .
-                "InvoiceState=" . sqlNullString($state) . ", " .
-                "InvoiceCountry=" . sqlNullString($country) . ", " .
-                "InvoiceRegistrationId=" . sqlNullString($registrationid) . ", " .
-                "InvoiceVatId=" . sqlNullString($vatid) . " " .
-                "WHERE Id=" . $account['id'];
-      sqlExecute($update);
+      $this->updateAccountBilling($accountBilling);
       return;
     }
 
@@ -117,16 +91,9 @@ class PageSettings extends PageContact
     }
     else
     {
-      $select = "SELECT InvoiceEmail, InvoicePhone, InvoiceFirstName, InvoiceLastName, InvoiceCompany, InvoiceStreet, " .
-                "InvoiceCity, InvoiceZip, InvoiceState, InvoiceCountry, InvoiceRegistrationId, InvoiceVatId " .
-                "FROM Account WHERE Id=" . $account['id'];
-      $result = sqlSelect($select);
-      $row = sqlFetchRow($result);
-      sqlFreeResult($result);
-
       $args = [
         'errormsg' => $this->errormsg,
-        'contact' => $this->invoiceContact($row)
+        'contact' =>  $this->invoiceContact()
       ];
 
       return $this->renderTemplate('settings.html.twig', $args);

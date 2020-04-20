@@ -39,13 +39,13 @@ function purchasePayed($purchaseguid)
   $params = [];
 
   // obtain proforma invoice guid
-  $select = "SELECT HEX(Guid) AS Id FROM Invoice " .
-            "WHERE PurchaseGuid=UNHEX('" . $purchaseguid . "') AND Type=1";
+  $select = "SELECT HEX(Uuid) AS Uuid FROM Invoice2 " .
+            "WHERE OrderUuid=UNHEX('" . $purchaseguid . "') AND Type=1";
   $result = sqlSelect($select);
   $row = sqlFetchRow($result);
   if (!empty($row))
   {
-    $proformaguid = $row['Id'];
+    $proformaguid = $row['Uuid'];
 
     $invoiceSequence = new SequenceInvoice();
     $invoiceId = $invoiceSequence->getCurrentAndIncrement();
@@ -53,21 +53,21 @@ function purchasePayed($purchaseguid)
     // create invoice record
     $invoiceguid = $environment->generateUuid();
     $currentdatetime = $environment->getCurrentDateTime();
-    $insert = "INSERT INTO Invoice (Guid, PurchaseGuid, Id, VariableSymbol, Type, Payed, LanguageId, IssueDate, VatDate, ExpireDate, " .
-              "Email, Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId) " .
-              "SELECT UNHEX('" . $invoiceguid . "'), PurchaseGuid, '" . $invoiceId . "', VariableSymbol, 2, 1, LanguageId, " .
+    $insert = "INSERT INTO Invoice2 (Uuid, OrderUuid, Id, VariableSymbol, Type, Payed, LanguageId, IssueDate, VatDate, " .
+              "DueDate, SubjectAccountUuid, CounterpartyUuid) " .
+              "SELECT 0x" . $invoiceguid . ", OrderUuid, '" . $invoiceId . "', VariableSymbol, 2, 1, LanguageId, " .
               "'" . $currentdatetime->format('Y-m-d') . "', " .
               "'" . $currentdatetime->format('Y-m-d') . "', " .
               "'" . $currentdatetime->format('Y-m-d') . "', " .
-              "Email, Phone, FirstName, LastName, Company, Street, City, Zip, State, Country, RegistrationId, VatId " .
-              "FROM Invoice " .
-              "WHERE Guid=UNHEX('" . $proformaguid . "')";
+              "SubjectAccountUuid, CounterpartyUuid " .
+              "FROM Invoice2 " .
+              "WHERE Uuid=0x" . $proformaguid;
     sqlExecute($insert);
 
     // create invoice record items from the proforma ones
-    $insert = "INSERT INTO InvoiceItem (InvoiceGuid, Label, Quantity, Price, Vat) " .
-              "SELECT UNHEX('" . $invoiceguid . "'), Label, Quantity, Price, Vat FROM InvoiceItem " .
-              "WHERE InvoiceGuid=UNHEX('" . $proformaguid . "') ORDER BY Id ASC";
+    $insert = "INSERT INTO Invoice2Item (InvoiceUuid, Label, Quantity, Price, Vat) " .
+              "SELECT UNHEX('" . $invoiceguid . "'), Label, Quantity, Price, Vat FROM Invoice2Item " .
+              "WHERE InvoiceUuid=UNHEX('" . $proformaguid . "') ORDER BY Id ASC";
     sqlExecute($insert);
 
     $invoicepdf = new invoice($invoiceguid);
@@ -207,27 +207,29 @@ function purchaseCancel($purchaseguid, $sendmail)
   // send e-mail to the customer if requested
   if ($sendmail)
   {
-    $select = "SELECT HEX(Guid) AS Guid, Pdf FROM Invoice WHERE PurchaseGuid=0x" . $purchaseguid . " AND Type=1";
+    $select = sprintf("SELECT HEX(Uuid) AS Uuid " .
+                      "FROM Invoice2 WHERE OrderUuid=0x%s AND Type=1",
+                      $purchaseguid);
+    //$select = "SELECT HEX(Guid) AS Guid, Pdf FROM Invoice WHERE PurchaseGuid=0x" . $purchaseguid . " AND Type=1";
     $result = sqlSelect($select);
-
     $row = sqlFetchRow($result);
+    sqlFreeResult($result);
+
     if (!empty($row))
     {
       // load invoice
-      $invoiceguid = $row['Guid'];
-      $pdf =         $row['Pdf'];
-      $invoicepdf = new invoice($invoiceguid);
+      $invoiceguid = $row['Uuid'];
+      $invoice = new invoice($invoiceguid);
 
-      $attachments['proforma-' . $invoicepdf->id . '.pdf'] = $pdf;
+      $attachments = $invoice->getFilesContent();
 
-      $email = $invoicepdf->receiver['Email'];
-      $to[$email] = $invoicepdf->receiver['FirstName'] . " " . $invoicepdf->receiver['LastName'];
+      $email = $invoice->receiver['Email'];
+      $to[$email] = $invoice->receiver['FirstName'] . " " . $invoice->receiver['LastName'];
       $params['%EMAIL%'] = $email;
-      $params['%SYMBOL%'] = $invoicepdf->id;
-      $params['%PRICE%'] = frontendMoney($invoicepdf->pricetotalvat, $invoicepdf->langid);
-      mailSendTemplate($to, 'order-cancel', $invoicepdf->langid, $params, $attachments);
+      $params['%SYMBOL%'] = $invoice->id;
+      $params['%PRICE%'] = frontendMoney($invoice->pricetotalvat, $invoice->langid);
+      mailSendTemplate($to, 'order-cancel', $invoice->langid, $params, $attachments);
     }
-    sqlFreeResult($result);
   }
 }
 ?>

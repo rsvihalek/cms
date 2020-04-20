@@ -111,8 +111,8 @@ class PageAdminReceivedInsert extends PageAdmin
       // create invoice record
       $invoiceUuid = $environment->generateUuid();
       $insert = sprintf("INSERT INTO Invoice2 (Uuid, Type, Id, VariableSymbol, SubjectAccountUuid, CounterpartyUuid, " .
-                        "IssueDate, VatDate, DueDate) " .
-                        "VALUES (0x%s, %d, %s, %s, %s, %s, %s, %s, %s)",
+                        "IssueDate, VatDate, DueDate, CurrencyId) " .
+                        "VALUES (0x%s, %d, %s, %s, %s, %s, %s, %s, %s, %d)",
                         $invoiceUuid,
                         $type,
                         sqlNullString($id),
@@ -121,7 +121,8 @@ class PageAdminReceivedInsert extends PageAdmin
                         sqlNullUuid($counterparty),
                         sqlNullString($issuedate),
                         sqlNullString($vatdate),
-                        sqlNullString($duedate));
+                        sqlNullString($duedate),
+                        $currency);
       sqlExecute($insert);
 
       $order = 0;
@@ -157,10 +158,10 @@ class PageAdminReceivedInsert extends PageAdmin
           $file = new FileUploaded($name, $tmpFilePath, $type);
 
           $uuid = $environment->generateUuid();
-          $insert = sprintf("INSERT INTO Invoice2File(Uuid, FileNamedUuid, InvoiceUuid, `Order`) " .
-                            "VALUES(0x%s, 0x%s, 0x%s, %d)",
+          $insert = sprintf("INSERT INTO Invoice2File(Uuid, FileNamedId, InvoiceUuid, `Order`) " .
+                            "VALUES(0x%s, %d, 0x%s, %d)",
                             $uuid,
-                            $file->getFileNamedUuid(),
+                            $file->getFileNamedId(),
                             $invoiceUuid,
                             ++$fileCount);
           sqlExecute($insert);
@@ -237,7 +238,7 @@ class PageAdminReceivedInsert extends PageAdmin
     $output = parent::generateAdminBody();
 
     $args = [
-      'counterparties' => $this->subjectsList(2),
+      'counterparties' => $this->subjectsList(1, 2),
       'subjects' =>       $this->subjectsList(0),
       'invoice' =>        $this->invoice,
       'currencies' =>     $this->getCurrencies(),

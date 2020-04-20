@@ -65,6 +65,7 @@ function mailSendTemplate($to, $template, $langid, $params=array(), $attachments
   {
     foreach ($attachments as $name => $attachment)
     {
+      logDebug("Attachment: $name");
       $insert = "INSERT INTO MailSentAttachment (MailSentId, Name, Attachment) VALUES (" .
                 $sentmailid . ", " .
                 "'" . $name . "', " .

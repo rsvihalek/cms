@@ -149,11 +149,14 @@ class PageConfirmation extends Page
     $pswdmd5 =  $row['PasswordMd5'];
     $cartUuid = $row['CartUuid'];
 
+    // obtain activities database id
+    $databaseId = 1;
+
     // create account
-    $insert = "INSERT INTO Account (Status, Administrator, InvoiceEmail) VALUES (" .
-              "1, " .
-              "0, " .
-              "'" . strtolower($email) . "')";
+    $insert = sprintf("INSERT INTO Account (Status, Administrator, Email, DatabaseId) " .
+                      "VALUES (1, 0, '%s', %d)",
+                      strtolower($email),
+                      $databaseId);
     sqlExecute($insert);
     $accountid = sqlInsertId();
 
