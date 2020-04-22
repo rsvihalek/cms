@@ -267,9 +267,9 @@ class ShopTest(PhpTest):
             subDirectoryPrefix='terminalkey',
             dateTime=dateTime,
             productUuid='e94f75db85d6482cb40e12a2c32e606f', # ActivityMon Terminal Server
-            quantity=6,
-            customerNumber=10006,
-            activationKeyHash=9257907077,
+            quantity=4,
+            customerNumber=10136,
+            activationKeyHash=4496629857,
             cartItemUuid='db28caec5a78475a97de0ae7c95ffc38', # generated
             purchaseUuid=terminalKeyPurchaseUuid,
             proformaUuid='d678825957bd413084741f0c21a9146e', # generated

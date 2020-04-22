@@ -7,18 +7,31 @@ class ShareItTest(PhpTest):
 
     def _Invoke(self, context):
 
+        # ActivityMon Parental Control
         dateTime = datetime.datetime(2020, 4, 11, 16, 26, 14)
         self.SetCurrentTime(dateTime)
-
-        # ActivityMon Parental Control
-        purchaseUuid = 'b9990c0772944803b3430047c2a66e6c'
+        parentalControlPurchaseUuid = 'b9990c0772944803b3430047c2a66e6c'
         self.Purchase(
             productName =       'ActivityMon Parental Control',
             subDirectory =      'parental_control',
             productId =         '300323950',
             purchaseId =        '300323950',
-            purchaseUuid =      purchaseUuid,
+            purchaseUuid =      parentalControlPurchaseUuid,
             activationKeyUuid = '6832a494bed643278e7f01f715e137c0'
+        )
+
+        # ActivityMon Terminal Server
+        dateTime = datetime.datetime(2020, 4, 12, 13, 26, 14)
+        self.SetCurrentTime(dateTime)
+        terminalServerPurchaseUuid = '8c603bd25de94fc5961733609cd05db5'
+        self.Purchase(
+            productName =       'ActivityMon Terminal Server',
+            quantity =          50,
+            subDirectory =      'terminal_server',
+            productId =         '300390140',
+            purchaseId =        '651051183',
+            purchaseUuid =      terminalServerPurchaseUuid,
+            activationKeyUuid = 'f1441e0a2e314676a2ca1546d8a13328'
         )
         # TODO: add tests for other products
 
@@ -27,7 +40,8 @@ class ShareItTest(PhpTest):
         self.PrepareSessionUuid(sessionUuid)
         self.LoginAsAdmin()
 
-        self.MarkPurchaseAsPayed(purchaseUuid, 'admin_parental_payed')
+        self.MarkPurchaseAsPayed(parentalControlPurchaseUuid, 'admin_parental_payed')
+        #self.MarkPurchaseAsPayed(terminalServerPurchaseUuid, 'admin_terminal_payed')
 
         self.DeleteTestPurchases()
         self.Logout('admin_logout')
