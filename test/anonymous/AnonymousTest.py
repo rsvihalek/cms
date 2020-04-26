@@ -17,8 +17,15 @@ class AnonymousTest(PhpTest):
         # test unknown method (405)
         self.Page(
             resource='/cs/uvod',
-            subDirectory='unknown_method',
+            subDirectory='method_unknown',
             method="DELETEALL"
+        )
+
+        # test HEAD method
+        self.Page(
+            resource='/cs/uvod',
+            subDirectory='method_HEAD',
+            method="HEAD"
         )
 
         self.Home()

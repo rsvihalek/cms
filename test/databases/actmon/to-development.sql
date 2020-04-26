@@ -5,3 +5,6 @@
 
 --DROP TABLE InvoiceItem;
 --DROP TABLE Invoice;
+
+UPDATE HttpMethod SET `Id`=3 WHERE  `Id`=2;
+INSERT INTO HttpMethod (Id, Method) VALUES (2, 'HEAD');
