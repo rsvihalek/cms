@@ -3,8 +3,8 @@
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
 /*!40101 SET NAMES utf8mb4 */;
 
---DROP TABLE InvoiceItem;
---DROP TABLE Invoice;
+DROP TABLE InvoiceItem;
+DROP TABLE Invoice;
 
 UPDATE HttpMethod SET `Id`=3 WHERE  `Id`=2;
 INSERT INTO HttpMethod (Id, Method) VALUES (2, 'HEAD');

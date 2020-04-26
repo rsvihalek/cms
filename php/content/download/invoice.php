@@ -30,8 +30,8 @@ class PageDownloadInvoice extends Page
 
     if (empty($row))
     {
-      $this->downloadObsolete($this->invoiceFileUuid);
-      return;
+      logWarning("Invalid file requested: " . $this->invoiceFileUuid);
+      $environment->exitScript(404);
     }
 
     $sha1 = strtolower($row['HashSha1']);
@@ -54,44 +54,6 @@ class PageDownloadInvoice extends Page
     $this->setHttpHeader("Content-type: $mime");
     $this->setHttpHeader("content-disposition: attachment; filename=\"$name\"");
     $this->appendToOutput($content);
-  }
-
-  private function downloadObsolete(string $invoiceUuid): void
-  {
-    global $environment;
-
-    $select = "SELECT Id, Type, Pdf FROM Invoice WHERE Guid=UNHEX('" . sqlEscapeString($invoiceUuid) . "')";
-    $result = sqlSelect($select);
-    $row = sqlFetchRow($result);
-    sqlFreeResult($result);
-    
-    if (empty($row))
-    {
-      logWarning("Invalid file requested: $invoiceUuid");
-      $environment->exitScript(404);
-    }
-
-    $id =      $row['Id'];
-    $type =    $row['Type'];
-    $content = $row['Pdf'];
-    $this->appendToOutput($content);
-  
-    // prepare name of the downloaded file
-    if ($type == 2)
-    {
-      $filename = "faktura"; // TODO: make this string localizable
-    }
-    else
-    {
-      $filename = "proforma"; // TODO: make this string localizable
-    }
-    $filename .= "-";
-    $filename .= $id;
-    $filename .= ".pdf";
-
-    // set HTTP headers
-    $this->setHttpHeader("Content-type: application/pdf");
-    $this->setHttpHeader("content-disposition: attachment; filename=\"$filename\"");
   }
 }
 $page = new PageDownloadInvoice($parameters);

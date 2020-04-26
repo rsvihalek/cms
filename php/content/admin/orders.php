@@ -347,14 +347,6 @@ class PageAdminOrders extends PageAdmin
     $delete = 'DELETE FROM Invoice2 WHERE OrderUuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
     sqlExecute($delete);
 
-    // delete invoices items
-    $delete = 'DELETE FROM InvoiceItem WHERE InvoiceGuid IN (SELECT Guid FROM Invoice WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0))';
-    sqlExecute($delete);
-
-    // delete purchase invoices
-    $delete = 'DELETE FROM Invoice WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
-    sqlExecute($delete);
-
     // delete test purchases activation keys
     $delete = 'DELETE FROM ActivationKey WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
     sqlExecute($delete);
