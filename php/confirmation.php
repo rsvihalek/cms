@@ -47,7 +47,7 @@ function confirmTimestamp($confirmation)
   
   // store confirmation timestamp
   $currentdatetime = $environment->getCurrentDateTime();
-  $update = "UPDATE Confirmation SET Confirmed='" . $currentdatetime->format('Y-m-d') . "' " .
+  $update = "UPDATE Confirmation SET Confirmed='" . $currentdatetime->format('Y-m-d H:i:s') . "' " .
             "WHERE Guid=UNHEX('" . $confirmation . "') AND (Confirmed IS NULL)";
   sqlExecute($update);
 }
