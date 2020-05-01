@@ -63,6 +63,20 @@ class ApiTest(PhpTest):
         self.SetupResult('uninstall', 'success', 'setup_uninstall',
             ureason='troubles', uemail='honza@troubles.cz', ucomment='je to parada!')
 
+        # test no more activation key to update
+        dateTime = datetime.datetime(2020, 4, 16)
+        self.SetCurrentTime(dateTime)
+        testBackend = {
+            'directory':  'backend_end',
+            'uri':        'backend.php',
+            'remoteaddr': '94.112.62.188',
+            'get':        [
+                'action=updatekeys',
+            ],
+            'extension': 'xml',
+        }
+        self.InvokePhpTest(testBackend)
+
         # test of activation keys update
         dateTime = datetime.datetime(2020, 5, 1)
         self.SetCurrentTime(dateTime)

@@ -70,7 +70,7 @@ class BackEndScript extends Script
         logInformation('No activation key needs to be updated');
 
         // set status to signal there is no expired activation key
-        http_response_code(204);
+        $this->setHttpStatus(204);
       }
       else
       {
