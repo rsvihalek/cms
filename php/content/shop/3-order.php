@@ -66,15 +66,16 @@ class PageShopOrder extends PageShopBase
 
     // create proforma invoice record
     $this->invoiceUuid = $environment->generateUuid();
-    $insert = sprintf("INSERT INTO Invoice2 (Uuid, OrderUuid, Id, VariableSymbol, Type, LanguageId, IssueDate, " .
+    $insert = sprintf("INSERT INTO Invoice2 (Uuid, OrderUuid, Id, VariableSymbol, Type, LanguageId, Accounted, IssueDate, " .
                       "DueDate, SubjectAccountUuid, CounterpartyUuid) " .
-                      "VALUES(0x%s, 0x%s, %s, %s, %d, %d, '%s', '%s', 0x%s, 0x%s)",
+                      "VALUES(0x%s, 0x%s, %s, %s, %d, %d, '%s', '%s', '%s', 0x%s, 0x%s)",
                       $this->invoiceUuid,
                       $purchaseguid,
                       sqlNullString($orderId),
                       sqlNullString($orderId),
                       1, // proforma
                       $session['langid'],
+                      $issuedate->format('Y-m-d'),
                       $issuedate->format('Y-m-d'),
                       $duedate->format('Y-m-d'),
                       $subjectAccountUuid,

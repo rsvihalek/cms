@@ -4,6 +4,7 @@
 {%   set Subject = 'Subject' %}
 {%   set Counterparty = 'Counterparty' %}
 {%   set Unspecified = '<unspecified>' %}
+{%   set Accounted = 'Accounted' %}
 {%   set IssueDate = 'Issue Date' %}
 {%   set VatDate = 'VAT Date' %}
 {%   set DueDate = 'Due Date' %}
@@ -26,6 +27,7 @@
 {%   set Subject = 'Osoba' %}
 {%   set Counterparty = 'Protistrana' %}
 {%   set Unspecified = '<neuveden>' %}
+{%   set Accounted = 'Zaúčtováno' %}
 {%   set IssueDate = 'Datum vystavení' %}
 {%   set VatDate = 'Datum uskutečněného zdanitelného plnění' %}
 {%   set DueDate = 'Datum splatnosti' %}
@@ -74,6 +76,9 @@
 {% endfor %}
   </select><br />
       
+  <label for='accounted'>{{ Accounted }}:</label>
+  <input type='date' id='accounted' name='accounted' value='{{ invoice.accounted }}' /><br />
+
   <label for='issuedate'>{{ IssueDate }}:</label>
   <input type='date' id='issuedate' name='issuedate' value='{{ invoice.issuedate }}' /><br />
 

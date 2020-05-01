@@ -53,12 +53,14 @@ function purchasePayed($purchaseguid)
     // create invoice record
     $invoiceguid = $environment->generateUuid();
     $currentdatetime = $environment->getCurrentDateTime();
-    $insert = "INSERT INTO Invoice2 (Uuid, OrderUuid, Id, VariableSymbol, Type, Payed, LanguageId, IssueDate, VatDate, " .
-              "DueDate, SubjectAccountUuid, CounterpartyUuid) " .
+    $currentDate = $currentdatetime->format('Y-m-d');
+    $insert = "INSERT INTO Invoice2 (Uuid, OrderUuid, Id, VariableSymbol, Type, Payed, LanguageId, Accounted, IssueDate, " .
+              "VatDate, DueDate, SubjectAccountUuid, CounterpartyUuid) " .
               "SELECT 0x" . $invoiceguid . ", OrderUuid, '" . $invoiceId . "', VariableSymbol, 2, 1, LanguageId, " .
-              "'" . $currentdatetime->format('Y-m-d') . "', " .
-              "'" . $currentdatetime->format('Y-m-d') . "', " .
-              "'" . $currentdatetime->format('Y-m-d') . "', " .
+              "'" . $currentDate . "', " .
+              "'" . $currentDate . "', " .
+              "'" . $currentDate . "', " .
+              "'" . $currentDate . "', " .
               "SubjectAccountUuid, CounterpartyUuid " .
               "FROM Invoice2 " .
               "WHERE Uuid=0x" . $proformaguid;

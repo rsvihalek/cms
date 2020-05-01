@@ -85,9 +85,10 @@ class PageAdminOrders extends PageAdmin
 
       // create invoice record
       $invoiceUuid = $environment->generateUuid();
-      $insert = sprintf("INSERT INTO Invoice2 (Uuid, OrderUuid, Id, VariableSymbol, Type, LanguageId, CurrencyId, IssueDate, " .
-                        "VatDate, DueDate, SubjectAccountUuid, CounterpartyUuid) " .
-                        "VALUES (0x%s, 0x%s, '%s', '%s', %d, %d, %d, '%s', '%s', '%s', 0x%s, 0x%s)",
+      $vatDateString = $vatdate->format('Y-m-d');
+      $insert = sprintf("INSERT INTO Invoice2 (Uuid, OrderUuid, Id, VariableSymbol, Type, LanguageId, CurrencyId, Accounted, " .
+                        "IssueDate, VatDate, DueDate, SubjectAccountUuid, CounterpartyUuid) " .
+                        "VALUES (0x%s, 0x%s, '%s', '%s', %d, %d, %d, '%s', '%s', '%s', '%s', 0x%s, 0x%s)",
                         $invoiceUuid,
                         $orderUuid,
                         $invoiceId,
@@ -95,8 +96,9 @@ class PageAdminOrders extends PageAdmin
                         2, // invoice
                         $session['langid'],
                         1, // CZK
+                        $vatDateString,
                         $issuedate->format('Y-m-d'),
-                        $vatdate->format('Y-m-d'),
+                        $vatDateString,
                         $duedate->format('Y-m-d'),
                         $subjectAccountUuid,
                         $counterpartyUuid);

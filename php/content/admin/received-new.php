@@ -10,6 +10,7 @@ class PageAdminReceivedInsert extends PageAdmin
     'varsym' =>       '',
     'subject' =>      '',
     'counterparty' => '',
+    'accounted' =>    '',
     'issuedate' =>    '',
     'vatdate' =>      '',
     'duedate' =>      '',
@@ -37,6 +38,7 @@ class PageAdminReceivedInsert extends PageAdmin
       $varsym =       $environment->getParam('varsym');
       $subject =      $environment->getParam('subject');
       $counterparty = $environment->getParam('counterparty');
+      $accounted =    $environment->getParam('accounted');
       $issuedate =    $environment->getParam('issuedate');
       $vatdate =      $environment->getParam('vatdate');
       $duedate =      $environment->getParam('duedate');
@@ -48,6 +50,7 @@ class PageAdminReceivedInsert extends PageAdmin
         'varsym' =>       $varsym,
         'subject' =>      $subject,
         'counterparty' => $counterparty,
+        'accounted' =>    $accounted,
         'issuedate' =>    $issuedate,
         'vatdate' =>      $vatdate,
         'duedate' =>      $duedate,
@@ -61,9 +64,9 @@ class PageAdminReceivedInsert extends PageAdmin
         return true;
       }*/
 
-      if (empty($vatdate))
+      if (empty($accounted))
       {
-        logError('Empty VAT date');
+        logError('Empty accounted date');
         // TODO: handle invalid id
         return true;
       }
@@ -111,14 +114,15 @@ class PageAdminReceivedInsert extends PageAdmin
       // create invoice record
       $invoiceUuid = $environment->generateUuid();
       $insert = sprintf("INSERT INTO Invoice2 (Uuid, Type, Id, VariableSymbol, SubjectAccountUuid, CounterpartyUuid, " .
-                        "IssueDate, VatDate, DueDate, CurrencyId) " .
-                        "VALUES (0x%s, %d, %s, %s, %s, %s, %s, %s, %s, %d)",
+                        "Accounted, IssueDate, VatDate, DueDate, CurrencyId) " .
+                        "VALUES (0x%s, %d, %s, %s, %s, %s, '%s', %s, %s, %s, %d)",
                         $invoiceUuid,
                         $type,
                         sqlNullString($id),
                         sqlNullString($varsym),
                         sqlNullUuid($subject),
                         sqlNullUuid($counterparty),
+                        $accounted,
                         sqlNullString($issuedate),
                         sqlNullString($vatdate),
                         sqlNullString($duedate),

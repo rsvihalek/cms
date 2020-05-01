@@ -6,5 +6,12 @@
 DROP TABLE InvoiceItem;
 DROP TABLE Invoice;
 
+ALTER TABLE Invoice2
+	ADD COLUMN `Accounted` DATE NULL AFTER `CounterpartyUuid`;
+UPDATE Invoice2 SET Accounted=VatDate WHERE NOT VatDate IS NULL;
+UPDATE Invoice2 SET Accounted=IssueDate WHERE VatDate IS NULL;
+ALTER TABLE Invoice2
+	CHANGE COLUMN `Accounted` `Accounted` DATE NOT NULL AFTER `CounterpartyUuid`;
+
 UPDATE HttpMethod SET `Id`=3 WHERE  `Id`=2;
 INSERT INTO HttpMethod (Id, Method) VALUES (2, 'HEAD');

@@ -11,6 +11,7 @@ class AdminTest(PhpTest):
             'varsym',
             'subject',
             'counterparty',
+            'accounted',
             'issuedate',
             'vatdate',
             'duedate',
@@ -130,16 +131,17 @@ class AdminTest(PhpTest):
         #    subDirectory='received_invalidid'
         #)
 
-        # test invalid VAT date of new received invoice        
+        # test invalid accounted date of new received invoice        
         self.NewReceivedInvoice(
             invoice=invoice,
-            subDirectory='received_invalidvatdate'
+            subDirectory='received_invalidaccounted'
         )
         # TODO: test more invalid items
         # TODO: test no items
 
         invoice['counterparty'] = '7d2c50463e8348b0b65fb8910a58c80d'
         invoice['subject'] = 'b6d7bc6fcead4b4b8d0780c1b2200dc6'
+        invoice['accounted'] = '2020-01-01'
         invoice['vatdate'] = '2020-01-01'
 
         invoice['label1'] =    'WD My Cloud'
@@ -181,6 +183,7 @@ class AdminTest(PhpTest):
 
         # test submit the invoice with same file and name
         invoice['id'] = '2200003486'
+        invoice['accounted'] = '2020-02-17'
         invoice['vatdate'] = '2020-02-17'
 
         invoice['quantity2'] = '2'

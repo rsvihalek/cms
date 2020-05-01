@@ -26,13 +26,13 @@ class PageAdminReceived extends PageAdmin
   protected function generateAdminBody(): string
   {
     $invoices = [];
-    $select = sprintf("SELECT HEX(i.Uuid) AS Uuid, i.Id AS InvoiceId, cp.Name AS Counterparty, i.VatDate, ii.Label, " .
-                      "ii.Quantity, ii.Price, ii.Vat " .
+    $select = sprintf("SELECT HEX(i.Uuid) AS Uuid, i.Id AS InvoiceId, cp.Name AS Counterparty, i.Accounted, i.VatDate, " .
+                      "ii.Label, ii.Quantity, ii.Price, ii.Vat " .
                       "FROM Invoice2Item ii LEFT OUTER JOIN Invoice2 i ON ii.InvoiceUuid=i.Uuid " .
                       "LEFT OUTER JOIN SubjectBilling cpb ON i.CounterpartyUuid=cpb.Uuid " .
                       "LEFT OUTER JOIN Subject cp ON cpb.SubjectUuid=cp.Uuid " .
                       "WHERE i.Type=3 " .
-                      "ORDER BY i.VatDate DESC, i.Uuid, ii.`Order` ASC, ii.Label ASC");
+                      "ORDER BY i.Accounted DESC, i.Uuid, ii.`Order` ASC, ii.Label ASC");
     $result = sqlSelect($select);
 
     $prevInvoiceUuid = null;
@@ -54,6 +54,7 @@ class PageAdminReceived extends PageAdmin
       if ($invoiceuuid != $prevInvoiceUuid)
       {
         $counterparty = $row['Counterparty'];
+        $accounted =    $row['Accounted'];
         $vatdate =      $row['VatDate'];
 
         if (!empty($invoice))
@@ -70,6 +71,7 @@ class PageAdminReceived extends PageAdmin
           'uuid' =>         $invoiceuuid,
           'id' =>           $invoiceid,
           'counterparty' => $counterparty,
+          'accounted' =>    frontendDate($vatdate),
           'vatdate' =>      frontendDate($vatdate)
         ];
         $items = [];
