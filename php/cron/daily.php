@@ -1,6 +1,7 @@
 <?php
 include_once(__DIR__ . '/cron.php');
 include_once(__DIR__ . '/../purchase.php');
+include_once(__DIR__ . '/../mail.php');
 include_once(__DIR__ . '/../notification.php');
 
 class ScriptCronDaily extends ScriptCron
@@ -22,6 +23,7 @@ class ScriptCronDaily extends ScriptCron
     $this->cancelOrders();
   
     $this->mailYesterdayIssues();
+    $this->mailAccountingForms();
   
     logInformation('Cron actions successfully finished...');
   }
@@ -167,6 +169,44 @@ class ScriptCronDaily extends ScriptCron
 
       // generate end of table
       $issues .= "</table>\n";
+    }
+  }
+
+  private function mailAccountingForms(): void
+  {
+    $accountId = 1;
+
+    $day = intval($this->now->format('d'));
+    if ($day == 10)
+    {
+      $dateToHandle = $this->monthAgo;
+      $year =  intval($dateToHandle->format('Y'));
+      $month = intval($dateToHandle->format('m'));
+
+      $attachments = [];
+
+      # add summary report into the attachments
+      $form = new FormSummaryReport($accountId, $year, $month);
+      $attachments['souhrnne-hlaseni.pdf'] = $form->generatePdf();
+
+      # add VAT forms into the attachments
+      if (($month == 3) || ($month == 6) || ($month == 9) || ($month == 12))
+      {
+        $quarter = intval(($month - 1) / 3) + 1;
+
+        # add control report into the attachments
+        $form = new FormControlReport($accountId, $year, $quarter);
+        $attachments['kontrolni-hlaseni.pdf'] = $form->generatePdf();
+
+        # add VAT report into the attachments
+        $form = new FormVatReport($accountId, $year, $quarter);
+        $attachments['priznani-k-dph.pdf'] = $form->generatePdf();
+      }
+
+      $to = [
+        'svihalek@activitymon.com' => ''
+      ];
+      mailSendTemplate($to, 'accounting-forms', 1, [], $attachments);
     }
   }
 }

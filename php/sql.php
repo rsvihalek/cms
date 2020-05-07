@@ -114,7 +114,7 @@ function sqlNull($value)
   {
     if ($value != '')
     {
-      return $value;
+      return strval($value);
     }
   }
   return 'NULL';

@@ -32,7 +32,7 @@ class AdminTest(PhpTest):
         dateTime = datetime.datetime(2020, 4, 8, 16, 6, 51)
         self.SetCurrentTime(dateTime)
 
-        sessionUuid = '5e0499094a4944cc8573effc5a16d145'
+        sessionUuid = 'bbb30104c51b4d08a8904a1edb460dc6'
         self.PrepareSessionUuid(sessionUuid)
         self.LoginAsAdmin('login')
 
@@ -108,110 +108,6 @@ class AdminTest(PhpTest):
             action='cancel',
             get=get)
 
-        # received invoices
-        self.Page(
-            resource='/cs/administrace/prijate-faktury',
-            subDirectory='received'
-        )
-
-        self.Page(
-            resource='/cs/administrace/prijate-faktury/nova',
-            subDirectory='received_newform'
-        )
-
-        invoice = {}
-        for item in self.invoiceItems:
-            invoice[item] = ''
-        invoice['type'] = '3'
-        invoice['currency'] = '1'
-
-        # test invalid id of new received invoice
-        #self.NewReceivedInvoice(
-        #    invoice=invoice,
-        #    subDirectory='received_invalidid'
-        #)
-
-        # test invalid accounted date of new received invoice        
-        self.NewReceivedInvoice(
-            invoice=invoice,
-            subDirectory='received_invalidaccounted'
-        )
-        # TODO: test more invalid items
-        # TODO: test no items
-
-        invoice['counterparty'] = '7d2c50463e8348b0b65fb8910a58c80d'
-        invoice['subject'] = 'b6d7bc6fcead4b4b8d0780c1b2200dc6'
-        invoice['accounted'] = '2020-01-01'
-        invoice['vatdate'] = '2020-01-01'
-
-        invoice['label1'] =    'WD My Cloud'
-        invoice['quantity1'] = ''
-        invoice['price1'] =    ''
-        invoice['vat1'] =      ''
-        invoice['pricevat1'] = '13990'
-
-        invoice['label2'] =    'Pinnacle Studio'
-        invoice['quantity2'] = '1'
-        invoice['price2'] =    '1 817.36'
-        invoice['vat2'] =      '0.21'
-        invoice['pricevat2'] = ''
-
-        dateTime = datetime.datetime(2020, 4, 9)
-        self.SetCurrentTime(dateTime)
-        self.PrepareUuids([
-            'c66b9a964f7a4051bf07d1ed54dee5e3', # invoice
-            '78436d31a463487aa7b45316112f2ecd', # invoice file
-        ])
-        files = [
-            'file1=alza_cz.pdf'
-        ]
-        self.NewReceivedInvoice(
-            invoice=invoice,
-            subDirectory='received_new',
-            files=files
-        )
-
-        self.Page(
-            resource='/cs/administrace/prijate-faktury',
-            subDirectory='received2'
-        )
-
-        self.DownloadInvoicePdf(
-            invoiceUuid='78436d31a463487aa7b45316112f2ecd',
-            subDirectory='received_file'
-        )
-
-        # test submit the invoice with same file and name
-        invoice['id'] = '2200003486'
-        invoice['accounted'] = '2020-02-17'
-        invoice['vatdate'] = '2020-02-17'
-
-        invoice['quantity2'] = '2'
-
-        self.PrepareUuids([
-            '3beaad9fc79949f68b5bc441f2a69069', # invoice
-            'fa8ffe2c90194e82bd5e93504d86fe6c', # invoice file
-        ])
-        files = [
-            'file1=alza_cz.pdf'
-        ]
-        self.NewReceivedInvoice(
-            invoice=invoice,
-            subDirectory='received_new2',
-            files=files
-        )
-
-        self.Page(
-            resource='/cs/administrace/prijate-faktury',
-            subDirectory='received3'
-        )
-
-        # accounting
-        self.Page(
-            resource='/cs/administrace/ucetnictvi',
-            subDirectory='accounting'
-        )
-
         # news
         self.Page(
             resource='/cs/administrace/novinky',
@@ -249,18 +145,4 @@ class AdminTest(PhpTest):
             resource='/cs/ke-stazeni/aktivacni-klic/' + activationKeyUuid,
             subDirectory=subDirectory,
             extension='pdf'
-        )
-
-    def NewReceivedInvoice(self, invoice, subDirectory, files=None):
-
-        post = []
-        for item in self.invoiceItems:
-            post.append('{}={}'.format(item, invoice[item]))
-
-        self.Page(
-            resource='/cs/administrace/prijate-faktury/nova',
-            subDirectory=subDirectory,
-            action='insert',
-            post=post,
-            files=files
         )

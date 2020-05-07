@@ -1,6 +1,6 @@
-Date: Wed, 22 Apr 2020 20:43:22 +0000
+Date: Tue, 5 May 2020 18:18:30 +0000
 From: ActivityMon Software <info@ActivityMon.com>
-Message-ID: <VlqEz9HhfosRrveJl9kLnDDnlqYzxxsG0XIi8GDoyLw@Win10Develop>
+Message-ID: <ShEcVP0Edm7nRnrCIIkmaBnXQ79m1jqGwFtNDyZKx0@Win10Develop>
 X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
 MIME-Version: 1.0
 Content-Type: text/html; charset=UTF-8
@@ -35,6 +35,6 @@ Subject: ShareIt notification
 <tr><td>POST data:</td><td>PURCHASE_ID=651051183&amp;RUNNING_NO=1&amp;PURCHASE_DATE=11%2F04%2F2020&amp;PRODUCT_NAME=ActivityMon+Terminal+Server&amp;PRODUCT_ID=300390140&amp;QUANTITY=50&amp;REG_NAME=Lojza+Podru%C5%BE%C3%A1k&amp;ADDITIONAL1=&amp;ADDITIONAL2=&amp;RESELLER=&amp;LASTNAME=Podru%C5%BE%C3%A1k&amp;FIRSTNAME=Lojza&amp;COMPANY=Lojzovic+spole%C4%8Dnost&amp;EMAIL=lojza%40company.cz&amp;PHONE=123+456+789&amp;FAX=&amp;STREET=Ulice+98%2F7&amp;CITY=Mesto+8+-+U+k%C5%99%C3%AD%C5%BEku&amp;ZIP=123+45&amp;STATE=St%C5%99edn%C3%AD+Morava&amp;COUNTRY=Czech+Republic&amp;ENCODING=&amp;LANGUAGE_ID=1&amp;IS_TEST=yes&amp;NLALLOW=YES&amp;PROMOTION_NAME=&amp;PROMOTION_COUPON_CODE=</td></tr>
 <tr><td>Internal Request Id:</td><td>1</td></tr>
 </table>
-Generated activation key: ATSFK-ULKFD-5S55Y-YDYE7-ULTYT<br />
+Generated activation key: ATSFK-ULRUD-5S55Y-YDY2K-PYSE1<br />
 </body>
 </html>

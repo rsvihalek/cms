@@ -1,6 +1,6 @@
 <?php
 
-function mailSendTemplate($to, $template, $langid, $params=array(), $attachments=NULL)
+function mailSendTemplate($to, $template, $langid, $params=[], $attachments=null)
 {
   global $environment;
 

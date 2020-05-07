@@ -1,0 +1,97 @@
+{% if session.lang == 'en' %}
+{%   set RowNumber = 'Row Number' %}
+{%   set VatId = 'Counterparty VAT Id' %}
+{%   set InvoiceId = 'Invoice Id' %}
+{%   set VatDate = 'VAT Date' %}
+{%   set Vat21Base = 'VAT Base 1' %}
+{%   set Vat21Amount = 'VAT 1' %}
+{%   set Vat15Base = 'VAT Base 2' %}
+{%   set Vat15Amount = 'VAT 2' %}
+{%   set CountryId = 'Country Id' %}
+{%   set ReceiverVatId = 'Receiver VAT Id' %}
+{%   set Count = 'Number of Invoices' %}
+{%   set Amount = 'Total Amount' %}
+{% else %}
+{%   set RowNumber = 'Číslo řádku' %}
+{%   set VatId = 'DIČ protistrany' %}
+{%   set InvoiceId = 'Ev. číslo daňového dokladu' %}
+{%   set VatDate = 'DPPD' %}
+{%   set Vat21Base = 'Základ daně 1' %}
+{%   set Vat21Amount = 'Daň 1' %}
+{%   set Vat15Base = 'Základ daně 2' %}
+{%   set Vat15Amount = 'Daň 2' %}
+{%   set CountryId = 'Kód země' %}
+{%   set ReceiverVatId = 'DIČ pořizovatele zboží' %}
+{%   set Count = 'Počet plnění' %}
+{%   set Amount = 'Celková hodnota plnění v Kč' %}
+{% endif %}
+
+<h3>{{ title }}</h3>
+<table>
+{% for row in rows %}
+{% if row.type == 'label' %}
+</table>
+
+<h4>{{ row.name }} {{ row.label }}</h4>
+<table>
+{% elseif row.type == 'invoices' %}
+</table>
+
+<h4>{{ row.name }} {{ row.label }}</h4>
+<table>
+  <tr>
+    <th>{{ RowNumber }}</th>
+    <th>{{ VatId }}</th>
+    <th>{{ InvoiceId }}</th>
+    <th>{{ VatDate }}</th>
+    <th>{{ Vat21Base }}</th>
+    <th>{{ Vat21Amount }}</th>
+    <th>{{ Vat15Base }}</th>
+    <th>{{ Vat15Amount }}</th>
+  </tr>
+{% for invoice in row.result %}
+  <tr>
+    <td>{{ loop.index }}</td>
+    <td>{{ invoice.vatid }}</td>
+    <td>{{ invoice.id }}</td>
+    <td>{{ invoice.vatdate }}</td>
+    <td>{{ invoice.price1 }}</td>
+    <td>{{ invoice.vat1 }}</td>
+    <td>{{ invoice.price2 }}</td>
+    <td>{{ invoice.vat2 }}</td>
+  </tr>
+{% endfor %}
+</table>
+<table>
+{% elseif row.type == 'subjects' %}
+</table>
+
+<h4>{{ row.name }} {{ row.label }}</h4>
+<table>
+  <tr>
+    <th>{{ RowNumber }}</th>
+    <th>{{ CountryId }}</th>
+    <th>{{ ReceiverVatId }}</th>
+    <th>{{ Count }}</th>
+    <th>{{ Amount }}</th>
+  </tr>
+{% for subject in row.result %}
+  <tr>
+    <td>{{ loop.index }}</td>
+    <td>{{ subject.countryid }}</td>
+    <td>{{ subject.vatid }}</td>
+    <td>{{ subject.count }}</td>
+    <td>{{ subject.amount }}</td>
+  </tr>
+{% endfor %}
+</table>
+<table>
+{% elseif row.type == 'money' %}
+  <tr>
+    <td>{{ row.name }}</td>
+    <td>{{ row.label }}</td>
+    <td>{{ row.result }}</td>
+  </tr>
+{% endif %}
+{% endfor %}
+</table>

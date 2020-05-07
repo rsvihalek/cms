@@ -308,7 +308,7 @@ function frontendNews($visibility, $langid)
   return $block;
 }
 
-function frontendMoney($money, $langid = null)
+function frontendMoney($money, $langid = null, $currencyId = 1)
 {
   global $session;
 
@@ -317,12 +317,23 @@ function frontendMoney($money, $langid = null)
     $langid = $session['langid'];
   }
 
-  switch ($langid) {
-
-  case 0: return number_format($money, 2, '.', ',');
+  switch ($currencyId) {
 
   default:
-  case 0: return number_format($money, 2, ',', ' ') . " Kč";
+    logError("Unknown currency id: $currencyId");
+    // continue
+
+  case 1: $currency = 'Kč'; break;
+  case 2: $currency = '€';  break;
+
+  }
+
+  switch ($langid) {
+
+  case 0: return number_format($money, 2, '.', ',') . " $currency";
+    
+  default:
+  case 1: return number_format($money, 2, ',', ' ') . " $currency";
 
   }
 }
@@ -409,7 +420,7 @@ function frontendDuration($duration)
   return $str;
 }
 
-function frontendLoadHtml(&$html, $langid = NULL)
+function frontendLoadHtml(&$html, $langid = null): void
 {
   global $session;
 
@@ -418,7 +429,7 @@ function frontendLoadHtml(&$html, $langid = NULL)
     return;
   }
 
-  if (!isset($langid))
+  if (is_null($langid))
   {
     $langid = $session['langid'];
   }

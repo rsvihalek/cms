@@ -17,7 +17,7 @@ class PageAdmin extends Page
 
     $this->links['AdminSummary'] = '';
     $this->links['AdminOrders'] = '';
-    $this->links['AdminReceived'] = '';
+//    $this->links['AccountingInvoicesReceived'] = '';
     $this->links['AdminAccounting'] = '';
     $this->links['AdminNews'] = '';
     $this->links['AdminWebSites'] = '';
@@ -63,7 +63,7 @@ class PageAdmin extends Page
   {
     $output = $this->generateALink('AdminSummary', $this->texts['Summary']) . '&nbsp;&nbsp;';
     $output .= $this->generateALink('AdminOrders', $this->texts['Orders']) . '&nbsp;&nbsp;';
-    $output .= $this->generateALink('AdminReceived', $this->texts['AdminReceived']) . '&nbsp;&nbsp;';
+//    $output .= $this->generateALink('AdminReceived', $this->texts['AdminReceived']) . '&nbsp;&nbsp;';
     $output .= $this->generateALink('AdminAccounting', $this->texts['Accounting']) . '&nbsp;&nbsp;';
     $output .= $this->generateALink('AdminNews', 'Novinky') . '&nbsp;&nbsp;';
     $output .= $this->generateALink('AdminWebSites', 'Kategorizace webů') . '&nbsp;&nbsp;';

@@ -1,0 +1,223 @@
+from test.phptest import PhpTest
+import datetime
+
+class AccountingTest(PhpTest):
+    def __init__(self):
+        super(AccountingTest, self).__init__('accounting')
+
+        self.invoiceItems = [
+            'type',
+            'id',
+            'varsym',
+            'subject',
+            'counterparty',
+            'accounted',
+            'issuedate',
+            'vatdate',
+            'duedate',
+            'currency'
+        ]
+        for index in range(1, 7):
+            item = [
+                'label' + str(index),
+                'quantity' + str(index),
+                'price' + str(index),
+                'vat' + str(index),
+                'pricevat' + str(index)
+            ]
+            self.invoiceItems.extend(item)
+
+    def _Invoke(self, context):
+
+        dateTime = datetime.datetime(2020, 4, 8, 16, 6, 51)
+        self.SetCurrentTime(dateTime)
+
+        sessionUuid = '5e0499094a4944cc8573effc5a16d145'
+        self.PrepareSessionUuid(sessionUuid)
+        self.LoginAsAdmin('login')
+
+        # accounting
+        self.Page(
+            resource='/cs/administrace/ucetnictvi',
+            subDirectory='accounting'
+        )
+
+        # souhrnne hlaseni - leden
+        self.FormRequests(
+            formUuid='1caf9557553640ac9a881c415c2ebe34',
+            formUrl='souhrnne-hlaseni/2020-1',
+            subDirectory='form_sumreport01'
+        )
+
+        # souhrnne hlaseni - unor
+        self.FormRequests(
+            formUuid='6a49736394784d319a679a95c108cc0f',
+            formUrl='souhrnne-hlaseni/2020-2',
+            subDirectory='form_sumreport02'
+        )
+
+        # souhrnne hlaseni - brezen
+        self.FormRequests(
+            formUuid='c7793a6b324b4a9f95c232cae02b4ead',
+            formUrl='souhrnne-hlaseni/2020-3',
+            subDirectory='form_sumreport03'
+        )
+
+        # kontrolni hlaseni
+        self.FormRequests(
+            formUuid='d1aee4b248e64a4f82f5012c504fc420',
+            formUrl='kontrolni-hlaseni/2020-i',
+            subDirectory='form_controlreport'
+        )
+
+        # priznani k DPH
+        self.FormRequests(
+            formUuid='1da4d9180cec41bf80542b21d60d4c71',
+            formUrl='priznani-k-dph/2020-i',
+            subDirectory='form_vatreport'
+        )
+
+        # received invoices
+        self.Page(
+            resource='/cs/ucetnictvi/faktury/prijate/2020-i',
+            subDirectory='invoices_received'
+        )
+
+        # issued invoices
+        self.Page(
+            resource='/cs/ucetnictvi/faktury/vydane/2020-i',
+            subDirectory='invoices_issued'
+        )
+
+        # proforma invoices
+        self.Page(
+            resource='/cs/ucetnictvi/faktury/proforma/2020-i',
+            subDirectory='invoices_proforma'
+        )
+
+        # new invoice
+        self.Page(
+            resource='/cs/ucetnictvi/faktury/nova',
+            subDirectory='new_form'
+        )
+
+        invoice = {}
+        for item in self.invoiceItems:
+            invoice[item] = ''
+        invoice['type'] = '3'
+        invoice['currency'] = '1'
+
+        # test invalid id of new received invoice
+        #self.NewInvoice(
+        #    invoice=invoice,
+        #    subDirectory='received_invalidid'
+        #)
+
+        # test invalid accounted date of new received invoice        
+        self.NewInvoice(
+            invoice=invoice,
+            subDirectory='new_invalidaccounted'
+        )
+        # TODO: test more invalid items
+        # TODO: test no items
+
+        invoice['counterparty'] = '7d2c50463e8348b0b65fb8910a58c80d'
+        invoice['subject'] = 'b6d7bc6fcead4b4b8d0780c1b2200dc6'
+        invoice['accounted'] = '2020-01-01'
+        invoice['vatdate'] = '2020-01-01'
+
+        invoice['label1'] =    'WD My Cloud'
+        invoice['quantity1'] = ''
+        invoice['price1'] =    ''
+        invoice['vat1'] =      ''
+        invoice['pricevat1'] = '13990'
+
+        invoice['label2'] =    'Pinnacle Studio'
+        invoice['quantity2'] = '1'
+        invoice['price2'] =    '1 817.36'
+        invoice['vat2'] =      '0.21'
+        invoice['pricevat2'] = ''
+
+        dateTime = datetime.datetime(2020, 4, 9)
+        self.SetCurrentTime(dateTime)
+        self.PrepareUuids([
+            'c66b9a964f7a4051bf07d1ed54dee5e3', # invoice
+            '78436d31a463487aa7b45316112f2ecd', # invoice file
+        ])
+        files = [
+            'file1=alza_cz.pdf'
+        ]
+        self.NewInvoice(
+            invoice=invoice,
+            subDirectory='new',
+            files=files
+        )
+
+        self.Page(
+            resource='/cs/ucetnictvi/faktury/prijate/2020-i',
+            subDirectory='invoices_received2'
+        )
+
+        self.DownloadInvoicePdf(
+            invoiceUuid='78436d31a463487aa7b45316112f2ecd',
+            subDirectory='invoices_file'
+        )
+
+        # test submit the invoice with same file and name
+        invoice['id'] = '2200003486'
+        invoice['accounted'] = '2020-02-17'
+        invoice['vatdate'] = '2020-02-17'
+
+        invoice['quantity2'] = '2'
+
+        self.PrepareUuids([
+            '3beaad9fc79949f68b5bc441f2a69069', # invoice
+            'fa8ffe2c90194e82bd5e93504d86fe6c', # invoice file
+        ])
+        files = [
+            'file1=alza_cz.pdf'
+        ]
+        self.NewInvoice(
+            invoice=invoice,
+            subDirectory='new2',
+            files=files
+        )
+
+        self.Page(
+            resource='/cs/ucetnictvi/faktury/prijate/2020-i',
+            subDirectory='invoices_received3'
+        )
+
+        self.Logout()
+
+    def FormRequests(self, formUuid, formUrl, subDirectory):
+        self.PrepareUuids([
+            formUuid, # form
+        ])
+        self.Page(
+            resource='/cs/ucetnictvi/' + formUrl,
+            subDirectory=subDirectory
+        )
+        self.Page(
+            resource='/cs/ucetnictvi/' + formUrl,
+            subDirectory=subDirectory
+        )
+        self.Page(
+            resource='/cs/ucetnictvi/pdf/' + formUuid,
+            subDirectory=subDirectory + '_pdf',
+            extension='pdf'
+        )
+
+    def NewInvoice(self, invoice, subDirectory, files=None):
+
+        post = []
+        for item in self.invoiceItems:
+            post.append('{}={}'.format(item, invoice[item]))
+
+        self.Page(
+            resource='/cs/ucetnictvi/faktury/nova',
+            subDirectory=subDirectory,
+            action='insert',
+            post=post,
+            files=files
+        )

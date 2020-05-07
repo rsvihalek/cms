@@ -1,0 +1,15 @@
+DELETE FROM Invoice2 WHERE Uuid=0xc66b9a964f7a4051bf07d1ed54dee5e3;
+DELETE FROM Invoice2Item WHERE InvoiceUuid=0xc66b9a964f7a4051bf07d1ed54dee5e3;
+DELETE FROM FileNamed WHERE Id=(SELECT FileNamedId FROM Invoice2File WHERE InvoiceUuid=0xc66b9a964f7a4051bf07d1ed54dee5e3);
+DELETE FROM Invoice2File WHERE InvoiceUuid=0xc66b9a964f7a4051bf07d1ed54dee5e3;
+
+DELETE FROM Invoice2 WHERE Uuid=0x3beaad9fc79949f68b5bc441f2a69069;
+DELETE FROM Invoice2Item WHERE InvoiceUuid=0x3beaad9fc79949f68b5bc441f2a69069;
+DELETE FROM FileNamed WHERE Id=(SELECT FileNamedId FROM Invoice2File WHERE InvoiceUuid=0x3beaad9fc79949f68b5bc441f2a69069);
+DELETE FROM Invoice2File WHERE InvoiceUuid=0x3beaad9fc79949f68b5bc441f2a69069;
+
+DELETE FROM Form;
+DELETE FROM FormRow;
+DELETE FROM FormList;
+DELETE FROM FormListInvoice;
+--DELETE FROM FormFile;

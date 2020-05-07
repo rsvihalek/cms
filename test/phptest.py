@@ -360,3 +360,10 @@ class PhpTest(object):
             action='coupon',
             post=post
         )
+
+    def DownloadInvoicePdf(self, invoiceUuid, subDirectory):
+        self.Page(
+            resource='/cs/ke-stazeni/faktura/' + invoiceUuid,
+            subDirectory=subDirectory,
+            extension='pdf'
+        )

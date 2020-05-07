@@ -3,6 +3,7 @@ include_once(__DIR__ . '/invoice.php');
 include_once(__DIR__ . '/mail.php');
 include_once(__DIR__ . '/actkey.php');
 include_once(__DIR__ . '/sequence.php');
+include_once(__DIR__ . '/accounting/FormFactory.php');
 
 function purchasePayed($purchaseguid)
 {
@@ -50,10 +51,13 @@ function purchasePayed($purchaseguid)
     $invoiceSequence = new SequenceInvoice();
     $invoiceId = $invoiceSequence->getCurrentAndIncrement();
 
-    // create invoice record
+    // invalidate affacted forms
     $invoiceguid = $environment->generateUuid();
     $currentdatetime = $environment->getCurrentDateTime();
     $currentDate = $currentdatetime->format('Y-m-d');
+    formInvalidate($currentDate);
+
+    // create invoice record
     $insert = "INSERT INTO Invoice2 (Uuid, OrderUuid, Id, VariableSymbol, Type, Payed, LanguageId, Accounted, IssueDate, " .
               "VatDate, DueDate, SubjectAccountUuid, CounterpartyUuid) " .
               "SELECT 0x" . $invoiceguid . ", OrderUuid, '" . $invoiceId . "', VariableSymbol, 2, 1, LanguageId, " .

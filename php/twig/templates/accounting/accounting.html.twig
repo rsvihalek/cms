@@ -1,0 +1,32 @@
+{% if session.lang == 'en' %}
+{%   set Quarter = 'Quarter' %}
+{%   set ControlReport = 'Control Report' %}
+{%   set VatReport = 'VAT Report' %}
+{%   set SummaryReport = 'Summary Report' %}
+{%   set InvoicesProforma = 'Proforma Invoices' %}
+{%   set InvoicesIssued = 'Issued Invoices' %}
+{%   set InvoicesReceived = 'Received Invoices' %}
+{% else %}
+{%   set Quarter = 'čtvrtletí' %}
+{%   set ControlReport = 'Kontrolní hlášení' %}
+{%   set VatReport = 'Přiznání k DPH' %}
+{%   set SummaryReport = 'Souhrnné hlášení' %}
+{%   set InvoicesProforma = 'Proforma faktury' %}
+{%   set InvoicesIssued = 'Vydané faktury' %}
+{%   set InvoicesReceived = 'Přijaté faktury' %}
+{% endif %}
+{% for year in years %}
+<h2>{{ year.number }}</h2>
+{% for quarter in year.quarters %}
+  <h3>{{ quarter.number }}. {{ Quarter }}</h3>
+    <a href='{{ links.AccountingControlReport }}/{{ year.number }}-{{ quarter.label }}'>{{ ControlReport }}</a>
+    <a href='{{ links.AccountingVatReport }}/{{ year.number }}-{{ quarter.label }}'>{{ VatReport }}</a><br />
+{% for month in quarter.months %}
+    <a href='{{ links.AccountingSummaryReport }}/{{ year.number }}-{{ month.number }}'>{{ month.number }}. {{ SummaryReport }}</a>{% if loop.last %}<br />{% endif %}
+{% endfor %}
+
+    <a href='{{ links.AccountingInvoicesProforma }}/{{ year.number }}-{{ quarter.label }}'>{{ InvoicesProforma }}</a>
+    <a href='{{ links.AccountingInvoicesIssued }}/{{ year.number }}-{{ quarter.label }}'>{{ InvoicesIssued }}</a>
+    <a href='{{ links.AccountingInvoicesReceived }}/{{ year.number }}-{{ quarter.label }}'>{{ InvoicesReceived }}</a>
+{% endfor %}
+{% endfor %}
