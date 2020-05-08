@@ -148,3 +148,6 @@ INSERT INTO MailTemplate (`MailId`, `LanguageId`, `Subject`, `Html`) VALUES (8, 
 
 ALTER TABLE MailSentAttachment
 	CHANGE COLUMN `Name` `Name` VARCHAR(30) NOT NULL COLLATE 'ascii_general_ci' AFTER `MailSentId`;
+
+INSERT INTO SiteFrontend (`SiteHash`, `Label`, `CategoryId`, `DefaultLanguageId`, `PageTemplate`, `GoogleAnalyticsId`) VALUES
+(0xe94f737b85e7682fddc066f2a5cb9c94b1440822, 'redirect.ActivityMon.com', NULL, NULL, NULL, NULL);

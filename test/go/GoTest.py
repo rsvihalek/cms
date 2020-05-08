@@ -32,19 +32,25 @@ class GoTest(PhpTest):
             for language in languages:
                 self.Go(destination, language)
 
+        for destination in destinations:
+
+            for language in languages:
+                self.Go(destination, language, 'redirect.activitymon.com')
+
         # try SQL injection
         for injection in context.sqlInjection:
             self.GoRaw('unknown', injection, injection)
 
-    def Go(self, destination, language):
+    def Go(self, destination, language, site='go.activitymon.com'):
         subDirectory = '{}_{}'.format(destination, language)
-        self.GoRaw(subDirectory, destination, language)
+        self.GoRaw(subDirectory, destination, language, site)
 
-    def GoRaw(self, subDirectory, destination, language):
+    def GoRaw(self, subDirectory, destination, language, site='go.activitymon.com'):
 
         definition = {
             'directory': subDirectory,
             'hostpath':  'php\\sites\\go.activitymon.com\\',
+            'host':      site,
             'uri':       'index.php',
             'get':       [
                 'to=' + destination,
