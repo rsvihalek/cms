@@ -5,9 +5,8 @@ class FormVatReport extends Form
 {
   public function __construct($accountId, $year, $quarter)
   {
-    parent::__construct(3, $accountId);
-
     $this->title = "Přiznání k DPH";
+    parent::__construct(3, $accountId);
 
     $this->rows = [
       [

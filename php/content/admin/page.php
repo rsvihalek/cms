@@ -94,7 +94,8 @@ class PageAdmin extends Page
 
     // obtain list of customers
     $subjects = [];
-    $select = sprintf("SELECT HEX(Uuid) AS Uuid, Name FROM Subject " .
+    $select = sprintf("SELECT HEX(sb.Uuid) AS Uuid, Name " .
+                      "FROM Subject s LEFT OUTER JOIN SubjectBilling sb ON (s.Uuid=sb.SubjectUuid AND sb.Invalidated IS NULL) " .
                       "WHERE AccountId=%d AND Type>=%d AND Type<=%d AND NOT Deleted " .
                       "ORDER BY Name ASC",
                       $account['id'],

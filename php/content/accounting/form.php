@@ -12,7 +12,9 @@ class PageAccountingForm extends PageAccounting
   {
     parent::__construct();
 
-    $this->links['ControlReport'] = '';
+    $this->texts['DownloadPdf'] = '';
+
+    $this->links['AccountingFormPdf'] = '';
   }
 
   protected function title(): string
@@ -26,6 +28,11 @@ class PageAccountingForm extends PageAccounting
 
     $form = $this->form;
     $output .= $form->generateHtml();
+
+    $url = $this->links['AccountingFormPdf'] . '/' . strtolower($form->getUuid());
+    $label = $this->texts['DownloadPdf'];
+    $output .= "\n<a href='$url'>$label</a>";
+
     return $output;
   }
 }

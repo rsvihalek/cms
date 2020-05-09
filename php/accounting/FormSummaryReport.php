@@ -5,9 +5,8 @@ class FormSummaryReport extends Form
 {
   public function __construct($accountId, $year, $month)
   {
-    parent::__construct(1, $accountId);
-
     $this->title = "Souhrnné hlášení";
+    parent::__construct(1, $accountId);
 
     $this->rows = [
       [

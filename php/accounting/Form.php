@@ -40,6 +40,8 @@ class Form
     $this->maxDate = clone $this->minDate;
     $this->maxDate->add(DateInterval::createFromDateString('1 month'));
 
+    $this->title = "$year-$month " . $this->title;
+
     $this->initialize();
   }
 
@@ -54,6 +56,15 @@ class Form
     $this->minDate = new DateTime("$year-$month-01");
     $this->maxDate = clone $this->minDate;
     $this->maxDate->add(DateInterval::createFromDateString('3 month'));
+
+    $quarters = [
+      1 => 'I',
+      2 => 'II',
+      3 => 'III',
+      4 => 'IV'
+    ];
+    $quarterName = $quarters[$quarter];
+    $this->title = "$year-$quarterName " . $this->title;
 
     $this->initialize();
   }
@@ -309,6 +320,11 @@ class Form
     $pdf->writeHTML($html, true, false, false, false, '');
 
     return $pdf->Output('form.pdf', 'S');
+  }
+
+  public function getUuid(): string
+  {
+    return $this->uuid;
   }
 }
 ?>

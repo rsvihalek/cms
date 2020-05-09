@@ -5,9 +5,8 @@ class FormControlReport extends Form
 {
   public function __construct($accountId, $year, $quarter)
   {
-    parent::__construct(2, $accountId);
-
     $this->title = "Kontrolní hlášení";
+    parent::__construct(2, $accountId);
 
     $this->rows = [
       [
@@ -93,6 +92,32 @@ class FormControlReport extends Form
         'label' => 'Daň 3',
         'type' =>  'money'
       ],
+
+      [
+        'name' =>  'C',
+        'label' => 'Kontrolní řádky na Daňové přiznání k DPH (DaP)',
+        'type' =>  'label'
+      ],
+      [
+        'name' =>  'C.1',
+        'label' => 'A.4. + A.5. celkem základy daně u základní sazby DPH',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  'C.2',
+        'label' => 'A.4. + A.5. celkem základy daně u první snížené a druhé snížené sazby DPH',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  'C.40',
+        'label' => 'B.2. + B.3. celkem základy daně u základní sazby DPH',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  'C.41',
+        'label' => 'B.2. + B.3. celkem základy daně u první snížené a druhé snížené sazby DPH',
+        'type' =>  'money'
+      ],
     ];
 
     $this->initializeQuarter($year, $quarter);
@@ -111,6 +136,26 @@ class FormControlReport extends Form
 
     // A.5 calculate the rest of invoices
     $this->sumRestOfInvoices(3, 'B.3.', $receivedInvoicesListId);
+
+    $totalNormal = $this->results['A.5.1'];
+    $totalLowered = $this->results['A.5.3'] + $this->results['A.5.5'];
+    foreach($this->results['A.4'] as $invoice)
+    {
+      $totalNormal += $invoice['rawprice1'];
+      $totalLowered += $invoice['rawprice2'] + $invoice['rawprice3'];
+    }
+    $this->storeResultFloat("C.1", $totalNormal);
+    $this->storeResultFloat("C.2", $totalLowered);
+
+    $totalNormal = $this->results['B.3.1'];
+    $totalLowered = $this->results['B.3.3'] + $this->results['A.5.5'];
+    foreach($this->results['B.2'] as $invoice)
+    {
+      $totalNormal += $invoice['rawprice1'];
+      $totalLowered += $invoice['rawprice2'] + $invoice['rawprice3'];
+    }
+    $this->storeResultFloat("C.40", $totalNormal);
+    $this->storeResultFloat("C.41", $totalLowered);
   }
 
   public function invoiceList($type, $name)
@@ -276,13 +321,14 @@ class FormControlReport extends Form
 
   protected function loadInvoiceList($listId, $name): void
   {
-    $select = sprintf("SELECT HEX(i.Uuid) AS Uuid, sb.VatId, i.Id, i.VatDate, vat21.Price21, vat15.Price15 " .
+    $select = sprintf("SELECT HEX(i.Uuid) AS Uuid, sb.VatId, i.Id, i.VatDate, vat21.Price21, vat15.Price15, vat10.Price10 " .
                       "FROM FormListInvoice fli LEFT OUTER JOIN Invoice2 i ON fli.InvoiceUuid=i.Uuid " .
                       "LEFT OUTER JOIN (SELECT InvoiceUuid AS Uuid, SUM(Price * Quantity) AS Price21 FROM Invoice2Item WHERE Vat=0.21 GROUP BY InvoiceUuid) vat21 ON i.Uuid=vat21.Uuid " .
                       "LEFT OUTER JOIN (SELECT InvoiceUuid AS Uuid, SUM(Price * Quantity) AS Price15 FROM Invoice2Item WHERE Vat=0.15 GROUP BY InvoiceUuid) vat15 ON i.Uuid=vat15.Uuid " .
+                      "LEFT OUTER JOIN (SELECT InvoiceUuid AS Uuid, SUM(Price * Quantity) AS Price10 FROM Invoice2Item WHERE Vat=0.10 GROUP BY InvoiceUuid) vat10 ON i.Uuid=vat10.Uuid " .
                       "LEFT OUTER JOIN SubjectBilling sb ON i.CounterpartyUuid=sb.Uuid " .
                       //"LEFT OUTER JOIN Subject s ON sb.SubjectUuid=s.Uuid " .
-                      "WHERE fli.ListId=%d ORDER BY i.VatDate ASC",
+                      "WHERE fli.ListId=%d ORDER BY i.Accounted ASC, sb.VatId DESC, vat21.Price21 DESC",
                       $listId);
     $result = sqlSelect($select);
 
@@ -294,11 +340,13 @@ class FormControlReport extends Form
       $vatid =      $row['VatId'];
       $id =         $row['Id'];
       $vatdate =    $row['VatDate'];
-      $rawprice21 = $row['Price21'];
-      $rawprice15 = $row['Price15'];
+      $rawprice21 = floatval($row['Price21']);
+      $rawprice15 = floatval($row['Price15']);
+      $rawprice10 = floatval($row['Price10']);
 
       $rawvat21 = round($rawprice21 * 0.21, 3);
       $rawvat15 = round($rawprice15 * 0.15, 3);
+      $rawvat10 = round($rawprice15 * 0.10, 3);
 
       $invoice = [
         'uuid' =>      $uuid,
@@ -313,6 +361,10 @@ class FormControlReport extends Form
         'price2' =>    frontendMoney($rawprice15, $this->langId),
         'rawvat2' =>   $rawvat15,
         'vat2' =>      frontendMoney($rawvat15, $this->langId),
+        'rawprice3' => $rawprice10,
+        'price3' =>    frontendMoney($rawprice10, $this->langId),
+        'rawvat3' =>   $rawvat10,
+        'vat3' =>      frontendMoney($rawvat10, $this->langId),
       ];
       array_push($invoices, $invoice);
 

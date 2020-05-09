@@ -1,5 +1,6 @@
 <?php
 include_once(__DIR__ . '/page.php');
+//include_once(__DIR__ . '/../../accounting/FormFactory.php');
 include_once(__DIR__ . '/../../invoice.php');
 include_once(__DIR__ . '/../../purchase.php');
 include_once(__DIR__ . '/../../sequence.php');
@@ -83,9 +84,11 @@ class PageAdminOrders extends PageAdmin
       $invoiceSequence = new SequenceInvoice();
       $invoiceId = $invoiceSequence->getCurrentAndIncrement();
 
+      $vatDateString = $vatdate->format('Y-m-d');
+      //formInvalidate($vatDateString);
+
       // create invoice record
       $invoiceUuid = $environment->generateUuid();
-      $vatDateString = $vatdate->format('Y-m-d');
       $insert = sprintf("INSERT INTO Invoice2 (Uuid, OrderUuid, Id, VariableSymbol, Type, LanguageId, CurrencyId, Accounted, " .
                         "IssueDate, VatDate, DueDate, SubjectAccountUuid, CounterpartyUuid) " .
                         "VALUES (0x%s, 0x%s, '%s', '%s', %d, %d, %d, '%s', '%s', '%s', '%s', 0x%s, 0x%s)",

@@ -7,6 +7,8 @@
 {%   set Vat21Amount = 'VAT 1' %}
 {%   set Vat15Base = 'VAT Base 2' %}
 {%   set Vat15Amount = 'VAT 2' %}
+{%   set Vat10Base = 'VAT Base 3' %}
+{%   set Vat10Amount = 'VAT 3' %}
 {%   set CountryId = 'Country Id' %}
 {%   set ReceiverVatId = 'Receiver VAT Id' %}
 {%   set Count = 'Number of Invoices' %}
@@ -20,6 +22,8 @@
 {%   set Vat21Amount = 'Daň 1' %}
 {%   set Vat15Base = 'Základ daně 2' %}
 {%   set Vat15Amount = 'Daň 2' %}
+{%   set Vat10Base = 'Základ daně 3' %}
+{%   set Vat10Amount = 'Daň 3' %}
 {%   set CountryId = 'Kód země' %}
 {%   set ReceiverVatId = 'DIČ pořizovatele zboží' %}
 {%   set Count = 'Počet plnění' %}
@@ -48,6 +52,8 @@
     <th>{{ Vat21Amount }}</th>
     <th>{{ Vat15Base }}</th>
     <th>{{ Vat15Amount }}</th>
+    <th>{{ Vat10Base }}</th>
+    <th>{{ Vat10Amount }}</th>
   </tr>
 {% for invoice in row.result %}
   <tr>
@@ -59,6 +65,8 @@
     <td>{{ invoice.vat1 }}</td>
     <td>{{ invoice.price2 }}</td>
     <td>{{ invoice.vat2 }}</td>
+    <td>{{ invoice.price3 }}</td>
+    <td>{{ invoice.vat3 }}</td>
   </tr>
 {% endfor %}
 </table>

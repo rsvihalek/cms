@@ -177,7 +177,7 @@ class ScriptCronDaily extends ScriptCron
     $accountId = 1;
 
     $day = intval($this->now->format('d'));
-    if ($day == 10)
+    if ($day == 11)
     {
       $dateToHandle = $this->monthAgo;
       $year =  intval($dateToHandle->format('Y'));

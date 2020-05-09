@@ -151,3 +151,6 @@ ALTER TABLE MailSentAttachment
 
 INSERT INTO SiteFrontend (`SiteHash`, `Label`, `CategoryId`, `DefaultLanguageId`, `PageTemplate`, `GoogleAnalyticsId`) VALUES
 (0xe94f737b85e7682fddc066f2a5cb9c94b1440822, 'redirect.ActivityMon.com', NULL, NULL, NULL, NULL);
+
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('DownloadPdf', 0, 'Download PDF');
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('DownloadPdf', 1, 'Stáhnout PDF');
