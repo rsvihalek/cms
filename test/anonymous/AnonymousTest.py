@@ -6,6 +6,13 @@ class AnonymousTest(PhpTest):
 
     def _Invoke(self, context):
 
+        # test redirect to https scheme
+        self.Page(
+            resource='/',
+            subDirectory='scheme_http',
+            scheme="http"
+        )
+
         # test page not found (404)
         sessionUuid = '473ffa69badb4980987a904c3da021a0'
         self.PrepareSessionUuid(sessionUuid)

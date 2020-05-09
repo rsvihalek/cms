@@ -68,6 +68,7 @@ function pageCreate()
 
   try
   {
+    // obtain page URI
     $path = $environment->getParam('path');
     if (empty($path))
     {
@@ -75,8 +76,14 @@ function pageCreate()
       logDebug('Uri: ' . $uri);
       $path = strtok($uri, '?');
     }
-    $path = ltrim($path, '/');
     // TODO: check path for invalid characters
+
+    // redirect to https
+    if (!$environment->isHttps())
+    {
+      throw new RedirectException($path);
+    }
+    $path = ltrim($path, '/');
 
     // obtain language
     $langid = $site['deflangid'];

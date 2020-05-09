@@ -8,13 +8,14 @@ import test.utils
 
 class PhpTestRequest(object):
 
-    def __init__(self, context, directory, basePath, method, requestUri, scriptPath, queryString, postData, files, cookies, uuids,
-        outputExtension, dateTime, authUser, userAgent, host, remoteAddr):
+    def __init__(self, context, directory, basePath, method, scheme, requestUri, scriptPath, queryString, postData,
+        files, cookies, uuids, outputExtension, dateTime, authUser, userAgent, host, remoteAddr):
 
         self.context = context
         self.directory = directory
         self.basePath = basePath
         self.method = method
+        self.scheme = scheme
         self.requestUri = requestUri
         self.scriptPath = scriptPath
         self.queryString = queryString
@@ -60,6 +61,7 @@ class PhpTestRequest(object):
         cmdLineArgs = [
             self.context.phpPath, self.scriptPath,
             '--method', self.method,
+            '--scheme', self.scheme,
             '--requesturi', self.requestUri,
             '--path', self.testPath,
             '--curtime', '"{}"'.format(self.dateTime),
