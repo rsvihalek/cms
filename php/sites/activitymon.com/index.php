@@ -81,7 +81,8 @@ function pageCreate()
     // redirect to https
     if (!$environment->isHttps())
     {
-      throw new RedirectException($path);
+      $url = "https://" . $environment->getHttpHost() . $path;
+      throw new RedirectException($url);
     }
     $path = ltrim($path, '/');
 

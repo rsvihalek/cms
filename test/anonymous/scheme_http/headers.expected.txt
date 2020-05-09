@@ -1,2 +1,2 @@
 303
-Location: /
+Location: https://dev.activitymon.com/
