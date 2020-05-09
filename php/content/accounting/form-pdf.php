@@ -21,7 +21,7 @@ class PageAccountingPdf extends Page
     // TODO: check for access rights
 
     $form = formFromUuid($this->formUuid, $account['id']);
-    $name = $form->getTitle();
+    $name = $form->getTitle() . '.pdf';
     $pdf = $form->generatePdf();
     $mime = 'application/pdf';
 

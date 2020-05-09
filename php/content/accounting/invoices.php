@@ -53,14 +53,19 @@ class PageAccountingInvoices extends PageAccounting
 
   protected function generateAdminBody(): string
   {
+    global $account;
+
     $invoices = [];
     $select = sprintf("SELECT HEX(i.Uuid) AS Uuid, i.Id AS InvoiceId, cp.Name AS Counterparty, i.Accounted, i.VatDate, " .
-                      "ii.Label, ii.Quantity, ii.Price, ii.Vat " .
+                      "ii.Label, ii.Quantity, ii.Price, ii.Vat, i.CurrencyId " .
                       "FROM Invoice2Item ii LEFT OUTER JOIN Invoice2 i ON ii.InvoiceUuid=i.Uuid " .
+                      "LEFT OUTER JOIN SubjectBilling sb ON i.SubjectAccountUuid=sb.Uuid " .
+                      "LEFT OUTER JOIN Subject s ON sb.SubjectUuid=s.Uuid " .
                       "LEFT OUTER JOIN SubjectBilling cpb ON i.CounterpartyUuid=cpb.Uuid " .
                       "LEFT OUTER JOIN Subject cp ON cpb.SubjectUuid=cp.Uuid " .
-                      "WHERE i.Type=%d AND i.Accounted>='%s' AND i.Accounted<'%s' " .
+                      "WHERE s.AccountId=%d AND i.Type=%d AND i.Accounted>='%s' AND i.Accounted<'%s' " .
                       "ORDER BY i.Accounted DESC, i.Uuid, ii.`Order` ASC, ii.Label ASC",
+                      $account['id'],
                       $this->type,
                       $this->minDate->format('Y-m-d'),
                       $this->maxDate->format('Y-m-d'));
@@ -81,6 +86,7 @@ class PageAccountingInvoices extends PageAccounting
       $quantity =    $row['Quantity'];
       $price =       $row['Price'];
       $vat =         $row['Vat'];
+      $currencyid =  $row['CurrencyId'];
 
       if ($invoiceuuid != $prevInvoiceUuid)
       {
@@ -92,7 +98,7 @@ class PageAccountingInvoices extends PageAccounting
         {
           $invoice['items'] =    $items;
           $invoice['rawtotal'] = $total;
-          $invoice['total'] =    frontendMoney($total);
+          $invoice['total'] =    frontendMoney($total, null, $invoice['currencyid']);
           $invoice['files'] =    $this->invoiceFiles($invoice['uuid']);
 
           array_push($invoices, $invoice);
@@ -101,6 +107,7 @@ class PageAccountingInvoices extends PageAccounting
         $invoice = [
           'uuid' =>         $invoiceuuid,
           'id' =>           $invoiceid,
+          'currencyid' =>   $currencyid,
           'counterparty' => $counterparty,
           'accounted' =>    frontendDate($vatdate),
           'vatdate' =>      frontendDate($vatdate)
@@ -119,9 +126,9 @@ class PageAccountingInvoices extends PageAccounting
         'label' =>       $label,
         'quantity' =>    $quantity,
         'rawprice' =>    $price,
-        'price' =>       frontendMoney($price),
+        'price' =>       frontendMoney($price, null, $currencyid),
         'rawpricerow' => $pricerow,
-        'pricerow' =>    frontendMoney($pricerow),
+        'pricerow' =>    frontendMoney($pricerow, null, $currencyid),
         'vat' =>         $vat
       ];
       array_push($items, $item);
@@ -133,7 +140,7 @@ class PageAccountingInvoices extends PageAccounting
     {
       $invoice['items'] =    $items;
       $invoice['rawtotal'] = $total;
-      $invoice['total'] =    frontendMoney($total);
+      $invoice['total'] =    frontendMoney($total, null, $invoice['currencyid']);
       $invoice['files'] =    $this->invoiceFiles($invoice['uuid']);
 
       array_push($invoices, $invoice);

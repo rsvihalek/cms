@@ -1,4 +1,4 @@
 200
 Content-type: application/pdf
-content-disposition: attachment; filename="2020-1 Souhrnné hlášení"
+content-disposition: attachment; filename="2020-1 Souhrnné hlášení.pdf"
 Set-Cookie: session=5e0499094a4944cc8573effc5a16d145
