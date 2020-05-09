@@ -5,7 +5,7 @@ include_once(__DIR__ . '/Cart.php');
 // session cookies
 define('COOKIE_SESSION', 'session');
 
-function sessionHandleInvalid($error)
+/*function sessionHandleInvalid($error)
 {
   global $environment;
   
@@ -15,7 +15,7 @@ function sessionHandleInvalid($error)
   // generate redirect to login.php
   actmonRedirect($redirect);
   $environment->exitScript(307);
-}
+}*/
 
 function sessionCreate()
 {
@@ -89,8 +89,9 @@ function sessionUpdate($sessionid)
   $serverRemoteAddr = $environment->getRemoteAddr();
   if ($remoteaddr != $serverRemoteAddr)
   {
+    return false;
     // remote address the session was created from is different the current one
-    sessionHandleInvalid('Trying to access ' . $session . ' session from ' . $remoteaddr . ' while the session has been created from ' . $serverRemoteAddr);
+//    sessionHandleInvalid('Trying to access ' . $session . ' session from ' . $remoteaddr . ' while the session has been created from ' . $serverRemoteAddr);
   }
 
   $cart = new Cart($cartuuid);
