@@ -24,7 +24,7 @@ class PageAdminReceivedInsert extends PageAdmin
 
     $this->texts['AdminReceived'] = '';
 
-    $this->links['AccountingInvoicesReceived'] = '';
+    $this->links['AdminAccounting'] = '';
     $this->links['AccountingInvoicesNew'] = '';
   }
 
@@ -179,7 +179,7 @@ class PageAdminReceivedInsert extends PageAdmin
       sqlCommitTransaction();
 
       // generate redirect
-      throw new RedirectException($this->links['AccountingInvoicesReceived']);
+      throw new RedirectException($this->links['AdminAccounting']);
     }
 
     return parent::handleAdminAction($action);
