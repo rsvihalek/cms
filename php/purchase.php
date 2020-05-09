@@ -199,6 +199,13 @@ function purchaseCancel($purchaseguid, $sendmail)
   $update = "UPDATE Purchase SET Canceled='" . $canceldate->format('Y-m-d H:i:s') . "' WHERE Guid=UNHEX('" . $purchaseguid . "') AND Canceled IS NULL AND Payed IS NULL";
   sqlExecute($update);
 
+  // black purchase activation keys
+  $update = sprintf("UPDATE ActivationKey SET Blacklisted=1 WHERE PurchaseGuid=0x%s",
+                    $purchaseguid);
+  sqlExecute($update);
+
+  // TODO: cancel purchase subscriptions
+
   $select = "SELECT ps.Name, ps.Url " .
             "FROM Purchase p LEFT OUTER JOIN PurchaseSource ps ON p.SourceId=ps.Id " .
             "WHERE p.Guid=0x" . $purchaseguid;
