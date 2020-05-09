@@ -132,8 +132,9 @@ CREATE TABLE CurrencyRate (
 	PRIMARY KEY (`Id`)
 )
 COLLATE='utf8_general_ci';
-INSERT INTO CurrencyRate (CurrencyId, Date, Rate, BaseCurrencyId) VALUES (2, '2019-12-31', 25.41, 1);
-INSERT INTO CurrencyRate (CurrencyId, Date, Rate, BaseCurrencyId) VALUES (2, '2020-01-31', 25.21, 1);
+INSERT INTO CurrencyRate (CurrencyId, Date, Rate, BaseCurrencyId) VALUES (2, '2019-12-31', 25.410, 1);
+INSERT INTO CurrencyRate (CurrencyId, Date, Rate, BaseCurrencyId) VALUES (2, '2020-01-31', 25.210, 1);
+INSERT INTO CurrencyRate (CurrencyId, Date, Rate, BaseCurrencyId) VALUES (2, '2020-04-30', 27.095, 1);
 
 DELETE FROM Invoice2Item WHERE Id=92;
 

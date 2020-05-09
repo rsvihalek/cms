@@ -26,6 +26,12 @@ class PageStatic extends Page
   {
     return $this->title;
   }
+
+  public function handleAction($action)
+  {
+    // static page should do nothing
+    // TODO: ban the client when some action is passed - probably it is a hacker
+  }
   
   protected function generateBody(): string
   {

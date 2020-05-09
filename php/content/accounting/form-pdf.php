@@ -1,5 +1,5 @@
 <?php
-include_once(__DIR__ . '/../../accounting/Formfactory.php');
+include_once(__DIR__ . '/../../accounting/FormFactory.php');
 include_once(__DIR__ . '/../../page.php');
 
 class PageAccountingPdf extends Page
