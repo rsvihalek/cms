@@ -109,7 +109,7 @@ class PageAccountingInvoices extends PageAccounting
           'id' =>           $invoiceid,
           'currencyid' =>   $currencyid,
           'counterparty' => $counterparty,
-          'accounted' =>    frontendDate($vatdate),
+          'accounted' =>    frontendDate($accounted),
           'vatdate' =>      frontendDate($vatdate)
         ];
         $items = [];

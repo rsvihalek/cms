@@ -361,6 +361,11 @@ function frontendDate($date, $langid = null)
 {
   global $session;
 
+  if (empty($date))
+  {
+    return '';
+  }
+
   if (!isset($langid))
   {
     $langid = $session['langid'];

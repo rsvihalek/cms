@@ -14,7 +14,7 @@
 <table>
 {% for invoice in invoices %}
   <tr>
-    <th width='100'>{{ invoice.vatdate }}</th>
+    <th width='100'>{{ invoice.accounted }}</th>
     <th width='120'>{{ invoice.total }}</th>
     <th width='300'>
 {% for file in invoice.files %}
