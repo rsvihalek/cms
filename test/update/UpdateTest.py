@@ -40,7 +40,7 @@ class UpdateTest(PhpTest):
     def UpdateRequest(self, subDirectory, product='', lang='', os='', userAgent='ActivityMon'):
         definition = {
             'directory': subDirectory,
-            'hostpath':  'php\\sites\\update.activitymon.com\\',
+            'hostpath':  'php/sites/update.activitymon.com/',
             'uri':       'index.php',
             'useragent': userAgent,
             'get':       [

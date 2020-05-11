@@ -1,5 +1,6 @@
 import os
 from os import path
+from sys import platform
 from importlib import import_module
 import shutil
 
@@ -18,7 +19,10 @@ def EmptyTwigCache():
 def Invoke(dbConnectionInfo, tests):
 
     # obtain path to PHP executable
-    phpPath = os.getcwd() + '\\bin\\php722\\php.exe'
+    if platform == "win32":
+        phpPath = os.getcwd() + '/bin/php743/php.exe'
+    else:
+        phpPath = 'php'
 
     # create test context
     context = Context(dbConnectionInfo, phpPath)

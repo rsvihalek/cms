@@ -63,12 +63,12 @@ class CmdLineMailer
 
   public function Send()
   {
-    $mailPath = $this->testPath . '\\email-' . $this->number;
+    $mailPath = $this->testPath . '/email-' . $this->number;
 
     $this->mailer->Subject = $this->Subject;
     $this->mailer->Body = $this->Body;
 
-    $emailPath = $mailPath . '\\body.generated.eml';
+    $emailPath = $mailPath . '/body.generated.eml';
     $this->DumpEml($emailPath);
 
     // dump e-mail attachments
@@ -76,13 +76,13 @@ class CmdLineMailer
     {
       $this->mailer->AddStringAttachment($content, $name);
 
-      $attachmentPath = $mailPath . '\\' . pathinfo($name, PATHINFO_FILENAME) . '.generated.' . pathinfo($name, PATHINFO_EXTENSION);
+      $attachmentPath = $mailPath . '/' . pathinfo($name, PATHINFO_FILENAME) . '.generated.' . pathinfo($name, PATHINFO_EXTENSION);
       $attachmentFile = fopen($attachmentPath, 'wb');
       fwrite($attachmentFile, $content);
       fclose($attachmentFile);
     }
 
-    $emailPath = $mailPath . '\\email.nocompare.generated.eml';
+    $emailPath = $mailPath . '/email.nocompare.generated.eml';
     $this->DumpEml($emailPath);
   }
 }
@@ -146,7 +146,7 @@ class CmdLineEnvironment extends Environment
   public function __destruct()
   {
     // dump generated headers to the file
-    $headersFileName = $this->testPath . '\\headers.generated.txt';
+    $headersFileName = $this->testPath . '/headers.generated.txt';
     $headersFile = fopen($headersFileName, "w");
 
     fwrite($headersFile, $this->responseStatus . "\r\n");
@@ -378,6 +378,11 @@ class CmdLineEnvironment extends Environment
   public function moveUploadedFile($uploadedFile, $destPath): void
   {
     rename($uploadedFile, $destPath);
+  }
+
+  public function getDbInfo(): string
+  {
+    return explode('-', mysqli_get_server_info(sqlConnection()))[0];
   }
 }
 

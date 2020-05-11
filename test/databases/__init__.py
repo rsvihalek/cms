@@ -53,11 +53,11 @@ def SetupDevelopmentDb(dbConnectionInfo):
 
         # setup production database
         print('  Setting up production data...')
-        test.utils.ExecuteSqlScript(dbConnectionInfo, testingDb, 'test\\databases\\{}\\production.sql'.format(database))
+        test.utils.ExecuteSqlScript(dbConnectionInfo, testingDb, 'test/databases/{}/production.sql'.format(database))
 
         # apply development database changes
         print('  Applying development database changes...')
-        test.utils.ExecuteSqlScript(dbConnectionInfo, testingDb, 'test\\databases\\{}\\to-development.sql'.format(database))
+        test.utils.ExecuteSqlScript(dbConnectionInfo, testingDb, 'test/databases/{}/to-development.sql'.format(database))
 
         print()
 
@@ -66,6 +66,6 @@ def PrepareTestDb(dbConnectionInfo):
 
     for database in list:
         testingDb = list[database]
-        test.utils.ExecuteSqlScript(dbConnectionInfo, testingDb, 'test\\databases\\{}\\to-test.sql'.format(database))
+        test.utils.ExecuteSqlScript(dbConnectionInfo, testingDb, 'test/databases/{}/to-test.sql'.format(database))
 
     print()

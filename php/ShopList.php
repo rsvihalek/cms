@@ -143,7 +143,7 @@ class ShopList
 
         $item = [
           'uuid' =>         $uuid,
-          'productuuid' =>  strtolower($row['ProductShopUuid']),
+          'productuuid' =>  strtolower($couponRow['ProductShopUuid']),
           'name' =>         $name,
           'subscription' => $couponRow['Subscription'],
           'months' =>       $couponRow['Months'],

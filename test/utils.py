@@ -23,7 +23,7 @@ def ExecuteCmdLine(cmdLine, currentDirectory=None, inputFilePath=None, outputFil
     else:
         errorFile = open(errorsFilePath, "w")
 
-    subprocess.run(cmdLine, cwd=currentDirectory, stdin=inputFile, stdout=outputFile, stderr=errorFile, encoding='utf-8')
+    subprocess.run(cmdLine, cwd=currentDirectory, stdin=inputFile, stdout=outputFile, stderr=errorFile, encoding='utf-8', shell=True)
 
     if errorFile is not None:
         errorFile.close()

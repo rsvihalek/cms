@@ -11,7 +11,7 @@ class PhpTest(object):
 
         self.groupDefinition = {
             'name': subDirectory,
-            'hostpath':   'php\\sites\\activitymon.com\\',
+            'hostpath':   'php/sites/activitymon.com/',
             'datetime':   '2019-10-17 22:45:00',
             'host':       'dev.activitymon.com',
             'remoteaddr': '1.2.3.4',
@@ -33,7 +33,7 @@ class PhpTest(object):
         self.context = context
 
         name = self.groupDefinition['name']
-        undoDbSql = 'test\\{}\\undo-test-db.sql'.format(name)
+        undoDbSql = 'test/{}/undo-test-db.sql'.format(name)
         scriptExists = path.exists(undoDbSql)
         if scriptExists:
             print("Preparing testing database...")
@@ -69,7 +69,7 @@ class PhpTest(object):
             else:
                 definition['cookies'] = ['session=' + self.sessionUuid]
 
-        directory = 'test\\{}\\{}'.format(definition['name'], definition['directory'])
+        directory = 'test/{}/{}'.format(definition['name'], definition['directory'])
         scriptPath = definition['script'] if 'script' in definition else definition['uri']
         method = definition['method']
         scheme = definition['scheme']
@@ -178,7 +178,7 @@ class PhpTest(object):
 
         definition = {
             'directory': subDirectory,
-            'hostpath':  'php\\sites\\activitymon.com\\',
+            'hostpath':  'php/sites/activitymon.com/',
             'method':    method,
             'scheme':    scheme,
             'uri':       resource,
@@ -227,7 +227,7 @@ class PhpTest(object):
         )
 
     def ApiTest(self, action, subDirectory, definition, userAgent='ActivityMon'):
-        definition['hostpath'] =  'php\\sites\\api.activitymon.com\\'
+        definition['hostpath'] =  'php/sites/api.activitymon.com/'
         definition['host'] =      'api.activitymon.com'
         definition['uri'] =       'index.php'
         definition['extension'] = 'xml'

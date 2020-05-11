@@ -67,7 +67,7 @@ class FormSummaryReport extends Form
         'vatid' =>     substr($counterPartyVatId, 2),
         'count' =>     $count,
         'rawamount' => $amount,
-        'amount' =>    frontendMoney($amount)
+        'amount' =>    frontendMoney($amount, $this->langId)
       ];
       array_push($subjects, $subject);
 
@@ -103,7 +103,7 @@ class FormSummaryReport extends Form
         'vatid' =>     substr($vatId, 2),
         'count' =>     $count,
         'rawamount' => $amount,
-        'amount' =>    frontendMoney($amount)
+        'amount' =>    frontendMoney($amount, $this->langId)
       ];
       array_push($subjects, $subject);
 

@@ -112,5 +112,10 @@ class HttpEnvironment extends Environment
   {
     move_uploaded_file($uploadedFile, $destPath);
   }
+
+  public function getDbInfo(): string
+  {
+    return mysqli_get_server_info(sqlConnection());
+  }
 }
 ?>

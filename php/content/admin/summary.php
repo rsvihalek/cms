@@ -134,7 +134,7 @@ class frontendAdminSummary extends PageAdmin
       'database' =>   $dbcredentials['database'],
       'serverpath' => $environment->getPathOnServer(),
       'phpversion' => phpversion(),
-      'dbversion' =>  mysqli_get_server_info(sqlConnection()),
+      'dbversion' =>  $environment->getDbInfo(),
       'cmsversion' => $version['label'] . ', ' . frontendDate($version['released']),
     ];
 
