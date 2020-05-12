@@ -187,7 +187,10 @@ class ScriptCronDaily extends ScriptCron
 
       # add summary report into the attachments
       $form = new FormSummaryReport($accountId, $year, $month);
-      $attachments['souhrnne-hlaseni.pdf'] = $form->generatePdf();
+      if ($form->getTotal() > 0.0)
+      {
+        $attachments['souhrnne-hlaseni.pdf'] = $form->generatePdf();
+      }
 
       # add VAT forms into the attachments
       if (($month == 3) || ($month == 6) || ($month == 9) || ($month == 12))
@@ -203,10 +206,13 @@ class ScriptCronDaily extends ScriptCron
         $attachments['priznani-k-dph.pdf'] = $form->generatePdf();
       }
 
-      $to = [
-        'svihalek@activitymon.com' => ''
-      ];
-      mailSendTemplate($to, 'accounting-forms', 1, [], $attachments);
+      if (count($attachments) > 0)
+      {
+        $to = [
+          'svihalek@activitymon.com' => ''
+        ];
+        mailSendTemplate($to, 'accounting-forms', 1, [], $attachments);
+      }
     }
   }
 }
