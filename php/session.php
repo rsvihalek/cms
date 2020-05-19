@@ -214,7 +214,7 @@ function sessionHandle()
 
   // update last access timestamp
   $currentdatetime = $environment->getCurrentDateTime();
-  $update = "UPDATE AccountUserSession SET LastAccess='" . $currentdatetime->format('Y-m-d') . "' " .
+  $update = "UPDATE AccountUserSession SET LastAccess='" . $currentdatetime->format('Y-m-d H:i:s') . "' " .
             "WHERE Guid=UNHEX('" . $session . "')";
   sqlExecute($update);
 
