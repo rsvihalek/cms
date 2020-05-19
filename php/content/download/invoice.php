@@ -39,7 +39,7 @@ class PageDownloadInvoice extends Page
     $size = $row['Size'];
     $mime = $row['Mime'];
 
-    $fileName = $environment->getBinPath() . $sha1;
+    $fileName = $environment->getPathBlobs() . $sha1;
     $fileSize = filesize($fileName);
     if ($size != $fileSize)
     {

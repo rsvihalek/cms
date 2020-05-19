@@ -388,4 +388,29 @@ function actmonGetArrayValue($array, $name, $default=null)
 {
   return array_key_exists($name, $array) ? $array[$name] : $default;
 }
+
+function actmonRemoveDirectory($path)
+{
+  $path .= "/";
+
+  $items = scandir($path);
+  foreach ($items as $item)
+  {
+    if (($item == '.') || ($item == '..'))
+    {
+      continue;
+    }
+
+    $itemPath = $path . $item;
+    if (is_dir($itemPath))
+    {
+      actmonRemoveDirectory($itemPath);
+    }
+    else
+    {
+      unlink($itemPath);
+    }
+  }
+  rmdir($path);
+}
 ?>

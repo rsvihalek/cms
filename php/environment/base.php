@@ -14,7 +14,8 @@ class Environment
   protected $requestUri    = '';
   protected $httpUserAgent = 'unknown';
   protected $authUser      = '';
-  protected $binPath       = __DIR__ . '/../bin/';
+  protected $pathBlobs     = __DIR__ . '/../bin/';
+  protected $pathTwigCache = __DIR__ . '/../twig/cache/';
 
   public function __construct()
   {
@@ -91,9 +92,14 @@ class Environment
     return True;
   }
 
-  public function getBinPath(): string
+  public function getPathBlobs(): string
   {
-    return $this->binPath;
+    return $this->pathBlobs;
+  }
+
+  public function getPathTwigCache(): string
+  {
+    return $this->pathTwigCache;
   }
 }
 ?>

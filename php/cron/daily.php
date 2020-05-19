@@ -10,7 +10,7 @@ class ScriptCronDaily extends ScriptCron
   {
     parent::invoke();
 
-    logInformation('Starting cron actions...');
+    logInformation('Starting daily cron actions...');
 
 //  updateOSLabels();
 //  updateSetupVersion();
@@ -25,7 +25,7 @@ class ScriptCronDaily extends ScriptCron
     $this->mailYesterdayIssues();
     $this->mailAccountingForms();
   
-    logInformation('Cron actions successfully finished...');
+    logInformation('Daily cron actions successfully finished...');
   }
 
   private function cleanupActivities(): void

@@ -48,7 +48,7 @@ class File
   public function getFileName(): string
   {
     global $environment;
-    return $environment->getBinPath() . $this->sha1;
+    return $environment->getPathBlobs() . $this->sha1;
   }
 }
 
