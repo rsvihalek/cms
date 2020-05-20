@@ -36,6 +36,7 @@ def Invoke(dbConnectionInfo, tests):
     
     testGroups = [
         'anonymous',
+        'session',
         'account',
         'accounting',
         'admin',

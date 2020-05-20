@@ -53,6 +53,8 @@ class CronTest(PhpTest):
         
         # TODO: validate there is no record older than one year
 
+        dateTime = datetime.datetime(2020, 4, 11, 3, 0, 2)
+        self.SetCurrentTime(dateTime)
         self.Hourly('hourly')
 
         self.Weekly('weekly')

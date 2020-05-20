@@ -178,7 +178,7 @@ class Form
       $name =  $row['Name'];
       $value = floatval($row['Value']);
 
-      logDebug("$name: $value");
+      //logDebug("$name: $value");
       $this->results[$name] = $value;
 
       $row = sqlFetchRow($result);

@@ -29,19 +29,20 @@ function sessionCreate()
   // TODO: obtain language from browser or something similar
   $langid = $site['deflangid'];
 
-  global $site;
-  $insert = "INSERT INTO AccountUserSession(Guid, SiteFrontendHash, RemoteAddrId, LanguageId) VALUES (" .
-    "UNHEX('" . $sessionuuid . "'), " .
-    "UNHEX('" . $site['id'] . "'), " .
-    actmonRemoteAddrId() . ", " .
-    $langid . ")";
+  $currentDateTime = $environment->getCurrentDateTime();
+  $insert = sprintf("INSERT INTO AccountUserSession(Guid, SiteFrontendHash, RemoteAddrId, LanguageId, LastAccess) " .
+                    "VALUES (0x%s, 0x%s, %d, %d, '%s')",
+                    $sessionuuid,
+                    $site['id'],
+                    actmonRemoteAddrId(),
+                    $langid,
+                    $currentDateTime->format('Y-m-d H:i:s'));
   sqlExecute($insert);
 
   // TODO: the time should be taken from $environment to allow automatic tests
-  $environment->setCookie(COOKIE_SESSION, $sessionuuid, time() + (60 * 60), "/");
-//  setcookie(COOKIE_SESSION, $sessionid, time() + (60 * 60), "/");
+  $environment->setCookie(COOKIE_SESSION, $sessionuuid, time() + (2 * 60 * 60), "/");
 
-  logInformation('Anonymous session ' . $sessionuuid . ' created');
+  logInformation("Anonymous session $sessionuuid created");
   return $sessionuuid;
 }
 
@@ -53,22 +54,24 @@ function sessionUpdate($sessionid)
   global $environment;
 
   // obtain session record
+  $sessionValidUntil = $environment->getCurrentDateTime();
+  $sessionValidUntil->sub(new DateInterval('PT2H'));
   $select = sprintf("SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, " .
-            "l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid " .
-            "FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id " .
-            "LEFT OUTER JOIN Account a ON au.AccountId=a.Id " .
-            "LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id " .
-            "LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id " .
-            //"LEFT OUTER JOIN ShopList sl ON aus.CartUuid=sl.Uuid " .
-            "WHERE aus.Guid=0x%s",
-            $sessionid);
+                    "l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid " .
+                    "FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id " .
+                    "LEFT OUTER JOIN Account a ON au.AccountId=a.Id " .
+                    "LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id " .
+                    "LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id " .
+                    //"LEFT OUTER JOIN ShopList sl ON aus.CartUuid=sl.Uuid " .
+                    "WHERE aus.Guid=0x%s AND LastAccess>='%s'",
+                    $sessionid,
+                    $sessionValidUntil->format('Y-m-d H:i:s'));
   $result = sqlSelect($select);
   $row = sqlFetchRow($result);
+  sqlFreeResult($result);
   if (empty($row))
   {
     return false;
-    // session identifier is invalid, not found in the database
-//    sessionHandleInvalid($session . ' session identifier is invalid');
   }
 
   // obtain session data
@@ -80,27 +83,19 @@ function sessionUpdate($sessionid)
   $accountid =     $row['AccountId'];
   $administrator = $row['Administrator'];
   $cartuuid =      $row['CartUuid'];
-  //$carttotal =     $row['CartTotal'];
-  //$cartitems =     $row['CartItems'];
   $dbid =          $row['DatabaseId'];
-  sqlFreeResult($result);
 
   // check for proper remote address
   $serverRemoteAddr = $environment->getRemoteAddr();
   if ($remoteaddr != $serverRemoteAddr)
   {
     return false;
-    // remote address the session was created from is different the current one
-//    sessionHandleInvalid('Trying to access ' . $session . ' session from ' . $remoteaddr . ' while the session has been created from ' . $serverRemoteAddr);
   }
 
   $cart = new Cart($cartuuid);
 
   // store session data in the globals
   $session['id'] = $sessionid;
-  //$session['cartuuid'] = $cartuuid;
-  //$session['carttotal'] = $carttotal;
-  //$session['cartitems'] = $cartitems;
   $session['langid'] = $langid;
   $session['lang'] = $lang;
   if (empty($userid))
@@ -199,7 +194,7 @@ function sessionHandle()
   if (empty($session))
   {
     $session = $environment->getCookie(COOKIE_SESSION);
-//    logInformation('Cookie session: ' . $session);
+    logDebug("Cookie session: $session");
   }
   if (empty($session))
   {
@@ -210,19 +205,17 @@ function sessionHandle()
 //  sessionHandleInvalid('No session identifier found');
   }
 
-  // TODO: delete expired sessions
+  if (!sessionUpdate($session))
+  {
+    $session = sessionCreate();
+    sessionUpdate($session);
+  }
 
   // update last access timestamp
   $currentdatetime = $environment->getCurrentDateTime();
   $update = "UPDATE AccountUserSession SET LastAccess='" . $currentdatetime->format('Y-m-d H:i:s') . "' " .
             "WHERE Guid=UNHEX('" . $session . "')";
   sqlExecute($update);
-
-  if (!sessionUpdate($session))
-  {
-    $session = sessionCreate();
-    sessionUpdate($session);
-  }
 
   $environment->setCookie(COOKIE_SESSION, $session, time() + (60 * 60), "/");
 //  setcookie(COOKIE_SESSION, $session, time() + (60 * 60), "/");

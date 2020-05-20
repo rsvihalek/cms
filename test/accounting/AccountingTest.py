@@ -120,6 +120,14 @@ class AccountingTest(PhpTest):
         )
         # TODO: test more invalid items
         # TODO: test no items
+        self.Logout()
+        self.SessionUuid(None)
+
+        dateTime = datetime.datetime(2020, 4, 9, 18, 45, 4)
+        self.SetCurrentTime(dateTime)
+        sessionUuid = '30d67e1f68a64db1b60e4d58a3fc49b6'
+        self.PrepareSessionUuid(sessionUuid)
+        self.LoginAsAdmin('login2')
 
         invoice['counterparty'] = '7d2c50463e8348b0b65fb8910a58c80d'
         invoice['subject'] = 'b6d7bc6fcead4b4b8d0780c1b2200dc6'
@@ -138,8 +146,6 @@ class AccountingTest(PhpTest):
         invoice['vat2'] =      '0.21'
         invoice['pricevat2'] = ''
 
-        dateTime = datetime.datetime(2020, 4, 9)
-        self.SetCurrentTime(dateTime)
         self.PrepareUuids([
             'c66b9a964f7a4051bf07d1ed54dee5e3', # invoice
             '78436d31a463487aa7b45316112f2ecd', # invoice file
@@ -188,7 +194,7 @@ class AccountingTest(PhpTest):
             subDirectory='invoices_received3'
         )
 
-        self.Logout()
+        self.Logout('logout2')
 
     def FormRequests(self, formUuid, formUrl, subDirectory):
         self.PrepareUuids([

@@ -54,6 +54,11 @@ class ScriptCron extends Script
     return $date->format('Y-m-d');
   }
 
+  protected function dateTimeString($dateTime): string
+  {
+    return $dateTime->format('Y-m-d H:i:s');
+  }
+
   public function invoke(): void
   {
     global $environment;

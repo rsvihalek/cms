@@ -17,7 +17,6 @@ class ScriptCronDaily extends ScriptCron
     
     $this->cleanupActivities();
     $this->cleanupLogs();
-    $this->cleanupSessions();
     $this->cleanupShopLists();
   
     $this->cancelOrders();
@@ -72,14 +71,6 @@ class ScriptCronDaily extends ScriptCron
     sqlExecute($delete);
 
     sqlCommitTransaction();
-  }
-
-  private function cleanupSessions(): void
-  {
-    // delete session records
-    $delete = sprintf("DELETE FROM AccountUserSession WHERE DATE(LastAccess) < '%s'",
-                      $this->nowDateString);
-    sqlExecute($delete);
   }
 
   private function cleanupShopLists(): void
