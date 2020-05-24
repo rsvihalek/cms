@@ -89,6 +89,7 @@ function sessionUpdate($sessionid)
   $serverRemoteAddr = $environment->getRemoteAddr();
   if ($remoteaddr != $serverRemoteAddr)
   {
+    logInformation("Accessing session from different IP address: $serverRemoteAddr");
     return false;
   }
 

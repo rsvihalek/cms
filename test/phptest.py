@@ -370,3 +370,9 @@ class PhpTest(object):
             subDirectory=subDirectory,
             extension='pdf'
         )
+
+    def Accounting(self, subDirectory):
+        self.Page(
+            resource='/cs/administrace/ucetnictvi',
+            subDirectory=subDirectory
+        )
