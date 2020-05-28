@@ -37,6 +37,21 @@ class UpdateTest(PhpTest):
             userAgent='SEMrushBot'
         )
 
+        # test obsolete home request
+        testObsoleteHome = {
+            'directory': 'obsolete_home',
+            'hostpath':  'php/sites/update.activitymon.com/',
+            'uri':       'index.php',
+            'useragent': 'ActivityMon',
+            'get':       [
+                'version=1',
+                'lang=cz',
+                'product=home'
+            ],
+            'extension': 'xml',
+        }
+        self.InvokePhpTest(testObsoleteHome)
+
     def UpdateRequest(self, subDirectory, product='', lang='', os='', userAgent='ActivityMon'):
         definition = {
             'directory': subDirectory,
