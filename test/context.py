@@ -2,6 +2,7 @@ import os
 from os import path
 import re
 import MySQLdb
+import time
 
 import test.utils
 
@@ -9,6 +10,8 @@ class Context(object):
 
     def __init__(self, dbConnectionInfo, phpPath):
         self.phpPath = phpPath
+
+        self.startTime = time.time()
 
         # create database connection
         self.dbConnectionInfo = dbConnectionInfo
@@ -48,4 +51,12 @@ class Context(object):
             "parental' ORDER BY 6-- tmlH",
             "parental' ORDER BY 10-- jqsa",
             "parental' ORDER BY 8945-- yCdD",
-        ]        
+        ]
+
+    def EndOfTest(self):
+        if self.failureCount > 0:
+            print('!!! {} test(s) failed, {} tests succeeded'.format(self.failureCount, self.successCount))
+            print('\n'.join(self.failedTests))
+        else:
+            elapsedTime = time.time() - self.startTime
+            print('All tests were executed successfully in {}...'.format(time.strftime("%H:%M:%S", time.gmtime(elapsedTime))))

@@ -57,14 +57,14 @@ def RemoveGeneratedFiles(path):
             if re.match('.*?(.)(generated|diff)(.).*?', item):
                 os.unlink(itemPath)
 
-def GeneratedFilesToExpected(path):
+def GeneratedFilesToExpected(path, extension):
     items = os.listdir(path)
     for item in items:
         itemPath = os.path.join(path, item)
         if os.path.isdir(itemPath):
-            GeneratedFilesToExpected(itemPath)
+            GeneratedFilesToExpected(itemPath, extension)
         else:
-            if re.match('.*?(.)generated(.).*?', item) and not re.match('.*?(.)nocompare(.).*?', item):
+            if re.match('.*?(.)generated(.)' + extension, item) and not re.match('.*?(.)nocompare(.).*?', item):
                 expectedFile = itemPath.replace('.generated.', '.expected.')
                 if os.path.exists(expectedFile):
                     os.unlink(expectedFile)

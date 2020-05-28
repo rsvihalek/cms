@@ -70,11 +70,24 @@ class AccountingTest(PhpTest):
             subDirectory='form_controlreport'
         )
 
+        # kontrolni hlaseni 2020-II (negative credit record amount)
+        self.FormRequests(
+            formUuid='8e4350335fee4051a53b28d6439ad028',
+            formUrl='kontrolni-hlaseni/2020-ii',
+            subDirectory='form_controlreport2'
+        )
+
         # priznani k DPH
         self.FormRequests(
             formUuid='1da4d9180cec41bf80542b21d60d4c71',
             formUrl='priznani-k-dph/2020-i',
             subDirectory='form_vatreport'
+        )
+
+        # freezed kontrolni hlaseni 2020-I
+        self.Page(
+            resource='/cs/ucetnictvi/formular/672619df754a42858dd0537df6139e3b',
+            subDirectory='form_freezedconrep1'
         )
 
         # received invoices

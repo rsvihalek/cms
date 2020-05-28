@@ -185,7 +185,7 @@
             "console": "integratedTerminal",
         },
         {
-            "name": "Generated Files To Expected",
+            "name": "Generated Html To Expected",
             "type": "python",
             "request": "launch",
             "program": "${workspaceFolder}/generated-to-expected.py",

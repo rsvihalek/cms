@@ -4,15 +4,23 @@ include_once(__DIR__ . '/form.php');
 
 class PageAccountingVatReport extends PageAccountingForm
 {
+  private $portion = '';
+
   public function __construct($parameters)
+  {
+    parent::__construct();
+
+    $this->portion = $parameters[0];
+  }
+
+  protected function createForm()
   {
     global $account;
 
-    parent::__construct($parameters);
-
-    $portions = $this->yearPortion($parameters[0]);
-
-    $this->form = new FormVatReport($account['id'], $portions['year'], $portions['quarter']);
+    $portions = $this->yearPortion($this->portion);
+    $form = new FormVatReport($account['id']);
+    $form->initializeQuarter($portions['year'], $portions['quarter']);
+    return $form;
   }
 }
 $page = new PageAccountingVatReport($parameters);

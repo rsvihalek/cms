@@ -29,7 +29,53 @@ class Form
     $this->accountId = $accountId;
   }
 
-  protected function initializeMonth($year, $month): void
+  public function initializeUuid($uuid): void
+  {
+    $this->uuid = $uuid;
+
+    $select = sprintf("SELECT AccountId, Year, Quarter, Month, MinDate, MaxDate, Dirty " .
+                      "FROM Form " .
+                      "WHERE Uuid=0x%s",
+                      $this->uuid);
+    $result = sqlSelect($select);
+    $row = sqlFetchRow($result);
+    sqlFreeResult($result);
+
+    $this->dirty = $row['Dirty'];
+
+    $this->year =    $row['Year'];
+    $this->quarter = $row['Quarter'];
+    $this->month =   $row['Month'];
+
+    $this->minDate = new DateTime($row['MinDate']);
+    $this->maxDate = new DateTime($row['MaxDate']);
+
+    $this->minDateString = $row['MinDate'];
+    $this->maxDateString = $row['MaxDate'];
+
+    $this->initializeTitle();
+  }
+
+  private function initializeTitle(): void
+  {
+    if ($this->isMonth())
+    {
+      $this->title = "$this->year-$this->month $this->title";
+    }
+    else
+    {
+      $quarters = [
+        1 => 'I',
+        2 => 'II',
+        3 => 'III',
+        4 => 'IV'
+      ];
+      $quarterName = $quarters[$this->quarter];
+      $this->title = "$this->year-$quarterName " . $this->title;
+    }
+  }
+
+  public function initializeMonth($year, $month): void
   {
     $this->year =    $year;
     $this->quarter = 0;
@@ -40,12 +86,10 @@ class Form
     $this->maxDate = clone $this->minDate;
     $this->maxDate->add(DateInterval::createFromDateString('1 month'));
 
-    $this->title = "$year-$month " . $this->title;
-
     $this->initialize();
   }
 
-  protected function initializeQuarter($year, $quarter): void
+  public function initializeQuarter($year, $quarter): void
   {
     $this->year =    $year;
     $this->quarter = $quarter;
@@ -56,15 +100,6 @@ class Form
     $this->minDate = new DateTime("$year-$month-01");
     $this->maxDate = clone $this->minDate;
     $this->maxDate->add(DateInterval::createFromDateString('3 month'));
-
-    $quarters = [
-      1 => 'I',
-      2 => 'II',
-      3 => 'III',
-      4 => 'IV'
-    ];
-    $quarterName = $quarters[$quarter];
-    $this->title = "$year-$quarterName " . $this->title;
 
     $this->initialize();
   }
@@ -77,7 +112,8 @@ class Form
     $this->maxDateString = $this->maxDate->format('Y-m-d');
 
     $select = sprintf("SELECT HEX(Uuid) AS Uuid, Dirty " .
-                      "FROM Form WHERE AccountId=%d AND Type=%d AND Year=%s AND Quarter%s AND Month%s",
+                      "FROM Form " .
+                      "WHERE AccountId=%d AND Type=%d AND Freezed IS NULL AND Year=%s AND Quarter%s AND Month%s",
                       $this->accountId,
                       $this->type,
                       $this->year,
@@ -90,8 +126,8 @@ class Form
     if (empty($row))
     {
       $this->uuid = $environment->generateUuid();
-      $insert = sprintf("INSERT INTO Form(Uuid, Type, AccountId, Year, Quarter, Month, MinDate, MaxDate, Dirty) " .
-                        "VALUES(0x%s, %d, %d, %s, %s, %s, '%s', '%s', %d)",
+      $insert = sprintf("INSERT INTO Form(Uuid, Type, AccountId, Year, Quarter, Month, MinDate, MaxDate, Dirty, Freezed) " .
+                        "VALUES(0x%s, %d, %d, %s, %s, %s, '%s', '%s', %d, NULL)",
                         $this->uuid,
                         $this->type,
                         $this->accountId,
@@ -110,6 +146,8 @@ class Form
       $this->uuid =  $row['Uuid'];
       $this->dirty = $row['Dirty'];
     }
+
+    $this->initializeTitle();
   }
 
   protected function isQuarter(): bool

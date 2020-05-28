@@ -177,7 +177,7 @@ class ScriptCronDaily extends ScriptCron
       $attachments = [];
 
       # add summary report into the attachments
-      $form = new FormSummaryReport($accountId, $year, $month);
+      $form = formSummaryReport($accountId, $year, $month);
       if ($form->getTotal() > 0.0)
       {
         $attachments['souhrnne-hlaseni.pdf'] = $form->generatePdf();
@@ -189,11 +189,11 @@ class ScriptCronDaily extends ScriptCron
         $quarter = intval(($month - 1) / 3) + 1;
 
         # add control report into the attachments
-        $form = new FormControlReport($accountId, $year, $quarter);
+        $form = formControlReport($accountId, $year, $quarter);
         $attachments['kontrolni-hlaseni.pdf'] = $form->generatePdf();
 
         # add VAT report into the attachments
-        $form = new FormVatReport($accountId, $year, $quarter);
+        $form = formVatReport($accountId, $year, $quarter);
         $attachments['priznani-k-dph.pdf'] = $form->generatePdf();
       }
 

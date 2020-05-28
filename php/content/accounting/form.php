@@ -5,8 +5,8 @@ include_once(__DIR__ . '/../../purchase.php');
 
 class PageAccountingForm extends PageAccounting
 {
-  protected $form =  null;
   protected $title = '';
+  protected $form = null;
 
   public function __construct ()
   {
@@ -19,7 +19,16 @@ class PageAccountingForm extends PageAccounting
 
   protected function title(): string
   {
-    return $this->form->getTitle();
+    return $this->title;
+  }
+
+  protected function generateHead(): string
+  {
+    $form = $this->createForm();
+    $this->form = $form;
+    $this->title = $form->getTitle();
+
+    return parent::generateHead();
   }
 
   protected function generateAdminBody(): string

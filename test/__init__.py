@@ -63,8 +63,4 @@ def Invoke(dbConnectionInfo, tests):
             
             print()
 
-    if context.failureCount > 0:
-        print('!!! {} test(s) failed, {} tests succeeded'.format(context.failureCount, context.successCount))
-        print('\n'.join(context.failedTests))
-    else:
-        print('All tests were executed successfully...')
+    context.EndOfTest()

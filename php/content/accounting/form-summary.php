@@ -4,15 +4,23 @@ include_once(__DIR__ . '/form.php');
 
 class PageAccountingSummaryReport extends PageAccountingForm
 {
+  private $portion = '';
+
   public function __construct($parameters)
+  {
+    parent::__construct();
+
+    $this->portion = $parameters[0];
+  }
+
+  protected function createForm()
   {
     global $account;
 
-    parent::__construct($parameters);
-
-    $portions = $this->yearPortion($parameters[0]);
-
-    $this->form = new FormSummaryReport($account['id'], $portions['year'], $portions['month']);
+    $portions = $this->yearPortion($this->portion);
+    $form = new FormSummaryReport($account['id']);
+    $form->initializeMonth($portions['year'], $portions['month']);
+    return $form;
   }
 }
 $page = new PageAccountingSummaryReport($parameters);

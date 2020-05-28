@@ -1,3 +1,3 @@
 import test.utils
 
-test.utils.GeneratedFilesToExpected('test')
+test.utils.GeneratedFilesToExpected('test', 'htm')

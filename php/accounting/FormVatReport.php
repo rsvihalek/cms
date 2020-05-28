@@ -3,7 +3,7 @@ include_once(__DIR__ . '/FormSummaryReport.php');
 
 class FormVatReport extends Form
 {
-  public function __construct($accountId, $year, $quarter)
+  public function __construct($accountId)
   {
     $this->title = "Přiznání k DPH";
     parent::__construct(3, $accountId);
@@ -98,8 +98,6 @@ class FormVatReport extends Form
         'type' =>  'money'
       ],
     ];
-
-    $this->initializeQuarter($year, $quarter);
   }
 
   public function calculate(): void
@@ -112,7 +110,7 @@ class FormVatReport extends Form
     // obtain summary of the reports
     $summary = 0.0;
     $this->forEachMonth(function ($form, $month) use (&$summary) {
-      $sumReport = new FormSummaryReport($form->accountId, $form->year, $month);
+      $sumReport = formSummaryReport($form->accountId, $form->year, $month);
       $summary += $sumReport->getTotal();
     });
     $this->storeResultFloat('20', $summary);
@@ -155,5 +153,12 @@ class FormVatReport extends Form
 
     return $vat;
   }
+}
+
+function formVatReport($accountId, $year, $quarter)
+{
+  $form = new FormVatReport($accountId);
+  $form->initializeQuarter($year, $quarter);
+  return $form;
 }
 ?>

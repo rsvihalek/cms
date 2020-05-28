@@ -3,7 +3,7 @@ include_once(__DIR__ . '/Form.php');
 
 class FormSummaryReport extends Form
 {
-  public function __construct($accountId, $year, $month)
+  public function __construct($accountId)
   {
     $this->title = "Souhrnné hlášení";
     parent::__construct(1, $accountId);
@@ -20,8 +20,6 @@ class FormSummaryReport extends Form
         'type' =>  'money'
       ],
     ];
-
-    $this->initializeMonth($year, $month);
   }
 
   public function calculate(): void
@@ -119,5 +117,12 @@ class FormSummaryReport extends Form
     $this->ensureGenerated();
     return $this->results['Btotal'];
   }
+}
+
+function formSummaryReport($accountId, $year, $month)
+{
+  $form = new FormSummaryReport($accountId);
+  $form->initializeMonth($year, $month);
+  return $form;
 }
 ?>

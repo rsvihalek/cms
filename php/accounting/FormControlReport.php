@@ -3,7 +3,7 @@ include_once(__DIR__ . '/Form.php');
 
 class FormControlReport extends Form
 {
-  public function __construct($accountId, $year, $quarter)
+  public function __construct($accountId)
   {
     $this->title = "Kontrolní hlášení";
     parent::__construct(2, $accountId);
@@ -119,8 +119,6 @@ class FormControlReport extends Form
         'type' =>  'money'
       ],
     ];
-
-    $this->initializeQuarter($year, $quarter);
   }
 
   public function calculate(): void
@@ -212,7 +210,7 @@ class FormControlReport extends Form
       $uuid =     $row['Uuid'];
       $pricevat = $row['PriceVat'];
 
-      if ($pricevat >= 10000.00)
+      if (($pricevat >= 10000.00) || ($pricevat < 0.00))
       {
         $insert = sprintf("INSERT INTO FormListInvoice(ListId, InvoiceUuid) " .
                           "VALUES(%d, 0x%s)",
@@ -321,7 +319,8 @@ class FormControlReport extends Form
 
   protected function loadInvoiceList($listId, $name): void
   {
-    $select = sprintf("SELECT HEX(i.Uuid) AS Uuid, sb.VatId, i.Id, i.VatDate, vat21.Price21, vat15.Price15, vat10.Price10 " .
+    $select = sprintf("SELECT HEX(i.Uuid) AS Uuid, sb.VatId, i.Id, i.Accounted, i.VatDate, vat21.Price21, " .
+                      "vat15.Price15, vat10.Price10 " .
                       "FROM FormListInvoice fli LEFT OUTER JOIN Invoice2 i ON fli.InvoiceUuid=i.Uuid " .
                       "LEFT OUTER JOIN (SELECT InvoiceUuid AS Uuid, SUM(Price * Quantity) AS Price21 FROM Invoice2Item WHERE Vat=0.21 GROUP BY InvoiceUuid) vat21 ON i.Uuid=vat21.Uuid " .
                       "LEFT OUTER JOIN (SELECT InvoiceUuid AS Uuid, SUM(Price * Quantity) AS Price15 FROM Invoice2Item WHERE Vat=0.15 GROUP BY InvoiceUuid) vat15 ON i.Uuid=vat15.Uuid " .
@@ -339,6 +338,7 @@ class FormControlReport extends Form
       $uuid =       $row['Uuid'];
       $vatid =      $row['VatId'];
       $id =         $row['Id'];
+      $accounted =  $row['Accounted'];
       $vatdate =    $row['VatDate'];
       $rawprice21 = floatval($row['Price21']);
       $rawprice15 = floatval($row['Price15']);
@@ -352,6 +352,7 @@ class FormControlReport extends Form
         'uuid' =>      $uuid,
         'vatid' =>     $vatid,
         'id' =>        $id,
+        'accounted' => frontendDate($accounted, $this->langId),
         'vatdate' =>   frontendDate($vatdate, $this->langId),
         'rawprice1' => $rawprice21,
         'price1' =>    frontendMoney($rawprice21, $this->langId),
@@ -373,5 +374,12 @@ class FormControlReport extends Form
     sqlFreeResult($result);
     $this->results[$name] = $invoices;
   }
+}
+
+function formControlReport($accountId, $year, $quarter)
+{
+  $form = new FormControlReport($accountId);
+  $form->initializeQuarter($year, $quarter);
+  return $form;
 }
 ?>
