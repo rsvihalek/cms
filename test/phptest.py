@@ -11,7 +11,7 @@ class PhpTest(object):
 
         self.groupDefinition = {
             'name': subDirectory,
-            'hostpath':   'php/sites/activitymon.com/',
+            'hostpath':   'deploy/cms/sites/activitymon.com/www/',
             'datetime':   '2019-10-17 22:45:00',
             'host':       'dev.activitymon.com',
             'remoteaddr': '1.2.3.4',
@@ -83,6 +83,7 @@ class PhpTest(object):
         userAgent = definition['useragent'] if 'useragent' in definition else None
         host = definition['host']
         remoteAddr = definition['remoteaddr']
+        validateRequest = definition['reqvalidation']
 
         self.context.testCount += 1
         print('{}. {}: '.format(self.context.testCount, directory), end='')
@@ -106,7 +107,8 @@ class PhpTest(object):
             authUser=authUser,
             userAgent=userAgent,
             host=host,
-            remoteAddr=remoteAddr
+            remoteAddr=remoteAddr,
+            validateRequest=validateRequest
         )
         # TODO: the rest of method should be probably on the context
         test.Run()
@@ -178,7 +180,7 @@ class PhpTest(object):
 
         definition = {
             'directory': subDirectory,
-            'hostpath':  'php/sites/activitymon.com/',
+            'hostpath':  'deploy/cms/sites/activitymon.com/www/',
             'method':    method,
             'scheme':    scheme,
             'uri':       resource,
@@ -227,7 +229,7 @@ class PhpTest(object):
         )
 
     def ApiTest(self, action, subDirectory, definition, userAgent='ActivityMon'):
-        definition['hostpath'] =  'php/sites/api.activitymon.com/'
+        definition['hostpath'] =  'deploy/cms/sites/activitymon.com/api/'
         definition['host'] =      'api.activitymon.com'
         definition['uri'] =       'index.php'
         definition['extension'] = 'xml'

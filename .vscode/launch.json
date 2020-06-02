@@ -181,8 +181,12 @@
             "name": "Setup Test Database",
             "type": "python",
             "request": "launch",
-            "program": "${workspaceFolder}/setup-test-db.py",
+            "program": "${workspaceFolder}/tests.py",
             "console": "integratedTerminal",
+            "args": [
+                "--group",
+                "setupdb"
+            ]
         },
         {
             "name": "Generated Html To Expected",

@@ -6,7 +6,7 @@ class CronTest(PhpTest):
     def __init__(self):
         super(CronTest, self).__init__('cron')
 
-        self.groupDefinition['hostpath'] = 'php/sites/api.activitymon.com/'
+        self.groupDefinition['hostpath'] = 'deploy/cms/sites/activitymon.com/api/'
         self.groupDefinition['host'] = 'api.activitymon.com'
 
     def _Invoke(self, context):

@@ -6,7 +6,7 @@ class CloudTest(PhpTest):
     def __init__(self):
         super(CloudTest, self).__init__('cloud')
 
-        self.groupDefinition['hostpath'] = 'php/sites/cloud.activitymon.com/'
+        self.groupDefinition['hostpath'] = 'deploy/cms/sites/activitymon.com/cloud/'
         self.groupDefinition['host'] = 'cloud.activitymon.com'
 
     def _Invoke(self, context):

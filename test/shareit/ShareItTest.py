@@ -54,7 +54,7 @@ class ShareItTest(PhpTest):
 
         purchaseDefinition = {
             'directory': subDirectory,
-            'hostpath': 'php/sites/api.activitymon.com/',
+            'hostpath': 'deploy/cms/sites/activitymon.com/api/',
             'host':     'api.activitymon.com',
             'uri':      'shareit/index.php',
             'authuser': 'keygen',

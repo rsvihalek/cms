@@ -18,9 +18,8 @@ parser.add_argument('--group', dest='tests', action='append', required=False,
 args = parser.parse_args()
 
 # setup database if allowed
-if args.dbsetup:
-    test.databases.SetupDevelopmentDb(dbConnectionInfo)
+#if args.dbsetup:
+#    test.databases.SetupDevelopmentDb(dbConnectionInfo)
 
 # invoke tests
-test.Invoke(dbConnectionInfo, args.tests)
-#Test()
+test.Invoke(dbConnectionInfo, args.dbsetup, args.tests)

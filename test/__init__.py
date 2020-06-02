@@ -10,13 +10,13 @@ from test.context import Context
 
 def EmptyTwigCache():
     print("Removing TWIG cache content...")
-    folder = 'php/twig/cache'
+    folder = 'deploy/cache'
     for filename in os.listdir(folder):
         file_path = os.path.join(folder, filename)
         if os.path.isdir(file_path):
             shutil.rmtree(file_path)
 
-def Invoke(dbConnectionInfo, tests):
+def Invoke(dbConnectionInfo, setupDb, tests):
 
     # obtain path to PHP executable
     if platform == "win32":
@@ -32,6 +32,10 @@ def Invoke(dbConnectionInfo, tests):
     EmptyTwigCache()
     print()
     
+    # setup database for the test
+    if setupDb:
+        InvokeTestGroup(context, 'setupdb')
+
     test.databases.PrepareTestDb(dbConnectionInfo)
     
     testGroups = [
@@ -56,11 +60,14 @@ def Invoke(dbConnectionInfo, tests):
 
     for group in testGroups:
         if group in tests:
-            print('{} tests'.format(group))
-
-            testModule = import_module('test.' + group)
-            testModule.tests.Invoke(context)
-            
-            print()
+            InvokeTestGroup(context, group)
 
     context.EndOfTest()
+
+def InvokeTestGroup(context, group):
+    print('{} tests'.format(group))
+
+    testModule = import_module('test.' + group)
+    testModule.tests.Invoke(context)
+    
+    print()

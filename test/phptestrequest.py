@@ -9,7 +9,7 @@ import test.utils
 class PhpTestRequest(object):
 
     def __init__(self, context, directory, basePath, method, scheme, requestUri, scriptPath, queryString, postData,
-        files, cookies, uuids, outputExtension, dateTime, authUser, userAgent, host, remoteAddr):
+        files, cookies, uuids, outputExtension, dateTime, authUser, userAgent, host, remoteAddr, validateRequest):
 
         self.context = context
         self.directory = directory
@@ -29,6 +29,7 @@ class PhpTestRequest(object):
         self.host = host
         self.remoteAddr = remoteAddr
         self.outputExtension = outputExtension
+        self.validateRequest = validateRequest
 
         self.succeeded = True
         self.errorOutput = []
@@ -48,14 +49,15 @@ class PhpTestRequest(object):
         self.testPath = os.path.join(os.getcwd(), self.directory)
 
         # obtain request id
-        cursor = self.context.dbConnection.cursor()
-        sql = 'SELECT MAX(Id) FROM SiteRequest'
-        cursor.execute(sql)
-        self.requestId = cursor.fetchone()[0]
-        if self.requestId is None:
-            self.requestId = 1
-        else:
-            self.requestId += 1
+        if self.validateRequest:
+            cursor = self.context.dbConnection.cursor()
+            sql = 'SELECT MAX(Id) FROM SiteRequest'
+            cursor.execute(sql)
+            self.requestId = cursor.fetchone()[0]
+            if self.requestId is None:
+                self.requestId = 1
+            else:
+                self.requestId += 1
 
         # create command line to generate PHP script output
         cmdLineArgs = [
@@ -154,6 +156,8 @@ class PhpTestRequest(object):
             if os.path.exists(recordsFile):
                 os.unlink(recordsFile)
 
+        self.context.dbConnection.commit()
+        
     def ValidateOutput(self):
 
         try:
@@ -188,7 +192,8 @@ class PhpTestRequest(object):
             self.succeeded = False
 
         # check database logs for failures
-        self.ValidateDbLogs()
+        if self.validateRequest:
+            self.ValidateDbLogs()
 
         # compare generated output with the expected one
         self.CompareGenerateFiles(self.directory)

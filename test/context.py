@@ -24,10 +24,11 @@ class Context(object):
 
         # global definitions
         self.definition = {
-            'method':   'GET',
-            'scheme':   'https',
-            'hostpath': 'php\\sites\\activitymon.com',
-            'datetime': '2019-10-17 22:45:00',
+            'method':        'GET',
+            'scheme':        'https',
+            'hostpath':      'php/sites/activitymon.com/www',
+            'datetime':      '2019-10-17 22:45:00',
+            'reqvalidation': True
         }
 
         self.testCount = 0

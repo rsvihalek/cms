@@ -40,7 +40,7 @@ class UpdateTest(PhpTest):
         # test obsolete home request
         testObsoleteHome = {
             'directory': 'obsolete_home',
-            'hostpath':  'php/sites/update.activitymon.com/',
+            'hostpath':  'deploy/cms/sites/activitymon.com/update/',
             'uri':       'index.php',
             'useragent': 'ActivityMon',
             'get':       [
@@ -55,7 +55,7 @@ class UpdateTest(PhpTest):
     def UpdateRequest(self, subDirectory, product='', lang='', os='', userAgent='ActivityMon'):
         definition = {
             'directory': subDirectory,
-            'hostpath':  'php/sites/update.activitymon.com/',
+            'hostpath':  'deploy/cms/sites/activitymon.com/update/',
             'uri':       'index.php',
             'useragent': userAgent,
             'get':       [

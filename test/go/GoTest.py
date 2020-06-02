@@ -49,7 +49,7 @@ class GoTest(PhpTest):
 
         definition = {
             'directory': subDirectory,
-            'hostpath':  'php/sites/go.activitymon.com/',
+            'hostpath':  'deploy/cms/sites/activitymon.com/go/',
             'host':      site,
             'uri':       'index.php',
             'get':       [
