@@ -6,3 +6,9 @@
 DROP TABLE Log2;
 
 ALTER TABLE OSVersion MODIFY COLUMN Label varchar(50) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL;
+
+UPDATE HttpMethod SET Id=4 WHERE Id=3;
+UPDATE HttpMethod SET Id=3 WHERE Id=0;
+UPDATE SiteRequest SET MethodId=4 WHERE MethodId=3;
+UPDATE SiteRequest SET MethodId=3 WHERE MethodId=0;
+UPDATE SiteRequest SET MethodId=3 WHERE MethodId IS NULL;

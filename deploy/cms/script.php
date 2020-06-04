@@ -101,10 +101,10 @@ class Script extends ScriptOutput
       // obtain method
       $method = $environment->getRequestMethod();
       switch ($method) {
-      case 'GET':  $methodid = 0;    break;
+      case 'GET':  $methodid = 3;    break;
       case 'POST': $methodid = 1;    break;
       case 'HEAD': $methodid = 2;    break;
-      case 'PUT':  $methodid = 3;    break;
+      case 'PUT':  $methodid = 4;    break;
       default:     $methodid = null; break;
       }
   
@@ -157,7 +157,7 @@ class Script extends ScriptOutput
       $requestid = sqlInsertId();
       $GLOBALS['requestbot'] = $bot;
 
-      if (is_null($methodid) || ($methodid >= 3))
+      if (is_null($methodid) || ($methodid >= 4))
       {
         logWarning("Unknown method: $method");
         $environment->exitScript(405);
