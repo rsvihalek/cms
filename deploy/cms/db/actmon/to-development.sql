@@ -4,3 +4,5 @@
 /*!40101 SET NAMES utf8mb4 */;
 
 DROP TABLE Log2;
+
+ALTER TABLE OSVersion MODIFY COLUMN Label varchar(50) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL;

@@ -184,30 +184,61 @@ function actmonOSLabel($os, $architecture, $role, $major, $minor, $build)
   }
   $label .= ' ';
 
-  // append workstation
-  switch ($major) {
+  switch ($role) {
 
-  case 5:
-    switch ($minor) {
-    case 1: $label .= 'XP'; break;
+  case 'wrk': // append workstation
+    switch ($major) {
+
+    case 5:
+      switch ($minor) {
+      case 1: $label .= 'XP'; break;
+      }
+      break;
+  
+    case 6:
+      switch ($minor) {
+      case 0: $label .= 'Vista'; break;
+      case 1: $label .= '7';     break;
+      case 2: $label .= '8';     break;
+      case 3: $label .= '8.1';   break;
+      }
+      break;
+  
+    case 10:
+      $label .= '10, build ' . $build;
+      break;
+  
     }
     break;
+    
+  case 'dc':
+  case 'ser': // append server
+    switch ($major) {
 
-  case 6:
-    switch ($minor) {
-    case 0: $label .= 'Vista'; break;
-    case 1: $label .= '7';     break;
-    case 2: $label .= '8';     break;
-    case 3: $label .= '8.1';   break;
+    case 5:
+      switch ($minor) {
+      case 1: $label .= 'Server 2003'; break;
+      }
+      break;
+  
+    case 6:
+      switch ($minor) {
+      case 0: $label .= 'Server 2008';    break;
+      case 1: $label .= 'Server 2008 R2'; break;
+      case 2: $label .= 'Server 2012';    break;
+      case 3: $label .= 'Server 2012 R2'; break;
+      }
+      break;
+  
+    case 10:
+      $label .= 'Server 2016, build ' . $build;
+      break;
+  
     }
     break;
-
-  case 10:
-    $label .= '10, build ' . $build;
-    break;
-
+    
   }
-
+  
   // append architecture
   $label .= ' (';
   $label .= $architecture;

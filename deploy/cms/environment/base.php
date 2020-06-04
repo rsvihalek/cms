@@ -15,7 +15,9 @@ class Environment
   protected $httpUserAgent = 'unknown';
   protected $authUser      = '';
   protected $pathBlobs     = __DIR__ . '/../../blobs/';
-  protected $pathTwigCache = __DIR__ . '/../../cache';
+  protected $pathTwigCache = __DIR__ . '/../../cache/';
+  protected $pathTemp      = __DIR__ . '/../../temp/';
+  protected $pathBackup    = __DIR__ . '/../../backup/';
 
   public function __construct()
   {
@@ -100,6 +102,16 @@ class Environment
   public function getPathTwigCache(): string
   {
     return $this->pathTwigCache;
+  }
+
+  public function getPathTemp(): string
+  {
+    return $this->pathTemp;
+  }
+
+  public function getPathBackup(): string
+  {
+    return $this->pathBackup;
   }
 }
 ?>

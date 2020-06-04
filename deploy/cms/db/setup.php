@@ -12,11 +12,58 @@ class DatabaseSetup
   {
   }
 
+  public function backup(): void
+  {
+    global $environment;
+
+    echo("<!doctype html>\n");
+    echo("<html><body>\n");
+    $this->connectToDatabase();
+
+    echo("Generating SQL backup file...<br />\n");
+    $scriptPath = $environment->getPathTemp() . '/dump.sql';
+    $this->backupDatabase($scriptPath);
+
+    $zipPath = $this->getZipPath();
+    $zip = new ZipArchive();
+    if ($zip->open($zipPath, ZipArchive::CREATE))
+    {
+      $zip->addFile($scriptPath, '/dump.sql');
+
+      // add blobs into the ZIP archive
+      $items = scandir($environment->getPathBlobs());
+      foreach ($items as $item)
+      {
+        if (strlen($item) != 40)
+        {
+          continue;
+        }
+    
+        $itemPath = $environment->getPathBlobs() . $item;
+        $zip->addFile($itemPath, 'blobs/' . $item);
+      }
+    
+      $zip->close();
+    }
+    else
+    {
+      echo("Unable to create ZIP: $zipPath<br />\n");
+    }
+
+    unlink($scriptPath);
+
+    $this->dbConnection->close();
+    echo("</body></html>");
+  }
+
   public function recreate(): void
   {
     echo("<!doctype html>\n");
     echo("<html><body>\n");
     $this->connectToDatabase();
+
+    //$scriptPath = __DIR__ . '/../../temp/' . $this->database . '-recreate.sql';
+    //$this->backupDatabase($scriptPath);
 
     $this->createDatabase('actmon');
     //$this->createDatabase('actmoncloud');
@@ -30,6 +77,9 @@ class DatabaseSetup
     echo("<!doctype html>\n");
     echo("<html><body>\n");
     $this->connectToDatabase();
+
+    //$scriptPath = __DIR__ . '/../../temp/' . $this->database . '-update.sql';
+    //$this->backupDatabase($scriptPath);
 
     $this->updateDatabase('actmon');
     //$this->updateDatabase('actmoncloud');
@@ -91,6 +141,35 @@ class DatabaseSetup
                "<$scriptPath";
     //echo($cmdline);
     exec($cmdline);
+  }
+
+  private function backupDatabase($dumpFile): void
+  {
+    $cmdline = "mysqldump --user=$this->user --password=$this->password --hex-blob $this->database " .
+               ">$dumpFile";
+    exec($cmdline);
+  }
+
+  private function getZipPath(): string
+  {
+    global $environment;
+
+    $currentDateTime = $environment->getCurrentDateTime();
+    $dateString = $currentDateTime->format('Y-m-d');
+
+    $path = sprintf("%s%s.zip",
+                    $environment->getPathBackup(),
+                    $dateString);
+    $retry = 1;
+    while (file_exists($path))
+    {
+      $path = sprintf("%s%s-%d.zip",
+                      $environment->getPathBackup(),
+                      $dateString,
+                      $retry++);
+    }
+
+    return $path;
   }
 }
 ?>

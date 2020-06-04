@@ -207,36 +207,6 @@ class ScriptCronDaily extends ScriptCron
     }
   }
 }
-/*function updateOSLabels()
-{
-  $select = 'SELECT osv.Id, os.Name AS OSName, osa.Name AS Architecture, osr.Name AS Role, Major, Minor, Build FROM ' .
-            'OSVersion osv LEFT OUTER JOIN OS os ON osv.OSId=os.Id ' .
-            'LEFT OUTER JOIN OSArchitecture osa ON osv.ArchitectureId=osa.Id ' .
-            'LEFT OUTER JOIN OSRole osr ON osv.RoleId=osr.Id';
-  $result = sqlSelect($select);
-
-  $row = sqlFetchRow($result);
-  while (!empty($row))
-  {
-    // obtain operating system data
-    $id = $row['Id'];
-    $os = $row['OSName'];
-    $architecture = $row['Architecture'];
-    $role = $row['Role'];
-    $major = $row['Major'];
-    $minor = $row['Minor'];
-    $build = $row['Build'];
-
-    // create label for the operating system version
-    $label = actmonOSLabel($os, $architecture, $role, $major, $minor, $build);
-
-    $update = "UPDATE OSVersion SET Label='" . $label . "' WHERE Id=" . $id;
-    sqlExecute($update);
-
-    $row = sqlFetchRow($result);
-  }
-  sqlFreeResult($result);
-}*/
 
 /*function updateSetupVersion()
 {

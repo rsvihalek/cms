@@ -175,7 +175,8 @@ class PhpTestRequest(object):
                     xmlOutput = xmlOutput.replace('&iacute;', 'í')
                     xmlOutput = xmlOutput.replace('&scaron;', 'š')
 
-                    doc = xml.dom.minidom.parseString(xmlOutput)
+                    xml.dom.minidom.parseString(xmlOutput)
+                    #doc = xml.dom.minidom.parseString(xmlOutput)
 
                     # TODO: retrieve and validate generated links
         except:
