@@ -12,3 +12,9 @@ UPDATE HttpMethod SET Id=3 WHERE Id=0;
 UPDATE SiteRequest SET MethodId=4 WHERE MethodId=3;
 UPDATE SiteRequest SET MethodId=3 WHERE MethodId=0;
 UPDATE SiteRequest SET MethodId=3 WHERE MethodId IS NULL;
+
+DELETE FROM FormListInvoice WHERE ListId IN (SELECT Id FROM FormList WHERE FormUuid=0x8423f07ea035474abe7fe3dccafbc579);
+DELETE FROM FormList WHERE FormUuid=0x8423f07ea035474abe7fe3dccafbc579;
+DELETE FROM FormSubject WHERE FormUuid=0x8423f07ea035474abe7fe3dccafbc579;
+DELETE FROM FormRow WHERE FormUuid=0x8423f07ea035474abe7fe3dccafbc579;
+DELETE FROM Form WHERE Uuid=0x8423f07ea035474abe7fe3dccafbc579;
