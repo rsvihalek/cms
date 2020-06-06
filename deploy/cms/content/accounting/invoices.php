@@ -56,7 +56,8 @@ class PageAccountingInvoices extends PageAccounting
     global $account;
 
     $invoices = [];
-    $select = sprintf("SELECT HEX(i.Uuid) AS Uuid, i.Id AS InvoiceId, cp.Name AS Counterparty, i.Accounted, i.VatDate, " .
+    $select = sprintf("SELECT HEX(i.Uuid) AS Uuid, i.Id AS InvoiceId, cp.Name AS Counterparty, cpb.FirstName AS CounterpartyFirstName, " .
+                      "cpb.LastName AS CounterpartyLastName, cpb.Company AS CounterpartyCompany, i.Accounted, i.VatDate, " .
                       "ii.Label, ii.Quantity, ii.Price, ii.Vat, i.CurrencyId " .
                       "FROM Invoice2Item ii LEFT OUTER JOIN Invoice2 i ON ii.InvoiceUuid=i.Uuid " .
                       "LEFT OUTER JOIN SubjectBilling sb ON i.SubjectAccountUuid=sb.Uuid " .
@@ -91,6 +92,9 @@ class PageAccountingInvoices extends PageAccounting
       if ($invoiceuuid != $prevInvoiceUuid)
       {
         $counterparty = $row['Counterparty'];
+        $firstName =    $row['CounterpartyFirstName'];
+        $lastName =     $row['CounterpartyLastName'];
+        $company =      $row['CounterpartyCompany'];
         $accounted =    $row['Accounted'];
         $vatdate =      $row['VatDate'];
 
@@ -102,6 +106,31 @@ class PageAccountingInvoices extends PageAccounting
           $invoice['files'] =    $this->invoiceFiles($invoice['uuid']);
 
           array_push($invoices, $invoice);
+        }
+
+        if (empty($counterparty))
+        {
+          $name = $firstName;
+          if (!empty($lastName))
+          {
+            if (!empty($name))
+            {
+              $name .= ' ';
+            }
+            $name .= $lastName;
+          }
+
+          if (empty($company))
+          {
+            $counterparty = $name;
+          }
+          else
+          {
+            if (!empty($name))
+            {
+              $counterparty = "$company ($name)";
+            }
+          }
         }
 
         $invoice = [
