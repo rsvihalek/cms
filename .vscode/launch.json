@@ -194,6 +194,13 @@
             "request": "launch",
             "program": "${workspaceFolder}/generated-to-expected.py",
             "console": "integratedTerminal",
+        },
+        {
+            "name": "Backup savana.cz content",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/backup-savana.py",
+            "console": "integratedTerminal",
         }
     ]
 }
