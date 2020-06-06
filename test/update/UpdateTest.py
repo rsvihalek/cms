@@ -4,7 +4,8 @@ class UpdateTest(PhpTest):
     def __init__(self):
         super(UpdateTest, self).__init__('update')
 
-        self.groupDefinition['host'] = 'update.activitymon.com'
+        self.groupDefinition['host'] =     'update.activitymon.com'
+        self.groupDefinition['hostpath'] = 'deploy/update/'
         
     def _Invoke(self, context):
 
@@ -40,7 +41,6 @@ class UpdateTest(PhpTest):
         # test obsolete home request
         testObsoleteHome = {
             'directory': 'obsolete_home',
-            'hostpath':  'deploy/cms/sites/activitymon.com/update/',
             'uri':       'index.php',
             'useragent': 'ActivityMon',
             'get':       [
@@ -55,7 +55,7 @@ class UpdateTest(PhpTest):
     def UpdateRequest(self, subDirectory, product='', lang='', os='', userAgent='ActivityMon'):
         definition = {
             'directory': subDirectory,
-            'hostpath':  'deploy/cms/sites/activitymon.com/update/',
+            'hostpath':  'deploy/update/',
             'uri':       'index.php',
             'useragent': userAgent,
             'get':       [

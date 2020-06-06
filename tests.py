@@ -17,9 +17,5 @@ parser.add_argument('--group', dest='tests', action='append', required=False,
                     help='group of tests to be launched')
 args = parser.parse_args()
 
-# setup database if allowed
-#if args.dbsetup:
-#    test.databases.SetupDevelopmentDb(dbConnectionInfo)
-
 # invoke tests
 test.Invoke(dbConnectionInfo, args.dbsetup, args.tests)

@@ -7,6 +7,7 @@ list = {
     'actmoncloud': 'testcloud',
 }
 
+'''
 def EmptyDatabase(databaseConn, databaseName):
 
     dbconn = MySQLdb.connect(host=databaseConn['host'], user=databaseConn['user'], password=databaseConn['password'], database=databaseName)
@@ -60,6 +61,7 @@ def SetupDevelopmentDb(dbConnectionInfo):
         test.utils.ExecuteSqlScript(dbConnectionInfo, testingDb, 'test/databases/{}/to-development.sql'.format(database))
 
         print()
+'''
 
 def PrepareTestDb(dbConnectionInfo):
     print("Preparing testing databases...")
