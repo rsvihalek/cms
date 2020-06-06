@@ -57,6 +57,10 @@ class CronTest(PhpTest):
         self.SetCurrentTime(dateTime)
         self.Hourly('hourly')
 
+        dateTime = datetime.datetime(2020, 6, 5, 23, 0, 2)
+        self.SetCurrentTime(dateTime)
+        self.Hourly('hourly_backupdb')
+
         self.Weekly('weekly')
 
     def Hourly(self, subDirectory, key='8963hdqIH99js'):

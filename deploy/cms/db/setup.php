@@ -1,5 +1,5 @@
 <?php
-include_once(__DIR__ . '/../environment/current.php');
+include_once(__DIR__ . '/../raw.php');
 
 class DatabaseSetup
 {
@@ -14,14 +14,16 @@ class DatabaseSetup
 
   public function backup(): void
   {
-    global $environment;
-
     echo("<!doctype html>\n");
     echo("<html><body>\n");
     $this->connectToDatabase();
 
     echo("Generating SQL backup file...<br />\n");
-    $scriptPath = $environment->getPathTemp() . '/dump.sql';
+    if (!rawBackupDb($this->user, $this->password, $this->database))
+    {
+      echo("Failed<br />\n");
+    }
+/*    $scriptPath = $environment->getPathTemp() . '/dump.sql';
     $this->backupDatabase($scriptPath);
 
     $zipPath = $this->getZipPath();
@@ -50,7 +52,7 @@ class DatabaseSetup
       echo("Unable to create ZIP: $zipPath<br />\n");
     }
 
-    unlink($scriptPath);
+    unlink($scriptPath);*/
 
     $this->dbConnection->close();
     echo("</body></html>");
@@ -143,7 +145,7 @@ class DatabaseSetup
     exec($cmdline);
   }
 
-  private function backupDatabase($dumpFile): void
+/*  private function backupDatabase($dumpFile): void
   {
     $cmdline = "mysqldump --user=$this->user --password=$this->password --hex-blob $this->database " .
                ">$dumpFile";
@@ -170,6 +172,6 @@ class DatabaseSetup
     }
 
     return $path;
-  }
+  }*/
 }
 ?>

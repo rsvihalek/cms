@@ -1,4 +1,5 @@
 <?php
+include_once(__DIR__ . '/../raw.php');
 include_once(__DIR__ . '/cron.php');
 
 class ScriptCronHourly extends ScriptCron
@@ -21,11 +22,19 @@ class ScriptCronHourly extends ScriptCron
 
   public function invoke(): void
   {
+    global $dbcredentials;
+
     parent::invoke();
   
     logInformation('Starting hourly cron actions...');
   
     $this->cleanupSessions();
+
+    $hour = intval($this->now->format('H'));
+    if ($hour == 23)
+    {
+      rawBackupDb($dbcredentials['user'], $dbcredentials['password'], $dbcredentials['database']);
+    }
     
     logInformation('Hourly cron actions successfully finished...');
   }
