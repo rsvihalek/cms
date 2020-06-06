@@ -7,7 +7,7 @@ class ScriptPostUpdate extends Script
   {
     logInformation("Post update processing started...");
 
-    $this->updateOSLabels();
+    //$this->updateOSLabels();
 
     logInformation("Post update processing finished...");
   }

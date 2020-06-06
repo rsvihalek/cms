@@ -23,36 +23,6 @@ class DatabaseSetup
     {
       echo("Failed<br />\n");
     }
-/*    $scriptPath = $environment->getPathTemp() . '/dump.sql';
-    $this->backupDatabase($scriptPath);
-
-    $zipPath = $this->getZipPath();
-    $zip = new ZipArchive();
-    if ($zip->open($zipPath, ZipArchive::CREATE))
-    {
-      $zip->addFile($scriptPath, '/dump.sql');
-
-      // add blobs into the ZIP archive
-      $items = scandir($environment->getPathBlobs());
-      foreach ($items as $item)
-      {
-        if (strlen($item) != 40)
-        {
-          continue;
-        }
-    
-        $itemPath = $environment->getPathBlobs() . $item;
-        $zip->addFile($itemPath, 'blobs/' . $item);
-      }
-    
-      $zip->close();
-    }
-    else
-    {
-      echo("Unable to create ZIP: $zipPath<br />\n");
-    }
-
-    unlink($scriptPath);*/
 
     $this->dbConnection->close();
     echo("</body></html>");
