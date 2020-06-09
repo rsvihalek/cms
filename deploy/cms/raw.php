@@ -12,7 +12,7 @@ function rawBackupDb($user, $password, $database)
 {
   global $environment;
 
-  $scriptPath = $environment->getPathTemp() . '/dump.sql';
+  $scriptPath = $environment->getPathTemp() . 'dump.sql';
   rawDumpDb($user, $password, $database, $scriptPath);
 
   $currentDateTime = $environment->getCurrentDateTime();
@@ -35,7 +35,7 @@ function rawBackupDb($user, $password, $database)
   {
     return false;
   }
-  $zip->addFile($scriptPath, '/dump.sql');
+  $zip->addFile($scriptPath, 'dump.sql');
 
   // add blobs into the ZIP archive
   $items = scandir($environment->getPathBlobs());
