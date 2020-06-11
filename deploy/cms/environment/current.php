@@ -384,6 +384,24 @@ class CmdLineEnvironment extends Environment
   {
     return explode('-', mysqli_get_server_info(sqlConnection()))[0];
   }
+
+  public function getDatabasesToBackup(): array
+  {
+    $databases = parent::getDatabasesToBackup();
+
+    $databases['actmoncloud'] = $this->createDatabaseCredentials('testcloud', 'actmontest');
+
+    return $databases;
+  }
+
+  public function getDatabasesToSetup(): array
+  {
+    $databases = parent::getDatabasesToBackup();
+
+    $databases['actmoncloud'] = $this->createDatabaseCredentials('testcloud', 'actmontest');
+
+    return $databases;
+  }
 }
 
 // obtain command line arguments

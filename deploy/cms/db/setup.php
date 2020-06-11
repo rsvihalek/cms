@@ -3,11 +3,6 @@ include_once(__DIR__ . '/../raw.php');
 
 class DatabaseSetup
 {
-  protected $dbConnection = null;
-  protected $user =         '';
-  protected $password =     '';
-  protected $database =     '';
-
   public function __construct()
   {
   }
@@ -16,132 +11,112 @@ class DatabaseSetup
   {
     echo("<!doctype html>\n");
     echo("<html><body>\n");
-    $this->connectToDatabase();
 
     echo("Generating SQL backup file...<br />\n");
-    if (!rawBackupDb($this->user, $this->password, $this->database))
+    if (!rawBackupDatabases())
     {
-      echo("Failed<br />\n");
+      echo("&nbsp;&nbsp;Failed<br />\n");
     }
 
-    $this->dbConnection->close();
     echo("</body></html>");
   }
 
   public function recreate(): void
   {
-    echo("<!doctype html>\n");
-    echo("<html><body>\n");
-    $this->connectToDatabase();
+    $this->processDatabases(function ($setup, $name, $credentials, $conn)
+    {
+      $database = $credentials['database'];
 
-    //$scriptPath = __DIR__ . '/../../temp/' . $this->database . '-recreate.sql';
-    //$this->backupDatabase($scriptPath);
+      echo("Creating $name database...<br />\n");
 
-    $this->createDatabase('actmon');
-    //$this->createDatabase('actmoncloud');
-
-    $this->dbConnection->close();
-    echo("</body></html>");
+      // drop database tables
+      $query = "SELECT table_name FROM information_schema.tables WHERE table_schema='$database'";
+      $result = $conn->query($query);
+  
+      while($row = $result->fetch_assoc())
+      {
+        $table = $row['table_name'];
+  
+        $command = "DROP TABLE $table";
+        $conn->query($command);
+      }
+      $result->free();
+  
+      // drop database functions
+      $query = "SELECT routine_name AS name, routine_type AS type FROM information_schema.routines " .
+               "WHERE routine_schema='$database' AND (routine_type='FUNCTION' OR routine_type='PROCEDURE');";
+      //echo("$query<br />\n");
+      $result = $conn->query($query);
+  
+      while($row = $result->fetch_assoc())
+      {
+        $function = $row['name'];
+        $type =     $row['type'];
+  
+        $command = "DROP $type $function";
+        //echo("$command<br />\n");
+        $conn->query($command);
+      }
+      $result->free();
+  
+      $scriptPath = __DIR__ . '/' . $name . '/production.sql';
+      $setup->executeSqlScript($credentials, $scriptPath);
+    });
   }
 
   public function update(): void
   {
+    $this->processDatabases(function ($setup, $name, $credentials, $conn)
+    {
+      echo("Updating $name database...<br />\n");
+
+      $scriptPath = __DIR__ . '/' . $name . '/to-development.sql';
+      $setup->executeSqlScript($credentials, $scriptPath);
+    });
+  }
+
+  private function processDatabases($dbProcessing): void
+  {
+    global $environment;
+
     echo("<!doctype html>\n");
     echo("<html><body>\n");
-    $this->connectToDatabase();
 
-    //$scriptPath = __DIR__ . '/../../temp/' . $this->database . '-update.sql';
-    //$this->backupDatabase($scriptPath);
+    $databases = $environment->getDatabasesToSetup();
+    foreach($databases as $name => $credentials)
+    {
+      // create database connection
+      $conn = new mysqli(
+        $credentials['host'],
+        $credentials['user'],
+        $credentials['password'],
+        $credentials['database']
+      );
+      if ($conn->connect_error)
+      {
+        // TODO: print error
+        //logError('Unable to create database connection (host=' . $host . ', user=' . $user . ', password=' . $password . ', database=' . $database . ')');
+        return;
+      }
 
-    $this->updateDatabase('actmon');
-    //$this->updateDatabase('actmoncloud');
+      $dbProcessing($this, $name, $credentials, $conn);
 
-    $this->dbConnection->close();
+      $conn->close();
+    }
+
     echo("</body></html>");
   }
 
-  private function connectToDatabase(): void
+  private function executeSqlScript($credentials, $scriptPath): void
   {
-    global $environment;
-    global $dbcredentials;
+    $user =     $credentials['user'];
+    $password = $credentials['password'];
+    $database = $credentials['database'];
 
-    $dbcredentials = $environment->createDatabaseCredentials($dbcredentials['database'], $dbcredentials['password']);
-    $host =           $dbcredentials['host'];
-    $this->user =     $dbcredentials['user'];
-    $this->password = $dbcredentials['password'];
-    $this->database = $dbcredentials['database'];
-
-    // create database connection
-    $this->dbConnection = new mysqli($host, $this->user, $this->password, $this->database);
-    if ($this->dbConnection->connect_error)
-    {
-      // TODO: print error
-      //logError('Unable to create database connection (host=' . $host . ', user=' . $user . ', password=' . $password . ', database=' . $database . ')');
-      return;
-    }
-  }
-
-  private function createDatabase($database): void
-  {
-    echo("Creating $database database...<br />\n");
-
-    $query = "SELECT table_name FROM information_schema.tables WHERE table_schema='$this->database'";
-    $result = $this->dbConnection->query($query);
-
-    while($row = $result->fetch_assoc())
-    {
-      $table = $row['table_name'];
-
-      $command = "DROP TABLE $table";
-      $this->dbConnection->query($command);
-    }
-    $result->free();
-
-    $scriptPath = __DIR__ . '/' . $database . '/production.sql';
-    $this->executeSqlScript($scriptPath);
-  }
-
-  private function updateDatabase($database): void
-  {
-    $scriptPath = __DIR__ . '/' . $database . '/to-development.sql';
-    $this->executeSqlScript($scriptPath);
-  }
-
-  private function executeSqlScript($scriptPath): void
-  {
-    $cmdline = "mysql --user=$this->user --password=$this->password --database=$this->database -t " .
+    $cmdline = "mysql --user=$user --password=$password --database=$database -t " .
                "<$scriptPath";
     //echo($cmdline);
     exec($cmdline);
   }
-
-/*  private function backupDatabase($dumpFile): void
-  {
-    $cmdline = "mysqldump --user=$this->user --password=$this->password --hex-blob $this->database " .
-               ">$dumpFile";
-    exec($cmdline);
-  }
-
-  private function getZipPath(): string
-  {
-    global $environment;
-
-    $currentDateTime = $environment->getCurrentDateTime();
-    $dateString = $currentDateTime->format('Y-m-d');
-
-    $path = sprintf("%s%s.zip",
-                    $environment->getPathBackup(),
-                    $dateString);
-    $retry = 1;
-    while (file_exists($path))
-    {
-      $path = sprintf("%s%s-%d.zip",
-                      $environment->getPathBackup(),
-                      $dateString,
-                      $retry++);
-    }
-
-    return $path;
-  }*/
 }
 ?>

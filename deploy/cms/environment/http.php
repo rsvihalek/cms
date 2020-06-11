@@ -117,5 +117,15 @@ class HttpEnvironment extends Environment
   {
     return mysqli_get_server_info(sqlConnection());
   }
+
+  public function getDatabasesToBackup(): array
+  {
+    $databases = parent::getDatabasesToBackup();
+
+    $databases['actmonmantis'] = $this->createDatabaseCredentials('actmonmantis', 'Klkoj082&kjh');
+    $databases['actmoncloud'] =  $this->createDatabaseCredentials('actmoncloud001', 'GRnip3Mq*sozRl81');
+
+    return $databases;
+  }
 }
 ?>

@@ -22,8 +22,6 @@ class ScriptCronHourly extends ScriptCron
 
   public function invoke(): void
   {
-    global $dbcredentials;
-
     parent::invoke();
   
     logInformation('Starting hourly cron actions...');
@@ -33,7 +31,7 @@ class ScriptCronHourly extends ScriptCron
     $hour = intval($this->now->format('H'));
     if ($hour == 23)
     {
-      rawBackupDb($dbcredentials['user'], $dbcredentials['password'], $dbcredentials['database']);
+      rawBackupDatabases();
     }
     
     logInformation('Hourly cron actions successfully finished...');
