@@ -13,6 +13,15 @@ class ProductionEnvironment extends HttpEnvironment
   {
     return sessionIsAdministrator();
   }
+
+  public function getDatabasesToSetup(): array
+  {
+    $databases = parent::getDatabasesToBackup();
+
+    $databases['actmoncloud'] = $this->createDatabaseCredentials('actmoncloud001', 'GRnip3Mq*sozRl81');
+
+    return $databases;
+  }
 }
 
 $environment = new ProductionEnvironment;

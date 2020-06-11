@@ -3,17 +3,15 @@ include_once(__DIR__ . '/environment/current.php');
 
 function rawDumpDb($user, $password, $database, $dumpFile): void
 {
-  $cmdline = "mysqldump --user=$user --password=$password --hex-blob $database " .
+  $cmdline = "mysqldump --user=$user --password=\"$password\" --hex-blob $database " .
              ">$dumpFile";
+  //echo("$cmdline<br />\n");
   exec($cmdline);
 }
 
-function rawBackupDb($user, $password, $database)
+function rawBackupDatabases(): string
 {
   global $environment;
-
-  $scriptPath = $environment->getPathTemp() . 'dump.sql';
-  rawDumpDb($user, $password, $database, $scriptPath);
 
   $currentDateTime = $environment->getCurrentDateTime();
   $dateString = $currentDateTime->format('Y-m-d');
@@ -35,7 +33,19 @@ function rawBackupDb($user, $password, $database)
   {
     return false;
   }
-  $zip->addFile($scriptPath, 'dump.sql');
+
+  // dump all requested databases into the ZIP archive
+  $filesToDelete = [];
+  $databases = $environment->getDatabasesToBackup();
+  foreach($databases as $name => $credentials)
+  {
+    $dumpName = "$name.sql";
+    $scriptPath = $environment->getPathTemp() . $dumpName;
+    rawDumpDb($credentials['user'], $credentials['password'], $credentials['database'], $scriptPath);
+
+    $zip->addFile($scriptPath, $dumpName);
+    array_push($filesToDelete, $scriptPath);
+  }
 
   // add blobs into the ZIP archive
   $items = scandir($environment->getPathBlobs());
@@ -51,7 +61,12 @@ function rawBackupDb($user, $password, $database)
   }
 
   $zip->close();
-  unlink($scriptPath);
+
+  // cleanup
+  foreach($filesToDelete as $filePath)
+  {
+    unlink($filePath);
+  }
 
   return $zipPath;
 }

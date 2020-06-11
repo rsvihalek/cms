@@ -1,13 +1,15 @@
 -- phpMyAdmin SQL Dump
--- version 4.4.15.8
--- https://www.phpmyadmin.net
+-- version 4.8.5
+-- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Nov 10, 2019 at 06:56 AM
--- Server version: 10.0.23-MariaDB
--- PHP Version: 5.5.34-pl0-gentoo
+-- Generation Time: Jun 11, 2020 at 03:00 PM
+-- Server version: 10.0.34-MariaDB
+-- PHP Version: 7.2.2
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+SET AUTOCOMMIT = 0;
+START TRANSACTION;
 SET time_zone = "+00:00";
 
 
@@ -24,8 +26,7 @@ DELIMITER $$
 --
 -- Procedures
 --
-CREATE PROCEDURE `activitiesEnvironment`(IN `deviceid` INT, IN `installguid` BINARY(16), IN `osversionid` INT, IN `computerid` INT, IN `domainid` INT)
-    NO SQL
+CREATE PROCEDURE `activitiesEnvironment` (IN `deviceid` INT, IN `installguid` BINARY(16), IN `osversionid` INT, IN `computerid` INT, IN `domainid` INT)  NO SQL
 BEGIN
 	DECLARE envid INT;
 
@@ -36,8 +37,7 @@ BEGIN
     SELECT envid;
 END$$
 
-CREATE PROCEDURE `updateApplicationUsage`(IN `accountid` INT)
-BEGIN
+CREATE PROCEDURE `updateApplicationUsage` (IN `accountid` INT)  BEGIN
     DECLARE startday DATE;
     DECLARE stopday DATE;
     DECLARE processday DATE;
@@ -106,8 +106,7 @@ END$$
 --
 -- Functions
 --
-CREATE FUNCTION `datetimeDuration`(`start1` DATETIME, `stop1` DATETIME, `start2` DATETIME, `stop2` DATETIME) RETURNS int(11)
-    NO SQL
+CREATE FUNCTION `datetimeDuration` (`start1` DATETIME, `stop1` DATETIME, `start2` DATETIME, `stop2` DATETIME) RETURNS INT(11) NO SQL
 BEGIN
 	DECLARE start DATETIME;
 	DECLARE end DATETIME;
@@ -122,8 +121,7 @@ BEGIN
     RETURN NULL;
 END$$
 
-CREATE FUNCTION `datetimeMax`(`first` DATETIME, `second` DATETIME) RETURNS datetime
-    NO SQL
+CREATE FUNCTION `datetimeMax` (`first` DATETIME, `second` DATETIME) RETURNS DATETIME NO SQL
 BEGIN
 	IF first > second THEN
     	RETURN first;
@@ -132,8 +130,7 @@ BEGIN
     RETURN second;
 END$$
 
-CREATE FUNCTION `datetimeMin`(`first` DATETIME, `second` DATETIME) RETURNS datetime
-    NO SQL
+CREATE FUNCTION `datetimeMin` (`first` DATETIME, `second` DATETIME) RETURNS DATETIME NO SQL
 BEGIN
 	IF first < second THEN
     	RETURN first;
@@ -150,7 +147,7 @@ DELIMITER ;
 -- Table structure for table `AccountUser`
 --
 
-CREATE TABLE IF NOT EXISTS `AccountUser` (
+CREATE TABLE `AccountUser` (
   `Id` int(11) NOT NULL,
   `AccountId` int(11) NOT NULL,
   `DateRangeId` tinyint(4) NOT NULL DEFAULT '0',
@@ -170,7 +167,7 @@ INSERT INTO `AccountUser` (`Id`, `AccountId`, `DateRangeId`, `UserId`) VALUES
 -- Table structure for table `Activation`
 --
 
-CREATE TABLE IF NOT EXISTS `Activation` (
+CREATE TABLE `Activation` (
   `Guid` binary(16) NOT NULL,
   `SubscriptionGuid` binary(16) NOT NULL,
   `AccountId` int(11) NOT NULL
@@ -190,7 +187,7 @@ INSERT INTO `Activation` (`Guid`, `SubscriptionGuid`, `AccountId`) VALUES
 -- Table structure for table `ApplicationEvent`
 --
 
-CREATE TABLE IF NOT EXISTS `ApplicationEvent` (
+CREATE TABLE `ApplicationEvent` (
   `Guid` binary(16) NOT NULL,
   `EventId` int(11) NOT NULL,
   `Timestamp` int(11) NOT NULL,
@@ -204,7 +201,7 @@ CREATE TABLE IF NOT EXISTS `ApplicationEvent` (
 -- Table structure for table `ApplicationUsage`
 --
 
-CREATE TABLE IF NOT EXISTS `ApplicationUsage` (
+CREATE TABLE `ApplicationUsage` (
   `UserId` int(11) NOT NULL,
   `EnvironmentId` int(11) NOT NULL,
   `ModuleId` int(11) NOT NULL,
@@ -583,7 +580,7 @@ INSERT INTO `ApplicationUsage` (`UserId`, `EnvironmentId`, `ModuleId`, `Date`, `
 -- Table structure for table `Architecture`
 --
 
-CREATE TABLE IF NOT EXISTS `Architecture` (
+CREATE TABLE `Architecture` (
   `Id` int(11) NOT NULL,
   `Name` varchar(10) CHARACTER SET ascii NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
@@ -604,7 +601,7 @@ INSERT INTO `Architecture` (`Id`, `Name`) VALUES
 -- Table structure for table `Caption`
 --
 
-CREATE TABLE IF NOT EXISTS `Caption` (
+CREATE TABLE `Caption` (
   `Hash` binary(20) NOT NULL,
   `Text` varchar(250) CHARACTER SET utf8 NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
@@ -687,7 +684,7 @@ INSERT INTO `Caption` (`Hash`, `Text`) VALUES
 (0xeb76247e7e53e1dd13f829b3d088194891f1999a, 'MySQL :: MySQL 8.0 Reference Manual :: 13.2.10.1 SELECT ... INTO Syntax - Google Chrome'),
 (0xf3fc7604a382ba452cda0062af89b1a9fd12ff55, 'join types - Hledat Googlem - Google Chrome'),
 (0xef2a6cfd272a2aae1fd5f0a738454d2851fa69d5, 'insert into on duplicate key update - Hledat Googlem - Google Chrome'),
-(0x1a7e69e2641fa301861de84fe4c1e69304e508d6, 'php Commands out of sync; you can''t run this command now - Hledat Googlem - Google Chrome'),
+(0x1a7e69e2641fa301861de84fe4c1e69304e508d6, 'php Commands out of sync; you can\'t run this command now - Hledat Googlem - Google Chrome'),
 (0x7cd60a1cb070029292afd84ba0a705d0eaea00fb, 'mysql - PHP Commands Out of Sync error - Stack Overflow - Google Chrome'),
 (0x9a29fba7f31013697db0e1f665bfa25f2fdb3dd5, 'Seznam - najdu tam, co neznám - Google Chrome'),
 (0x4d4d89251ea0eff8bd59ef209cf2451814fff400, 'Katalog firem a institucí • Firmy.cz - Google Chrome'),
@@ -924,7 +921,7 @@ INSERT INTO `Caption` (`Hash`, `Text`) VALUES
 (0xeff6f95165e302a0fdb187896a4928402dbe2a3a, 'Privacy Policy - Qustodio - Google Chrome'),
 (0x7c94e1b7c8c1953bc915777d29426416f4da6d1a, 'Terms of service - Qustodio - Google Chrome'),
 (0x7cfead0994df98e03e3351ff3394e3c7409dd5c3, 'Antivirus a riešenia pre IT ochranu | ESET - Google Chrome'),
-(0x97c186bd7bdbd006fae6754ff19e35028a1af7a0, 'O''Reilly Media - Technology and Business Training - Google Chrome'),
+(0x97c186bd7bdbd006fae6754ff19e35028a1af7a0, 'O\'Reilly Media - Technology and Business Training - Google Chrome'),
 (0x07c70e3c067ea08086c891f1d55d03e978c26a7c, 'MobilMania.cz – O mobilech víme vše - Google Chrome'),
 (0x4d195072e1bec56a5da7d815930e6f31a608c8a9, 'Dámské kalhotky string objednejte pohodlně u bonprix - Google Chrome'),
 (0x37ce5e6357d9a09240fb3df3853b90a57a780231, 'https://samsungmania.mobilmania.cz/clanky/zname-evropske-ceny-samsungu-rady-galaxy-s10-teste-se-i-na-nove-barvy/sc-309-a-1344169/default.aspx - Google Chrome'),
@@ -1266,7 +1263,7 @@ INSERT INTO `Caption` (`Hash`, `Text`) VALUES
 (0x49f4abe11db0c37d22fa62274f9c9f2371bd05f8, 'Translations of How to Setup Comodo Internet Security | www.ActivityMon.com - Google Chrome'),
 (0x4f54d7fb0745ef2fea93cc69caf825d68ec906e9, 'Structure | www.ActivityMon.com - Google Chrome'),
 (0x12b4e371e73ebc5350d46715da8677ab02a9155a, 'Blocks | www.ActivityMon.com - Google Chrome'),
-(0x1a3991a6be95e074008592ed23d4d7e9215bba47, '''News'' block | www.ActivityMon.com - Google Chrome'),
+(0x1a3991a6be95e074008592ed23d4d7e9215bba47, '\'News\' block | www.ActivityMon.com - Google Chrome'),
 (0x844f1c8bc570b0a20891d13417d472e3c2cf5cf1, 'Translate Block | www.ActivityMon.com - Google Chrome'),
 (0x8cadb7bf20608b404257901871e9713789a947f6, 'Translate to English | www.ActivityMon.com - Google Chrome'),
 (0x65a788da8045f7519952eb0447da13b49a5f6d7f, 'ActivityMon Products | www.ActivityMon.com a 1 další stránka ‎- Microsoft Edge'),
@@ -1518,7 +1515,7 @@ INSERT INTO `Caption` (`Hash`, `Text`) VALUES
 (0x2cdbf619c74f2ba0fda05b2e2c339f7921deba1f, 'Add Existing Property Sheet'),
 (0xbfb53f0c8456c271e7a1dfa0cf723559667180b6, 'testuser Property Pages'),
 (0xca72c9317d2ca240787bc184e09d903f04a188c0, 'stdafx.cpp Property Pages'),
-(0x8c13fb940e4f200d87c68a59c2a78b62d8dc3ce7, 'Solution ''ActivityMon'' Property Pages'),
+(0x8c13fb940e4f200d87c68a59c2a78b62d8dc3ce7, 'Solution \'ActivityMon\' Property Pages'),
 (0x3f8e04da5d9cc3e26e1c32ece50324aafbde696e, 'getusernameex - Hledat Googlem - Google Chrome'),
 (0xed0c0e233b156df965d364ac783322dce04cd798, 'GetUserNameExA function | Microsoft Docs - Google Chrome'),
 (0xad9252035e31c4320df9a0b42742a545994cc0b1, 'EXTENDED_NAME_FORMAT | Microsoft Docs - Google Chrome'),
@@ -1617,7 +1614,7 @@ INSERT INTO `Caption` (`Hash`, `Text`) VALUES
 (0xd0d1e073c46c9fe55f1d336fa10cc39e4860b1a8, 'activitymon.com a tento počet dalších stránek: 3 ‎- Microsoft Edge'),
 (0xf9eaf95f8c0ae126a71652db7da45b488c0291be, 'HEAD - TortoiseGitMerge'),
 (0x531cacde1d8e273e2b84f4af0d987fde47ad599c, 'TortoiseGitMerge'),
-(0xc08c4c53de68b66951e5e64334c2472372e11697, 'Matej Svrbík''s invitation is waiting for your response - Zpráva (HTML) '),
+(0xc08c4c53de68b66951e5e64334c2472372e11697, 'Matej Svrbík\'s invitation is waiting for your response - Zpráva (HTML) '),
 (0xbce23a72f12790408ae0191edd765d3ebc435211, 'Preparing commit...'),
 (0xf3ec11fb2028547a3bbbefccf5ffdcfe262f2acb, 'D:\\Sources\\ActivityMonSoftware\\Activity...\\master - Git Command Progress - TortoiseGit'),
 (0xfa6a35b9c5d8e46b04b87d89f98036e9a5f8ec59, 'master (master) - Git Extensions (Neodpovídá)'),
@@ -1748,7 +1745,7 @@ INSERT INTO `Caption` (`Hash`, `Text`) VALUES
 (0x26d9c28d789c254f71ea99a3463b99a7ccc2f4fa, 'Windows'),
 (0x3c5c3e8c906c8ace4f02decafc908c928f74c1d2, 'Local Area Connection 2 Status'),
 (0x0583aa95343e1bf352f3a614c0337ff2894cc11c, 'MediaCenter'),
-(0x951acc5f0fac922bdf3796c072b3310b10dc12e7, 'Builds on ''Nas'' (X:)'),
+(0x951acc5f0fac922bdf3796c072b3310b10dc12e7, 'Builds on \'Nas\' (X:)'),
 (0xc72589904be09c2be8913a664cacca369aa062cf, 'Problem loading page - Mozilla Firefox'),
 (0xf76c3d15100d29ca0397730d4c7541bc6e63622a, 'Zjištěno 2 827 položek (86,9 MB)...'),
 (0xd5e15a8f73a3a8a929fe1f814da6469835806d6b, 'Dokument18'),
@@ -2194,7 +2191,7 @@ INSERT INTO `Caption` (`Hash`, `Text`) VALUES
 (0x852c21a0e1c73de8f76caaabc7ce9fa4148f8a9c, 'silonkychodidla | Amateri.com - Google Chrome'),
 (0x6f3fc840a48b2a396670a8efbcdaf2e25c8f97f7, 'siriusfull | Amateri.com - Google Chrome'),
 (0xd160bf5b5ce46a9860f8eb6b7ad8d060d05ea355, 'php url parsing - Hledat Googlem - Google Chrome'),
-(0xcee49b0a4506dcfabba8048551acb280a8d3e639, 'Commands out of sync; you can''t run this command now - Hledat Googlem - Google Chrome'),
+(0xcee49b0a4506dcfabba8048551acb280a8d3e639, 'Commands out of sync; you can\'t run this command now - Hledat Googlem - Google Chrome'),
 (0x3672b2fa3523158f8e198ea842e5459abddb8f62, 'elena2310 | Amateri.com - Google Chrome'),
 (0x1cdffee77611389895f66bcd452301f78df6e4a5, 'Dominika_CD | Amateri.com - Google Chrome'),
 (0xeda1c26c453b3147b587082502d56d19ee6513ef, 'Bobynka | Amateri.com - Google Chrome'),
@@ -2214,7 +2211,7 @@ INSERT INTO `Caption` (`Hash`, `Text`) VALUES
 -- Table structure for table `Comment`
 --
 
-CREATE TABLE IF NOT EXISTS `Comment` (
+CREATE TABLE `Comment` (
   `Id` int(11) NOT NULL,
   `SessionId` int(11) NOT NULL,
   `Timestamp` int(11) NOT NULL,
@@ -2227,10 +2224,10 @@ CREATE TABLE IF NOT EXISTS `Comment` (
 -- Table structure for table `Computer`
 --
 
-CREATE TABLE IF NOT EXISTS `Computer` (
+CREATE TABLE `Computer` (
   `Id` int(11) NOT NULL,
   `Name` varchar(20) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL
-) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
 
 --
 -- Dumping data for table `Computer`
@@ -2246,7 +2243,7 @@ INSERT INTO `Computer` (`Id`, `Name`) VALUES
 -- Table structure for table `Config`
 --
 
-CREATE TABLE IF NOT EXISTS `Config` (
+CREATE TABLE `Config` (
   `Name` varchar(30) CHARACTER SET ascii NOT NULL,
   `Value` varchar(260) CHARACTER SET ascii NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
@@ -2265,11 +2262,11 @@ INSERT INTO `Config` (`Name`, `Value`) VALUES
 -- Table structure for table `Cpu`
 --
 
-CREATE TABLE IF NOT EXISTS `Cpu` (
+CREATE TABLE `Cpu` (
   `Id` int(11) NOT NULL,
   `Name` varchar(250) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `Identifier` varchar(250) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL
-) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
 
 --
 -- Dumping data for table `Cpu`
@@ -2285,7 +2282,7 @@ INSERT INTO `Cpu` (`Id`, `Name`, `Identifier`) VALUES
 -- Table structure for table `DateRange`
 --
 
-CREATE TABLE IF NOT EXISTS `DateRange` (
+CREATE TABLE `DateRange` (
   `Id` tinyint(4) NOT NULL,
   `Name` varchar(15) CHARACTER SET ascii NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
@@ -2308,11 +2305,11 @@ INSERT INTO `DateRange` (`Id`, `Name`) VALUES
 -- Table structure for table `Device`
 --
 
-CREATE TABLE IF NOT EXISTS `Device` (
+CREATE TABLE `Device` (
   `Id` int(11) NOT NULL,
   `FingerPrint` binary(20) NOT NULL,
   `TypeId` tinyint(4) NOT NULL
-) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
 
 --
 -- Dumping data for table `Device`
@@ -2328,12 +2325,12 @@ INSERT INTO `Device` (`Id`, `FingerPrint`, `TypeId`) VALUES
 -- Table structure for table `DeviceCpu`
 --
 
-CREATE TABLE IF NOT EXISTS `DeviceCpu` (
+CREATE TABLE `DeviceCpu` (
   `Id` int(11) NOT NULL,
   `DeviceId` int(11) NOT NULL,
   `Number` int(11) NOT NULL,
   `CpuId` int(11) DEFAULT NULL
-) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
 
 --
 -- Dumping data for table `DeviceCpu`
@@ -2353,10 +2350,10 @@ INSERT INTO `DeviceCpu` (`Id`, `DeviceId`, `Number`, `CpuId`) VALUES
 -- Table structure for table `DeviceType`
 --
 
-CREATE TABLE IF NOT EXISTS `DeviceType` (
+CREATE TABLE `DeviceType` (
   `Id` tinyint(4) NOT NULL,
   `Name` varchar(15) CHARACTER SET ascii NOT NULL
-) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
 
 --
 -- Dumping data for table `DeviceType`
@@ -2372,10 +2369,10 @@ INSERT INTO `DeviceType` (`Id`, `Name`) VALUES
 -- Table structure for table `Domain`
 --
 
-CREATE TABLE IF NOT EXISTS `Domain` (
+CREATE TABLE `Domain` (
   `Id` int(11) NOT NULL,
   `Name` varchar(20) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
 
 --
 -- Dumping data for table `Domain`
@@ -2392,14 +2389,14 @@ INSERT INTO `Domain` (`Id`, `Name`) VALUES
 -- Table structure for table `Environment`
 --
 
-CREATE TABLE IF NOT EXISTS `Environment` (
+CREATE TABLE `Environment` (
   `Id` int(11) NOT NULL,
   `DeviceId` int(11) NOT NULL,
   `InstallGuid` binary(16) NOT NULL,
   `OSVersionId` int(11) NOT NULL,
   `ComputerId` int(11) NOT NULL,
   `DomainId` int(11) NOT NULL
-) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
 
 --
 -- Dumping data for table `Environment`
@@ -2415,7 +2412,7 @@ INSERT INTO `Environment` (`Id`, `DeviceId`, `InstallGuid`, `OSVersionId`, `Comp
 -- Table structure for table `Event`
 --
 
-CREATE TABLE IF NOT EXISTS `Event` (
+CREATE TABLE `Event` (
   `Id` int(11) NOT NULL,
   `Label` varchar(20) COLLATE utf8_czech_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
@@ -2426,7 +2423,7 @@ CREATE TABLE IF NOT EXISTS `Event` (
 -- Table structure for table `ExternalDevice`
 --
 
-CREATE TABLE IF NOT EXISTS `ExternalDevice` (
+CREATE TABLE `ExternalDevice` (
   `Id` int(11) NOT NULL,
   `Guid` binary(16) NOT NULL,
   `ServiceId` int(11) NOT NULL,
@@ -2446,7 +2443,7 @@ CREATE TABLE IF NOT EXISTS `ExternalDevice` (
 -- Table structure for table `Focus`
 --
 
-CREATE TABLE IF NOT EXISTS `Focus` (
+CREATE TABLE `Focus` (
   `Guid` binary(16) NOT NULL,
   `WindowGuid` binary(16) NOT NULL,
   `Started` datetime NOT NULL,
@@ -22150,7 +22147,7 @@ INSERT INTO `Focus` (`Guid`, `WindowGuid`, `Started`, `Stopped`) VALUES
 -- Table structure for table `Keystroke`
 --
 
-CREATE TABLE IF NOT EXISTS `Keystroke` (
+CREATE TABLE `Keystroke` (
   `Guid` binary(16) NOT NULL,
   `WindowId` int(11) NOT NULL,
   `Key` varchar(1) CHARACTER SET utf8 NOT NULL,
@@ -22164,7 +22161,7 @@ CREATE TABLE IF NOT EXISTS `Keystroke` (
 -- Table structure for table `Module`
 --
 
-CREATE TABLE IF NOT EXISTS `Module` (
+CREATE TABLE `Module` (
   `Id` int(11) NOT NULL,
   `PathHash` binary(20) NOT NULL,
   `Size` bigint(20) DEFAULT NULL,
@@ -22172,7 +22169,7 @@ CREATE TABLE IF NOT EXISTS `Module` (
   `FileVersion` varchar(11) CHARACTER SET ascii DEFAULT NULL,
   `Description` varchar(250) CHARACTER SET utf8 DEFAULT NULL,
   `Icon` blob COMMENT 'not used anywhere'
-) ENGINE=MyISAM AUTO_INCREMENT=128 DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
 
 --
 -- Dumping data for table `Module`
@@ -22313,7 +22310,7 @@ INSERT INTO `Module` (`Id`, `PathHash`, `Size`, `ProductVersion`, `FileVersion`,
 -- Table structure for table `OS`
 --
 
-CREATE TABLE IF NOT EXISTS `OS` (
+CREATE TABLE `OS` (
   `Id` tinyint(4) NOT NULL,
   `Name` varchar(10) CHARACTER SET ascii NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
@@ -22332,7 +22329,7 @@ INSERT INTO `OS` (`Id`, `Name`) VALUES
 -- Table structure for table `OSArchitecture`
 --
 
-CREATE TABLE IF NOT EXISTS `OSArchitecture` (
+CREATE TABLE `OSArchitecture` (
   `Id` int(11) NOT NULL,
   `Name` varchar(10) CHARACTER SET ascii NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
@@ -22353,7 +22350,7 @@ INSERT INTO `OSArchitecture` (`Id`, `Name`) VALUES
 -- Table structure for table `OSRole`
 --
 
-CREATE TABLE IF NOT EXISTS `OSRole` (
+CREATE TABLE `OSRole` (
   `Id` tinyint(4) NOT NULL,
   `Name` varchar(10) CHARACTER SET ascii NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
@@ -22373,7 +22370,7 @@ INSERT INTO `OSRole` (`Id`, `Name`) VALUES
 -- Table structure for table `OSVersion`
 --
 
-CREATE TABLE IF NOT EXISTS `OSVersion` (
+CREATE TABLE `OSVersion` (
   `Id` int(11) NOT NULL,
   `Label` varchar(30) CHARACTER SET ascii NOT NULL,
   `OSId` tinyint(4) NOT NULL,
@@ -22382,7 +22379,7 @@ CREATE TABLE IF NOT EXISTS `OSVersion` (
   `Major` tinyint(4) NOT NULL,
   `Minor` tinyint(4) NOT NULL,
   `Build` int(11) NOT NULL
-) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
 
 --
 -- Dumping data for table `OSVersion`
@@ -22398,7 +22395,7 @@ INSERT INTO `OSVersion` (`Id`, `Label`, `OSId`, `ArchitectureId`, `RoleId`, `Maj
 -- Table structure for table `Path`
 --
 
-CREATE TABLE IF NOT EXISTS `Path` (
+CREATE TABLE `Path` (
   `Hash` binary(20) NOT NULL,
   `Full` text CHARACTER SET utf8 NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
@@ -22511,9 +22508,9 @@ INSERT INTO `Path` (`Hash`, `Full`) VALUES
 -- Table structure for table `Process`
 --
 
-CREATE TABLE IF NOT EXISTS `Process` (
+CREATE TABLE `Process` (
   `Guid` binary(16) NOT NULL,
-  `PID` int(11) NOT NULL,
+  `PID` int(11) UNSIGNED NOT NULL,
   `ServiceGuid` binary(16) NOT NULL,
   `ModuleId` int(11) DEFAULT NULL,
   `ModuleError` int(11) DEFAULT NULL,
@@ -23088,7 +23085,7 @@ INSERT INTO `Process` (`Guid`, `PID`, `ServiceGuid`, `ModuleId`, `ModuleError`, 
 -- Table structure for table `Screenshot`
 --
 
-CREATE TABLE IF NOT EXISTS `Screenshot` (
+CREATE TABLE `Screenshot` (
   `Id` int(11) NOT NULL,
   `Guid` binary(16) NOT NULL,
   `Timestamp` int(11) NOT NULL,
@@ -23104,7 +23101,7 @@ CREATE TABLE IF NOT EXISTS `Screenshot` (
 -- Table structure for table `ScreenshotFile`
 --
 
-CREATE TABLE IF NOT EXISTS `ScreenshotFile` (
+CREATE TABLE `ScreenshotFile` (
   `Id` int(11) NOT NULL,
   `Hash` binary(20) NOT NULL,
   `Format` int(11) NOT NULL,
@@ -23120,7 +23117,7 @@ CREATE TABLE IF NOT EXISTS `ScreenshotFile` (
 -- Table structure for table `Service`
 --
 
-CREATE TABLE IF NOT EXISTS `Service` (
+CREATE TABLE `Service` (
   `Guid` binary(16) NOT NULL,
   `ActivationGuid` binary(16) NOT NULL,
   `Version` int(11) DEFAULT NULL,
@@ -23169,7 +23166,7 @@ INSERT INTO `Service` (`Guid`, `ActivationGuid`, `Version`, `EnvironmentId`) VAL
 -- Table structure for table `ServiceBlock`
 --
 
-CREATE TABLE IF NOT EXISTS `ServiceBlock` (
+CREATE TABLE `ServiceBlock` (
   `Guid` binary(16) NOT NULL,
   `ServiceGuid` binary(16) NOT NULL,
   `StartEventId` int(11) NOT NULL,
@@ -23256,7 +23253,7 @@ INSERT INTO `ServiceBlock` (`Guid`, `ServiceGuid`, `StartEventId`, `Started`, `S
 -- Table structure for table `Session`
 --
 
-CREATE TABLE IF NOT EXISTS `Session` (
+CREATE TABLE `Session` (
   `Guid` binary(16) NOT NULL,
   `SessionId` int(11) NOT NULL,
   `UserId` int(11) DEFAULT NULL,
@@ -23301,7 +23298,7 @@ INSERT INTO `Session` (`Guid`, `SessionId`, `UserId`, `ServiceGuid`) VALUES
 -- Table structure for table `SessionBlock`
 --
 
-CREATE TABLE IF NOT EXISTS `SessionBlock` (
+CREATE TABLE `SessionBlock` (
   `Guid` binary(16) NOT NULL,
   `SessionGuid` binary(16) NOT NULL,
   `StartEventId` int(11) NOT NULL,
@@ -23384,7 +23381,7 @@ INSERT INTO `SessionBlock` (`Guid`, `SessionGuid`, `StartEventId`, `Started`, `S
 -- Table structure for table `SessionIdle`
 --
 
-CREATE TABLE IF NOT EXISTS `SessionIdle` (
+CREATE TABLE `SessionIdle` (
   `Id` int(11) NOT NULL,
   `Guid` binary(16) NOT NULL,
   `SessionId` int(11) NOT NULL,
@@ -23398,7 +23395,7 @@ CREATE TABLE IF NOT EXISTS `SessionIdle` (
 -- Table structure for table `Settings`
 --
 
-CREATE TABLE IF NOT EXISTS `Settings` (
+CREATE TABLE `Settings` (
   `Hash` binary(20) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
 
@@ -23408,7 +23405,7 @@ CREATE TABLE IF NOT EXISTS `Settings` (
 -- Table structure for table `Site`
 --
 
-CREATE TABLE IF NOT EXISTS `Site` (
+CREATE TABLE `Site` (
   `Hash` binary(20) NOT NULL,
   `Dns` varchar(100) CHARACTER SET ascii NOT NULL,
   `CategoryId` int(11) DEFAULT NULL
@@ -23909,12 +23906,12 @@ INSERT INTO `Site` (`Hash`, `Dns`, `CategoryId`) VALUES
 -- Table structure for table `SiteCategory`
 --
 
-CREATE TABLE IF NOT EXISTS `SiteCategory` (
+CREATE TABLE `SiteCategory` (
   `Id` int(11) NOT NULL,
   `Name` varchar(20) CHARACTER SET ascii NOT NULL,
   `Label` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `ParentId` int(11) DEFAULT NULL
-) ENGINE=MyISAM AUTO_INCREMENT=9 DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
 
 --
 -- Dumping data for table `SiteCategory`
@@ -23933,31 +23930,10 @@ INSERT INTO `SiteCategory` (`Id`, `Name`, `Label`, `ParentId`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `TempApps`
---
-
-CREATE TABLE IF NOT EXISTS `TempApps` (
-  `SessionGuid` binary(16) NOT NULL,
-  `ModuleId` int(11) NOT NULL DEFAULT '0',
-  `Started` datetime NOT NULL,
-  `Stopped` datetime NOT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `TempApps`
---
-
-INSERT INTO `TempApps` (`SessionGuid`, `ModuleId`, `Started`, `Stopped`) VALUES
-(0x00000000000000000000000000000000, 0, '2019-02-13 22:02:39', '2019-02-13 22:02:40'),
-(0x00000000000000000000000000000000, 42, '2019-02-14 01:35:33', '2019-02-15 12:52:21');
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `Url`
 --
 
-CREATE TABLE IF NOT EXISTS `Url` (
+CREATE TABLE `Url` (
   `Hash` binary(20) NOT NULL,
   `String` varchar(1024) CHARACTER SET utf8 NOT NULL,
   `SiteHash` binary(20) NOT NULL
@@ -26894,7 +26870,7 @@ INSERT INTO `Url` (`Hash`, `String`, `SiteHash`) VALUES
 (0xc215f6fd97b6925d976e13a9faf85c1d6faa7a9b, 'https://gate.gopay.cz/gp-gw/cs/desktop/redirect?_rd=true&_rt=AUTHORIZATION&_tuk=enqslygxej&_rm=post&_g.p=4c28ac835de5b64c96d2a5f07d97fe55', 0x9292996f7f7fa3d9157d61a8f91b66402009a292),
 (0x25249eae9c262f9bf1da736f045e3c97318f1571, 'https://gate.gopay.cz/gp-gw/cs/desktop/card/result?5&_g.p=4c28ac835de5b64c96d2a5f07d97fe55', 0x9292996f7f7fa3d9157d61a8f91b66402009a292),
 (0x43e1c285b792d4a680303eec418fb9a152eeb001, 'https://gate.gopay.cz/gp-gw/cs/desktop/close?success=true&_g.p=4c28ac835de5b64c96d2a5f07d97fe55', 0x9292996f7f7fa3d9157d61a8f91b66402009a292),
-(0xadb7486348ac57fd812def35badd4f214b250916, 'https://moje.o2.cz/web/o2/billingmanagement?p_p_id=billingmanagement_WAR_customercareportlets&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&p_p_col_id=zone-2&p_p_col_count=1&_billingmanagement_WAR_customercareportlets_view=confirmationOnlinePaymentController&_billingmanagement_WAR_customercareportlets_render=overview&payment=%7B"paymentId"%3A25684418%2C"transactionId"%3A3718666601%2C"paymentMethod"%3A%7B"name"%3A"GoPay"%2C"id"%3A1%7D%2C"amount"%3A190.97%2C"currency"%3A%7B"currencyCode"%3A"CZK"%7D%2C"paymentParams"%3A%7B"cuRefNo"%3A"1937048042"%2C"errorUrl"%3A"https%3A%2F%2Fmoje.o2.cz%2Fweb%2Fo2%2Fbillingmanagement%3Fp_p_id%5Cu003dbillingmanagement_WAR_customercareportlets%5Cu0026p_p_lifecycle%5Cu003d0%5Cu0026p_p_state%5Cu003dnormal%5Cu0026p_p_mode%5Cu003dview%5Cu0026p_p_col_id%5Cu003dzone-2%5Cu0026p_p_col_count%5Cu003d1%5Cu0026_billingmanagement_WAR_customercareportlets_view%5Cu003donlinePaymentController%5Cu0026_billingmanagement_WAR_customercareportlets_render%5Cu003dtechnicalError"%2C"currencyCode1"%3A"CZ', 0x55092d83c0c0b113e671fc126a55ec78040f1ed4),
+(0xadb7486348ac57fd812def35badd4f214b250916, 'https://moje.o2.cz/web/o2/billingmanagement?p_p_id=billingmanagement_WAR_customercareportlets&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&p_p_col_id=zone-2&p_p_col_count=1&_billingmanagement_WAR_customercareportlets_view=confirmationOnlinePaymentController&_billingmanagement_WAR_customercareportlets_render=overview&payment=%7B\"paymentId\"%3A25684418%2C\"transactionId\"%3A3718666601%2C\"paymentMethod\"%3A%7B\"name\"%3A\"GoPay\"%2C\"id\"%3A1%7D%2C\"amount\"%3A190.97%2C\"currency\"%3A%7B\"currencyCode\"%3A\"CZK\"%7D%2C\"paymentParams\"%3A%7B\"cuRefNo\"%3A\"1937048042\"%2C\"errorUrl\"%3A\"https%3A%2F%2Fmoje.o2.cz%2Fweb%2Fo2%2Fbillingmanagement%3Fp_p_id%5Cu003dbillingmanagement_WAR_customercareportlets%5Cu0026p_p_lifecycle%5Cu003d0%5Cu0026p_p_state%5Cu003dnormal%5Cu0026p_p_mode%5Cu003dview%5Cu0026p_p_col_id%5Cu003dzone-2%5Cu0026p_p_col_count%5Cu003d1%5Cu0026_billingmanagement_WAR_customercareportlets_view%5Cu003donlinePaymentController%5Cu0026_billingmanagement_WAR_customercareportlets_render%5Cu003dtechnicalError\"%2C\"currencyCode1\"%3A\"CZ', 0x55092d83c0c0b113e671fc126a55ec78040f1ed4),
 (0x40a2221c2b086363683a12d7b68e0fc728382b27, 'https://moje.o2.cz/web/o2/billingmanagement?p_p_id=billingmanagement_WAR_customercareportlets&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&p_p_col_id=zone-2&p_p_col_count=1&_billingmanagement_WAR_customercareportlets_view=paymentsOverviewController&_billingmanagement_WAR_customercareportlets_render=overview&_billingmanagement_WAR_customercareportlets_doubleclickToken=04723095-7d99-454b-b8d9-e4195d9d8634', 0x55092d83c0c0b113e671fc126a55ec78040f1ed4),
 (0x306180e29087729bde3a350e3e537f8983633949, 'https://moje.o2.cz/web/o2/login?session=3RrJQExhvKmUs4LwAyl5&RelayState=e4s1', 0x55092d83c0c0b113e671fc126a55ec78040f1ed4),
 (0xdaa623181e836b94d96d7f6b9a0669a115e2ec89, 'https://rsvihalek.savana-hosting.cz/phpmyadmin/pma441/db_export.php?db=actmondrupal7&table=&server=1&target=&token=7527d79ccb5126d131378200423e26f1', 0x752767534dd730dd0b73f44e18ce6120eb904f40),
@@ -26987,7 +26963,7 @@ INSERT INTO `Url` (`Hash`, `String`, `SiteHash`) VALUES
 (0xd05330d28e986a371ac18fa4480b3da6f8529116, 'https://www.amateri.com/cs/lide/1809430/LucinkaTV97', 0x7bbe0cb5519c0f0aa71f5379c537c0dd2b175a47),
 (0x41e5ea8d06a509f1cad1a4a4d981ba0a4762af25, 'https://www.amateri.com/cs/vzkazy/1207551', 0x7bbe0cb5519c0f0aa71f5379c537c0dd2b175a47),
 (0xbe39da75a12cf9f0218d859089b6488bf0d38805, 'https://www.amateri.com/cs/lide/1592848/Liliene', 0x7bbe0cb5519c0f0aa71f5379c537c0dd2b175a47),
-(0x85b0ec4415ad0e7c02d07d315b4007133b709e89, 'https://studio.youtube.com/channel/UCtWjz6WwtIvyqR_z2MkU_IA/videos/upload?filter=%5B%5D&sort=%7B"columnType"%3A"date"%2C"sortOrder"%3A"DESCENDING"%7D', 0xd7e222c8d7ba68d8030080bd470ae2b2f2cbc06d),
+(0x85b0ec4415ad0e7c02d07d315b4007133b709e89, 'https://studio.youtube.com/channel/UCtWjz6WwtIvyqR_z2MkU_IA/videos/upload?filter=%5B%5D&sort=%7B\"columnType\"%3A\"date\"%2C\"sortOrder\"%3A\"DESCENDING\"%7D', 0xd7e222c8d7ba68d8030080bd470ae2b2f2cbc06d),
 (0x401e5aaa87025386a5a511dc72d5c47b8a0a750d, 'https://www.bezrealitky.cz/prihlaseni?target=/moje-bezrealitky/moje-inzeraty', 0xc2663f47574498c45bfcf80e7b8232b84e15fd58),
 (0x8e526b08b98b466d4bbe93cf86142c6fb75813ef, 'https://www.amateri.com/cs/lide/1293326/saimonkatv', 0x7bbe0cb5519c0f0aa71f5379c537c0dd2b175a47),
 (0x30a5c63b52d092c7bed1a1effbfa3a5f59f462e2, 'https://www.amateri.com/cs/lide/friendship-request?friendshipRequestArea-id=1293326&do=friendshipRequestArea-approve', 0x7bbe0cb5519c0f0aa71f5379c537c0dd2b175a47),
@@ -27019,9 +26995,9 @@ INSERT INTO `Url` (`Hash`, `String`, `SiteHash`) VALUES
 (0xcd9bbbbee4643ef1f3b48c2e6a4f35c633a27d81, 'https://www.amateri.com/cs/alba/1998884/neco-malo', 0x7bbe0cb5519c0f0aa71f5379c537c0dd2b175a47),
 (0xb2d07c67202ac818191a2d419100a9acb72dc921, 'https://www.amateri.com/cs/lide/1680442/transka1', 0x7bbe0cb5519c0f0aa71f5379c537c0dd2b175a47),
 (0xc270582685a8b9c23050245941880a49948e2f35, 'https://www.amateri.com/cs/lide/1330126/silonkychodidla', 0x7bbe0cb5519c0f0aa71f5379c537c0dd2b175a47),
-(0x462e39d12fbfb0e777e490e335a0d52ae764c5ab, 'https://www.amateri.com/cs/lide/1512246/siriusfull', 0x7bbe0cb5519c0f0aa71f5379c537c0dd2b175a47),
-(0x480da5145d18cfb73c9729622d9817f82c4a9302, 'https://www.google.com/search?q=php+url+parsing&oq=php+url+parsing&aqs=chrome..69i57j0l3.4275j0j4&sourceid=chrome&ie=UTF-8', 0xbaea954b95731c68ae6e45bd1e252eb4560cdc45);
+(0x462e39d12fbfb0e777e490e335a0d52ae764c5ab, 'https://www.amateri.com/cs/lide/1512246/siriusfull', 0x7bbe0cb5519c0f0aa71f5379c537c0dd2b175a47);
 INSERT INTO `Url` (`Hash`, `String`, `SiteHash`) VALUES
+(0x480da5145d18cfb73c9729622d9817f82c4a9302, 'https://www.google.com/search?q=php+url+parsing&oq=php+url+parsing&aqs=chrome..69i57j0l3.4275j0j4&sourceid=chrome&ie=UTF-8', 0xbaea954b95731c68ae6e45bd1e252eb4560cdc45),
 (0x2a79127ab9e1e3b8dd653b1e99c237dac30443f0, 'https://www.google.com/search?q=Commands+out+of+sync%3B+you+can%27t+run+this+command+now&oq=Commands+out+of+sync%3B+you+can%27t+run+this+command+now&aqs=chrome..69i57j0l5.952j0j7&sourceid=chrome&ie=UTF-8', 0xbaea954b95731c68ae6e45bd1e252eb4560cdc45),
 (0x9da958fdb64fb7454eb83298ef0dd8364c476461, 'https://www.amateri.com/user/1954247/profileDetails', 0x7bbe0cb5519c0f0aa71f5379c537c0dd2b175a47),
 (0xcc26615a49efd08490af2627777d2597ed4e3dc5, 'https://www.amateri.com/cs/lide/1954247/elena2310', 0x7bbe0cb5519c0f0aa71f5379c537c0dd2b175a47),
@@ -27048,11 +27024,11 @@ INSERT INTO `Url` (`Hash`, `String`, `SiteHash`) VALUES
 -- Table structure for table `User`
 --
 
-CREATE TABLE IF NOT EXISTS `User` (
+CREATE TABLE `User` (
   `Id` int(11) NOT NULL,
   `Name` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `DomainId` int(11) DEFAULT NULL
-) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
 
 --
 -- Dumping data for table `User`
@@ -27068,7 +27044,7 @@ INSERT INTO `User` (`Id`, `Name`, `DomainId`) VALUES
 -- Table structure for table `WebInfo`
 --
 
-CREATE TABLE IF NOT EXISTS `WebInfo` (
+CREATE TABLE `WebInfo` (
   `Guid` binary(16) NOT NULL,
   `WindowGuid` binary(16) NOT NULL,
   `UrlHash` binary(20) NOT NULL,
@@ -35804,7 +35780,7 @@ INSERT INTO `WebInfo` (`Guid`, `WindowGuid`, `UrlHash`, `CaptionHash`, `Started`
 -- Table structure for table `WebSiteUsage`
 --
 
-CREATE TABLE IF NOT EXISTS `WebSiteUsage` (
+CREATE TABLE `WebSiteUsage` (
   `UserId` int(11) NOT NULL,
   `EnvironmentId` int(11) NOT NULL,
   `SiteHash` binary(20) NOT NULL,
@@ -36371,7 +36347,7 @@ INSERT INTO `WebSiteUsage` (`UserId`, `EnvironmentId`, `SiteHash`, `Date`, `Dura
 -- Table structure for table `Window`
 --
 
-CREATE TABLE IF NOT EXISTS `Window` (
+CREATE TABLE `Window` (
   `Guid` binary(16) NOT NULL,
   `HWND` int(11) NOT NULL,
   `ProcessGuid` binary(16) NOT NULL,
@@ -41303,12 +41279,12 @@ INSERT INTO `Window` (`Guid`, `HWND`, `ProcessGuid`, `StartEventId`, `Started`, 
 -- Table structure for table `WindowCaption`
 --
 
-CREATE TABLE IF NOT EXISTS `WindowCaption` (
+CREATE TABLE `WindowCaption` (
   `Id` int(11) NOT NULL,
   `WindowGuid` binary(16) NOT NULL,
   `Timestamp` datetime NOT NULL,
   `CaptionHash` binary(20) NOT NULL
-) ENGINE=MyISAM AUTO_INCREMENT=19377 DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
 
 --
 -- Dumping data for table `WindowCaption`
@@ -51106,12 +51082,6 @@ ALTER TABLE `SiteCategory`
   ADD PRIMARY KEY (`Id`);
 
 --
--- Indexes for table `TempApps`
---
-ALTER TABLE `TempApps`
-  ADD PRIMARY KEY (`SessionGuid`,`ModuleId`) USING BTREE;
-
---
 -- Indexes for table `Url`
 --
 ALTER TABLE `Url`
@@ -51157,92 +51127,99 @@ ALTER TABLE `WindowCaption`
 -- AUTO_INCREMENT for table `Computer`
 --
 ALTER TABLE `Computer`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=3;
---
--- AUTO_INCREMENT for table `Config`
---
-ALTER TABLE `Config`
-AUTO_INCREMENT=2;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
 --
 -- AUTO_INCREMENT for table `Cpu`
 --
 ALTER TABLE `Cpu`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=3;
---
--- AUTO_INCREMENT for table `DateRange`
---
-ALTER TABLE `DateRange`
-AUTO_INCREMENT=5;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
 --
 -- AUTO_INCREMENT for table `Device`
 --
 ALTER TABLE `Device`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=3;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
 --
 -- AUTO_INCREMENT for table `DeviceCpu`
 --
 ALTER TABLE `DeviceCpu`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=7;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
 --
 -- AUTO_INCREMENT for table `DeviceType`
 --
 ALTER TABLE `DeviceType`
-  MODIFY `Id` tinyint(4) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=3;
+  MODIFY `Id` tinyint(4) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
 --
 -- AUTO_INCREMENT for table `Domain`
 --
 ALTER TABLE `Domain`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=4;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
 --
 -- AUTO_INCREMENT for table `Environment`
 --
 ALTER TABLE `Environment`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=3;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
 --
 -- AUTO_INCREMENT for table `Event`
 --
 ALTER TABLE `Event`
   MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT;
+
 --
 -- AUTO_INCREMENT for table `Module`
 --
 ALTER TABLE `Module`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=128;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=128;
+
 --
 -- AUTO_INCREMENT for table `OSVersion`
 --
 ALTER TABLE `OSVersion`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=3;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
 --
 -- AUTO_INCREMENT for table `Screenshot`
 --
 ALTER TABLE `Screenshot`
   MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT;
+
 --
 -- AUTO_INCREMENT for table `ScreenshotFile`
 --
 ALTER TABLE `ScreenshotFile`
   MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT;
+
 --
 -- AUTO_INCREMENT for table `SessionIdle`
 --
 ALTER TABLE `SessionIdle`
   MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT;
+
 --
 -- AUTO_INCREMENT for table `SiteCategory`
 --
 ALTER TABLE `SiteCategory`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=9;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
 --
 -- AUTO_INCREMENT for table `User`
 --
 ALTER TABLE `User`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=3;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
 --
 -- AUTO_INCREMENT for table `WindowCaption`
 --
 ALTER TABLE `WindowCaption`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=19377;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19377;
+COMMIT;
+
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

@@ -76,11 +76,11 @@ class Environment
 
   public function createDatabaseCredentials($database, $password)
   {
-    $dbCredentials = array(
+    $dbCredentials = [
       'host' =>     'localhost',
       'database' => $database,
       'password' => $password,
-    );
+    ];
     return $dbCredentials;
   }
 
@@ -112,6 +112,24 @@ class Environment
   public function getPathBackup(): string
   {
     return $this->pathBackup;
+  }
+
+  public function getDatabasesToBackup(): array
+  {
+    global $dbcredentials;
+
+    return [
+      'actmon' => $this->createDatabaseCredentials($dbcredentials['database'], $dbcredentials['password'])
+    ];
+  }
+
+  public function getDatabasesToSetup(): array
+  {
+    global $dbcredentials;
+
+    return [
+      'actmon' => $this->createDatabaseCredentials($dbcredentials['database'], $dbcredentials['password'])
+    ];
   }
 }
 ?>
