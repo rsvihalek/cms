@@ -114,8 +114,8 @@ class Script extends ScriptOutput
       {
         sqlBeginTransaction();
 
-        $useragentesc = sqlEscapeString($useragent);
-        $select = "SELECT Id, Bot FROM UserAgent WHERE Name='" . $useragentesc . "'";
+        $hash = sha1($useragent);
+        $select = "SELECT Id, Bot FROM UserAgent WHERE HashSha1=0x$hash";
         $result = sqlSelect($select, sqlConnection());
   
         $row = sqlFetchRow($result);
@@ -124,7 +124,11 @@ class Script extends ScriptOutput
           // TODO: send e-mail for new user agent?
           logInformation('New UserAgent found: ' . $useragent);
   
-          $insert = "INSERT INTO UserAgent (Name) VALUES ('" . $useragentesc . "')";
+          $useragentesc = sqlEscapeString($useragent);
+          $insert = sprintf("INSERT INTO UserAgent (HashSha1, Name) " .
+                            "VALUES (0x%s, '%s')",
+                            $hash,
+                            $useragentesc);
           sqlExecute($insert);
           $useragentid = sqlInsertId();
           $bot = 0;
