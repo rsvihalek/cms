@@ -1,6 +1,1 @@
 DatabaseId do Account tabulky, odstranit ze Subscription
-
-MailTemplate:
-order
-
-- udelat podminky ochrany osobnich udaju
