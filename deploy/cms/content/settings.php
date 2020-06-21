@@ -12,6 +12,8 @@ class PageSettings extends PageContact
     $this->texts['SettingsTitle'] = '';
     $this->texts['DifferentPswd'] = '';
     $this->texts['DifferentOldPswd'] = '';
+
+    $this->links['AccountSettings'] = '';
   }
 
   public function handleAction($action)

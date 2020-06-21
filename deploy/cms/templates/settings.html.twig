@@ -14,7 +14,7 @@
 {% if errormsg|length > 0 %}
 <p>{{ errormsg|raw }}</p>
 {% endif %}
-<form id="password" name="password" action="/settings.php" method="post">
+<form id="password" name="password" action="{{ links.AccountSettings }}" method="post">
   <input type="hidden" id="action" name="action" value="changepwd" />
 
   <table>
@@ -33,7 +33,7 @@
 
 <br /><br />
 
-<form id="contact" name="contact" action="/settings.php" method="post">
+<form id="contact" name="contact" action="{{ links.AccountSettings }}" method="post">
   <input type="hidden" id="action" name="action" value="updatecontact" />
 {{ contact|raw }}
   <input type="submit" value="{{ UpdateContact }}" />
