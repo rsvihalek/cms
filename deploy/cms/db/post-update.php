@@ -1,4 +1,5 @@
 <?php
+include_once(__DIR__ . '/../File.php');
 include_once(__DIR__ . '/../script.php');
 
 class ScriptPostUpdate extends Script
@@ -9,6 +10,7 @@ class ScriptPostUpdate extends Script
 
     logInformation("Post update processing started...");
 
+    $this->mailAttachmentsToFiles();
     //$this->updateOSLabels();
 
     // finalize database changes
@@ -24,7 +26,31 @@ class ScriptPostUpdate extends Script
     logInformation("Post update processing finished...");
   }
 
-/*  private function updateOSLabels(): void
+  private function mailAttachmentsToFiles(): void
+  {
+    logInformation("Moving mail attachments to files...");
+
+    $query = sprintf("SELECT Id, Name, Attachment FROM MailSentAttachment");
+    $result = sqlSelect($query);
+
+    while ($row = sqlFetchRow($result))
+    {
+      $id =         $row['Id'];
+      $name =       $row['Name'];
+      $attachment = $row['Attachment'];
+
+      $file = new FileContent($name, $attachment, FILE_TYPE_FROMEXTENSION);
+
+      $insert = sprintf("UPDATE MailSentAttachment SET FileNamedId=%d " .
+                        "WHERE Id=%d",
+                        $file->getFileNamedId(),
+                        $id);
+      sqlExecute($insert);
+    }
+    sqlFreeResult($result);
+  }
+
+  /*  private function updateOSLabels(): void
   {
     logInformation("Updating operating system labels...");
     $query = sprintf("SELECT osv.Id, os.Name AS OS, osa.Name As Architecture, osr.Name AS Role, Major, Minor, Build " .

@@ -1,4 +1,5 @@
 <?php
+include_once(__DIR__ . '/File.php');
 
 function mailSendTemplate($to, $template, $langid, $params=[], $attachments=null)
 {
@@ -65,11 +66,12 @@ function mailSendTemplate($to, $template, $langid, $params=[], $attachments=null
   {
     foreach ($attachments as $name => $attachment)
     {
-      logDebug("Attachment: $name");
-      $insert = "INSERT INTO MailSentAttachment (MailSentId, Name, Attachment) VALUES (" .
-                $sentmailid . ", " .
-                "'" . $name . "', " .
-                "'" . addslashes($attachment) . "')";
+      $file = new FileContent($name, $attachment, FILE_TYPE_FROMEXTENSION);
+
+      $insert = sprintf("INSERT INTO MailSentAttachment (MailSentId, FileNamedId) " .
+                        "VALUES (%d, %d)",
+                        $sentmailid,
+                        $file->getFileNamedId());
       sqlExecute($insert);
   
       $mail->AddStringAttachment($attachment, $name);
