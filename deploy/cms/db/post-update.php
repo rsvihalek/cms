@@ -9,7 +9,6 @@ class ScriptPostUpdate extends Script
 
     logInformation("Post update processing started...");
 
-    $this->setUserAgentHash();
     //$this->updateOSLabels();
 
     // finalize database changes
@@ -23,25 +22,6 @@ class ScriptPostUpdate extends Script
     exec($cmdline);
 
     logInformation("Post update processing finished...");
-  }
-
-  private function setUserAgentHash(): void
-  {
-    logInformation("Creating user agent hashes...");
-    $query = sprintf("SELECT Id, Name FROM UserAgent");
-    $result = sqlSelect($query);
-
-    while ($row = sqlFetchRow($result))
-    {
-      $id =   $row['Id'];
-      $name = $row['Name'];
-
-      $hash = sha1($name);
-
-      $update = "UPDATE UserAgent SET HashSha1=0x$hash WHERE Id=$id";
-      sqlExecute($update);
-    }
-    sqlFreeResult($result);
   }
 
 /*  private function updateOSLabels(): void
