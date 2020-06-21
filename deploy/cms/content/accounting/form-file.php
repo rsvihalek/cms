@@ -1,5 +1,4 @@
 <?php
-//include_once(__DIR__ . '/../../accounting/FormFactory.php');
 include_once(__DIR__ . '/../../page.php');
 
 class PageAccountingFile extends Page
