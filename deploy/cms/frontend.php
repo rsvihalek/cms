@@ -352,12 +352,64 @@ function frontendQuantity($quantity, $langid = null)
   case 0: return number_format($quantity, 0, '.', ',');
 
   default:
-  case 0: return number_format($quantity, 0, ',', ' ');
+  case 1: return number_format($quantity, 0, ',', ' ');
 
   }
 }
 
-function frontendDate($date, $langid = null)
+function frontendSize($size, $langid = null): string
+{
+  global $session;
+
+  if (!isset($langid))
+  {
+    $langid = $session['langid'];
+  }
+  // TODO: handle multiple languages
+  $decimal = ',';
+  $thousands = ' ';
+
+  $unit = ' B';
+  if ($size < 1000)
+  {
+    return sprintf("%u%s", $size, $unit);
+  }
+  $size /= 1024;
+
+  $unit = ' kB';
+  if ($size < 10)
+  {
+    return number_format($money, 2, $decimal, $thousands) . $unit;
+  }
+
+  if ($size < 1000)
+  {
+    return sprintf("%u%s", $size, $unit);
+  }
+  $size /= 1024;
+
+  $unit = ' MB';
+  if ($size < 10)
+  {
+    return number_format($money, 2, $decimal, $thousands) . $unit;
+  }
+
+  if ($size < 1000)
+  {
+    return sprintf("%u%s", $size, $unit);
+  }
+  $size /= 1024;
+
+  $unit = ' GB';
+  if ($size < 10)
+  {
+    return number_format($money, 2, $decimal, $thousands) . $unit;
+  }
+
+    return sprintf("%u%s", $size, $unit);
+}
+
+function frontendDate($date, $langid = null): string
 {
   global $session;
 

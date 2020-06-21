@@ -1,4 +1,5 @@
 {% if session.lang == 'en' %}
+{%   set Year = 'Year' %}
 {%   set Quarter = 'Quarter' %}
 {%   set ControlReport = 'Control Report' %}
 {%   set VatReport = 'VAT Report' %}
@@ -7,6 +8,7 @@
 {%   set InvoicesIssued = 'Issued Invoices' %}
 {%   set InvoicesReceived = 'Received Invoices' %}
 {% else %}
+{%   set Year = 'rok' %}
 {%   set Quarter = 'čtvrtletí' %}
 {%   set ControlReport = 'Kontrolní hlášení' %}
 {%   set VatReport = 'Přiznání k DPH' %}
@@ -16,7 +18,7 @@
 {%   set InvoicesReceived = 'Přijaté faktury' %}
 {% endif %}
 {% for year in years %}
-<h2>{{ year.number }}</h2>
+<h2>{{ year.number }} {{ Year }}</h2>
 {% for quarter in year.quarters %}
   <h3>{{ quarter.number }}. {{ Quarter }}</h3>
     <a href='{{ links.AccountingControlReport }}/{{ year.number }}-{{ quarter.label }}'>{{ ControlReport }}</a>

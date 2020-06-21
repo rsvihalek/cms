@@ -1,4 +1,5 @@
 from test.phptest import PhpTest
+import datetime
 
 class UpdateTest(PhpTest):
     def __init__(self):
@@ -8,6 +9,9 @@ class UpdateTest(PhpTest):
         self.groupDefinition['hostpath'] = 'deploy/update/'
         
     def _Invoke(self, context):
+
+        dateTime = datetime.datetime(2020, 6, 21)
+        self.SetCurrentTime(dateTime)
 
         requests = [
             ['parental',   'cz', 'win,x64,wrk,6,1,7601'],

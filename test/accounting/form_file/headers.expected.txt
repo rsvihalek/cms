@@ -1,0 +1,4 @@
+200
+Content-type: text/plain
+content-disposition: attachment; filename="prihlaseni.txt"
+Set-Cookie: session=5e0499094a4944cc8573effc5a16d145

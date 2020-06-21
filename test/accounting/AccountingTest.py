@@ -46,6 +46,7 @@ class AccountingTest(PhpTest):
         self.FormRequests(
             formUuid='1caf9557553640ac9a881c415c2ebe34',
             formUrl='souhrnne-hlaseni/2020-1',
+            pdfUuid='af9d2bdd5c7349e68dbdb6dd0a8d9569',
             subDirectory='form_sumreport01'
         )
 
@@ -53,6 +54,7 @@ class AccountingTest(PhpTest):
         self.FormRequests(
             formUuid='6a49736394784d319a679a95c108cc0f',
             formUrl='souhrnne-hlaseni/2020-2',
+            pdfUuid='2e804c2b6bfa450198f7952a64d84243',
             subDirectory='form_sumreport02'
         )
 
@@ -60,6 +62,7 @@ class AccountingTest(PhpTest):
         self.FormRequests(
             formUuid='c7793a6b324b4a9f95c232cae02b4ead',
             formUrl='souhrnne-hlaseni/2020-3',
+            pdfUuid='eee035b857d64c9ba389b9740b03c939',
             subDirectory='form_sumreport03'
         )
 
@@ -67,6 +70,7 @@ class AccountingTest(PhpTest):
         self.FormRequests(
             formUuid='d1aee4b248e64a4f82f5012c504fc420',
             formUrl='kontrolni-hlaseni/2020-i',
+            pdfUuid='ad96aedd9cad488692b202e61eb28cb9',
             subDirectory='form_controlreport'
         )
 
@@ -74,6 +78,7 @@ class AccountingTest(PhpTest):
         self.FormRequests(
             formUuid='8e4350335fee4051a53b28d6439ad028',
             formUrl='kontrolni-hlaseni/2020-ii',
+            pdfUuid='1dc6345b49b44c75aeedd07e037f5204',
             subDirectory='form_controlreport2'
         )
 
@@ -81,6 +86,7 @@ class AccountingTest(PhpTest):
         self.FormRequests(
             formUuid='1da4d9180cec41bf80542b21d60d4c71',
             formUrl='priznani-k-dph/2020-i',
+            pdfUuid='226640679c224504a889d124c40761a6',
             subDirectory='form_vatreport'
         )
 
@@ -88,6 +94,38 @@ class AccountingTest(PhpTest):
         self.Page(
             resource='/cs/ucetnictvi/formular/672619df754a42858dd0537df6139e3b',
             subDirectory='form_freezedconrep1'
+        )
+
+        # add file to freezed kontrolni hlaseni 2020-I
+        self.PrepareUuids([
+            '7b3b8c89a04e415096eb8d4d33f41017', # form file
+        ])
+        files = [
+            'file1=prihlaseni.txt'
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/formular/672619df754a42858dd0537df6139e3b',
+            subDirectory='form_addfile',
+            action='addfile',
+            files=files
+        )
+
+        # download added file
+        self.Page(
+            resource='/cs/ucetnictvi/formular/soubor/7b3b8c89a04e415096eb8d4d33f41017',
+            subDirectory='form_file',
+            extension='txt'
+        )
+
+        # remove added file
+        post = [
+            'uuid=7b3b8c89a04e415096eb8d4d33f41017'
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/formular/672619df754a42858dd0537df6139e3b',
+            subDirectory='form_remfile',
+            action='remfile',
+            post=post
         )
 
         # received invoices
@@ -209,7 +247,7 @@ class AccountingTest(PhpTest):
 
         self.Logout('logout2')
 
-    def FormRequests(self, formUuid, formUrl, subDirectory):
+    def FormRequests(self, formUuid, formUrl, pdfUuid, subDirectory):
         self.PrepareUuids([
             formUuid, # form
         ])
@@ -221,8 +259,17 @@ class AccountingTest(PhpTest):
             resource='/cs/ucetnictvi/' + formUrl,
             subDirectory=subDirectory
         )
+
+        self.PrepareUuids([
+            pdfUuid, # PDF file
+        ])
         self.Page(
-            resource='/cs/ucetnictvi/pdf/' + formUuid,
+            resource='/cs/ucetnictvi/formular/pdf/' + formUuid,
+            subDirectory=subDirectory + '_pdf',
+            extension='pdf'
+        )
+        self.Page(
+            resource='/cs/ucetnictvi/formular/pdf/' + formUuid,
             subDirectory=subDirectory + '_pdf',
             extension='pdf'
         )

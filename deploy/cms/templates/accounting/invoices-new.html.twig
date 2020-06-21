@@ -118,13 +118,7 @@
   </table>
 
 {% for file in 1..2 %}
-  <input type='file' id='file{{ file }}' name='file{{ file }}' />
-<!--  <select id='filetype1' name='filetype1' >
-    <option value=''>{{ Unspecified }}</option>
-{% for filetype in filetypes %}
-    <option value='{{ filetype.id }}'>{{ filetype.name }}</option>
-{% endfor %}
-  </select>--><br />
+  <input type='file' id='file{{ file }}' name='file{{ file }}' /><br />
 {% endfor %}
 
   <input type='submit' value='{{ InsertInvoice }}' />

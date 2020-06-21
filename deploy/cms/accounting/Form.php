@@ -1,4 +1,5 @@
 <?php
+include_once(__DIR__ . '/../File.php');
 include_once(__DIR__ . '/../pdf.php');
 
 class Form
@@ -22,6 +23,7 @@ class Form
 
   protected $rows =    [];
   protected $results = [];
+  protected $files =   [];
 
   public function __construct($type, $accountId)
   {
@@ -54,6 +56,7 @@ class Form
     $this->maxDateString = $row['MaxDate'];
 
     $this->initializeTitle();
+    $this->loadFiles();
   }
 
   private function initializeTitle(): void
@@ -148,6 +151,7 @@ class Form
     }
 
     $this->initializeTitle();
+    $this->loadFiles();
   }
 
   protected function isQuarter(): bool
@@ -191,6 +195,10 @@ class Form
                         $this->uuid);
       sqlExecute($delete);
 
+      $delete = sprintf("DELETE FROM FormFile WHERE FormUuid=0x%s AND Generated",
+                        $this->uuid);
+      sqlExecute($delete);
+
       // generate form content
       $this->generate();
     }
@@ -222,6 +230,9 @@ class Form
       $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
+
+    // load form files
+    $this->loadFiles();
   }
 
   protected function storeResultFloat($name, $amount, $generated=true): void
@@ -310,7 +321,7 @@ class Form
 
   protected function roundUp($number): float
   {
-    $number += 0.99;
+    $number += 0.999;
     return floatval(intval($number));
   }
 
@@ -340,10 +351,10 @@ class Form
       'title' => $this->getTitle(),
       'rows' =>  $this->resultRows()
     ];
-    return $twig->render('accounting/form.html.twig', $args);
+    return $twig->render('accounting/form-class.html.twig', $args);
   }
 
-  public function generatePdf(): string
+  private function generatePdf(): string
   {
     $html = $this->generateHtml();
 
@@ -360,9 +371,127 @@ class Form
     return $pdf->Output('form.pdf', 'S');
   }
 
+  public function getPdfName(): string
+  {
+    return $this->getTitle() . '.pdf';
+  }
+
+  public function getPdf(): string
+  {
+    global $environment;
+
+    foreach($this->files as $file)
+    {
+      if ($file['generated'])
+      {
+        // TODO: check for PDF file type
+
+        $fileName = $environment->getPathBlobs() . strtolower($file['hash']);
+
+        $file = fopen($fileName, "rb");
+        $pdf = fread($file, filesize($fileName));
+        fclose($file);
+
+        return $pdf;
+      }
+    }
+
+    // no generated PDF available, generate it
+    $pdf = $this->generatePdf();
+    $pdfName = $this->getPdfName();
+    $file = new FileContent($pdfName, $pdf, FILE_TYPE_PDF);
+
+    $this->addFile($file, 1);
+
+    return $pdf;
+  }
+
   public function getUuid(): string
   {
     return $this->uuid;
+  }
+
+  public function addFileUploaded(string $name, string $tmpFilePath): string
+  {
+    $type = FILE_TYPE_FROMEXTENSION;
+    $file = new FileUploaded($name, $tmpFilePath, $type);
+
+    return $this->addFile($file, 0);
+  }
+
+  private function addFile($file, $generated): string
+  {
+    global $environment;
+
+    $uuid = $environment->generateUuid();
+    $created = $environment->getCurrentDateTime();
+    $insert = sprintf("INSERT INTO FormFile(Uuid, FormUuid, FileNamedId, Created, Generated) " .
+                      "VALUES(0x%s, 0x%s, %d, '%s', %d)",
+                      $uuid,
+                      $this->getUuid(),
+                      $file->getFileNamedId(),
+                      $created->format('Y-m-d H:i:s'),
+                      $generated);
+    sqlExecute($insert);
+
+    // reload form files
+    $this->loadFiles();
+
+    return $uuid;
+  }
+
+  public function removeFile(string $uuid): void
+  {
+    $delete = sprintf("DELETE FROM FormFile " .
+                      "WHERE Uuid=0x%s AND FormUuid=0x%s",
+                      $uuid,
+                      $this->getUuid());
+    sqlExecute($delete);
+
+    unset($this->files[$uuid]);
+  }
+
+  public function getFiles(): array
+  {
+    return $this->files;
+  }
+
+  private function loadFiles(): void
+  {
+    $files = [];
+
+    $query = sprintf("SELECT HEX(ff.Uuid) AS Uuid, fn.Name, ff.Generated, DATE(ff.Created) AS Created, " .
+                     "HEX(f.HashSha1) AS HashSha1, f.Size " .
+                     "FROM FormFile ff LEFT OUTER JOIN FileNamed fn ON ff.FileNamedId=fn.Id " .
+                     "LEFT OUTER JOIN File f ON fn.FileId=f.Id " .
+                     "WHERE FormUuid=0x%s",
+                     $this->getUuid());
+    $result = sqlSelect($query);
+
+    while($row = sqlFetchRow($result))
+    {
+      $uuid =      strtolower($row['Uuid']);
+      $name =      $row['Name'];
+      $hash =      strtolower($row['HashSha1']);
+      $generated = $row['Generated'];
+      $size =      $row['Size'];
+      $created =   $row['Created'];
+
+      // currently just czech is supported
+      $langId = 1;
+
+      $file = [
+        'name' =>      $name,
+        'generated' => $generated,
+        'hash' =>      $hash,
+        'size' =>      $size,
+        'created' =>   frontendDate($created, $langId)
+      ];
+      $files[$uuid] = $file;
+    }
+    sqlFreeResult($result);
+
+    $this->files = $files;
   }
 }
 ?>

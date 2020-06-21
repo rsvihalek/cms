@@ -13,4 +13,4 @@ DELETE FROM FormRow WHERE NOT FormUuid IN (SELECT Uuid FROM Form);
 DELETE FROM FormList WHERE NOT FormUuid IN (SELECT Uuid FROM Form);
 DELETE FROM FormListInvoice WHERE NOT ListId IN (SELECT Id FROM FormList);
 DELETE FROM FormSubject WHERE NOT FormUuid IN (SELECT Uuid FROM Form);
---DELETE FROM FormFile;
+DELETE FROM FormFile; -- WHERE NOT FormUuid IN (SELECT Uuid FROM Form);

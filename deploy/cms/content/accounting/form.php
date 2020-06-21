@@ -12,9 +12,8 @@ class PageAccountingForm extends PageAccounting
   {
     parent::__construct();
 
-    $this->texts['DownloadPdf'] = '';
-
     $this->links['AccountingFormPdf'] = '';
+    $this->links['AccountingFormFile'] = '';
   }
 
   protected function title(): string
@@ -22,11 +21,55 @@ class PageAccountingForm extends PageAccounting
     return $this->title;
   }
 
+  protected function handleAdminAction(string $action): bool
+  {
+    global $environment;
+
+    $form = $this->ensureForm();
+
+    if ($action == 'addfile')
+    {
+      // process uploaded files
+      $fileCount = 0;
+      $files = $environment->getFiles();
+      foreach($files as $item => $file)
+      {
+        if ($file['error'] == UPLOAD_ERR_OK)
+        {
+          $name =        $file['name'];
+          $tmpFilePath = $file['tmp_name'];
+
+          $form->addFileUploaded($name, $tmpFilePath);
+        }
+      }
+
+      return true;
+    }
+
+    if ($action == 'remfile')
+    {
+      $fileUuid = $environment->getParam('uuid');
+      $form->removeFile($fileUuid);
+
+      return true;
+    }
+
+    return parent::handleAdminAction($action);
+  }
+  
+  private function ensureForm()
+  {
+    if (empty($this->form))
+    {
+      $this->form = $this->createForm();
+      $this->title = $this->form->getTitle();
+    }
+    return $this->form;
+  }
+
   protected function generateHead(): string
   {
-    $form = $this->createForm();
-    $this->form = $form;
-    $this->title = $form->getTitle();
+    $this->ensureForm();
 
     return parent::generateHead();
   }
@@ -35,12 +78,28 @@ class PageAccountingForm extends PageAccounting
   {
     $output = parent::generateAdminBody();
 
+    // obtain form files
     $form = $this->form;
-    $output .= $form->generateHtml();
+    $formFiles = $form->getFiles();
+    $files = [];
+    foreach($formFiles as $uuid => $file)
+    {
+      if (!$file['generated'])
+      {
+        $size = $file['size'];
 
-    $url = $this->links['AccountingFormPdf'] . '/' . strtolower($form->getUuid());
-    $label = $this->texts['DownloadPdf'];
-    $output .= "\n<a href='$url'>$label</a>";
+        $file['uuid'] = $uuid;
+        $file['size'] = frontendSize($size);
+        array_push($files, $file);
+      }
+    }
+
+    $args = [
+      'content' => $form->generateHtml(),
+      'uuid' =>    $form->getUuid(),
+      'files' =>   $files
+    ];
+    $output .= $this->renderTemplate('accounting/form.html.twig', $args);
 
     return $output;
   }

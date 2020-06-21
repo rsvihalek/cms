@@ -3,14 +3,21 @@
 {%   set Amount = 'Amount' %}
 {%   set Operations = 'Operations' %}
 {%   set InsertNew = 'Insert New' %}
+{%   set ProformaInvoices = 'Proforma Invoices' %}
+{%   set IssuedInvoices = 'Issued Invoices' %}
+{%   set ReceivedInvoices = 'Received Invoices' %}
 {% else %}
 {%   set VatDate = 'Zdaň. plnění' %}
 {%   set Amount = 'Částka' %}
 {%   set Operations = 'Operace' %}
 {%   set InsertNew = 'Vložit novou' %}
+{%   set ProformaInvoices = 'Proforma faktury' %}
+{%   set IssuedInvoices = 'Vydané faktury' %}
+{%   set ReceivedInvoices = 'Přijaté faktury' %}
 {% endif %}
-<a href='{{ links.AccountingInvoicesNew }}'>{{ InsertNew }}</a>
+<h4>{% if type == 1 %}{{ ProformaInvoices }}{% elseif type == 2 %}{{ IssuedInvoices }}{% elseif type == 3 %}{{ ReceivedInvoices }}{% endif %}</h4>
 
+<a href='{{ links.AccountingInvoicesNew }}'>{{ InsertNew }}</a>
 <table>
 {% for invoice in invoices %}
   <tr>

@@ -179,6 +179,7 @@ class PageAccountingInvoices extends PageAccounting
     $output = parent::generateAdminBody() . "\n";
 
     $args = [
+      'type' =>     $this->type,
       'total' =>    $supertotal,
       'invoices' => $invoices
     ];

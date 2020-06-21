@@ -1,6 +1,11 @@
 <?php
+define('FILE_TYPE_FROMEXTENSION',  0);
+
 define('FILE_TYPE_PDF',  1);
 define('FILE_TYPE_JPEG', 2);
+define('FILE_TYPE_XML',  3);
+define('FILE_TYPE_TXT',  4);
+define('FILE_TYPE_MSG',  5);
 
 class File
 {
@@ -60,6 +65,16 @@ class FileNamed extends File
   public function __construct(string $name, string $sha1, int $size, int $type)
   {
     global $environment;
+
+    // find file type from the file name extension when requested
+    if ($type == FILE_TYPE_FROMEXTENSION)
+    {
+      $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+      $select = sprintf("SELECT Id FROM FileType " .
+                        "WHERE Extension='%s'",
+                        sqlEscapeString($extension));
+      $type = sqlSelectId($select);
+    }
 
     parent::__construct($sha1, $size, $type);
     $this->name = $name;

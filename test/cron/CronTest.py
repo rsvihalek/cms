@@ -37,6 +37,7 @@ class CronTest(PhpTest):
         self.SetCurrentTime(dateTime)
         self.PrepareUuids([
             '6736655674c64f39aea6994fecb995fd', # summary report form
+            '71dfd261d3d1457cad12b23fbd9f7215', # PDF file
         ])
         self.Daily('daily_sum')
         
@@ -46,8 +47,11 @@ class CronTest(PhpTest):
         self.PrepareUuids([
             'b70ba3120a61461c9d375c23ca19660f', # summary report form
             '322ecc24998949ba809bcc12b80470f5', # summary report form
+            '35daf72864044349927c7dd72082a9cb', # summary report PDF file
             '2ef24f57040049af9d28b88a152e57c5', # control report form
+            '2737d2e05fb049899deb89dbe5b331b8', # control report PDF file
             '542202e0d522432a81ef70ad8881aa31', # VAT report form
+            '450f44d36d5044a385f2a622596528fd', # VAT report PDF file
         ])
         self.Daily('daily_sumconvat')
         

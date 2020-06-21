@@ -22,7 +22,7 @@ class PageAccountingPdf extends Page
 
     $form = formFromUuid($this->formUuid, $account['id']);
     $name = $form->getTitle() . '.pdf';
-    $pdf = $form->generatePdf();
+    $pdf = $form->getPdf();
     $mime = 'application/pdf';
 
     $this->setHttpHeader("Content-type: $mime");
