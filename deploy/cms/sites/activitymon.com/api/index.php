@@ -198,8 +198,7 @@ class ApiScript extends Script
       // handle subscription activation request
       else if ($type == "subscription")
       {
-        // generate activation guid
-        $activationguid = $environment->generateUuid();
+        //logDebug("Activate subscription");
 
         // obtain activation key parameters
         $login =   $environment->getParam('login');
@@ -220,38 +219,60 @@ class ApiScript extends Script
 
         // find subscription
         // TODO: check the product
-        $select = "SELECT HEX(Guid) AS Guid, Licenses, ValidUntil FROM Subscription " .
-                  "WHERE AccountId=" . $accountid;
+        $select = sprintf("SELECT HEX(Guid) AS Uuid, Licenses, ValidUntil FROM Subscription " .
+                          "WHERE AccountId=%d",
+                          $accountid);
         $result = sqlSelect($select);
         $row = sqlFetchRow($result);
         sqlFreeResult($result);
         if (empty($row))
         {
-          logWarning("No subscription for '" . $login . "', account " . $accountid);
+          logWarning("No subscription for '$login', account $accountid");
           $environment->exitScript(400);
         }
-        $subscriptionguid = $row['Guid'];
-        $licenses = $row['Licenses'];
-        $validuntil = $row['ValidUntil'];
+        $subscriptionguid = $row['Uuid'];
+        $licenses =         $row['Licenses'];
+        $validuntil =       $row['ValidUntil'];
 
-        // TODO: deactivate activations over the license count
+        // check for the already existing activation
+        $select = sprintf("SELECT HEX(Guid) AS Uuid, ActivationXml FROM Activation " .
+                          "WHERE SubscriptionGuid=0x%s AND ComputerFingerPrint=0x%s",
+                          $subscriptionguid,
+                          $fingerprint);
+        $result = sqlSelect($select);
+        $row = sqlFetchRow($result);
+        sqlFreeResult($result);
+        if (empty($row))
+        {
+          //logDebug("No existing activation");
 
-        // generate activation XML
-        $tag = $domtree->createElement('Guid', actmonBin2Guid($activationguid));
-        $activationtag->appendChild($tag);
+          // generate activation uuid
+          $activationguid = $environment->generateUuid();
 
-        $tag = $domtree->createElement('Type', 'subscription');
-        $activationtag->appendChild($tag);
+          // TODO: deactivate activations over the license count
 
-        // TODO: value must depend on the subscription and the product sent from the client
-        $tag = $domtree->createElement('ProductType', 'parental');
-        $activationtag->appendChild($tag);
+          // generate activation XML
+          $tag = $domtree->createElement('Guid', actmonBin2Guid($activationguid));
+          $activationtag->appendChild($tag);
 
-        $tag = $domtree->createElement('Licenses', $licenses);
-        $activationtag->appendChild($tag);
+          $tag = $domtree->createElement('Type', 'subscription');
+          $activationtag->appendChild($tag);
 
-        $tag = $domtree->createElement('ValidUntil', $validuntil);
-        $activationtag->appendChild($tag);
+          // TODO: value must depend on the subscription and the product sent from the client
+          $tag = $domtree->createElement('ProductType', 'parental');
+          $activationtag->appendChild($tag);
+
+          $tag = $domtree->createElement('Licenses', $licenses);
+          $activationtag->appendChild($tag);
+
+          $tag = $domtree->createElement('ValidUntil', $validuntil);
+          $activationtag->appendChild($tag);
+        }
+        else
+        {
+          //logDebug("Activation found");
+          $xml = $row['ActivationXml'];
+        }
       }
 
       else

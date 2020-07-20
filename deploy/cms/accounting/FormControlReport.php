@@ -146,7 +146,7 @@ class FormControlReport extends Form
     $this->storeResultFloat("C.2", $totalLowered);
 
     $totalNormal = $this->results['B.3.1'];
-    $totalLowered = $this->results['B.3.3'] + $this->results['A.5.5'];
+    $totalLowered = $this->results['B.3.3'] + $this->results['B.3.5'];
     foreach($this->results['B.2'] as $invoice)
     {
       $totalNormal += $invoice['rawprice1'];

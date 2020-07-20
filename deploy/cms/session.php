@@ -218,8 +218,7 @@ function sessionHandle()
             "WHERE Guid=UNHEX('" . $session . "')";
   sqlExecute($update);
 
-  $environment->setCookie(COOKIE_SESSION, $session, time() + (60 * 60), "/");
-//  setcookie(COOKIE_SESSION, $session, time() + (60 * 60), "/");
+  $environment->setCookie(COOKIE_SESSION, $session, time() + (2 * 60 * 60), "/");
 }
 
 function sessionDestroy($session)

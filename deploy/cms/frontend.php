@@ -379,7 +379,7 @@ function frontendSize($size, $langid = null): string
   $unit = ' kB';
   if ($size < 10)
   {
-    return number_format($money, 2, $decimal, $thousands) . $unit;
+    return number_format($size, 2, $decimal, $thousands) . $unit;
   }
 
   if ($size < 1000)
@@ -391,7 +391,7 @@ function frontendSize($size, $langid = null): string
   $unit = ' MB';
   if ($size < 10)
   {
-    return number_format($money, 2, $decimal, $thousands) . $unit;
+    return number_format($size, 2, $decimal, $thousands) . $unit;
   }
 
   if ($size < 1000)
@@ -403,7 +403,7 @@ function frontendSize($size, $langid = null): string
   $unit = ' GB';
   if ($size < 10)
   {
-    return number_format($money, 2, $decimal, $thousands) . $unit;
+    return number_format($size, 2, $decimal, $thousands) . $unit;
   }
 
     return sprintf("%u%s", $size, $unit);

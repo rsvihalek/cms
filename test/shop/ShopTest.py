@@ -217,6 +217,7 @@ class ShopTest(PhpTest):
             'ffe0e83600744aacacab8175b7d726ee', # activation
         ])
         self.ActivateSubscription(self._user, self._password, 'parental1month_activation')
+        self.ActivateSubscription(self._user, self._password, 'parental1month_activation')
         self.Logout()
 
         # test successfull ActivityMon Workstation activation key purchase

@@ -85,7 +85,7 @@ class PageAdminOrders extends PageAdmin
       $invoiceId = $invoiceSequence->getCurrentAndIncrement();
 
       $vatDateString = $vatdate->format('Y-m-d');
-      //formInvalidate($vatDateString);
+      formInvalidate($vatDateString);
 
       // create invoice record
       $invoiceUuid = $environment->generateUuid();
