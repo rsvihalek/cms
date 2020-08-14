@@ -4,3 +4,13 @@
 /*!40101 SET NAMES utf8mb4 */;
 
 ALTER TABLE MailSentAttachment ADD FileNamedId INT NULL;
+
+ALTER TABLE SiteRequest
+	ADD COLUMN `ResponseStatus` SMALLINT NULL DEFAULT NULL AFTER `UserAgentId`;
+UPDATE SiteRequestOutput sro LEFT OUTER JOIN SiteRequest sr ON sro.RequestId=sr.Id
+	SET sr.ResponseStatus=sro.Status;
+ALTER TABLE SiteRequestOutput
+	DROP COLUMN `Status`;
+
+ALTER TABLE SiteRequest
+	DROP COLUMN `QueryString`;

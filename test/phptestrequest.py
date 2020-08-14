@@ -104,7 +104,7 @@ class PhpTestRequest(object):
         self.context.dbConnection.commit()
 
         # obtain id of the last performed request
-        sql = 'SELECT sr.Resource, sr.QueryString, sr.Post, sr.Cookies, sro.Output ' \
+        sql = 'SELECT sr.Resource, sr.Post, sr.Cookies, sro.Output ' \
               'FROM SiteRequest sr LEFT OUTER JOIN SiteRequestOutput sro ON sr.Id=sro.RequestId ' \
               'WHERE sr.Id={}'.format(self.requestId)
         cursor = self.context.dbConnection.cursor()
@@ -119,7 +119,7 @@ class PhpTestRequest(object):
 
         # check if database output contains same data as the real one
         outputFileContent = open(self.outputGenerated, 'rb').read()
-        if not outputFileContent == request[4]:
+        if not outputFileContent == request[3]:
             self.errorOutput.append('  !!! Database output does not match the real one')
             self.succeeded = False
 

@@ -144,7 +144,7 @@ class Script extends ScriptOutput
       }
   
       // create script request record
-      $insert = "INSERT INTO SiteRequest (RemoteAddrId, MethodId, SchemeId, SiteHash, Resource, UserAgentId, QueryString, Post, " .
+      $insert = "INSERT INTO SiteRequest (RemoteAddrId, MethodId, SchemeId, SiteHash, Resource, UserAgentId, Post, " .
                 "Cookies) VALUES(" .
                 actmonRemoteAddrIdTransaction() . ", " .
                 sqlNull($methodid) . ", " .
@@ -152,7 +152,6 @@ class Script extends ScriptOutput
                 "UNHEX('" . $site['id'] . "'), " .
                 "'" . sqlEscapeString($environment->getRequestUri()) . "', " .
                 sqlNull($useragentid) . ", " .
-                sqlNullString($environment->getQueryString()) . ", " .
                 sqlNullString(sqlEscapeString($environment->getPostData())) . ", " .
                 sqlNullString(sqlEscapeString($environment->getCookies())) . ")";
       sqlExecute($insert);
@@ -239,14 +238,19 @@ function scriptProcess()
   // send script's output to the client
   echo($output);
 
+  $loglevel = 2;
+  $update = sprintf("UPDATE SiteRequest SET ResponseStatus=%d " .
+                    "WHERE Id=%d",
+                    $status,
+                    $requestid);
+  sqlExecute($update);
+
   // store script output if requested
   if ($environment->storeOutput())
   {
-    $loglevel = 2;
-    $sql = sprintf('INSERT INTO SiteRequestOutput(RequestId, Status, Output) ' .
-                   'VALUES (%u, %u, "%s")',
+    $sql = sprintf('INSERT INTO SiteRequestOutput(RequestId, Output) ' .
+                   'VALUES (%u, "%s")',
                    $requestid,
-                   $status,
                    sqlEscapeString($output));
     sqlExecute($sql);
   }

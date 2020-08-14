@@ -262,10 +262,10 @@ class CmdLineEnvironment extends Environment
     return $str;
   }
   
-  public function getQueryString()
+/*  public function getQueryString()
   {
     return $this->buildStringFromArray($this->queryString);
-  }
+  }*/
 
   public function getPostData()
   {

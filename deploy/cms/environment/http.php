@@ -29,10 +29,10 @@ class HttpEnvironment extends Environment
     return $value;
   }
 
-  public function getQueryString()
+/*  public function getQueryString()
   {
     return $_SERVER['QUERY_STRING'];
-  }
+  }*/
 
   public function getPostData()
   {
