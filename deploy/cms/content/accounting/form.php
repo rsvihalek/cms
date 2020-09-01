@@ -12,6 +12,8 @@ class PageAccountingForm extends PageAccounting
   {
     parent::__construct();
 
+    $this->links['AdminAccounting'] = '';
+    $this->links['AccountingForm'] = '';
     $this->links['AccountingFormPdf'] = '';
     $this->links['AccountingFormFile'] = '';
   }
@@ -52,6 +54,21 @@ class PageAccountingForm extends PageAccounting
       $form->removeFile($fileUuid);
 
       return true;
+    }
+
+    if ($action == 'save')
+    {
+      $name = $environment->getParam('name');
+      $form->save($name);
+
+      return true;
+    }
+
+    if ($action == 'delete')
+    {
+      $form->delete();
+
+      throw new RedirectException($this->links['AdminAccounting']);
     }
 
     return parent::handleAdminAction($action);
@@ -95,11 +112,14 @@ class PageAccountingForm extends PageAccounting
     }
 
     $args = [
-      'content' => $form->generateHtml(),
-      'uuid' =>    $form->getUuid(),
-      'files' =>   $files
+      'content' =>  $form->generateHtml(),
+      'uuid' =>     $form->getUuid(),
+      'is_saved' => $form->isSaved(),
+      'saved' =>    $form->getSavedTimestamp(),
+      'name' =>     $form->getSavedName(),
+      'files' =>    $files
     ];
-    $output .= $this->renderTemplate('accounting/form.html.twig', $args);
+    $output .= "\n" . $this->renderTemplate('accounting/form.html.twig', $args);
 
     return $output;
   }

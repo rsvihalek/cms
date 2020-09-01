@@ -90,13 +90,48 @@ class AccountingTest(PhpTest):
             subDirectory='form_vatreport'
         )
 
-        # freezed kontrolni hlaseni 2020-I
+        # save the form
+        post = [
+            'name=zpackane priznani',
+            #'uuid=1da4d9180cec41bf80542b21d60d4c71'
+        ]
         self.Page(
-            resource='/cs/ucetnictvi/formular/672619df754a42858dd0537df6139e3b',
-            subDirectory='form_freezedconrep1'
+            resource='/cs/ucetnictvi/formular/1da4d9180cec41bf80542b21d60d4c71',
+            subDirectory='form_save',
+            action='save',
+            post=post
         )
 
-        # add file to freezed kontrolni hlaseni 2020-I
+        # lets view accounting page
+        self.Page(
+            resource='/cs/administrace/ucetnictvi',
+            subDirectory='accounting2'
+        )
+
+        # delete saved form
+        post = [
+            #'uuid=1da4d9180cec41bf80542b21d60d4c71'
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/formular/1da4d9180cec41bf80542b21d60d4c71',
+            subDirectory='form_deletesaved',
+            action='delete',
+            post=post
+        )
+
+        # lets view accounting page again
+        self.Page(
+            resource='/cs/administrace/ucetnictvi',
+            subDirectory='accounting'
+        )
+
+        # saved kontrolni hlaseni 2020-I
+        self.Page(
+            resource='/cs/ucetnictvi/formular/672619df754a42858dd0537df6139e3b',
+            subDirectory='form_savedconrep1'
+        )
+
+        # add file to saved kontrolni hlaseni 2020-I
         self.PrepareUuids([
             '7b3b8c89a04e415096eb8d4d33f41017', # form file
         ])

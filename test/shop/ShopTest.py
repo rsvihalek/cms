@@ -173,7 +173,7 @@ class ShopTest(PhpTest):
             productUuid=self.productUuid['parentalkey'], # ActivityMon Parental Control
             quantity=1,
             customerNumber=10130,
-            activationKeyHash=10313174209,
+            activationKeyHash=14539298379,
             cartItemUuid='8dd4531b98334a8ebe3b09b1db30de21', # generated
             purchaseUuid=parentalKeyPurchaseUuid,
             proformaUuid='847b6bdb402448929180e24ed4da99af', # generated
@@ -229,7 +229,7 @@ class ShopTest(PhpTest):
             productUuid=self.productUuid['workstationkey'], # ActivityMon Workstation
             quantity=6,
             customerNumber=10055,
-            activationKeyHash=31280321828,
+            activationKeyHash=21059696607,
             cartItemUuid='93aa9e24539343fd9746cccdff278809', # generated
             purchaseUuid=workstationKeyPurchaseUuid,
             proformaUuid='a35e19c15b3341bca60b530cd3e321bc', # generated
@@ -250,7 +250,7 @@ class ShopTest(PhpTest):
             productUuid='78a96eb6b1f14ef89fdf309b1c120011', # ActivityMon Server
             quantity=1,
             customerNumber=10134,
-            activationKeyHash=5719169009,
+            activationKeyHash=5601974623,
             cartItemUuid='ef00b94a4d2c42aeb0872e99beb32922', # generated
             purchaseUuid=serverKeyPurchaseUuid,
             proformaUuid='0f0effc0d40d46cdb20369486f068620', # generated
@@ -270,7 +270,7 @@ class ShopTest(PhpTest):
             productUuid='e94f75db85d6482cb40e12a2c32e606f', # ActivityMon Terminal Server
             quantity=4,
             customerNumber=10136,
-            activationKeyHash=14256979447,
+            activationKeyHash=24192821935,
             cartItemUuid='db28caec5a78475a97de0ae7c95ffc38', # generated
             purchaseUuid=terminalKeyPurchaseUuid,
             proformaUuid='d678825957bd413084741f0c21a9146e', # generated

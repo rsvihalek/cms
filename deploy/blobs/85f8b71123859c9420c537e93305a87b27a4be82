@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Pisemnost nazevSW="EPO MF ČR" verzeSW="41.10.1">
+<DPHSHV verzePis="02.01">
+<VetaD k_uladis="DPH" dokument="SHV" rok="2020" shvies_forma="R" d_poddp="13.07.2020" mesic="6" />
+<VetaP c_ufo="451" c_pracufo="2004" dic="7610184538" typ_ds="F" prijmeni="Švihálek" jmeno="Roman" naz_obce="PRAHA 4" ulice="Táborská" c_pop="831" c_orient="8" psc="14000" sest_prijmeni="Švihálek" sest_jmeno="Roman" sest_telef="602686074" stat="ČESKÁ REPUBLIKA" />
+<VetaR por_c_stran="1" c_rad="1" k_stat="DE" c_vat="194149069" k_pln_eu="0" pln_pocet="1" pln_hodnota="5615" />
+</DPHSHV>
+<Kontrola><Uzivatel jmeno="null" prijmeni="null" /><Soubor Delka="518" KC="e18ccf2cc3f28bd2734a1da20900eb38" Nazev="DPHSHV-7610184538-20200713-200903" c_ufo="451" /></Kontrola></Pisemnost>

@@ -25,6 +25,9 @@ class Form
   protected $results = [];
   protected $files =   [];
 
+  protected $saved =     '';
+  protected $savedName = '';
+
   public function __construct($type, $accountId)
   {
     $this->type =      $type;
@@ -35,7 +38,7 @@ class Form
   {
     $this->uuid = $uuid;
 
-    $select = sprintf("SELECT AccountId, Year, Quarter, Month, MinDate, MaxDate, Dirty " .
+    $select = sprintf("SELECT AccountId, Year, Quarter, Month, MinDate, MaxDate, Dirty, Saved, SavedName " .
                       "FROM Form " .
                       "WHERE Uuid=0x%s",
                       $this->uuid);
@@ -54,6 +57,9 @@ class Form
 
     $this->minDateString = $row['MinDate'];
     $this->maxDateString = $row['MaxDate'];
+
+    $this->saved =     $row['Saved'];
+    $this->savedName = $row['SavedName'];
 
     $this->initializeTitle();
     $this->loadFiles();
@@ -116,7 +122,7 @@ class Form
 
     $select = sprintf("SELECT HEX(Uuid) AS Uuid, Dirty " .
                       "FROM Form " .
-                      "WHERE AccountId=%d AND Type=%d AND Freezed IS NULL AND Year=%s AND Quarter%s AND Month%s",
+                      "WHERE AccountId=%d AND Type=%d AND Saved IS NULL AND Year=%s AND Quarter%s AND Month%s",
                       $this->accountId,
                       $this->type,
                       $this->year,
@@ -129,7 +135,7 @@ class Form
     if (empty($row))
     {
       $this->uuid = $environment->generateUuid();
-      $insert = sprintf("INSERT INTO Form(Uuid, Type, AccountId, Year, Quarter, Month, MinDate, MaxDate, Dirty, Freezed) " .
+      $insert = sprintf("INSERT INTO Form(Uuid, Type, AccountId, Year, Quarter, Month, MinDate, MaxDate, Dirty, Saved) " .
                         "VALUES(0x%s, %d, %d, %s, %s, %s, '%s', '%s', %d, NULL)",
                         $this->uuid,
                         $this->type,
@@ -492,6 +498,65 @@ class Form
     sqlFreeResult($result);
 
     $this->files = $files;
+  }
+
+  public function isSaved(): bool
+  {
+    return !empty($this->saved);
+  }
+
+  public function getSavedName(): string
+  {
+    return $this->savedName;
+  }
+
+  public function getSavedTimestamp(): string
+  {
+    return $this->saved;
+  }
+
+  public function save(string $name): void
+  {
+    global $environment;
+
+    $dateTime = $environment->getCurrentDateTime();
+    $this->saved = $dateTime->format('Y-m-d H:i:s');
+
+    $update = sprintf("UPDATE Form SET Saved='%s', SavedName='%s'" .
+                      "WHERE Uuid=0x%s",
+                      $this->saved,
+                      sqlEscapeString($name),
+                      $this->uuid);
+    sqlExecute($update);
+
+    $this->savedName = $name;
+  }
+
+  public function delete(): void
+  {
+    $delete = sprintf("DELETE FROM FormRow WHERE FormUuid=0x%s",
+                      $this->uuid);
+    sqlExecute($delete);
+
+    $delete = sprintf("DELETE FROM FormListInvoice WHERE ListId IN (SELECT Id FROM FormList WHERE FormUuid=0x%s)",
+                      $this->uuid);
+    sqlExecute($delete);
+
+    $delete = sprintf("DELETE FROM FormList WHERE FormUuid=0x%s",
+                      $this->uuid);
+    sqlExecute($delete);
+
+    $delete = sprintf("DELETE FROM FormSubject WHERE FormUuid=0x%s",
+                      $this->uuid);
+    sqlExecute($delete);
+
+    $delete = sprintf("DELETE FROM FormFile WHERE FormUuid=0x%s",
+                      $this->uuid);
+    sqlExecute($delete);
+
+    $delete = sprintf("DELETE FROM Form WHERE Uuid=0x%s",
+                      $this->uuid);
+    sqlExecute($delete);
   }
 }
 ?>

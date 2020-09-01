@@ -6,7 +6,7 @@ include_once(__DIR__ . '/FormVatReport.php');
 function formInvalidate($dateString): void
 {
   //$dateString = $date->format('Y-m-d');
-  $update = sprintf("UPDATE Form SET Dirty=1 WHERE Freezed IS NULL AND MinDate<='%s' AND MaxDate>'%s'",
+  $update = sprintf("UPDATE Form SET Dirty=1 WHERE Saved IS NULL AND MinDate<='%s' AND MaxDate>'%s'",
                     $dateString,
                     $dateString);
   sqlExecute($update);

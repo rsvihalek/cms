@@ -7,7 +7,7 @@
   <Company>ActivityMon Software</Company>
   <WebSite>www.ActivityMon.com</WebSite>
   <RegistryRoot>Software\Advanced Software\ActivityMon</RegistryRoot>
-  <Build day="7" month="3" version="2.1.0.172" year="2019">v2.1</Build>
+  <Build day="26" month="6" version="2.1.0.173" year="2020">v2.1</Build>
   <MinimalOperatingSystem build="0" major="5" minor="0" />
   <ServiceName>ActivityMon2</ServiceName>
   <ServiceLabel>ActivityMon</ServiceLabel>
@@ -32,56 +32,56 @@
    <Arguments>/settings</Arguments>
    <Description>Shows settings of the ActivityMon and allows to change them</Description>
   </Shortcut>
-  <Package base="Setup" name="setup-parental" size="4723135" version="2.1.0.171">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_171/setup-parental.cab</UpdateUrl>
+  <Package base="Setup" name="setup-parental" size="4728144" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/setup-parental.cab</UpdateUrl>
   </Package>
-  <Package name="boost" size="89021" version="2.1.0.166">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_166/boost.cab</UpdateUrl>
+  <Package name="boost" size="89021" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/boost.cab</UpdateUrl>
   </Package>
-  <Package name="libcurl" size="180888" version="2.1.0.166">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_166/libcurl.cab</UpdateUrl>
+  <Package name="libcurl" size="180888" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/libcurl.cab</UpdateUrl>
   </Package>
-  <Package name="mfc" size="4943769" version="2.1.0.166">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_166/mfc.cab</UpdateUrl>
+  <Package name="mfc" size="4943769" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/mfc.cab</UpdateUrl>
   </Package>
-  <Package name="parental-cloud-config" size="0" version="2.1.0.172">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_172/parental-cloud-config.cab</UpdateUrl>
+  <Package name="parental-cloud-config" size="0" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/parental-cloud-config.cab</UpdateUrl>
   </Package>
-  <Package name="parental-config-cz" size="2536" version="2.1.0.172">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_172/parental-config-cz.cab</UpdateUrl>
+  <Package name="parental-config-cz" size="2537" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/parental-config-cz.cab</UpdateUrl>
   </Package>
-  <Package name="parental-config-en" size="2454" version="2.1.0.172">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_172/parental-config-en.cab</UpdateUrl>
+  <Package name="parental-config-en" size="2455" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/parental-config-en.cab</UpdateUrl>
   </Package>
-  <Package name="parental-czech" size="931164" version="2.1.0.172">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_172/parental-czech.cab</UpdateUrl>
+  <Package name="parental-czech" size="932142" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/parental-czech.cab</UpdateUrl>
   </Package>
-  <Package name="parental-english" size="804413" version="2.1.0.172">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_172/parental-english.cab</UpdateUrl>
+  <Package name="parental-english" size="805483" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/parental-english.cab</UpdateUrl>
   </Package>
-  <Package installation="all|current" name="parental-session-ui" size="42146" version="2.1.0.172">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_172/parental-session-ui.cab</UpdateUrl>
+  <Package installation="all|current" name="parental-session-ui" size="43228" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/parental-session-ui.cab</UpdateUrl>
   </Package>
-  <Package name="parental-ui" size="1499112" version="2.1.0.172">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_172/parental-ui.cab</UpdateUrl>
+  <Package name="parental-ui" size="1504314" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/parental-ui.cab</UpdateUrl>
   </Package>
-  <Package name="runtime" size="1036401" version="2.1.0.166">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_166/runtime.cab</UpdateUrl>
+  <Package name="runtime" size="1036401" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/runtime.cab</UpdateUrl>
   </Package>
-  <Package name="shared" size="269725" version="2.1.0.172">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_172/shared.cab</UpdateUrl>
+  <Package name="shared" size="272981" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/shared.cab</UpdateUrl>
   </Package>
-  <Package name="thirdparties" size="1680689" version="2.1.0.166">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_166/thirdparties.cab</UpdateUrl>
+  <Package name="thirdparties" size="1680690" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/thirdparties.cab</UpdateUrl>
   </Package>
-  <Package name="x86-core" size="918505" version="2.1.0.172">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_172/x86-core.cab</UpdateUrl>
+  <Package name="x86-core" size="920499" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/x86-core.cab</UpdateUrl>
   </Package>
-  <Package name="x86-core-hooks" size="285592" version="2.1.0.172">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_172/x86-core-hooks.cab</UpdateUrl>
+  <Package name="x86-core-hooks" size="285546" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/x86-core-hooks.cab</UpdateUrl>
   </Package>
-  <Package name="xtreme" size="5505275" version="2.1.0.166">
-   <UpdateUrl>http://update.activitymon.com/2_1_0_166/xtreme.cab</UpdateUrl>
+  <Package name="xtreme" size="5505261" version="2.1.0.173">
+   <UpdateUrl>http://update.activitymon.com/2_1_0_173/xtreme.cab</UpdateUrl>
   </Package>
   <Feature name="runtime" optional="0" visible="0">
    <Use>boost</Use>
@@ -109,5 +109,5 @@
    <Use>x86-core-hooks</Use>
   </Feature>
  </Install>
- <Signature>1B19261A081340F001A068335AA4AF0D1E5F45671FDE2A5585738748124EF0575620C68D8E848D2C7CD6E92E8DAC3C21AE14B38C87B69F9E482DE727E3D77D9065C092E9B75D724AD88E67171AB997F003E7CAD425BB4D020C708B1B6743694C</Signature>
+ <Signature>26E1934A12589215D4ADD288813C1C98A60532B7A6B2149358A864930CC447290E1F021553023E2FF29F12F7D1FAB022943E21EFFF6FBA36BF0C0CDAADF5B3061F7E06F3BE4B22674009D59E199035E8607485851F3032F5D01097C5F125676D</Signature>
 </Setup>

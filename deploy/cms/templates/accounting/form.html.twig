@@ -2,15 +2,33 @@
 {%   set DownloadPdf = 'Download PDF' %}
 {%   set RemoveFile = 'Remove' %}
 {%   set AddFile = 'Add File(s)' %}
+{%   set Delete = 'Delete' %}
+{%   set Save = 'Save' %}
 {% else %}
 {%   set DownloadPdf = 'Stáhnout PDF' %}
 {%   set RemoveFile = 'Odstranit' %}
 {%   set AddFile = 'Přidat soubor(y)' %}
+{%   set Delete = 'Odstranit' %}
+{%   set Save = 'Uložit' %}
+{% endif %}
+{% if is_saved %}
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='delete' />
+  {{ name }}&nbsp;({{ saved }})&nbsp;&nbsp;<input type='submit' value='{{ Delete }}' />
+</form>
 {% endif %}
 {{ content|raw }}
 <a href='{{ links.AccountingFormPdf }}/{{ uuid|lower }}'>{{ DownloadPdf }}</a>
-{% for file in files %}
+{% if not is_saved %}
 <form method='post'>
+  <input type='hidden' id='uuid' name='uuid' value='{{ file.uuid|lower }}' />
+  <input type='hidden' id='action' name='action' value='save' />
+  <input type='text' id='name' name='name' value='{{ name }}' />
+  <input type='submit' value='{{ Save }}' />
+</form>
+{% endif %}
+{% for file in files %}
+<form action='{{ links.AccountingForm }}/{{ uuid|lower }}' method='post'>
   <a href='{{ links.AccountingFormFile }}/{{ file.uuid|lower }}'>{{ file.name }} ({{ file.size }}, {{ file.created }})</a>
   <input type='hidden' id='action' name='action' value='remfile' />
   <input type='hidden' id='uuid' name='uuid' value='{{ file.uuid|lower }}' />

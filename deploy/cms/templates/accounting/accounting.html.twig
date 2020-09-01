@@ -4,6 +4,8 @@
 {%   set ControlReport = 'Control Report' %}
 {%   set VatReport = 'VAT Report' %}
 {%   set SummaryReport = 'Summary Report' %}
+{%   set Actual = '<actual>' %}
+{%   set Invoices = 'Invoices' %}
 {%   set InvoicesProforma = 'Proforma Invoices' %}
 {%   set InvoicesIssued = 'Issued Invoices' %}
 {%   set InvoicesReceived = 'Received Invoices' %}
@@ -13,21 +15,31 @@
 {%   set ControlReport = 'Kontrolní hlášení' %}
 {%   set VatReport = 'Přiznání k DPH' %}
 {%   set SummaryReport = 'Souhrnné hlášení' %}
-{%   set InvoicesProforma = 'Proforma faktury' %}
-{%   set InvoicesIssued = 'Vydané faktury' %}
-{%   set InvoicesReceived = 'Přijaté faktury' %}
+{%   set Actual = '<aktuální>' %}
+{%   set Invoices = 'Faktury' %}
+{%   set InvoicesProforma = 'proforma' %}
+{%   set InvoicesIssued = 'vydané' %}
+{%   set InvoicesReceived = 'přijaté' %}
 {% endif %}
 {% for year in years %}
 <h2>{{ year.number }} {{ Year }}</h2>
 {% for quarter in year.quarters %}
   <h3>{{ quarter.number }}. {{ Quarter }}</h3>
-    <a href='{{ links.AccountingControlReport }}/{{ year.number }}-{{ quarter.label }}'>{{ ControlReport }}</a>
-    <a href='{{ links.AccountingVatReport }}/{{ year.number }}-{{ quarter.label }}'>{{ VatReport }}</a><br />
-{% for month in quarter.months %}
-    <a href='{{ links.AccountingSummaryReport }}/{{ year.number }}-{{ month.number }}'>{{ month.number }}. {{ SummaryReport }}</a>{% if loop.last %}<br />{% endif %}
+{% for form in quarter.forms %}
+{% if form.type == 1 %}
+    {{ form.month }}. {{ SummaryReport }}:&nbsp;<a href='{{ links.AccountingSummaryReport }}/{{ year.number }}-{{ month.number }}'>{{ Actual }}</a>
+{% elseif form.type == 2 %}
+    {{ ControlReport }}:&nbsp;<a href='{{ links.AccountingControlReport }}/{{ year.number }}-{{ quarter.label }}'>{{ Actual }}</a>
+{% elseif form.type == 3 %}
+    {{ VatReport }}:&nbsp;<a href='{{ links.AccountingVatReport }}/{{ year.number }}-{{ quarter.label }}'>{{ Actual }}</a>
+{% endif %}
+{% for saved in form.saved %}
+    <a href='{{ links.AccountingForm }}/{{ saved.uuid|lower }}'>{{ saved.name }} ({{ saved.saved }})</a>
+{% endfor %}
+    <br />
 {% endfor %}
 
-    <a href='{{ links.AccountingInvoicesProforma }}/{{ year.number }}-{{ quarter.label }}'>{{ InvoicesProforma }}</a>
+    {{ Invoices }}: <a href='{{ links.AccountingInvoicesProforma }}/{{ year.number }}-{{ quarter.label }}'>{{ InvoicesProforma }}</a>
     <a href='{{ links.AccountingInvoicesIssued }}/{{ year.number }}-{{ quarter.label }}'>{{ InvoicesIssued }}</a>
     <a href='{{ links.AccountingInvoicesReceived }}/{{ year.number }}-{{ quarter.label }}'>{{ InvoicesReceived }}</a>
 {% endfor %}
