@@ -1,0 +1,44 @@
+Date: Sat, 22 Aug 2020 11:31:11 +0200
+From: ActivityMon Software <info@ActivityMon.com>
+Bcc: svihalek@activitymon.com
+Message-ID: <Js1326w8c3ANX9aLFF2r9PK7QU9a3oYScPhslQnzi0@ContractorUbuntu>
+X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+To: "lojza@company.cz" <lojza@company.cz>
+Subject: =?UTF-8?Q?Potvrzen=C3=AD_z=C5=99=C3=ADzen=C3=AD_=C3=BA?=
+ =?UTF-8?Q?=C4=8Dtu_dev.activitymon.com?=
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený uživateli,</p>
+
+  <p>obdrželi jsme žádost o vytvoření uživatelského účtu na portálu
+  <a href="https://dev.activitymon.com">dev.activitymon.com</a> pro tuto mailovou adresu.
+  Pokud jste tuto žádost zaslal(a) Vy klepněte pro potvrzení na tento odkaz:</p>
+
+  <p><a href="https://dev.activitymon.com/cs/potvrzeni/43700dbb44734139b01ee0db8b76e930">https://dev.activitymon.com/cs/potvrzeni/43700dbb44734139b01ee0db8b76e930</a></p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>V případě, že jste o vytvoření uživatelského účtu nezažádali, se omlouváme za nevyžádanou poštu. Tento
+  e-mail prostě ignorujte a smažte jej, žádná další akce z Vaší strany není potřeba - účet nebude vytvořen.</p>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>

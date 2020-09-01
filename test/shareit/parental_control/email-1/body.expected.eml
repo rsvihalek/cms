@@ -1,6 +1,6 @@
-Date: Tue, 1 Sep 2020 20:03:37 +0000
+Date: Fri, 21 Aug 2020 19:35:06 +0200
 From: ActivityMon Software <info@ActivityMon.com>
-Message-ID: <hFQQQhgCRb2rKYV5ybrjVz2YRo2HtCYASvsXAXRaw@Contractor>
+Message-ID: <YP8G8630Jt6HNlUOM4Zf0HgkjNuX9EjkrcMfh2fGIok@ContractorUbuntu>
 X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
 MIME-Version: 1.0
 Content-Type: text/html; charset=UTF-8
@@ -23,7 +23,7 @@ Subject: ShareIt notification
 <tr><td>First Name:</td><td>Lojza</td></tr>
 <tr><td>Last Name:</td><td>Podružák</td></tr>
 <tr><td>Company:</td><td>Lojzovic společnost</td></tr>
-<tr><td>E-mail:</td><td>lojza@company.cz</td></tr>
+<tr><td>E-mail:</td><td>info@activitymon.com</td></tr>
 <tr><td>Phone:</td><td>123 456 789</td></tr>
 <tr><td>Street:</td><td>Ulice 98/7</td></tr>
 <tr><td>City:</td><td>Mesto 8 - U křížku</td></tr>

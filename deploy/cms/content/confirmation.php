@@ -145,7 +145,7 @@ class PageConfirmation extends Page
       // TODO: generate some message to the user
       return false;
     }
-    $email =    $row['Email'];
+    $email =    strtolower($row['Email']);
     $pswdmd5 =  $row['PasswordMd5'];
     $cartUuid = $row['CartUuid'];
 
@@ -155,7 +155,7 @@ class PageConfirmation extends Page
     // create account
     $insert = sprintf("INSERT INTO Account (Status, Administrator, Email, DatabaseId) " .
                       "VALUES (1, 0, '%s', %d)",
-                      strtolower($email),
+                      sqlEscapeString($email),
                       $databaseId);
     sqlExecute($insert);
     $accountid = sqlInsertId();
@@ -167,6 +167,19 @@ class PageConfirmation extends Page
               $accountid . ", " .
               $session['langid'] . ")";
     sqlExecute($insert);
+
+    // assign existing ShareIt purchases to the created account
+    $update = sprintf("UPDATE Purchase p LEFT OUTER JOIN PurchaseShareIt ps ON p.Guid=ps.PurchaseGuid " .
+                      "SET AccountId=%d " .
+                      "WHERE LOWER(ps.EMAIL)='%s'",
+                      $accountid,
+                      $email);
+    sqlExecute($update);
+    $update = sprintf("UPDATE ActivationKey SET AccountId=%d " .
+                      "WHERE PurchaseGuid IN (SELECT PurchaseGuid FROM PurchaseShareIt WHERE LOWER(EMAIL)='%s')",
+                      $accountid,
+                      $email);
+    sqlExecute($update);
 
     sessionLoginMd5($email, $pswdmd5);
 

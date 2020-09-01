@@ -17,10 +17,12 @@ class ShareItTest(PhpTest):
             productId =         '300323950',
             purchaseId =        '300323950',
             purchaseUuid =      parentalControlPurchaseUuid,
-            activationKeyUuid = '6832a494bed643278e7f01f715e137c0'
+            activationKeyUuid = '6832a494bed643278e7f01f715e137c0',
+            email =             'info@activitymon.com'
         )
 
         # ActivityMon Terminal Server
+        userEmail = 'lojza@company.cz'
         dateTime = datetime.datetime(2020, 4, 12, 13, 26, 14)
         self.SetCurrentTime(dateTime)
         terminalServerPurchaseUuid = '8c603bd25de94fc5961733609cd05db5'
@@ -31,14 +33,46 @@ class ShareItTest(PhpTest):
             productId =         '300390140',
             purchaseId =        '651051183',
             purchaseUuid =      terminalServerPurchaseUuid,
-            activationKeyUuid = 'f1441e0a2e314676a2ca1546d8a13328'
+            activationKeyUuid = 'f1441e0a2e314676a2ca1546d8a13328',
+            email =             userEmail
         )
         # TODO: add tests for other products
 
+        # test if activation key will be assigned to the new account
+        self.SessionUuid(None)
+        sessionUuid = '54fd1565074b4084a80f433ba10531e4'
+        self.PrepareSessionUuid(sessionUuid)
+        post = [
+            'user=' + userEmail,
+            'password=second',
+            'password2=second'
+        ]
+        confirmationUuid = '43700dbb44734139b01ee0db8b76e930'
+        self.PrepareUuids([
+            confirmationUuid, # confirmation
+        ])
+        self.Page(
+            resource='/cs/ucet/registrace',
+            subDirectory='assign_registration',
+            action='register',
+            post=post
+        )
+        
+        self.Confirmation(
+            confirmationUuid=confirmationUuid,
+            subDirectory='assign_confirmation'
+        )
+
+        self.Home(subDirectory='assign_home')
+
         # cleanup: login as administrator and delete testing purchases
+        self.SessionUuid(None)
         sessionUuid = '0ae1da348ed94269abff7f9777cebcab'
         self.PrepareSessionUuid(sessionUuid)
         self.LoginAsAdmin()
+
+        # check if ActivityMon Parental has been assigned to the account
+        self.Home()
 
         self.MarkPurchaseAsPayed(parentalControlPurchaseUuid, 'admin_parental_payed')
         #self.MarkPurchaseAsPayed(terminalServerPurchaseUuid, 'admin_terminal_payed')
@@ -46,7 +80,8 @@ class ShareItTest(PhpTest):
         self.DeleteTestPurchases()
         self.Logout('admin_logout')
 
-    def Purchase(self, productName, subDirectory, productId, purchaseId, purchaseUuid, activationKeyUuid, quantity=1):
+    def Purchase(self, productName, subDirectory, productId, purchaseId, purchaseUuid, activationKeyUuid,
+        quantity=1, email='lojza@company.cz'):
         self.PrepareUuids([
             purchaseUuid,
             activationKeyUuid
@@ -72,7 +107,7 @@ class ShareItTest(PhpTest):
                 'LASTNAME=Podružák',
                 'FIRSTNAME=Lojza',
                 'COMPANY=Lojzovic společnost',
-                'EMAIL=lojza@company.cz',
+                'EMAIL=' + email,
                 'PHONE=123 456 789',
                 'FAX=',
                 'STREET=Ulice 98/7',

@@ -141,7 +141,6 @@ class ShareItScript extends Script
         $licenses = $QUANTITY;
       }
       $select = "SELECT Id, Full, Type, CustomerNo, " .
-    //          "Licenses, " .
                 "Hash, ValidUntil, UpdateUntil FROM ShopActivationKey " .
                 "WHERE Type='" . $type . "' AND Licenses=" . $licenses . " " .
                 "ORDER BY CustomerNo ASC " .
@@ -160,15 +159,23 @@ class ShareItScript extends Script
       $key = $row['Full'];
       $type = $row['Type'];
       $customerno = $row['CustomerNo'];
-    //$licenses = $row['Licenses'];
       $hash = $row['Hash'];
       $validuntil = $row['ValidUntil'];
       $updateuntil = $row['UpdateUntil'];
       logDebug('Suitable activation key for ' . $name . ' (' . $PRODUCT_ID . ') product found: ' . $keyid . ', ' . $key);
       sqlFreeResult($result);
 
+      // try to find existing account with the same e-mail address
+      $select = sprintf("SELECT Id FROM Account " .
+                        "WHERE Email='%s'",
+                        sqlEscapeString(strtolower($EMAIL)));
+      $result = sqlSelect($select);
+      $row = sqlFetchRow($result);
+      sqlFreeResult($result);
+      $accountid = empty($row) ? null : $row['Id'];
+
       // create purchase record
-      $purchaseguid = actmonPurchase('ShareIt.de', $test);
+      $purchaseguid = actmonPurchase('ShareIt.de', $test, $accountid);
 
       // store ShareIt purchase information
       $insert = "INSERT INTO PurchaseShareIt (PurchaseGuid, PURCHASE_ID, " .
@@ -206,16 +213,19 @@ class ShareItScript extends Script
 
       // store purchased activation key
       $actkeyguid = $environment->generateUuid();
-      $insert = "INSERT INTO ActivationKey (Guid, Full, Type, CustomerNo, Licenses, Hash, ValidUntil, UpdateUntil, PurchaseGuid) VALUES(" .
-        "UNHEX('" . $actkeyguid . "'), " .
-        "'" . $key . "', " .
-        "'" . $type . "', " .
-        $customerno . ", " .
-        $licenses . ", " .
-        sqlNull($hash) . ", " .
-        sqlNullString($validuntil) . ", " .
-        sqlNullString($updateuntil) . ", " .
-        "UNHEX('" . $purchaseguid . "'))";
+      $insert = sprintf("INSERT INTO ActivationKey (Guid, Full, Type, CustomerNo, Licenses, Hash, ValidUntil, " .
+                        "UpdateUntil, PurchaseGuid, AccountId) " .
+                        "VALUES(0x%s, '%s', '%s', %d, %d, %d, %s, %s, 0x%s, %s)",
+                        $actkeyguid,
+                        $key,
+                        $type,
+                        $customerno,
+                        $licenses,
+                        $hash,
+                        sqlNullString($validuntil),
+                        sqlNullString($updateuntil),
+                        $purchaseguid,
+                        empty($accountid) ? 'NULL' : strval($accountid));
       sqlExecute($insert);
 
       // delete activation key from the shop
