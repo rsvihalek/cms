@@ -14,3 +14,5 @@ ALTER TABLE SiteRequestOutput
 
 ALTER TABLE SiteRequest
 	DROP COLUMN `QueryString`;
+
+ALTER TABLE SiteRequest ADD Referer text NULL AFTER `Resource`;

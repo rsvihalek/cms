@@ -105,6 +105,7 @@ class CmdLineEnvironment extends Environment
   {
     parent::__construct();
 
+    $this->httpReferer =   $args['referer'];
     $this->httpHost =      $args['host'];
     $this->remoteAddr =    $args['remoteaddr'];
     $this->phpSelf =       '/' . $_SERVER['PHP_SELF'];
@@ -413,6 +414,7 @@ $options = array(
   'curtime:',
   'authuser:',
   'useragent:',
+  'referer:',
   'host:',
   'remoteaddr:',
   'get:',

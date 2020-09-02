@@ -82,6 +82,7 @@ class PhpTest(object):
         authUser = definition['authuser'] if 'authuser' in definition else None
         userAgent = definition['useragent'] if 'useragent' in definition else None
         host = definition['host']
+        referer = definition['referer'] if 'referer' in definition else None
         remoteAddr = definition['remoteaddr']
         validateRequest = definition['reqvalidation']
 
@@ -107,6 +108,7 @@ class PhpTest(object):
             authUser=authUser,
             userAgent=userAgent,
             host=host,
+            referer=referer,
             remoteAddr=remoteAddr,
             validateRequest=validateRequest
         )
@@ -155,7 +157,7 @@ class PhpTest(object):
         self.groupDefinition['remoteaddr'] = remoteAddr
 
     def Page(self, resource, subDirectory, action=None, get=None, post=None, files=None, method=None, scheme='https',
-        extension='htm'):
+        referer=None, extension='htm'):
 
         testGet = []
         if get is not None:
@@ -193,6 +195,8 @@ class PhpTest(object):
             definition['post'] = testPost
         if files is not None:
             definition['files'] = files
+        if referer is not None:
+            definition['referer'] = referer
 
         self.InvokePhpTest(definition)
 

@@ -8,10 +8,10 @@ class Environment
 {
   protected $httpHost      = 'undefined.cz';
   protected $remoteAddr    = '0.0.0.0';
-//  protected $phpSelf       = '/unknown.php';
   protected $https         = 1;
   protected $requestMethod = '';
   protected $requestUri    = '';
+  protected $httpReferer   = '';
   protected $httpUserAgent = 'unknown';
   protected $authUser      = '';
   protected $pathBlobs     = __DIR__ . '/../../blobs/';
@@ -28,15 +28,15 @@ class Environment
     return $this->httpHost;
   }
 
+  public function getHttpReferer(): string
+  {
+    return empty($this->httpReferer) ? '' : $this->httpReferer;
+  }
+
   public function getRemoteAddr(): string
   {
     return $this->remoteAddr;
   }
-
-/*  public function getPhpSelf()
-  {
-    return $this->phpSelf;
-  }*/
 
   public function isHttps()
   {

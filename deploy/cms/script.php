@@ -142,18 +142,23 @@ class Script extends ScriptOutput
 
         sqlCommitTransaction();
       }
+
+      // obtain request referer
+      $referer = $environment->getHttpReferer();
   
       // create script request record
-      $insert = "INSERT INTO SiteRequest (RemoteAddrId, MethodId, SchemeId, SiteHash, Resource, UserAgentId, Post, " .
-                "Cookies) VALUES(" .
-                actmonRemoteAddrIdTransaction() . ", " .
-                sqlNull($methodid) . ", " .
-                $schemeid . ", " .
-                "UNHEX('" . $site['id'] . "'), " .
-                "'" . sqlEscapeString($environment->getRequestUri()) . "', " .
-                sqlNull($useragentid) . ", " .
-                sqlNullString(sqlEscapeString($environment->getPostData())) . ", " .
-                sqlNullString(sqlEscapeString($environment->getCookies())) . ")";
+      $insert = sprintf("INSERT INTO SiteRequest (RemoteAddrId, MethodId, SchemeId, SiteHash, Resource, UserAgentId, Post, " .
+                        "Cookies, Referer) " .
+                        "VALUES(%d, %s, %d, 0x%s, '%s', %d, %s, %s, %s)",
+                        actmonRemoteAddrIdTransaction(),
+                        sqlNull($methodid),
+                        $schemeid,
+                        $site['id'],
+                        sqlEscapeString($environment->getRequestUri()),
+                        sqlNull($useragentid),
+                        sqlNullString(sqlEscapeString($environment->getPostData())),
+                        sqlNullString(sqlEscapeString($environment->getCookies())),
+                        sqlNullString(sqlEscapeString($referer)));
       sqlExecute($insert);
 //      mysqli_query(sqlConnection(), $insert);
   

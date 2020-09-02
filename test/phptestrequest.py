@@ -9,7 +9,7 @@ import test.utils
 class PhpTestRequest(object):
 
     def __init__(self, context, directory, basePath, method, scheme, requestUri, scriptPath, queryString, postData,
-        files, cookies, uuids, outputExtension, dateTime, authUser, userAgent, host, remoteAddr, validateRequest):
+        files, cookies, uuids, outputExtension, dateTime, authUser, userAgent, host, referer, remoteAddr, validateRequest):
 
         self.context = context
         self.directory = directory
@@ -27,6 +27,7 @@ class PhpTestRequest(object):
         self.authUser = authUser
         self.userAgent = userAgent
         self.host = host
+        self.referer = referer
         self.remoteAddr = remoteAddr
         self.outputExtension = outputExtension
         self.validateRequest = validateRequest
@@ -68,6 +69,7 @@ class PhpTestRequest(object):
             '--path', self.testPath,
             '--curtime', '"{}"'.format(self.dateTime),
             '--host', '"{}"'.format(self.host),
+            '--referer', '"{}"'.format(self.referer),
             '--remoteaddr', '"{}"'.format(self.remoteAddr),
         ]
         self._AppendCmdLineArgs(cmdLineArgs, 'get', self.queryString)

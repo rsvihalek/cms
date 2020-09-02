@@ -39,15 +39,18 @@ class AnonymousTest(PhpTest):
 
         self.Page(
             resource='/cs/aktivity',
+            referer='/cs/uvod',
             subDirectory='activities'
         )
         self.Page(
             resource='/cs/starsi-udalosti',
+            referer='/cs/aktivity',
             subDirectory='older_events'
         )
 
         self.Page(
             resource='/cs/obchod/fakturacni-udaje',
+            referer='/cs/starsi-udalosti',
             subDirectory='billing'
         )
 
