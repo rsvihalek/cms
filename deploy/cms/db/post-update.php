@@ -30,6 +30,7 @@ class ScriptPostUpdate extends Script
   {
     logInformation("Moving mail attachments to files...");
 
+    sqlBeginTransaction();
     $query = sprintf("SELECT Id, Name, Attachment FROM MailSentAttachment");
     $result = sqlSelect($query);
 
@@ -48,6 +49,7 @@ class ScriptPostUpdate extends Script
       sqlExecute($insert);
     }
     sqlFreeResult($result);
+    sqlCommitTransaction();
   }
 
   /*  private function updateOSLabels(): void

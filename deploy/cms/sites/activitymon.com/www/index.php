@@ -123,11 +123,17 @@ function pageCreate()
         }
         $path = implode('/', $pathitems);
 
-        $condition = "scp.Path='" . sqlEscapeString($path) . "' AND c.Parameters=" . $params;
+        $condition = "ccp.Path='" . sqlEscapeString($path) . "' AND c.Parameters=" . $params;
         array_push($conditions, $condition);
       }
-      $select = "SELECT c.Id, c.Name FROM SiteContentPath scp LEFT OUTER JOIN Content c ON scp.ContentId=c.Id " .
-                "WHERE (scp.CategoryId=" . $site['categoryid'] . ") AND (scp.LanguageId=" . $langid . ") AND ((" . implode(') OR (', $conditions) . "))";
+      $select = sprintf("SELECT c.Id, c.Name " .
+                        "FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id " .
+                        "LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId " .
+                        "WHERE (sfc.SiteId=%d) AND (ccp.LanguageId=%d) AND ((%s)) " .
+                        "ORDER BY sfc.Priority ASC LIMIT 1",
+                        $site['id'],
+                        $langid,
+                        implode(') OR (', $conditions));
       $result = sqlSelect($select);
       $row = sqlFetchRow($result);
       sqlFreeResult($result);

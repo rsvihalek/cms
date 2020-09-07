@@ -71,8 +71,8 @@ class Script extends ScriptOutput
         $host = substr($host, 4);
       }
   
-      $select = "SELECT HEX(s.Hash) AS Hash, sf.Label, sf.CategoryId, sf.DefaultLanguageId, sf.PageTemplate, sf.GoogleAnalyticsId " .
-                "FROM SiteFrontend sf LEFT OUTER JOIN Site s ON sf.SiteHash=s.Hash " .
+      $select = "SELECT s.Id, HEX(s.Hash) AS Hash, sf.Label, sf.DefaultLanguageId, sf.PageTemplate, sf.GoogleAnalyticsId " .
+                "FROM SiteFrontend sf LEFT OUTER JOIN Site s ON sf.SiteId=s.Id " .
                 "WHERE s.Dns='" . sqlEscapeString($host) . "'";
       $result = sqlSelect($select);
       $row = sqlFetchRow($result);
@@ -85,9 +85,9 @@ class Script extends ScriptOutput
       }
       else
       {
-        $site['id'] =           $row['Hash'];
+        $site['id'] =           $row['Id'];
+        $site['hash'] =         $row['Hash'];
         $site['label'] =        $row['Label'];
-        $site['categoryid'] =   $row['CategoryId'];
         $site['deflangid'] =    $row['DefaultLanguageId'];
         $site['pagetemplate'] = $row['PageTemplate'];
         $site['gaid'] =         $row['GoogleAnalyticsId'];

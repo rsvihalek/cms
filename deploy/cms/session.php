@@ -5,18 +5,6 @@ include_once(__DIR__ . '/Cart.php');
 // session cookies
 define('COOKIE_SESSION', 'session');
 
-/*function sessionHandleInvalid($error)
-{
-  global $environment;
-  
-  $redirect = '/user.php';
-  logInformation($error . ', generating redirect to ' . $redirect);
-
-  // generate redirect to login.php
-  actmonRedirect($redirect);
-  $environment->exitScript(307);
-}*/
-
 function sessionCreate()
 {
   global $environment;
@@ -30,7 +18,7 @@ function sessionCreate()
   $langid = $site['deflangid'];
 
   $currentDateTime = $environment->getCurrentDateTime();
-  $insert = sprintf("INSERT INTO AccountUserSession(Guid, SiteFrontendHash, RemoteAddrId, LanguageId, LastAccess) " .
+  $insert = sprintf("INSERT INTO AccountUserSession(Guid, SiteFrontendId, RemoteAddrId, LanguageId, LastAccess) " .
                     "VALUES (0x%s, 0x%s, %d, %d, '%s')",
                     $sessionuuid,
                     $site['id'],
@@ -201,9 +189,6 @@ function sessionHandle()
   {
     // create anonymous session
     $session = sessionCreate();
-
-    // no session identifier provided
-//  sessionHandleInvalid('No session identifier found');
   }
 
   if (!sessionUpdate($session))

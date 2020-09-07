@@ -284,9 +284,13 @@ function frontendNews($visibility, $langid)
 {
   global $site;
 
-  $select = "SELECT Created, Text FROM Announcement " .
-            "WHERE CategoryId=" . $site['categoryid'] . " AND LanguageId=" . $langid . " AND Visible=" . $visibility . " " .
-            "ORDER BY Created DESC";
+  $select = sprintf("SELECT Created, Text FROM Announcement " .
+                    "WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=%d) " .
+                    "AND LanguageId=%s AND Visible=%d " .
+                    "ORDER BY Created DESC",
+                    $site['id'],
+                    $langid,
+                    $visibility);
   $result = sqlSelect($select);
  
   $block = '';

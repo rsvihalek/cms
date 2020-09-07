@@ -156,8 +156,8 @@ class Page extends ScriptOutput
         1 => 'cs'
       ];
 
-      $select = "SELECT c.Name, scp.Path, scp.LanguageId FROM " .
-                "Content c LEFT OUTER JOIN SiteContentPath scp ON ((c.Id = scp.ContentId) AND (LanguageId=" . $langid . " OR (LanguageId IS NULL))) " .
+      $select = "SELECT c.Name, ccp.Path, ccp.LanguageId FROM " .
+                "Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=" . $langid . " OR (LanguageId IS NULL))) " .
                 "WHERE c.Name IN (" . $names . ")";
       $result = sqlSelect($select);
     

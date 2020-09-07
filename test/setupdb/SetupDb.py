@@ -13,8 +13,8 @@ class SetupDb(PhpTest):
         # backup old database
         recreateDb = {
             'directory':     'backup_db',
-            'hostpath':      'deploy/cms/sites/activitymon.com/www/db',
-            'uri':           'backup.php',
+            'hostpath':      'deploy/cms/sites/activitymon.com/www',
+            'uri':           'db/backup.php',
             'reqvalidation': False
         }
         self.InvokePhpTest(recreateDb)
@@ -22,8 +22,8 @@ class SetupDb(PhpTest):
         # recreate database with production data
         recreateDb = {
             'directory':     'recreate_db',
-            'hostpath':      'deploy/cms/sites/activitymon.com/www/db',
-            'uri':           'recreate.php',
+            'hostpath':      'deploy/cms/sites/activitymon.com/www',
+            'uri':           'db/recreate.php',
             'reqvalidation': False
         }
         self.InvokePhpTest(recreateDb)
@@ -31,8 +31,8 @@ class SetupDb(PhpTest):
         # update production database to the development one
         updateDb = {
             'directory':     'update_db',
-            'hostpath':      'deploy/cms/sites/activitymon.com/www/db',
-            'uri':           'update.php',
+            'hostpath':      'deploy/cms/sites/activitymon.com/www',
+            'uri':           'db/update.php',
             'reqvalidation': False
         }
         self.InvokePhpTest(updateDb)
@@ -40,7 +40,7 @@ class SetupDb(PhpTest):
         # invoke post-update processing to allow more complex database changes
         postUdateDb = {
             'directory': 'postupdate_db',
-            'hostpath':  'deploy/cms/sites/activitymon.com/www/db',
-            'uri':       'post-update.php',
+            'hostpath':  'deploy/cms/sites/activitymon.com/www',
+            'uri':       'db/post-update.php',
         }
         self.InvokePhpTest(postUdateDb)
