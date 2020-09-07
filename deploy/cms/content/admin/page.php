@@ -17,7 +17,6 @@ class PageAdmin extends Page
 
     $this->links['AdminSummary'] = '';
     $this->links['AdminOrders'] = '';
-//    $this->links['AccountingInvoicesReceived'] = '';
     $this->links['AdminAccounting'] = '';
     $this->links['AdminNews'] = '';
     $this->links['AdminWebSites'] = '';
@@ -59,19 +58,32 @@ class PageAdmin extends Page
     return $output;
   }
 
+  protected function generateAdvertisement(): string
+  {
+    return '';
+  }
+
+  protected function generateIndex(): string
+  {
+    $index = '<h2>' . $this->texts['Administration'] . '</h2>' . PHP_EOL;
+
+    $index .= "<div class='content'>" . PHP_EOL;
+    $index .= $this->generateALink('AdminSummary', $this->texts['Summary']) . '<br />' . PHP_EOL;
+    $index .= $this->generateALink('AdminOrders', $this->texts['Orders']) . '<br />' . PHP_EOL;
+    $index .= $this->generateALink('AdminAccounting', $this->texts['Accounting']) . '<br />' . PHP_EOL;
+    $index .= $this->generateALink('AdminNews', 'Novinky') . '<br />' . PHP_EOL;
+    $index .= $this->generateALink('AdminWebSites', 'Kategorizace webů') . '<br />' . PHP_EOL;
+    $index .= $this->generateALink('AdminImportSites', $this->texts['AdminImportSites']) . '<br />' . PHP_EOL;
+    $index .= $this->generateALink('AdminCoi', 'ČOI') . '<br />' . PHP_EOL;
+    $index .= $this->generateALink('AdminLogs', 'Logy') . '<br />' . PHP_EOL;
+    $index .= "</div>" . PHP_EOL;
+
+    return $index;
+  }
+
   protected function generateAdminBody()
   {
-    $output = $this->generateALink('AdminSummary', $this->texts['Summary']) . '&nbsp;&nbsp;';
-    $output .= $this->generateALink('AdminOrders', $this->texts['Orders']) . '&nbsp;&nbsp;';
-//    $output .= $this->generateALink('AdminReceived', $this->texts['AdminReceived']) . '&nbsp;&nbsp;';
-    $output .= $this->generateALink('AdminAccounting', $this->texts['Accounting']) . '&nbsp;&nbsp;';
-    $output .= $this->generateALink('AdminNews', 'Novinky') . '&nbsp;&nbsp;';
-    $output .= $this->generateALink('AdminWebSites', 'Kategorizace webů') . '&nbsp;&nbsp;';
-    $output .= $this->generateALink('AdminImportSites', $this->texts['AdminImportSites']) . '&nbsp;&nbsp;';
-    $output .= $this->generateALink('AdminCoi', 'ČOI') . '&nbsp;&nbsp;';
-    $output .= $this->generateALink('AdminLogs', 'Logy') . '&nbsp;&nbsp;';
-    $output .= '<br />';
-
+    $output = '';
     return $output;
   }
 

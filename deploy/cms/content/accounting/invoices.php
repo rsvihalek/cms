@@ -176,7 +176,7 @@ class PageAccountingInvoices extends PageAccounting
     }
 
     // call parent implementation
-    $output = parent::generateAdminBody() . "\n";
+    $output = parent::generateAdminBody();
 
     $args = [
       'type' =>     $this->type,

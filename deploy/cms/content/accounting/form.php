@@ -119,7 +119,7 @@ class PageAccountingForm extends PageAccounting
       'name' =>     $form->getSavedName(),
       'files' =>    $files
     ];
-    $output .= "\n" . $this->renderTemplate('accounting/form.html.twig', $args);
+    $output .= $this->renderTemplate('accounting/form.html.twig', $args);
 
     return $output;
   }

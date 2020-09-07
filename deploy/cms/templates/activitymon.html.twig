@@ -99,6 +99,16 @@
     <!-- ActivityMon announcements -->
     <aside id="sidebar-first" role="complementary">
       <div class="region region-sidebar-first">
+{% if advertisement|length > 0 %}
+        <div id="block-block-9" class="block block-block contextual-links-region">
+{{ advertisement|raw }}
+        </div>
+{% endif %}
+{% if index|length > 0 %}
+        <div id="block-block-9" class="block block-block contextual-links-region">
+{{ index|raw }}
+        </div>
+{% endif %}
         <div id="block-block-9" class="block block-block contextual-links-region">
 {{ leftpane|raw }}
         </div>

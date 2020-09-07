@@ -92,7 +92,7 @@ class PageAdminAccounting extends PageAdmin
     $args = [
       'years' => $years
     ];
-    $output .= "\n" . $this->renderTemplate('accounting/accounting.html.twig', $args);
+    $output .= $this->renderTemplate('accounting/accounting.html.twig', $args);
     return $output;
   }
 

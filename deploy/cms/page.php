@@ -91,9 +91,11 @@ class Page extends ScriptOutput
     global $environment;
     global $site;
 
-    $head = $this->generateHead();
-    $body = $this->generateBody();
-    $leftpane = $this->generateLeftPane();
+    $head =          $this->generateHead();
+    $body =          $this->generateBody();
+    $leftpane =      $this->generateLeftPane();
+    $advertisement = $this->generateAdvertisement();
+    $index =         $this->generateIndex();
 
     $version = $environment->getVersion();
     $label = $version['label'];
@@ -102,11 +104,13 @@ class Page extends ScriptOutput
 
     // render resulting page
     $args = [
-      'head' =>        $head,
-      'body' =>        $body,
-      'leftpane' =>    $leftpane,
-      'version' =>     $label,
-      'downloadurl' => $this->downloadurl,
+      'head' =>          $head,
+      'body' =>          $body,
+      'advertisement' => $advertisement,
+      'index' =>         $index,
+      'leftpane' =>      $leftpane,
+      'version' =>       $label,
+      'downloadurl' =>   $this->downloadurl,
     ];
     $this->renderTemplateToOutput($site['pagetemplate'], $args);
   }
@@ -243,6 +247,18 @@ class Page extends ScriptOutput
 
     // call parent implementation
     return parent::renderTemplate($template, $args);
+  }
+
+  protected function generateAdvertisement(): string
+  {
+    $args = [];
+    return $this->renderTemplate('advertisement/subscription.html.twig', $args);
+  }
+
+  protected function generateIndex(): string
+  {
+    $index = '';
+    return $index;
   }
 }
 

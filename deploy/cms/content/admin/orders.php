@@ -213,7 +213,7 @@ class PageAdminOrders extends PageAdmin
   protected function generateAdminBody(): string
   {
     // call parent implementation
-    $header = parent::generateAdminBody();
+    $output = parent::generateAdminBody();
 
     // obtain purchases
     $purchases = [];
@@ -315,11 +315,11 @@ class PageAdminOrders extends PageAdmin
     sqlFreeResult($result);
 
     $args = [
-      'header' =>    $header,
       'customers' => $this->subjectsList(1),
       'purchases' => $purchases
     ];
-    return $this->renderTemplate('admin/orders.html.twig', $args);
+    $output .= $this->renderTemplate('admin/orders.html.twig', $args);
+    return $output;
   }
 
   private function deleteTestPurchases(): void
