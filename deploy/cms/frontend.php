@@ -334,11 +334,11 @@ function frontendMoney($money, $langid = null, $currencyId = 1)
 
   switch ($langid) {
 
-  case 0: return number_format($money, 2, '.', ',') . " $currency";
-    
   default:
   case 1: return number_format($money, 2, ',', ' ') . " $currency";
 
+  case 2: return number_format($money, 2, '.', ',') . " $currency";
+    
   }
 }
 
@@ -433,11 +433,11 @@ function frontendDate($date, $langid = null): string
 
   switch ($langid) {
 
-  case 0: // english
-    return $month . '/' . $day . '/' . $year;
-
   case 1: // czech
     return $day . '.' . $month . '. ' . $year;
+
+  case 2: // english
+    return $month . '/' . $day . '/' . $year;
 
   }
 }
@@ -534,5 +534,51 @@ function frontendAntivirGuides()
   );
   frontendLoadHtml($html);
   return $html;
+}
+
+function frontendResolveLinks(array &$links, int $langid): void
+{
+  // create loading query
+  $names = "";
+  foreach ($links as $name => $link)
+  {
+    if (!empty($names))
+    {
+      $names .= ",";
+    }
+    $names .= "'" . $name . "'";
+  }
+
+  $languages = [
+    1 => 'cs',
+    2 => 'en'
+  ];
+
+  $select = sprintf("SELECT c.Name, ccp.Path, ccp.LanguageId FROM " .
+                    "Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=%d OR (LanguageId IS NULL))) " .
+                    "WHERE ccp.PathType=%d AND c.Name IN (%s)",
+                    $langid,
+                    1, // primary content path
+                    $names);
+  $result = sqlSelect($select);
+
+  while ($row = sqlFetchRow($result))
+  {
+    $name =   $row['Name'];
+    $path =   $row['Path'];
+    $langid = $row['LanguageId'];
+
+    if (array_key_exists($langid, $languages))
+    {
+      $path = '/' . $languages[$langid] . '/' . $path;
+    }
+    else
+    {
+      $path = '/' . $path;
+    }
+
+    $links[$name] = $path;
+  }
+  sqlFreeResult($result);
 }
 ?>

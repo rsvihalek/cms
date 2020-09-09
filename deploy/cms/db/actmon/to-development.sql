@@ -3,6 +3,21 @@
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
 /*!40101 SET NAMES utf8mb4 */;
 
+-- en: 0 => 2
+UPDATE `Language` SET Id=2 WHERE Id=0;
+UPDATE `Announcement` SET LanguageId=2 WHERE LanguageId=0;
+UPDATE `AccountUserSession` SET LanguageId=2 WHERE LanguageId=0;
+UPDATE `SiteContentPath` SET LanguageId=2 WHERE LanguageId=0;
+UPDATE `ContentTemplate` SET LanguageId=2 WHERE LanguageId=0;
+UPDATE `AccountUser` SET LanguageId=2 WHERE LanguageId=0;
+UPDATE `MailTemplate` SET LanguageId=2 WHERE LanguageId=0;
+UPDATE `Redirect` SET LanguageId=2 WHERE LanguageId=0;
+UPDATE `SetupReleaseFile` SET LanguageId=2 WHERE LanguageId=0;
+UPDATE `SetupResult` SET LanguageId=2 WHERE LanguageId=0;
+UPDATE `SiteFrontend` SET DefaultLanguageId=2 WHERE DefaultLanguageId=0;
+UPDATE `Html` SET LanguageId=2 WHERE LanguageId=0;
+UPDATE `ScriptText` SET LanguageId=2 WHERE LanguageId=0;
+
 ALTER TABLE MailSentAttachment ADD FileNamedId INT NULL;
 
 ALTER TABLE SiteRequest
@@ -32,7 +47,7 @@ INSERT INTO ContentCategory (Name) VALUES('rodicovska-kontrola.cz'); -- 8
 
 UPDATE ContentCategoryPath SET CategoryId=3, Path='administration/sites-import' WHERE Id=19;
 UPDATE ContentCategoryPath SET CategoryId=3 WHERE Id IN (4, 24, 20, 18, 5, 6, 7, 28, 8, 27, 23, 9, 10, 11, 17);
-UPDATE ContentCategoryPath SET CategoryId=7 WHERE Id IN (73, 71, 84, 82, 88, 86, 90, 76, 78, 80, 30);
+UPDATE ContentCategoryPath SET CategoryId=7 WHERE Id IN (73, 71, 84, 82, 88, 86, 90, 76, 78, 80);
 
 ALTER TABLE Site DROP PRIMARY KEY;
 ALTER TABLE Site ADD Id INT auto_increment NOT NULL PRIMARY KEY FIRST;
@@ -76,3 +91,17 @@ INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1001, 4,
 DELETE FROM AccountUserSession;
 ALTER TABLE AccountUserSession ADD SiteFrontendId INT NOT NULL AFTER AccountUserId;
 ALTER TABLE AccountUserSession DROP COLUMN SiteFrontendHash;
+
+CREATE TABLE ContentCategoryPathType (
+	Id TINYINT auto_increment NOT NULL,
+	Name varchar(100) NOT NULL,
+	CONSTRAINT ContentCategoryPathType_PK PRIMARY KEY (Id)
+);
+INSERT INTO ContentCategoryPathType (Id, Name) VALUES (1, 'Primary content path');
+INSERT INTO ContentCategoryPathType (Id, Name) VALUES (2, 'Redirect');
+
+ALTER TABLE ContentCategoryPath ADD PathType TINYINT DEFAULT 1 NOT NULL;
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, Published, PathType) VALUES (1, '', 16, 1, 2);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, Published, PathType) VALUES (2, '', 35, 1, 2);
+
+INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1109, 0, 1);

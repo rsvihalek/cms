@@ -29,17 +29,17 @@ DELETE FROM SiteRequestOutput;
 DELETE FROM Announcement;
 ALTER TABLE Announcement
 	AUTO_INCREMENT=1;
-INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 1, '2019-10-01', 0, 'Pane english announcement');
+INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 1, '2019-10-01', 2, 'Pane english announcement');
 INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 1, '2019-10-01', 1, 'Česká událost ve sloupci');
-INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 2, '2019-01-01', 0, 'Older english announcement');
+INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 2, '2019-01-01', 2, 'Older english announcement');
 INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 2, '2019-01-01', 1, 'Starší česká událost');
-INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 0, '2019-10-20', 0, 'Unpublished english announcement');
+INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 0, '2019-10-20', 2, 'Unpublished english announcement');
 INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 0, '2019-10-20', 1, 'Nepublikovaná česká událost');
-INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (2, 1, '2019-10-01', 0, 'Emulatorica english announcement');
+INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (2, 1, '2019-10-01', 2, 'Emulatorica english announcement');
 INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (2, 1, '2019-10-01', 1, 'Emulatorica událost ve sloupci');
-INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (2, 2, '2019-01-01', 0, 'Older Emulatorica announcement');
+INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (2, 2, '2019-01-01', 2, 'Older Emulatorica announcement');
 INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (2, 2, '2019-01-01', 1, 'Starší Emulatorica událost');
-INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (2, 0, '2019-10-20', 0, 'Unpublished Emulatorica announcement');
+INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (2, 0, '2019-10-20', 2, 'Unpublished Emulatorica announcement');
 INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (2, 0, '2019-10-20', 1, 'Nepublikovaná Emulatorica událost');
 
 UPDATE ActivityDatabase SET Name='testcloud', Password='actmontest' WHERE Id=1;

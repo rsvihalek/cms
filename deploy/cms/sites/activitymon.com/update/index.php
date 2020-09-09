@@ -85,7 +85,7 @@ class ScriptUpdate extends Script
       }
 
       // obtain language identifier
-      $langid = 0;
+      $langid = 2;
       if (!empty($lang))
       {
         $select = "SELECT Id FROM Language WHERE Name='" . $lang . "'";

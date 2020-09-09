@@ -29,7 +29,7 @@ class RedirectScript extends Script
     }
 
     // obtain language identifier, default is English
-    $langid = 0;
+    $langid = 2;
     if (!empty($lang))
     {
       $select = "SELECT Id FROM Language where (Name='" . sqlEscapeString($lang) . "')";

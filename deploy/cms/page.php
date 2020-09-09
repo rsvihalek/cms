@@ -143,49 +143,7 @@ class Page extends ScriptOutput
     if (sizeof($this->links) > 0)
     {
       $langid = $session['langid'];
-    
-      // create loading query
-      $names = "";
-      foreach ($this->links as $name => $link)
-      {
-        if (!empty($names))
-        {
-          $names .= ",";
-        }
-        $names .= "'" . $name . "'";
-      }
-    
-      $languages = [
-        0 => 'en',
-        1 => 'cs'
-      ];
-
-      $select = "SELECT c.Name, ccp.Path, ccp.LanguageId FROM " .
-                "Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=" . $langid . " OR (LanguageId IS NULL))) " .
-                "WHERE c.Name IN (" . $names . ")";
-      $result = sqlSelect($select);
-    
-      $row = sqlFetchRow($result);
-      while (!empty($row))
-      {
-        $name =   $row['Name'];
-        $path =   $row['Path'];
-        $langid = $row['LanguageId'];
-
-        if (array_key_exists($langid, $languages))
-        {
-          $path = '/' . $languages[$langid] . '/' . $path;
-        }
-        else
-        {
-          $path = '/' . $path;
-        }
-    
-        $this->links[$name] = $path;
-    
-        $row = sqlFetchRow($result);
-      }
-      sqlFreeResult($result);
+      frontendResolveLinks($this->links, $langid);
     }
   }
 

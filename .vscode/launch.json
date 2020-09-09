@@ -118,6 +118,18 @@
             ]
         },
         {
+            "name": "emulatorica Tests",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/tests.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--nodbsetup",
+                "--group",
+                "emulatorica"
+            ]
+        },
+        {
             "name": "go Tests",
             "type": "python",
             "request": "launch",
@@ -127,6 +139,18 @@
                 "--nodbsetup",
                 "--group",
                 "go"
+            ]
+        },
+        {
+            "name": "networica Tests",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/tests.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--nodbsetup",
+                "--group",
+                "networica"
             ]
         },
         {

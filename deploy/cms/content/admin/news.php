@@ -26,9 +26,9 @@ class PageAdminNews extends PageAdmin
   
     $output .= "<table>\n";
     $output .= "<tr><th></th><th></th></tr>\n";
-    $output .= "<tr><td>" . newsBlock(1, 0) . "</td>\n";
+    $output .= "<tr><td>" . newsBlock(1, 2) . "</td>\n";
     $output .= "<td>" . newsBlock(1, 1) . "</td></tr>\n";
-    $output .= "<tr><td>" . newsBlock(2, 0) . "</td>\n";
+    $output .= "<tr><td>" . newsBlock(2, 2) . "</td>\n";
     $output .= "<td>" . newsBlock(2, 1) . "</td></tr>\n";
     $output .= "</table>\n";
 

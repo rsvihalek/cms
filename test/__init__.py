@@ -52,6 +52,8 @@ def Invoke(dbConnectionInfo, setupDb, tests):
         'cloud',
         'go',
         'update',
+        'networica',
+        'emulatorica',
     ]
     if tests is None:
         tests = testGroups
