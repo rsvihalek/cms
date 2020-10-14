@@ -67,7 +67,11 @@ class Form
 
   private function initializeTitle(): void
   {
-    if ($this->isMonth())
+    if ($this->isYear())
+    {
+      $this->title = "$this->year $this->title";
+    }
+    else if ($this->isMonth())
     {
       $this->title = "$this->year-$this->month $this->title";
     }
@@ -109,6 +113,20 @@ class Form
     $this->minDate = new DateTime("$year-$month-01");
     $this->maxDate = clone $this->minDate;
     $this->maxDate->add(DateInterval::createFromDateString('3 month'));
+
+    $this->initialize();
+  }
+
+  public function initializeYear($year): void
+  {
+    $this->year =    $year;
+    $this->quarter = 0;
+    $this->month =   0;
+
+    // calculate year date range
+    $this->minDate = new DateTime("$year-01-01");
+    $this->maxDate = clone $this->minDate;
+    $this->maxDate->add(DateInterval::createFromDateString('1 year'));
 
     $this->initialize();
   }
@@ -158,6 +176,11 @@ class Form
 
     $this->initializeTitle();
     $this->loadFiles();
+  }
+
+  protected function isYear(): bool
+  {
+    return empty($this->quarter) && empty($this->month);
   }
 
   protected function isQuarter(): bool

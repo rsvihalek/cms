@@ -4,6 +4,9 @@
 {%   set ControlReport = 'Control Report' %}
 {%   set VatReport = 'VAT Report' %}
 {%   set SummaryReport = 'Summary Report' %}
+{%   set HealthInsuranceReport = 'Health Insurance Report' %}
+{%   set SocialInsuranceReport = 'Social Insurance Report' %}
+{%   set IncomeTaxReport = 'Income Tax Report' %}
 {%   set Actual = '<actual>' %}
 {%   set Invoices = 'Invoices' %}
 {%   set InvoicesProforma = 'Proforma Invoices' %}
@@ -15,6 +18,9 @@
 {%   set ControlReport = 'Kontrolní hlášení' %}
 {%   set VatReport = 'Přiznání k DPH' %}
 {%   set SummaryReport = 'Souhrnné hlášení' %}
+{%   set HealthInsuranceReport = 'Přehled VZP' %}
+{%   set SocialInsuranceReport = 'Přehled ČSSZ' %}
+{%   set IncomeTaxReport = 'Daňové přiznání k příjmu fyzických osob' %}
 {%   set Actual = '<aktuální>' %}
 {%   set Invoices = 'Faktury' %}
 {%   set InvoicesProforma = 'proforma' %}
@@ -23,6 +29,15 @@
 {% endif %}
 {% for year in years %}
 <h2>{{ year.number }} {{ Year }}</h2>
+{% for form in year.forms %}
+{% if form.type == 4 %}
+    {{ HealthInsuranceReport }}:&nbsp;<a href='{{ links.AccountingHealthReport }}/{{ year.number }}'>{{ Actual }}</a>
+{% elseif form.type == 5 %}
+    {{ SocialInsuranceReport }}:&nbsp;<a href='{{ links.AccountingSocialReport }}/{{ year.number }}'>{{ Actual }}</a>
+{% elseif form.type == 6 %}
+    {{ IncomeTaxReport }}:&nbsp;<a href='{{ links.AccountingIncomeReport }}/{{ year.number }}'>{{ Actual }}</a>
+{% endif %}
+{% endfor %}
 {% for quarter in year.quarters %}
   <h3>{{ quarter.number }}. {{ Quarter }}</h3>
 {% for form in quarter.forms %}

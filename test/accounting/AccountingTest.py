@@ -42,6 +42,14 @@ class AccountingTest(PhpTest):
             subDirectory='accounting'
         )
 
+        # danove priznani k prijmu
+        self.FormRequests(
+            formUuid='bedf420a7b5349e4ac6ad76c4c18246a',
+            formUrl='priznani-k-prijmu-fyzickych-osob/2020',
+            pdfUuid='52b2852194bc4eeaa0ac20f837572781',
+            subDirectory='form_incomereport'
+        )
+
         # souhrnne hlaseni - leden
         self.FormRequests(
             formUuid='1caf9557553640ac9a881c415c2ebe34',

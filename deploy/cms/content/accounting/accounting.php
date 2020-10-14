@@ -13,6 +13,9 @@ class PageAdminAccounting extends PageAdmin
     $this->links['AccountingControlReport'] = '';
     $this->links['AccountingVatReport'] = '';
     $this->links['AccountingSummaryReport'] = '';
+    $this->links['AccountingHealthReport'] = '';
+    $this->links['AccountingSocialReport'] = '';
+    $this->links['AccountingIncomeReport'] = '';
     $this->links['AccountingInvoicesIssued'] = '';
     $this->links['AccountingInvoicesReceived'] = '';
     $this->links['AccountingInvoicesProforma'] = '';
@@ -46,8 +49,6 @@ class PageAdminAccounting extends PageAdmin
     $years = [];
     for (; $yearno >= 2020; --$yearno)
     {
-      // TODO: generate anual forms
-
       // generate quarter data
       $quarters = [];
       $quarterno = intval(($currentMonth - 1) / 3) + 1;
@@ -56,10 +57,10 @@ class PageAdminAccounting extends PageAdmin
         $forms = [];
 
         // create control report form
-        array_push($forms, $this->createForm(2, 2020, $quarterno, null));
+        array_push($forms, $this->createForm(2, $yearno, $quarterno, null));
 
         // create vat report form
-        array_push($forms, $this->createForm(3, 2020, $quarterno, null));
+        array_push($forms, $this->createForm(3, $yearno, $quarterno, null));
 
         $monthfirst = (($quarterno - 1) * 3) + 1;
         $monthlast =  ($quarterno * 3);
@@ -77,9 +78,16 @@ class PageAdminAccounting extends PageAdmin
         array_push($quarters, $quarter);
       }
 
+      // generate anual forms
+      $forms = [];
+      array_push($forms, $this->createForm(6, $yearno));
+      //array_push($forms, $this->createForm(4, $yearno));
+      //array_push($forms, $this->createForm(5, $yearno));
+
       $year = [
         'number' =>   $yearno,
-        'quarters' => $quarters
+        'quarters' => $quarters,
+        'forms' =>    $forms
       ];
       array_push($years, $year);
 
@@ -96,7 +104,7 @@ class PageAdminAccounting extends PageAdmin
     return $output;
   }
 
-  private function createForm($type, $year, $quarter, $month): array
+  private function createForm($type, $year, $quarter=null, $month=null): array
   {
     $forms = [];
     $query = sprintf("SELECT HEX(Uuid) AS Uuid, SavedName, Saved " .
