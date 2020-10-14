@@ -18,6 +18,7 @@ class Environment
   protected $pathTwigCache = __DIR__ . '/../../cache/';
   protected $pathTemp      = __DIR__ . '/../../temp/';
   protected $pathBackup    = __DIR__ . '/../../backup/';
+  protected $pathDump      = __DIR__ . '/../../dump/';
 
   public function __construct()
   {
@@ -112,6 +113,16 @@ class Environment
   public function getPathBackup(): string
   {
     return $this->pathBackup;
+  }
+
+  public function getPathActivitiesSuccess(): string
+  {
+    return $this->pathDump . 'success/';
+  }
+
+  public function getPathActivitiesFailed(): string
+  {
+    return $this->pathDump . 'failed/';
   }
 
   public function getDatabasesToBackup(): array

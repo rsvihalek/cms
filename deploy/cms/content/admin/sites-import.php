@@ -76,7 +76,7 @@ class PageAdminImportSites extends PageAdmin
     $args = [
       'categories' => $categories
     ];
-    $output .= $this->renderTemplate('admin/importsites.html.twig', $args);
+    $output .= $this->renderTemplate('admin/sites-import.html.twig', $args);
     return $output;
   }
 }

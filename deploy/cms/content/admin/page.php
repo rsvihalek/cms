@@ -19,8 +19,8 @@ class PageAdmin extends Page
     $this->links['AdminOrders'] = '';
     $this->links['AdminAccounting'] = '';
     $this->links['AdminNews'] = '';
-    $this->links['AdminWebSites'] = '';
-    $this->links['AdminImportSites'] = '';
+    $this->links['AdminSitesCategories'] = '';
+    $this->links['AdminSitesImport'] = '';
     $this->links['AdminCoi'] = '';
     $this->links['AdminLogs'] = '';
   }
@@ -72,8 +72,8 @@ class PageAdmin extends Page
     $index .= $this->generateALink('AdminOrders', $this->texts['Orders']) . '<br />' . PHP_EOL;
     $index .= $this->generateALink('AdminAccounting', $this->texts['Accounting']) . '<br />' . PHP_EOL;
     $index .= $this->generateALink('AdminNews', 'Novinky') . '<br />' . PHP_EOL;
-    $index .= $this->generateALink('AdminWebSites', 'Kategorizace webů') . '<br />' . PHP_EOL;
-    $index .= $this->generateALink('AdminImportSites', $this->texts['AdminImportSites']) . '<br />' . PHP_EOL;
+    $index .= $this->generateALink('AdminSitesCategories', 'Kategorizace webů') . '<br />' . PHP_EOL;
+    $index .= $this->generateALink('AdminSitesImport', $this->texts['AdminImportSites']) . '<br />' . PHP_EOL;
     $index .= $this->generateALink('AdminCoi', 'ČOI') . '<br />' . PHP_EOL;
     $index .= $this->generateALink('AdminLogs', 'Logy') . '<br />' . PHP_EOL;
     $index .= "</div>" . PHP_EOL;

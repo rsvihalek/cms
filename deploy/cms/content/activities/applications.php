@@ -1,10 +1,17 @@
 <?php
 include_once(__DIR__ . '/page.php');
-include_once(__DIR__ . '/../chart.php');
+include_once(__DIR__ . '/../../chart.php');
 
 class frontendActivitiesApplications extends frontendActivitiesPage
 {
-  protected function generateActivitiesBody()
+  public function __construct()
+  {
+    parent::__construct();
+
+    $this->texts['ActivitiesChartApps'] = '';
+  }
+
+  protected function generateActivitiesBody(): string
   {
     global $account;
 
@@ -25,9 +32,7 @@ class frontendActivitiesApplications extends frontendActivitiesPage
               "ORDER BY Count DESC";
     $chartapps = 'chart_apps';
     $result = $dbconn->select($select);
-    $drawchart = chartPie($chartapps, 'ApplicationUsage', $result, $width, $height);
 
-    chartGenerate($drawchart);
 /*    $idle =	"SELECT SUM(MIN(FocusEnd,si.End)-MAX(FocusStart,si.Start)) AS Idle " .
 					  "FROM [SessionIdle] si " .
             "WHERE %IDLEWHERE%(MAX(FocusStart,si.Start) < MIN(FocusEnd,si.End))";
@@ -53,8 +58,12 @@ class frontendActivitiesApplications extends frontendActivitiesPage
 					    "LEFT OUTER JOIN Module m ON mod.ModuleId=m.Id " .
               "LEFT OUTER JOIN Path pt ON m.PathId=pt.Id";*/
               
-    echo(chartPlace($chartapps, $width, $height));
+    $chartapps = [
+      'draw' =>  chartPie($chartapps, $this->texts['ActivitiesChartApps'], $result, $width, $height),
+      'place' => chartPlace($chartapps, $width, $height)
+    ];
 
+    $apps = [];
     $result = $dbconn->select($select);
     $row = $dbconn->fetchRow($result);
     while (!empty($row))
@@ -62,11 +71,21 @@ class frontendActivitiesApplications extends frontendActivitiesPage
       $description = $row['Label'];
       $duration =    $row['Count'];
 
-      echo($description . " " . frontendDuration($duration) . "<br />\n");
+      $app = [
+        'description' => $description,
+        'duration' =>    $duration
+      ];
+      array_push($apps, $app);
 
       $row = $dbconn->fetchRow($result);
     }
     $dbconn->freeResult($result);
+
+    $args = [
+      'chartapps' => $chartapps,
+      'apps' =>      $apps
+    ];
+    return $this->renderTemplate('activities/applications.html.twig', $args);
   }
 }
 $page = new frontendActivitiesApplications();

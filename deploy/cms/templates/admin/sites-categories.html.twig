@@ -1,0 +1,21 @@
+{% if session.lang == 'en' %}
+{%   set Assign = 'Assign' %}
+{% else %}
+{%   set Assign = 'Přiřadit' %}
+{% endif %}
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='assign' />
+  <select name='site' size='30'>
+{% for site in sites %}
+    <option value='{{ site.hash }}'>{{ site.dns|raw }}</option>
+{% endfor %}
+  </select>
+
+  <select name='cagetory' size='30'>
+    <option>&lt;bez kategorie&gt;</option>
+{% for category in categories %}
+    <option value='{{ category.id }}'>{{ category.label|raw }}</option>
+{% endfor %}
+  </select>
+  <input type='submit' value='{{ Assign }}' />
+</form>

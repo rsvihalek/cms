@@ -11,19 +11,70 @@ class frontendActivitiesPage extends Page
 
   protected $devices = null;
 
-  // select the first available user
+  protected $users = [];
   protected $userid = 0;
 
   public function __construct()
   {
     global $account;
+    global $session;
 
     parent::__construct();
 
     if (isset($account['dbid']))
     {
       $this->dbconn = new dbact($account['dbid']);
+      $dbconn = $this->dbconn;
+
+      // obtain account users
+      $select = "SELECT ui.UserId, u.Name AS User, d.Name AS Domain FROM (" .
+                "SELECT UserId FROM ApplicationUsage WHERE EnvironmentId IN (" .
+                "SELECT EnvironmentId FROM Service WHERE ActivationGuid IN (" .
+                "SELECT Guid FROM Activation WHERE AccountId=" . $account['id'] .
+                ") GROUP BY EnvironmentId" .
+                ") GROUP BY UserId) ui LEFT OUTER JOIN User u ON ui.UserId=u.Id " .
+                "LEFT OUTER JOIN Domain d ON u.DomainId=d.Id";
+      $result = $dbconn->select($select);
+      while ($row = $dbconn->fetchRow($result))
+      {
+        // obtain computer information
+        $domain = $row['Domain'];
+        $name =   $row['User'];
+        $userid = $row['UserId'];
+
+        $user = [
+          'id' =>     $userid,
+          'domain' => $domain,
+          'name' =>   $name
+        ];
+        array_push($this->users, $user);
+      }
+      $dbconn->freeResult($result);
+
+      // obtain filter settings
+      $select = "SELECT DateRangeId, UserId FROM AccountUser " .
+                "WHERE (Id=" . $session['userid'] . ") AND (AccountId=" . $account['id'] . ")";
+      $result = $dbconn->select($select);
+      $row = $dbconn->fetchRow($result);
+      $dbconn->freeResult($result);
+      if (empty($row))
+      {
+        if (count($this->users))
+        {
+          $this->userid = $this->users[0];
+        }
+      }
+      else
+      {
+        $this->daterange = $row['DateRangeId'];
+        $this->userid =    $row['UserId'];
+      }
     }
+
+    $this->links['ActivitiesSummary'] = '';
+    $this->links['ActivitiesApplications'] = '';
+    $this->links['ActivitiesWebSites'] = '';
+    $this->links['ActivitiesSettings'] = '';
   }
 
   protected function title(): string
@@ -80,6 +131,9 @@ class frontendActivitiesPage extends Page
 
   public function generateLeftPane()
   {
+    global $account;
+    global $session;
+
     $pane = "";
     if (!sessionIsAnonymous())
     {
@@ -90,23 +144,6 @@ class frontendActivitiesPage extends Page
       }
       else
       {
-        // obtain filter settings
-        global $account;
-        global $session;
-        if ($this->userid == 0)
-        {
-          $select = "SELECT DateRangeId, UserId FROM AccountUser " .
-                    "WHERE (Id=" . $session['userid'] . ") AND (AccountId=" . $account['id'] . ")";
-          $result = $dbconn->select($select);
-          $row = $dbconn->fetchRow($result);
-          $dbconn->freeResult($result);
-          if (!empty($row))
-          {
-            $this->daterange = $row['DateRangeId'];
-            $this->userid =    $row['UserId'];
-          }
-        }
-  
         $pane .= "<form method='post'>\n" .
                 "<input type='hidden' name='action' value='filter' />\n" .
                 "<select name='daterange'>\n";
@@ -147,37 +184,15 @@ class frontendActivitiesPage extends Page
                 "<select name='user' size='5'>\n";
   
         // show account users
-        $select = "SELECT ui.UserId, u.Name AS User, d.Name AS Domain FROM (" .
-                  "SELECT UserId FROM ApplicationUsage WHERE EnvironmentId IN (" .
-                  "SELECT EnvironmentId FROM Service WHERE ActivationGuid IN (" .
-                  "SELECT Guid FROM Activation WHERE AccountId=" . $account['id'] .
-                  ") GROUP BY EnvironmentId" .
-                  ") GROUP BY UserId) ui LEFT OUTER JOIN User u ON ui.UserId=u.Id " .
-                  "LEFT OUTER JOIN Domain d ON u.DomainId=d.Id";
-        $result = $dbconn->select($select);
-        $row = $dbconn->fetchRow($result);
-        while (!empty($row))
+        foreach ($this->users as $user)
         {
-          // obtain computer information
-          $domain = $row['Domain'];
-          $user =   $row['User'];
-          $userid = $row['UserId'];
-
-          if ($this->userid == 0)
-          {
-            $this->userid = $userid;
-          }
-
           $pane .= "<option value='" . $userid . "'";
-          if ($this->userid == $userid)
+          if ($this->userid == $user['id'])
           {
             $pane .= " selected";
           }
-          $pane .= ">" . $domain . "/" . $user . "</option>\n";
-    
-          $row = $dbconn->fetchRow($result);
+          $pane .= ">" . $user['domain'] . "/" . $user['name'] . "</option>\n";
         }
-        $dbconn->freeResult($result);
   
         $pane .= "</select>\n" .
                 "<input type='submit' value='Filtrovat' />\n" .
@@ -202,10 +217,12 @@ class frontendActivitiesPage extends Page
   {
     if (isset($this->dbconn))
     {
-      $output = "<p><a href='/page.php?path=aktivity'>Souhrn</a>";
-      $output .= "<a href='/page.php?path=aktivity/aplikace'>Aplikace</a>";
-      $output .= "<a href='/page.php?path=aktivity/webove-stranky'>Webové stránky</a>";
-      $output .= "<a href='/page.php?path=aktivity/nastaveni'>Nastavení</a></p>";
+      $output = "<p>";
+      $output .= $this->generateALink('ActivitiesSummary', 'Souhrn') . '&nbsp;&nbsp;';
+      $output .= $this->generateALink('ActivitiesApplications', 'Aplikace') . '&nbsp;&nbsp;';
+      $output .= $this->generateALink('ActivitiesWebSites', 'Webové stránky') . '&nbsp;&nbsp;';
+      $output .= $this->generateALink('ActivitiesSettings', 'Nastavení');
+      $output .= "</p>";
       $output .= $this->generateActivitiesBody();
     }
     else
@@ -217,7 +234,7 @@ class frontendActivitiesPage extends Page
     return $output;
   }
 
-  protected function generateActivitiesBody()
+  protected function generateActivitiesBody(): string
   {
   }
 

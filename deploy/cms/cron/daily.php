@@ -15,7 +15,6 @@ class ScriptCronDaily extends ScriptCron
 //  updateOSLabels();
 //  updateSetupVersion();
     
-    $this->cleanupActivities();
     $this->cleanupLogs();
     $this->cleanupShopLists();
   
@@ -25,15 +24,6 @@ class ScriptCronDaily extends ScriptCron
     $this->mailAccountingForms();
   
     logInformation('Daily cron actions successfully finished...');
-  }
-
-  private function cleanupActivities(): void
-  {
-    // delete processed older activities XML
-    // TODO: take current time from the $environment
-    $delete = sprintf("DELETE FROM ActivityXml WHERE (Received<'%s') AND (Processed=1)",
-                      $this->weekAgoDateString);
-    sqlExecute($delete);
   }
 
   private function cleanupLogs(): void

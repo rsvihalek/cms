@@ -43,6 +43,7 @@ def Invoke(dbConnectionInfo, setupDb, tests):
         'session',
         'account',
         'accounting',
+        'activities',
         'admin',
         'cart',
         'shop',

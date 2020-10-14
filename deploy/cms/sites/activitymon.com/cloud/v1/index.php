@@ -9,18 +9,17 @@ class CloudScript extends Script
   public function invoke()
   {
     global $environment;
+    global $requestid;
 
     // obtain posted data
     $act = $environment->getParam('act');
     $xml = $environment->getParam('distrib');
 
-    // store obtained data to be able to debug the distribution and processing
-    $insert = "INSERT INTO ActivityXml (RemoteAddrId, ActivationGuid, Xml) VALUES (" .
-              actmonRemoteAddrId() . ", " .
-              "UNHEX(REPLACE('" . $act . "', '-', '')), " .
-              "'" . sqlEscapeString($xml) . "')";
-    sqlExecute($insert);
-    $xmlid = sqlInsertId();
+    // store the file as the failed one
+    $failedFile = sprintf('%s%d.xml', $environment->getPathActivitiesFailed(), $requestid);
+    $file = fopen($failedFile, 'wt');
+    fwrite($file, $xml);
+    fclose($file);
 
     // parse obtained data
     $processed = processXml($act, $xml);
@@ -28,8 +27,8 @@ class CloudScript extends Script
     // mark obtained XML as processed
     if ($processed)
     {
-      $update = "UPDATE ActivityXml SET Processed=1 WHERE Id=" . $xmlid;
-      sqlExecute($update);
+      $successFile = sprintf('%s%d.xml', $environment->getPathActivitiesSuccess(), $requestid);
+      rename($failedFile, $successFile);
     }
   }
 }

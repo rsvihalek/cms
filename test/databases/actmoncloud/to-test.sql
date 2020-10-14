@@ -39,7 +39,7 @@ DELETE FROM SessionIdle;
 DELETE FROM Settings;
 DELETE FROM Site;
 --DELETE FROM SiteCategory;
---DELETE FROM TempApps;
+DELETE FROM TempApps;
 DELETE FROM Url;
 DELETE FROM User;
 DELETE FROM WebInfo;

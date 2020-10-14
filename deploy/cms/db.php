@@ -6,9 +6,12 @@ class dbconn
 {
   protected $dbconn = null;
 
-  public function __construct($login, $password)
+  public function __construct($database, $password)
   {
-    $this->createConnection($login, $password);
+    global $environment;
+
+    $dbCredentials = $environment->createDatabaseCredentials($database, $password);
+    $this->createConnection($dbCredentials);
   }
 
   public function __destruct()

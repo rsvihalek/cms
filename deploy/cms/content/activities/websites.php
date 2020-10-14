@@ -1,10 +1,17 @@
 <?php
 include_once(__DIR__ . '/page.php');
-include_once(__DIR__ . '/../chart.php');
+include_once(__DIR__ . '/../../chart.php');
 
 class frontendActivitiesWebSites extends frontendActivitiesPage
 {
-  protected function generateActivitiesBody()
+  public function __construct()
+  {
+    parent::__construct();
+
+    $this->texts['ActivitiesChartSites'] = '';
+  }
+
+  protected function generateActivitiesBody(): string
   {
     global $account;
 
@@ -25,9 +32,6 @@ class frontendActivitiesWebSites extends frontendActivitiesPage
               "ORDER BY Count DESC";
     $chartapps = 'chart_sites';
     $result = $dbconn->select($select);
-    $drawchart = chartPie($chartapps, 'WebSiteUsage', $result, $width, $height);
-
-    chartGenerate($drawchart);
 
 /*    $select = "SELECT u.String AS Url, wi.Started, wi.Stopped FROM WebInfo wi " .
               "LEFT OUTER JOIN Window w ON wi.WindowGuid=w.Guid " .
@@ -52,20 +56,34 @@ class frontendActivitiesWebSites extends frontendActivitiesPage
     }
     $dbconn->freeResult($result);*/
 
-    echo(chartPlace($chartapps, $width, $height));
+    $chartsites = [
+      'draw' =>  chartPie($chartapps, $this->texts['ActivitiesChartSites'], $result, $width, $height),
+      'place' => chartPlace($chartapps, $width, $height)
+    ];
 
+    $sites = [];
     $result = $dbconn->select($select);
     $row = $dbconn->fetchRow($result);
     while (!empty($row))
     {
-      $site =     $row['Label'];
+      $url =     $row['Label'];
       $duration = $row['Count'];
 
-      echo("<a target='_blank' href='http://" . $site . "'>" . $site . "</a> " . frontendDuration($duration) . "<br />\n");
+      $site = [
+        'url' =>      $url,
+        'duration' => $duration
+      ];
+      array_push($sites, $site);
 
       $row = $dbconn->fetchRow($result);
     }
     $dbconn->freeResult($result);
+
+    $args = [
+      'chartsites' => $chartsites,
+      'sites' =>      $sites
+    ];
+    return $this->renderTemplate('activities/websites.html.twig', $args);
   }
 }
 $page = new frontendActivitiesWebSites();

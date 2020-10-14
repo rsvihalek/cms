@@ -69,7 +69,7 @@ class ApiTest(PhpTest):
         testBackend = {
             'directory':  'backend_end',
             'uri':        'backend.php',
-            'remoteaddr': '94.112.62.188',
+            'remoteaddr': '89.176.135.51',
             'get':        [
                 'action=updatekeys',
             ],
@@ -78,12 +78,12 @@ class ApiTest(PhpTest):
         self.InvokePhpTest(testBackend)
 
         # test of activation keys update
-        dateTime = datetime.datetime(2020, 10, 1)
+        dateTime = datetime.datetime(2020, 11, 1)
         self.SetCurrentTime(dateTime)
         testBackend = {
             'directory':  'backend_updatekeys',
             'uri':        'backend.php',
-            'remoteaddr': '94.112.62.188',
+            'remoteaddr': '89.176.135.51',
             'get':        [
                 'action=updatekeys',
             ],

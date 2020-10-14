@@ -4,7 +4,7 @@ include_once(__DIR__ . '/../../chart.php');
 
 class frontendActivitiesSummary extends frontendActivitiesPage
 {
-  protected function generateActivitiesBody()
+  protected function generateActivitiesBody(): string
   {
 /*    $dbconn = $this->dbconn;
     $select = "SELECT Id, Dns FROM Site";

@@ -18,13 +18,13 @@ class dbact extends dbconn
     }
 
     // call parent implementation
-    $name =     $row['Name'];
+    $database = $row['Name'];
     $password = $row['Password'];
-    parent::__construct($name, $password);
+    parent::__construct($database, $password);
 
     if (!empty($this->dbconn))
     {
-      logInformation("Activities database: " . $name);
+      logInformation("Activities database: " . $database);
     }
   }
 

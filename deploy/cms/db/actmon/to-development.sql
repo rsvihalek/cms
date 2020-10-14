@@ -78,15 +78,15 @@ INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (42, 4, 4
 
 -- dev.ActivityMon.com
 INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId)
-    SELECT 157, Priority, CategoryId FROM SiteFrontendCategory WHERE SiteId=42;
+    SELECT (SELECT Id FROM Site WHERE Dns='dev.activitymon.com'), Priority, CategoryId FROM SiteFrontendCategory WHERE SiteId=42;
 
 -- rodicovska-kontrola.cz
 INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId)
-    SELECT 406, Priority, CategoryId FROM SiteFrontendCategory WHERE SiteId=42;
+    SELECT (SELECT Id FROM Site WHERE Dns='rodicovska-kontrola.cz'), Priority, CategoryId FROM SiteFrontendCategory WHERE SiteId=42;
 
 -- Emulatorica.com
-INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1001, 0, 2);
-INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1001, 4, 4);
+INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1000, 0, 2);
+INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1000, 4, 4);
 
 DELETE FROM AccountUserSession;
 ALTER TABLE AccountUserSession ADD SiteFrontendId INT NOT NULL AFTER AccountUserId;
@@ -104,4 +104,5 @@ ALTER TABLE ContentCategoryPath ADD PathType TINYINT DEFAULT 1 NOT NULL;
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, Published, PathType) VALUES (1, '', 16, 1, 2);
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, Published, PathType) VALUES (2, '', 35, 1, 2);
 
-INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1109, 0, 1);
+-- Networica.com
+INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1108, 0, 1);

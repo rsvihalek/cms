@@ -1,10 +1,9 @@
 <?php
 include_once(__DIR__ . '/page.php');
-include_once(__DIR__ . '/../chart.php');
 
 class frontendActivitiesSettings extends frontendActivitiesPage
 {
-  protected function generateActivitiesBody()
+  protected function generateActivitiesBody(): string
   {
 /*    $dbconn = $this->dbconn;
     $select = "SELECT Id, Dns FROM Site";
@@ -22,7 +21,7 @@ class frontendActivitiesSettings extends frontendActivitiesPage
     }
     $dbconn->freeResult($result);*/
 
-    echo("<p>activities body</p>");
+    return "<p>activities settings</p>";
   }
 }
 $page = new frontendActivitiesSettings();
