@@ -71,6 +71,7 @@ function cancelOrder(orderguid)
       Aktualizace: do {{ actkey.updateuntil }}<br />
       Platnost: {{ actkey.validuntil }}</td>
     <td><a href='{{ links.DownloadActKey }}/{{ actkey.uuid|lower }}'>{{ actkey.full }}</a></td>
+    <td>{% for setup in actkey.setups %}<a href='{{ setup.url }}'>{{ setup.build }} ({{ setup.released }})</a><br />{% endfor %}</td>
     </tr>
 {% endfor %}
 </table>

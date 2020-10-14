@@ -40,6 +40,7 @@ class PageHome extends Page
   protected function generateBody(): string
   {
     global $account;
+    global $session;
 
     $args = [];
     if (!sessionIsAnonymous())
@@ -133,7 +134,7 @@ class PageHome extends Page
 
       // generate table of account activation keys
       $select = "SELECT HEX(ak.Guid) AS Uuid, Full, p.Name AS ProductType, Licenses, ValidUntil, UpdateUntil, PurchaseGuid, " .
-                "p.BoxUrl " .
+                "p.BoxUrl, p.SetupProductId " .
                 "FROM ActivationKey ak LEFT OUTER JOIN Product p ON ak.Type=p.Type " .
                 "WHERE AccountId=" .
                 $account['id'] . " " .
@@ -147,14 +148,15 @@ class PageHome extends Page
         do {
 
           // obtain activation key data
-          $actkeyguid =   $row['Uuid'];
-          $actkey =       $row['Full'];
-          $producttype =  $row['ProductType'];
-          $licenses =     $row['Licenses'];
-          $validuntil =   $row['ValidUntil'];
-          $updateuntil =  $row['UpdateUntil'];
-          $purchaseguid = $row['PurchaseGuid'];
-          $boxurl =       $row['BoxUrl'];
+          $actkeyguid =     $row['Uuid'];
+          $actkey =         $row['Full'];
+          $producttype =    $row['ProductType'];
+          $licenses =       $row['Licenses'];
+          $validuntil =     $row['ValidUntil'];
+          $updateuntil =    $row['UpdateUntil'];
+          $purchaseguid =   $row['PurchaseGuid'];
+          $boxurl =         $row['BoxUrl'];
+          $setupproductid = $row['SetupProductId'];
 
           if (empty($validuntil))
           {
@@ -166,21 +168,43 @@ class PageHome extends Page
           }
 
           // generate table of downloads for the activation key
-          // TODO: implement this
+          $setups = [];
+          $select = sprintf("SELECT sv.Label AS Build, sr.Released, srf.SetupUrl " .
+                            "FROM SetupReleaseFile srf LEFT OUTER JOIN SetupRelease sr ON srf.SetupReleaseId=sr.Id " .
+                            "LEFT OUTER JOIN SetupVersion sv ON sr.SetupVersionId=sv.Id " .
+                            "WHERE sr.Published AND sr.SetupProductId=%d AND srf.LanguageId=%d " .
+                            "ORDER BY Released DESC LIMIT 4",
+                            $setupproductid,
+                            $session['langid']);
+          $setresult = sqlSelect($select);
+          while ($setrow = sqlFetchRow($setresult))
+          {
+            $build =    $setrow['Build'];
+            $released = $setrow['Released'];
+            $url =      $setrow['SetupUrl'];
+
+            $setup = [
+              'build' =>    $build,
+              'released' => $released,
+              'url' =>      $url
+            ];
+            array_push($setups, $setup);
+          }
+          sqlFreeResult($setresult);
 
           $actkey = [
-            'uuid' => $actkeyguid,
-            'full' => $actkey,
-            'boxurl' => $boxurl,
+            'uuid' =>        $actkeyguid,
+            'full' =>        $actkey,
+            'boxurl' =>      $boxurl,
             'producttype' => $producttype,
-            'licenses' => $licenses,
+            'licenses' =>    $licenses,
             'updateuntil' => frontendDate($updateuntil),
-            'validuntil' => $validuntil,
+            'validuntil' =>  $validuntil,
+            'setups' =>      $setups
           ];
           array_push($actkeys, $actkey);
 
-          $row = sqlFetchRow($result);
-        } while (!empty($row));
+        } while ($row = sqlFetchRow($result));
       }
       sqlFreeResult($result);
 
