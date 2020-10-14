@@ -45,7 +45,23 @@ class ShopTest(PhpTest):
         )
         self.Account('account')
 
+        # TODO: try already existing account
         # TODO: try different password
+
+        # try to register with empty e-mail
+        post = [
+            'user=',
+            'password=' + self._password,
+            'password2=' + self._password
+        ]
+        self.Page(
+            resource='/cs/obchod/2-ze-3-fakturacni-udaje',
+            subDirectory='register_emailempty',
+            action='register',
+            post=post
+        )
+
+        # register user
         confirmationUuid='579e8966b45d4a2f801891a154b3fede'
         post = [
             'user=' + self._user,

@@ -17,6 +17,18 @@ class AccountTest(PhpTest):
         self.SessionUuid(session1Uuid)
 
         post = [
+            'user=neplatny@email',
+            'password=first',
+            'password2=first'
+        ]
+        self.Page(
+            resource='/cs/ucet/registrace',
+            subDirectory='registration_invalidemail',
+            action='register',
+            post=post
+        )
+
+        post = [
             'user=' + userEmail,
             'password=first',
             'password2=second'
@@ -125,11 +137,23 @@ class AccountTest(PhpTest):
             subDirectory='reset_form'
         )
 
-        # TODO: test unknown e-mail
+        # test unknown e-mail
+        newPassword = 'newPassword'
+        post = [
+            'action=resetpwd',
+            'user=invalid.email',
+            'password=' + newPassword,
+            'password2=' + newPassword,
+        ]
+        self.Page(
+            resource='/cs/ucet/obnova-hesla',
+            subDirectory='reset_invalidemail',
+            post=post
+        )
+
         # TODO: test different passwords
 
         confirmationUuid = '38cd5ad687fa4fe98015870b6e877df3'
-        newPassword = 'newPassword'
         post = [
             'action=resetpwd',
             'user=' + userEmail,

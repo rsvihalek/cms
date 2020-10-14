@@ -15,6 +15,7 @@ class PageAccountPasswordReset extends Page
     $this->texts['AccountPasswordReset'] = '';
     $this->texts['ResetPwd'] = '';
     $this->texts['DifferentPswd'] = '';
+    $this->texts['EmailInvalid'] = '';
     $this->texts['InvalidUser'] = '';
     $this->texts['ResetMailSent'] = '';
 
@@ -36,6 +37,13 @@ class PageAccountPasswordReset extends Page
       $user =      $environment->getParam('user');
       $password =  $environment->getParam('password');
       $password2 = $environment->getParam('password2');
+
+      // check for valid e-mail address
+      if (!actmonIsEmail($user))
+      {
+        $this->errormsg = $this->texts['EmailInvalid'];
+        return;
+      }
 
       // check for the same password
       if ($password != $password2)
@@ -69,7 +77,9 @@ class PageAccountPasswordReset extends Page
   {
     if (empty($this->body))
     {
-      $args = [];
+      $args = [
+        'errormsg' => $this->errormsg
+      ];
       $output = $this->renderTemplate('password-reset.html.twig', $args);
     }
     else

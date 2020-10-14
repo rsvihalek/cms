@@ -10,7 +10,7 @@
 {%   set Register = 'Vytvořit účet' %}
 {% endif %}
 {% if errormsg|length > 0 %}
-<p>{{ errormsg|raw }}</p>
+<h3>{{ errormsg|raw }}</h3>
 {% endif %}
 {% if email|length > 0 %}
 {{ texts.AccountMail|raw }}

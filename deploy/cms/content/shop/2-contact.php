@@ -12,6 +12,9 @@ class PageShopContact extends PageShopBase
   {
     parent::__construct();
 
+    $this->texts['DiffPasswords'] = '';
+    $this->texts['EmailRegistered'] = '';
+    $this->texts['EmailInvalid'] = '';
     $this->texts['ErrorEmptyCart'] = '';
     $this->texts['EmptyField'] = '';
     $this->texts['MustAgree'] = '';
@@ -63,31 +66,39 @@ class PageShopContact extends PageShopBase
 
       $this->show = 'account';
 
+      // check for valid e-mail address
+      if (!actmonIsEmail($user))
+      {
+        $this->errormsg = $this->texts['EmailInvalid'];
+        return;
+      }
+
+      // check for different passwords
+      if ($password != $password2)
+      {
+        $this->errormsg = $this->texts['DiffPasswords'];
+        return;
+      }
+
       sqlBeginTransaction();
 
       // check for already existing user
-      $select = "SELECT Id FROM AccountUser WHERE Login='" . strtolower($user) . "'";
+      $select = sprintf("SELECT Id FROM AccountUser WHERE Login='%s'",
+                        sqlEscapeString(strtolower($user)));
       $result = sqlSelect($select);
       $row = sqlFetchRow($result);
       sqlFreeResult($result);
 
       if (empty($row))
       {
-        if ($password == $password2)
-        {
-          $cartUuid = $cart->createCopy();
-          confirmAccount($user, $password, 2, 'account-shop', $cartUuid);
+        $cartUuid = $cart->createCopy();
+        confirmAccount($user, $password, 2, 'account-shop', $cartUuid);
 
-          $this->show = 'accountsent';
-        }
-        else
-        {
-          // TODO: show error to the user
-        }
+        $this->show = 'accountsent';
       }
       else
       {
-//        echo('User already registered<br />');
+        $this->errormsg = $this->texts['EmailRegistered'];
       }
       sqlCommitTransaction();
 
@@ -175,7 +186,9 @@ class PageShopContact extends PageShopBase
 
   private function account(): string
   {
-    $args = [];
+    $args = [
+      'errormsg' => $this->errormsg, // TODO: mark the text as the error
+    ];
     return $this->renderTemplate('shop/2-account.html.twig', $args);
   }
 

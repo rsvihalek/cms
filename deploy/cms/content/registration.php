@@ -15,6 +15,7 @@ class PageRegistration extends Page
 
     $this->texts['DiffPasswords'] = '';
     $this->texts['EmailRegistered'] = '';
+    $this->texts['EmailInvalid'] = '';
     $this->texts['AccountMail'] = '';
 
     $this->texts['AccountRegistration'] = '';
@@ -35,29 +36,36 @@ class PageRegistration extends Page
       $password =  $environment->getParam('password');
       $password2 = $environment->getParam('password2');
   
-      // check for posted data
-      if ($password == $password2)
+      // check for valid e-mail address
+      if (!actmonIsEmail($user))
       {
-        // check for already existing user
-        $select = "SELECT Id FROM AccountUser WHERE Login='" . strtolower($user) . "'";
-        $result = sqlSelect($select);
-  
-        $row = sqlFetchRow($result);
-        sqlFreeResult($result);
-        if (empty($row))
-        {
-          confirmAccount($user, $password, 1, 'account');
-          $this->email = $user;
-        }
-        else
-        {
-          $this->errormsg = $this->texts['EmailRegistered'];
-        }
+        $this->errormsg = $this->texts['EmailInvalid'];
+        return;
+      }
+
+      // check for different passwords
+      if ($password != $password2)
+      {
+        $this->errormsg = $this->texts['DiffPasswords'];
+        return;
+      }
+
+      // check for already existing user
+      $select = "SELECT Id FROM AccountUser WHERE Login='" . strtolower($user) . "'";
+      $result = sqlSelect($select);
+
+      $row = sqlFetchRow($result);
+      sqlFreeResult($result);
+      if (empty($row))
+      {
+        confirmAccount($user, $password, 1, 'account');
+        $this->email = $user;
       }
       else
       {
-        $this->errormsg = $this->texts['DiffPasswords'];
+        $this->errormsg = $this->texts['EmailRegistered'];
       }
+      
       return;
     }
 

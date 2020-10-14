@@ -13,6 +13,9 @@
 {%   set BackToCart = '< Zpět do košíku' %}
 {%   set Register = 'Vytvořit účet' %}
 {% endif %}
+{% if errormsg|length > 0 %}
+<h3>{{ errormsg|raw }}</h3>
+{% endif %}
 <form action='{{ links.ShopContact }}' method='post'>
   <input type='hidden' name='action' value='login' />
 
