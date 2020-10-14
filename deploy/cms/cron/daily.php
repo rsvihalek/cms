@@ -197,23 +197,4 @@ class ScriptCronDaily extends ScriptCron
     }
   }
 }
-
-/*function updateSetupVersion()
-{
-  $select = "SELECT Id, Label FROM SetupVersion";
-  $result = sqlSelect($select);
-
-  $row = sqlFetchRow($result);
-  while (!empty($row))
-  {
-    $id = $row['Id'];
-    $version = $row['Label'];
-
-    $update = "UPDATE SetupVersion SET Serialized=" . actmonSerializeVersion($version) . " WHERE Id=" . $id;
-    sqlExecute($update);
-
-    $row = sqlFetchRow($result);
-  }
-  sqlFreeResult($result);
-}*/
 ?>

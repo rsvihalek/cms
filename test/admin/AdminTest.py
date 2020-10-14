@@ -119,10 +119,27 @@ class AdminTest(PhpTest):
             subDirectory='admin_import',
         )
 
+        self.Page(
+            resource='/cs/administrace/kategorizace-webu',
+            subDirectory='admin_sites_categories',
+        )
+
+        # account.microsoft.com
+        post = [
+            'site=7FF9A33E4807FB22656EF536A46399635958302D',
+            'category=15'
+        ]
+        self.Page(
+            resource='/cs/administrace/kategorizace-webu',
+            subDirectory='sites_categories2',
+            action='assign',
+            post=post
+        )
+
         # test web importing without category specified
         post = [
             'sites=test.activitymon.com',
-            'category=',
+            'category='
         ]
         self.Page(
             resource='/cs/administrace/import-webu',
