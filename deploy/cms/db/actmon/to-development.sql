@@ -106,3 +106,19 @@ INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, Published, PathT
 
 -- Networica.com
 INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1108, 0, 1);
+
+UPDATE Content SET Name='Accounting' WHERE Id=15;
+UPDATE ContentCategoryPath SET `Path`='ucetnictvi' WHERE Id=28;
+UPDATE ContentCategoryPath SET `Path`='accounting' WHERE Id=27;
+
+UPDATE Content SET Script='accounting/orders.php', Name='AccountingOrders' WHERE Id=8;
+UPDATE ContentCategoryPath SET `Path`='ucetnictvi/objednavky' WHERE Id=7;
+UPDATE ContentCategoryPath SET `Path`='accounting/orders' WHERE Id=11;
+
+INSERT INTO Content (Name, Script, Parameters) VALUES ('AccountingBankAccounts', 'accounting/bank-accounts.php', 0);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (1, 'accounting/bank-accounts', 48, 0, 1, 1);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (1, 'ucetnictvi/bankovni-ucty', 48, 1, 1, 1);
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('BankAccounts', 0, 'Bank Accounts');
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('BankAccounts', 1, 'Bankovní účty');
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('AccountingDesc', 1, 'Personální i firemní účetnictví...');
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('AccuntingDesc', 2, 'Personal and corporate accounting...');

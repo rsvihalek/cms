@@ -65,6 +65,8 @@ class Page extends ScriptOutput
     'CopyrightHeader' => '',
     'Keywords' => '',
     'News' => '',
+    'Accounting' => '',
+    'AccountingDesc' => '',
   );
   protected $links = array(
     'PageHome' => '',
@@ -78,7 +80,8 @@ class Page extends ScriptOutput
     'AccountLogout' => '',
     'AccountRegistration' => '',
     'AccountSettings' => '',
-    'OlderEvents' => ''
+    'OlderEvents' => '',
+    'Accounting' => '',
   );
 
   public function __construct()
@@ -190,7 +193,13 @@ class Page extends ScriptOutput
   protected function renderTemplate($template, $args=[]): string
   {
     global $cart;
+    global $environment;
     global $session;
+
+    $feature = [
+      'activity' => $environment->hasActivity(),
+      'accounting' => $environment->hasAccounting()
+    ];
 
     $argsession['administrator'] = sessionIsAdministrator();
     $argsession['anonymous'] =     sessionIsAnonymous();
@@ -202,6 +211,7 @@ class Page extends ScriptOutput
     $args['session'] = $argsession;
     $args['texts'] =   $this->texts;
     $args['links'] =   $this->links;
+    $args['feature'] = $feature;
 
     // call parent implementation
     return parent::renderTemplate($template, $args);

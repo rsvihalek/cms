@@ -70,10 +70,7 @@ class ScriptOutput
     global $site;
     global $session;
 
-    $feature['activity'] = $environment->hasActivity();
-
     $args['STATIC_ROOT'] = 'https://static.activitymon.com/account/v1/';
-    $args['feature'] =     $feature;
     $args['site'] =        $site;
     return $twig->render($template, $args);
   }

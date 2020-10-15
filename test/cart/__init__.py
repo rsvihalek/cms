@@ -124,7 +124,7 @@ def Invoke(context):
         'directory': 'admin_parentalcontrol_marktest',
         'uri':       'page.php',
         'get':       [
-            'path=administrace/objednavky',
+            'path=ucetnictvi/objednavky',
             'action=marktest',
             'purchase=c61a2cb47b0348b89f639441df4d7a62',
         ],
@@ -134,7 +134,7 @@ def Invoke(context):
         'directory': 'admin_deletetests',
         'uri':       'page.php',
         'get':       [
-            'path=administrace/objednavky',
+            'path=ucetnictvi/objednavky',
             'action=deltests',
         ],
         'cookies':   [sessionCookie],

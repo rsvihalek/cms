@@ -1,9 +1,9 @@
 <?php
-include_once(__DIR__ . '/../admin/page.php');
+include_once(__DIR__ . '/page.php');
 include_once(__DIR__ . '/../../invoice.php');
 include_once(__DIR__ . '/../../purchase.php');
 
-class PageAdminAccounting extends PageAdmin
+class PageAccountingSummary extends PageAccounting
 {
   public function __construct ()
   {
@@ -142,5 +142,5 @@ class PageAdminAccounting extends PageAdmin
     return $form;
   }
 }
-$page = new PageAdminAccounting();
+$page = new PageAccountingSummary();
 ?>

@@ -293,7 +293,7 @@ class PhpTest(object):
             'purchase=' + purchaseUuid,
         ]
         self.Page(
-            resource='/cs/administrace/objednavky',
+            resource='/cs/ucetnictvi/objednavky',
             subDirectory=subDirectory,
             action='marktest',
             post=post
@@ -304,15 +304,15 @@ class PhpTest(object):
             'purchase=' + purchaseUuid,
         ]
         self.Page(
-            resource='/cs/administrace/objednavky',
+            resource='/cs/ucetnictvi/objednavky',
             subDirectory=subDirectory,
             action='payed',
             post=post
         )
 
-    def DeleteTestPurchases(self, subDirectory='admin_orders_deletetests'):
+    def DeleteTestPurchases(self, subDirectory='orders_deletetests'):
         self.Page(
-            resource='/cs/administrace/objednavky',
+            resource='/cs/ucetnictvi/objednavky',
             subDirectory=subDirectory,
             action='deltests'
         )
@@ -379,6 +379,6 @@ class PhpTest(object):
 
     def Accounting(self, subDirectory):
         self.Page(
-            resource='/cs/administrace/ucetnictvi',
+            resource='/cs/ucetnictvi',
             subDirectory=subDirectory
         )

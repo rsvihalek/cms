@@ -73,62 +73,6 @@ class frontendAdminSummary extends PageAdmin
     $chartlang = 'chart_lang';
     $drawchart .= chartPie($chartlang, 'Languages', $select, $width, $height);*/
 
-    $categories = [];
-    $accounts = [];
-    $select = 'SELECT ba.Id, ba. Priority, ba.Name, ba.CategoryId, bac.Priority AS CategoryPriority, bac.Name AS CategoryName, ' .
-              'bas.Status, ba.Number, ba.BankId FROM BankAccount ba ' .
-              'LEFT OUTER JOIN BankAccountCategory bac ON ba.CategoryId=bac.Id ' .
-              'LEFT OUTER JOIN BankAccountStatus bas ON (ba.Id=bas.AccountId and bas.Month=0) ' .
-              'ORDER BY CategoryPriority ASC, Priority ASC';
-    $result = sqlSelect($select);
-    $row = sqlFetchRow($result);
-    $prevcategoryid = null;
-    while (!empty($row))
-    {
-      $categoryid = $row['CategoryId'];
-      $categoryname = $row['CategoryName'];
-      if ($prevcategoryid != $categoryid)
-      {
-        if (!empty($category))
-        {
-          $category['total'] = frontendMoney($category['total']);
-          $category['accounts'] = $accounts;
-          array_push($categories, $category);
-        }
-
-        $prevcategoryid = $categoryid;
-        $accounts = [];
-        $category = [
-          'name' => $categoryname,
-          'total' => 0.0,
-        ];
-      }
-
-      $accountid =    $row['Id'];
-      $name =         $row['Name'];
-      $balance =      $row['Status'];
-      $number =       $row['Number'];
-      $bankid =       $row['BankId'];
-
-      $account = [
-        'name' => $name,
-        'number' => $number,
-        'balance' => frontendMoney($balance),
-        'bankid' => $bankid,
-      ];
-      array_push($accounts, $account);
-
-      $category['total'] += $balance;
-
-      $row = sqlFetchRow($result);
-    }
-    sqlFreeResult($result);
-
-    // dump last category
-    $category['total'] = frontendMoney($category['total']);
-    $category['accounts'] = $accounts;
-    array_push($categories, $category);
-
     $version = $environment->getVersion();
     $info = [
       'database' =>   $dbcredentials['database'],
@@ -142,7 +86,6 @@ class frontendAdminSummary extends PageAdmin
       'info' => $info,
       'chartos' => $chart1,
       'chartver' => $chart2,
-      'categories' => $categories
     ];
     $output .= $this->renderTemplate('admin/summary.html.twig', $args);
     return $output;

@@ -1,9 +1,9 @@
 <?php
-include_once(__DIR__ . '/../admin/page.php');
+include_once(__DIR__ . '/page.php');
 include_once(__DIR__ . '/../../accounting/FormFactory.php');
 include_once(__DIR__ . '/../../File.php');
 
-class PageAdminReceivedInsert extends PageAdmin
+class PageAccountingReceivedInsert extends PageAccounting
 {
   private $invoice = [
     'type' =>         '',
@@ -24,7 +24,7 @@ class PageAdminReceivedInsert extends PageAdmin
 
     $this->texts['AdminReceived'] = '';
 
-    $this->links['AdminAccounting'] = '';
+    $this->links['Accounting'] = '';
     $this->links['AccountingInvoicesNew'] = '';
   }
 
@@ -179,7 +179,7 @@ class PageAdminReceivedInsert extends PageAdmin
       sqlCommitTransaction();
 
       // generate redirect
-      throw new RedirectException($this->links['AdminAccounting']);
+      throw new RedirectException($this->links['Accounting']);
     }
 
     return parent::handleAdminAction($action);
@@ -256,5 +256,5 @@ class PageAdminReceivedInsert extends PageAdmin
     return $output;
   }
 }
-$page =  new PageAdminReceivedInsert();
+$page =  new PageAccountingReceivedInsert();
 ?>

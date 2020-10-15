@@ -93,7 +93,7 @@ function sessionUpdate($sessionid)
     $session['userid'] = null;
     $session['user'] = null;
     $account['id'] = null;
-    $account['administrator'] = null;
+    $account['administrator'] = false;
     $account['dbid'] = null;
   }
   else

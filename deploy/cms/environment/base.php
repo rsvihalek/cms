@@ -2,6 +2,7 @@
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
+include_once(__DIR__ . '/../session.php');
 include_once(__DIR__ . '/../sql.php');
 
 class Environment
@@ -88,6 +89,11 @@ class Environment
   public function hasActivity()
   {
     return True;
+  }
+
+  public function hasAccounting()
+  {
+    return sessionIsAdministrator();
   }
 
   public function storeOutput(): bool

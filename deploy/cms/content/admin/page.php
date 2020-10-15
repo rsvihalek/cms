@@ -17,7 +17,6 @@ class PageAdmin extends Page
 
     $this->links['AdminSummary'] = '';
     $this->links['AdminOrders'] = '';
-    $this->links['AdminAccounting'] = '';
     $this->links['AdminNews'] = '';
     $this->links['AdminSitesCategories'] = '';
     $this->links['AdminSitesImport'] = '';
@@ -69,8 +68,6 @@ class PageAdmin extends Page
 
     $index .= "<div class='content'>" . PHP_EOL;
     $index .= $this->generateALink('AdminSummary', $this->texts['Summary']) . '<br />' . PHP_EOL;
-    $index .= $this->generateALink('AdminOrders', $this->texts['Orders']) . '<br />' . PHP_EOL;
-    $index .= $this->generateALink('AdminAccounting', $this->texts['Accounting']) . '<br />' . PHP_EOL;
     $index .= $this->generateALink('AdminNews', 'Novinky') . '<br />' . PHP_EOL;
     $index .= $this->generateALink('AdminSitesCategories', 'Kategorizace webů') . '<br />' . PHP_EOL;
     $index .= $this->generateALink('AdminSitesImport', $this->texts['AdminImportSites']) . '<br />' . PHP_EOL;

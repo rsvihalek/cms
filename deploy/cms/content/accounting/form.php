@@ -12,7 +12,7 @@ class PageAccountingForm extends PageAccounting
   {
     parent::__construct();
 
-    $this->links['AdminAccounting'] = '';
+    $this->links['Accounting'] = '';
     $this->links['AccountingForm'] = '';
     $this->links['AccountingFormPdf'] = '';
     $this->links['AccountingFormFile'] = '';
@@ -68,7 +68,7 @@ class PageAccountingForm extends PageAccounting
     {
       $form->delete();
 
-      throw new RedirectException($this->links['AdminAccounting']);
+      throw new RedirectException($this->links['Accounting']);
     }
 
     return parent::handleAdminAction($action);

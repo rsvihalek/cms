@@ -57,6 +57,9 @@
             <li class="leaf"><a href="{{ links.Shop }}" title="{{ texts.ShopDesc }}">{{ texts.Shop }}</a></li>
             <li class="leaf"><a href="{{ links.Download }}" title="{{ texts.DownloadDesc }}">{{ texts.Download }}</a></li>
             <li class="leaf"><a href="{{ links.Support }}" title="{{ texts.SupportDesc }}">{{ texts.Support }}</a></li>
+{% if feature.accounting %}
+            <li class="leaf"><a href="{{ links.Accounting }}" title="{{ texts.AccountingDesc }}">{{ texts.Accounting }}</a></li>
+{% endif %}
 {% if session.administrator %}
             <li class="leaf"><a href="{{ links.AdminSummary }}" title="{{ texts.AdministrationDesc }}">{{ texts.Administration }}</a></li>
 {% endif %}

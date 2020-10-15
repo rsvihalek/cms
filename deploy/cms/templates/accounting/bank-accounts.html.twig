@@ -1,0 +1,21 @@
+{% if lang == 'en' %}
+{% else %}
+{% endif %}
+<table>
+{% for category in categories %}
+<tr>
+  <th>{{ category.name }}</th>
+  <th>{{ category.total }}</th>
+  <th></th>
+  <th></th>
+</tr>
+{% for account in category.accounts %}
+<tr>
+  <td>{{ account.name }}</td>
+  <td>{{ account.balance }}</td>
+  <td>{{ account.number }}</td>
+  <td>{{ account.bankid }}</td>
+</tr>
+{% endfor %}
+{% endfor %}
+</table>

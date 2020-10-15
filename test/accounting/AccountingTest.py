@@ -38,8 +38,74 @@ class AccountingTest(PhpTest):
 
         # accounting
         self.Page(
-            resource='/cs/administrace/ucetnictvi',
+            resource='/cs/ucetnictvi',
             subDirectory='accounting'
+        )
+
+        self.Page('cs/ucetnictvi/objednavky', 'orders')
+
+        self.DownloadInvoicePdf(
+            invoiceUuid='233C68A59ED4473BBAE3F861D5677505',
+            subDirectory='orders_downloadpdf_pre'
+        )
+
+        post = [
+            'purchase=48CF75E0DCAB474BBAC9F0324F210756',
+        ]
+        self.PrepareUuids([
+            'e15050da62ed4760a493d8acd01e4cf2', # invoice file
+        ])
+        self.Page(
+            resource='/cs/ucetnictvi/objednavky',
+            subDirectory='orders_regeneratepdf',
+            action='updatepdf',
+            post=post
+        )
+
+        self.DownloadInvoicePdf(
+            invoiceUuid='233C68A59ED4473BBAE3F861D5677505',
+            subDirectory='orders_downloadpdf_invalid'
+        )
+
+        self.DownloadInvoicePdf(
+            invoiceUuid='e15050da62ed4760a493d8acd01e4cf2',
+            subDirectory='orders_downloadpdf_post'
+        )
+
+        self.PrepareUuids([
+            'ac4eb8cc68ad44e186b6b9992570ea22', # purchase
+            'a5a89e4f84594aabbbf7c5193f696582', # invoice
+            '9ad0493e625348e3821f0c8f465483d1', # invoice file
+        ])
+        post = [
+            'quantity=20',
+            'customer=eb725d85c3fb4ff7b87ff82bdf4e9a2b',
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/objednavky',
+            subDirectory='orders_coolpeople',
+            action='purchase',
+            post=post
+        )
+
+        self.MarkPurchaseAsPayed(
+            purchaseUuid='ac4eb8cc68ad44e186b6b9992570ea22',
+            subDirectory='orders_coolpeoplepayed'
+        )
+        self.MarkPurchaseAsTest(
+            purchaseUuid='ac4eb8cc68ad44e186b6b9992570ea22',
+            subDirectory='orders_coolpeoplemarktest'
+        )
+        self.DeleteTestPurchases()
+
+        get = [
+            'purchase=0A9A2754B5F711E992D6E353F5D54CFA',
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/objednavky',
+            subDirectory='orders_cancel',
+            action='cancel',
+            get=get
         )
 
         # danove priznani k prijmu
@@ -112,7 +178,7 @@ class AccountingTest(PhpTest):
 
         # lets view accounting page
         self.Page(
-            resource='/cs/administrace/ucetnictvi',
+            resource='/cs/ucetnictvi',
             subDirectory='accounting2'
         )
 
@@ -129,7 +195,7 @@ class AccountingTest(PhpTest):
 
         # lets view accounting page again
         self.Page(
-            resource='/cs/administrace/ucetnictvi',
+            resource='/cs/ucetnictvi',
             subDirectory='accounting'
         )
 
@@ -287,6 +353,8 @@ class AccountingTest(PhpTest):
             resource='/cs/ucetnictvi/faktury/prijate/2020-i',
             subDirectory='invoices_received3'
         )
+
+        self.Page('cs/ucetnictvi/bankovni-ucty', 'bank-accounts')
 
         self.Logout('logout2')
 
