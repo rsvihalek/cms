@@ -10,13 +10,14 @@ class PageAdmin extends Page
     parent::__construct();
 
     $this->texts['Summary'] = '';
-    $this->texts['Orders'] = '';
-    $this->texts['Accounting'] = '';
+    $this->texts['Content'] = '';
     $this->texts['AdminReceived'] = '';
     $this->texts['AdminImportSites'] = '';
+    $this->texts['Categories'] = '';
 
     $this->links['AdminSummary'] = '';
-    $this->links['AdminOrders'] = '';
+    $this->links['AdminContent'] = '';
+    $this->links['AdminContentCategories'] = '';
     $this->links['AdminNews'] = '';
     $this->links['AdminSitesCategories'] = '';
     $this->links['AdminSitesImport'] = '';
@@ -64,24 +65,14 @@ class PageAdmin extends Page
 
   protected function generateIndex(): string
   {
-    $index = '<h2>' . $this->texts['Administration'] . '</h2>' . PHP_EOL;
-
-    $index .= "<div class='content'>" . PHP_EOL;
-    $index .= $this->generateALink('AdminSummary', $this->texts['Summary']) . '<br />' . PHP_EOL;
-    $index .= $this->generateALink('AdminNews', 'Novinky') . '<br />' . PHP_EOL;
-    $index .= $this->generateALink('AdminSitesCategories', 'Kategorizace webů') . '<br />' . PHP_EOL;
-    $index .= $this->generateALink('AdminSitesImport', $this->texts['AdminImportSites']) . '<br />' . PHP_EOL;
-    $index .= $this->generateALink('AdminCoi', 'ČOI') . '<br />' . PHP_EOL;
-    $index .= $this->generateALink('AdminLogs', 'Logy') . '<br />' . PHP_EOL;
-    $index .= "</div>" . PHP_EOL;
-
-    return $index;
+    $args = [
+    ];
+    return $this->renderTemplate('admin/index.html.twig', $args);
   }
 
-  protected function generateAdminBody()
+  protected function generateAdminBody(): string
   {
-    $output = '';
-    return $output;
+    return '';
   }
 
   protected function categoriesList()

@@ -11,8 +11,14 @@ class CloudTest(PhpTest):
 
     def _Invoke(self, context):
 
-        activationUuid = '7ac75d3c14ed11e998ef87561d8b6351'
+        # try empty request
+        definition = {
+            'directory': 'empty',
+            'uri':       'v1/index.php'
+        }
+        self.InvokePhpTest(definition)
 
+        activationUuid = '7ac75d3c14ed11e998ef87561d8b6351'
         self.ProcessActivityXml(activationUuid, 'activity_001')
         #self.PrepareUuids([
         #    'e8af243ef7c44fa9b19be7d3c58bf6b8', # activation
@@ -22,14 +28,15 @@ class CloudTest(PhpTest):
     def ProcessActivityXml(self, activationUuid, xmlFile):
 
         xmlFilePath = os.path.join(os.getcwd(), 'test/cloud/{}.xml'.format(xmlFile))
+        post = [
+            'act=' + activationUuid,
+            'distrib=file://' + xmlFilePath
+        ]
 
         definition = {
             'directory': xmlFile,
             'uri':       'v1/index.php',
-            'post':      [
-                'act=' + activationUuid,
-                'distrib=file://' + xmlFilePath,
-            ],
+            'post':      post,
             'extension': 'xml',
         }
         self.InvokePhpTest(definition)

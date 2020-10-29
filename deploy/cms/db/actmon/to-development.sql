@@ -46,8 +46,8 @@ INSERT INTO ContentCategory (Name) VALUES('accounting'); -- 7
 INSERT INTO ContentCategory (Name) VALUES('rodicovska-kontrola.cz'); -- 8
 
 UPDATE ContentCategoryPath SET CategoryId=3, Path='administration/sites-import' WHERE Id=19;
-UPDATE ContentCategoryPath SET CategoryId=3 WHERE Id IN (4, 24, 20, 18, 5, 6, 7, 28, 8, 27, 23, 9, 10, 11, 17);
-UPDATE ContentCategoryPath SET CategoryId=7 WHERE Id IN (73, 71, 84, 82, 88, 86, 90, 76, 78, 80);
+UPDATE ContentCategoryPath SET CategoryId=3 WHERE Id IN (4, 24, 20, 18, 5, 6, 8, 23, 9, 10, 17);
+UPDATE ContentCategoryPath SET CategoryId=7 WHERE Id IN (73, 71, 84, 82, 88, 86, 90, 76, 78, 80, 27, 28, 7, 11, 75, 87, 89, 85, 91, 81, 74, 83, 72, 79, 77, 92);
 
 ALTER TABLE Site DROP PRIMARY KEY;
 ALTER TABLE Site ADD Id INT auto_increment NOT NULL PRIMARY KEY FIRST;
@@ -104,9 +104,6 @@ ALTER TABLE ContentCategoryPath ADD PathType TINYINT DEFAULT 1 NOT NULL;
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, Published, PathType) VALUES (1, '', 16, 1, 2);
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, Published, PathType) VALUES (2, '', 35, 1, 2);
 
--- Networica.com
-INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1108, 0, 1);
-
 UPDATE Content SET Name='Accounting' WHERE Id=15;
 UPDATE ContentCategoryPath SET `Path`='ucetnictvi' WHERE Id=28;
 UPDATE ContentCategoryPath SET `Path`='accounting' WHERE Id=27;
@@ -116,9 +113,34 @@ UPDATE ContentCategoryPath SET `Path`='ucetnictvi/objednavky' WHERE Id=7;
 UPDATE ContentCategoryPath SET `Path`='accounting/orders' WHERE Id=11;
 
 INSERT INTO Content (Name, Script, Parameters) VALUES ('AccountingBankAccounts', 'accounting/bank-accounts.php', 0);
-INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (1, 'accounting/bank-accounts', 48, 0, 1, 1);
-INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (1, 'ucetnictvi/bankovni-ucty', 48, 1, 1, 1);
-INSERT INTO Html (Name, LanguageId, Content) VALUES ('BankAccounts', 0, 'Bank Accounts');
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (7, 'accounting/bank-accounts', 48, 2, 1, 1);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (7, 'ucetnictvi/bankovni-ucty', 48, 1, 1, 1);
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('BankAccounts', 2, 'Bank Accounts');
 INSERT INTO Html (Name, LanguageId, Content) VALUES ('BankAccounts', 1, 'Bankovní účty');
-INSERT INTO Html (Name, LanguageId, Content) VALUES ('AccountingDesc', 1, 'Personální i firemní účetnictví...');
-INSERT INTO Html (Name, LanguageId, Content) VALUES ('AccuntingDesc', 2, 'Personal and corporate accounting...');
+
+-- Networica.com
+INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1108, 0, 1);
+
+INSERT INTO Content (Name, Script, Parameters) VALUES ('AdminContent', 'admin/content.php', 0);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'administration/content', 49, 2, 1, 1);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'administrace/obsah', 49, 1, 1, 1);
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('Content', 2, 'Content');
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('Content', 1, 'Obsah');
+
+INSERT INTO Content (Name,Script,Parameters) VALUES ('AdminContentTemplate','admin/content-template.php',2);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'administration/content/template', 50, 2, 1, 1);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'administrace/obsah/sablona', 50, 1, 1, 1);
+
+--UPDATE `Language` SET Name='cs' WHERE Id=1;
+
+CREATE UNIQUE INDEX ContentTemplate_ContentId_IDX USING BTREE ON ContentTemplate (ContentId, LanguageId);
+
+INSERT INTO Content (Name, Script, Parameters) VALUES ('AdminContentCategories', 'admin/content-categories.php', 0);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'administration/content/categories', 51, 2, 1, 1);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'administrace/obsah/kategorie', 51, 1, 1, 1);
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('Categories', 2, 'Categories');
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('Categories', 1, 'Kategorie');
+
+INSERT INTO Content (Name,Script,Parameters) VALUES ('AdminContentNode','admin/content-node.php',1);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'administration/content/node', 52, 2, 1, 1);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'administrace/obsah/uzel', 52, 1, 1, 1);

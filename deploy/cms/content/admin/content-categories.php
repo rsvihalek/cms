@@ -1,0 +1,79 @@
+<?php
+include_once(__DIR__ . '/page.php');
+
+class PageAdminContentCategories extends PageAdmin
+{
+  public function __construct()
+  {
+    parent::__construct();
+  
+    //$this->texts['Content'] = '';
+  }
+  
+  function title(): string
+  {
+    // TODO: create some localizable page title
+    return 'Kategorie obsahu';//$this->texts['Content'];
+  }
+
+  public function handleAdminAction(string $action): bool
+  {
+    global $environment;
+
+    if ($action == 'create')
+    {
+      $name = $environment->getParam('name');
+
+      $insert = sprintf("INSERT INTO ContentCategory (Name) " .
+                        "VALUES ('%s')",
+                        sqlEscapeString($name));
+      sqlExecute($insert);
+
+      return true;
+    }
+
+    if ($action == 'delete')
+    {
+      $category = $environment->getParam('category');
+
+      $delete = sprintf("DELETE FROM ContentCategory WHERE Id=%d",
+                        $category);
+      sqlExecute($delete);
+
+      return true;
+    }
+
+    // call parent implementation
+    return parent::handleAdminAction($action);
+  }
+
+  protected function generateAdminBody(): string
+  {
+    // call parent implementation
+    $output = parent::generateAdminBody();
+
+    $categories = [];
+    $select = "SELECT Id, Name FROM ContentCategory ORDER BY Name ASC";
+    $result = sqlSelect($select);
+    while ($row = sqlFetchRow($result))
+    {
+      $id =   $row['Id'];
+      $name = $row ['Name'];
+
+      $category = [
+        'id' =>   $id,
+        'name' => $name
+      ];
+      array_push($categories, $category);
+    }
+    sqlFreeResult($result);
+
+    $args = [
+        'categories' => $categories
+    ];
+    $output .= $this->renderTemplate('admin/content-categories.html.twig', $args);
+    return $output;
+  }
+}
+$page = new PageAdminContentCategories();
+?>

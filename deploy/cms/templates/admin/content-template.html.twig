@@ -1,0 +1,19 @@
+{% if session.lang == 'en' %}
+{%   set Title = 'Title' %}
+{%   set TemplatePlaceholder = 'enter page content template' %}
+{%   set Save = 'Save' %}
+{% else %}
+{%   set Title = 'Titulek' %}
+{%   set TemplatePlaceholder = 'vložte šablonu stránky' %}
+{%   set Save = 'Uložit' %}
+{% endif %}
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='save' />
+
+  <label for="title">{{ Title }}</label>
+  <input type="text" id="title" name="title" value="{{ template.title }}" /><br />
+
+  <textarea id="template" name="template" rows="30" cols="100" placeholder="{{ TemplatePlaceholder }}">{{ template.template }}</textarea><br />
+  <input type='submit' value='{{ Save }}' />
+</form>
+{{ page.template|raw }}

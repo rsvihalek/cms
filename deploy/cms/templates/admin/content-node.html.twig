@@ -1,0 +1,80 @@
+{% if session.lang == 'en' %}
+{%   set Content = 'Content Name' %}
+{%   set Name = 'Name' %}
+{%   set Script = 'Script' %}
+{%   set Parameters = 'Parameters' %}
+{%   set Save = 'Save' %}
+{%   set Language = 'Language' %}
+{%   set Neutral = '<neutral>' %}
+{%   set NotAvailable = '<n/a>' %}
+{%   set Title = 'Title' %}
+{%   set Delete = 'Delete' %}
+{%   set Templates = 'Templates' %}
+{%   set Paths = 'URIs' %}
+{% else %}
+{%   set Content = 'Jméno obsahu' %}
+{%   set Name = 'Jméno' %}
+{%   set Script = 'Script' %}
+{%   set Parameters = 'Parametry' %}
+{%   set Save = 'Uložit' %}
+{%   set Language = 'Jazyk' %}
+{%   set Neutral = '<neutrální>' %}
+{%   set NotAvailable = '<n/a>' %}
+{%   set Title = 'Titulek' %}
+{%   set Delete = 'Odstranit' %}
+{%   set Templates = 'Šablony' %}
+{%   set Paths = 'URIs' %}
+{% endif %}
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='save' />
+
+  <label for='name'>{{ Name }}</label>
+  <input type='text' id='name' name='name' value='{{ content.name }}' /><br />
+
+  <label for='script'>{{ Script }}</label>
+  <input type='text' id='script' name='script' value='{{ content.script }}' /><br />
+
+  <label>{{ Parameters }}</label>
+  <input type='number' id='parameters' name='parameters' value='{{ content.parameters }}' /><br />
+
+  <input type='submit' value='{{ Save }}' />
+</form>
+
+<table>
+  <caption>{{ Templates }}</caption>
+  <tr>
+    <th>{{ Language }}</th>
+    <th>{{ Title }}</th>
+  </tr>
+{% for langid,template in templates %}
+{% if langid == 0 %}
+{%   set lang = Neutral %}
+{% elseif langid == 1 %}
+{%   set lang = 'cs' %}
+{% elseif langid == 2 %}
+{%   set lang = 'en' %}
+{% endif %}
+  <tr>
+    <td><a href='{{ links.AdminContentTemplate }}/{{ content.id }}/{{ langid }}'>{{ lang }}</a></td>
+    <td>{% if template.title == '' %}{{ NotAvailable }}{% else %}{{ template.title }}{% endif %}</td>
+  </tr>
+{% endfor %}
+</table>
+
+<table>
+  <caption>{{ Paths }}</caption>
+{% for path in paths %}
+  <tr>
+    <td>{{ path.published }}</td>
+    <td>{{ path.language }}</td>
+    <td>{{ path.uri }}</td>
+    <td>{{ path.category }}</td>
+  </tr>
+{% endfor %}
+</table>
+
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='delete' />
+
+  <input type='submit' value='{{ Delete }}' />
+</form>

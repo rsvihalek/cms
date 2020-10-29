@@ -1,7 +1,7 @@
 <?php
 include_once(__DIR__ . '/page.php');
 
-class frontendAdminCoi extends frontendAdminPage
+class PageAdminCoi extends PageAdmin
 {
   public function handleAdminAction(string $action): bool
   {
@@ -28,27 +28,20 @@ class frontendAdminCoi extends frontendAdminPage
     return parent::handleAdminAction($action);
   }
   
-/*  function title()
+  function title(): string
   {
-    return frontendText('Invoices');
-  }*/
+    return 'ČOI';
+  }
 
-  protected function generateAdminBody()
+  protected function generateAdminBody(): string
   {
     // call parent implementation
-    parent::generateAdminBody();
-    
-?>
-<form method="post">
-  <input type="hidden" name="action" value="add" /><br />
-  <input type="text" name="site" /><br />
-  <input type="text" name="date" /><br />
-  <textarea name="warning" rows="10" cols="80"></textarea><br />
+    $output = parent::generateAdminBody();
 
-  <input type="submit" value="Přidat" />
-</form>
-<?php
+    $args = [];
+    $output .= $this->renderTemplate('admin/coi.html.twig', $args);
+    return $output;
   }
 }
-$page = new frontendAdminCoi();
+$page = new PageAdminCoi();
 ?>

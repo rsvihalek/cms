@@ -15,20 +15,23 @@ class CloudScript extends Script
     $act = $environment->getParam('act');
     $xml = $environment->getParam('distrib');
 
-    // store the file as the failed one
-    $failedFile = sprintf('%s%d.xml', $environment->getPathActivitiesFailed(), $requestid);
-    $file = fopen($failedFile, 'wt');
-    fwrite($file, $xml);
-    fclose($file);
-
-    // parse obtained data
-    $processed = processXml($act, $xml);
-
-    // mark obtained XML as processed
-    if ($processed)
+    if (!empty($xml))
     {
-      $successFile = sprintf('%s%d.xml', $environment->getPathActivitiesSuccess(), $requestid);
-      rename($failedFile, $successFile);
+      // store the file as the failed one
+      $failedFile = sprintf('%s%d.xml', $environment->getPathActivitiesFailed(), $requestid);
+      $file = fopen($failedFile, 'wt');
+      fwrite($file, $xml);
+      fclose($file);
+
+      // parse obtained data
+      $processed = processXml($act, $xml);
+
+      // mark obtained XML as processed
+      if ($processed)
+      {
+        $successFile = sprintf('%s%d.xml', $environment->getPathActivitiesSuccess(), $requestid);
+        rename($failedFile, $successFile);
+      }
     }
   }
 }

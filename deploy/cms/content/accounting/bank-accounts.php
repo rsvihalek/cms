@@ -24,7 +24,7 @@ class PageAccountingBankAccounts extends PageAccounting
     return $output;
   }
 
-  protected function generateAdminBody()
+  protected function generateAdminBody(): string
   {
     global $dbcredentials;
     global $environment;

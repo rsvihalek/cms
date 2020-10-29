@@ -1,6 +1,7 @@
 <?php
 include_once(__DIR__ . '/../admin/page.php');
 
+// TODO: use own base class instead of the PageAdmin
 class PageAccounting extends PageAdmin
 {
   public function __construct ()

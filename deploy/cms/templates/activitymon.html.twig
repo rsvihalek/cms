@@ -4,12 +4,14 @@
 {%   set SiteDescription = 'The Ultimate Monitoring Solution' %}
 {%   set Home = 'Home' %}
 {%   set HomeDesc = 'Shows the home page of www.ActivityMon.com...' %}
+{%   set AccountingDesc = 'Shows the home page of www.ActivityMon.com...' %}
 {% else %}
 {%   set Login = 'Přihlásit se' %}
 {%   set Logout = 'Odhlásit' %}
 {%   set SiteDescription = 'Komplexní monitorovací řešení' %}
 {%   set Home = 'Úvod' %}
 {%   set HomeDesc = 'Zobrazí domovskou stránku www.ActivityMon.com...' %}
+{%   set AccountingDesc = 'Personální i firemní účetnictví...' %}
 {% endif %}
 <!doctype html>
 <html>
@@ -58,7 +60,7 @@
             <li class="leaf"><a href="{{ links.Download }}" title="{{ texts.DownloadDesc }}">{{ texts.Download }}</a></li>
             <li class="leaf"><a href="{{ links.Support }}" title="{{ texts.SupportDesc }}">{{ texts.Support }}</a></li>
 {% if feature.accounting %}
-            <li class="leaf"><a href="{{ links.Accounting }}" title="{{ texts.AccountingDesc }}">{{ texts.Accounting }}</a></li>
+            <li class="leaf"><a href="{{ links.Accounting }}" title="{{ AccountingDesc }}">{{ texts.Accounting }}</a></li>
 {% endif %}
 {% if session.administrator %}
             <li class="leaf"><a href="{{ links.AdminSummary }}" title="{{ texts.AdministrationDesc }}">{{ texts.Administration }}</a></li>

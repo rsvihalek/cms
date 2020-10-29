@@ -44,6 +44,83 @@ class AdminTest(PhpTest):
 
         self.Page('cs/administrace', 'admin_summary')
 
+        # content
+        self.Page('cs/administrace/obsah', 'content')
+
+        # create new content
+        post = [
+            'name=TestNew',
+            'script=',
+            'parameters=0',
+        ]
+        self.Page(
+            resource='cs/administrace/obsah',
+            subDirectory='content-new',
+            action='create',
+            post=post
+        )
+        contentId = 53
+
+        # create czech template
+        self.Page(
+            resource='cs/administrace/obsah/sablona/{}/1'.format(contentId),
+            subDirectory='content-template'
+        )
+
+        post = [
+            'title=template title',
+            'template=famous template content'
+        ]
+        self.Page(
+            resource='cs/administrace/obsah/sablona/{}/1'.format(contentId),
+            subDirectory='content-template-change',
+            action='save',
+            post=post
+        )
+
+        # delete created content
+        post = [
+        ]
+        self.Page(
+            resource='cs/administrace/obsah/uzel/{}'.format(contentId),
+            subDirectory='content-delete',
+            action='delete',
+            post=post
+        )
+
+        self.Page(
+            resource='cs/administrace/obsah/uzel/36',
+            subDirectory='content-node-36'
+        )
+
+        # content categories
+        self.Page(
+            resource='cs/administrace/obsah/kategorie',
+            subDirectory='content-categories'
+        )
+
+        # create new content category
+        post = [
+            'name=new category'
+        ]
+        self.Page(
+            resource='cs/administrace/obsah/kategorie',
+            subDirectory='content-categories-create',
+            action='create',
+            post=post
+        )
+
+        # delete content category
+        post = [
+            'category=9'
+        ]
+        self.Page(
+            resource='cs/administrace/obsah/kategorie',
+            subDirectory='content-categories-delete',
+            action='delete',
+            post=post
+        )
+
         # news
         self.Page(
             resource='/cs/administrace/novinky',
@@ -82,6 +159,11 @@ class AdminTest(PhpTest):
             subDirectory='admin_import_nocategory',
             action='import',
             post=post
+        )
+
+        self.Page(
+            resource='/cs/administrace/coi',
+            subDirectory='coi',
         )
 
         self.Logout()

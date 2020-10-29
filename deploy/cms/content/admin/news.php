@@ -19,7 +19,7 @@ class PageAdminNews extends PageAdmin
     return $this->texts['News'];
   }
 
-  protected function generateAdminBody()
+  protected function generateAdminBody(): string
   {
     // call parent implementation
     $output = parent::generateAdminBody();

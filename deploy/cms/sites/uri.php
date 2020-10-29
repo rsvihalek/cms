@@ -109,7 +109,7 @@ function pageCreate()
     if ($count > 0)
     {
       $conditions = [];
-      $maxparams = ($count > 1) ? 1 : ($count - 1);
+      $maxparams = ($count > 1) ? 2 : ($count - 1);
       for ($params = 0; $params <= $maxparams; ++$params)
       {
         // create page path without parameters

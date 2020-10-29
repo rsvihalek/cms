@@ -1,0 +1,27 @@
+{% if session.lang == 'en' %}
+{%   set Heading = 'Administration' %}
+{%   set News = 'News' %}
+{%   set Sites = 'Web Sites' %}
+{%   set SitesCategories = 'Categories' %}
+{%   set SitesCoi = 'COI' %}
+{%   set Logs = 'Logs' %}
+{% else %}
+{%   set Heading = 'Administrace' %}
+{%   set News = 'Novinky' %}
+{%   set Sites = 'Weby' %}
+{%   set SitesCategories = 'Kategorizace' %}
+{%   set SitesCoi = 'ČOI' %}
+{%   set Logs = 'Logy' %}
+{% endif %}
+<h2>{{ Heading }}</h2>
+<div class='content'>
+  <a href='{{ links.AdminSummary }}'>{{ texts.Summary }}</a><br />
+  <a href='{{ links.AdminContent }}'>{{ texts.Content }}</a><br />
+  &nbsp;&nbsp;<a href='{{ links.AdminContentCategories }}'>{{ texts.Categories }}</a><br />
+  &nbsp;&nbsp;<a href='{{ links.AdminNews }}'>{{ News }}</a><br />
+  {{ Sites }}<br />
+  &nbsp;&nbsp;<a href='{{ links.AdminSitesCategories }}'>{{ SitesCategories }}</a><br />
+  &nbsp;&nbsp;<a href='{{ links.AdminSitesImport }}'>{{ texts.AdminImportSites }}</a><br />
+  &nbsp;&nbsp;<a href='{{ links.AdminCoi }}'>{{ SitesCoi }}</a><br />
+  <a href='{{ links.AdminLogs }}'>{{ Logs }}</a><br />
+</div>
