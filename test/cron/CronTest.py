@@ -33,13 +33,13 @@ class CronTest(PhpTest):
         self.Daily('daily_post')
         
         # summary report should be sent
-        dateTime = datetime.datetime(2020, 2, 11, 2, 0, 0)
+        dateTime = datetime.datetime(2020, 6, 11, 2, 0, 0)
         self.SetCurrentTime(dateTime)
         self.PrepareUuids([
             '6736655674c64f39aea6994fecb995fd', # summary report form
             '71dfd261d3d1457cad12b23fbd9f7215', # PDF file
         ])
-        self.Daily('daily_sum')
+        self.Daily('daily-sum')
         
         # summary/control/vat reports should be sent
         dateTime = datetime.datetime(2020, 4, 11, 2, 0, 0)
@@ -54,6 +54,22 @@ class CronTest(PhpTest):
             '450f44d36d5044a385f2a622596528fd', # VAT report PDF file
         ])
         self.Daily('daily_sumconvat')
+        
+        # annual reports should be sent
+        dateTime = datetime.datetime(2021, 2, 11, 2, 0, 0)
+        self.SetCurrentTime(dateTime)
+        self.PrepareUuids([
+            '876ee5b428734dad9bca0eee14ab4fe2', # summary report form
+            '8399540c0b844db2858e828840ac029c', # social report form
+            'ed6cfb6769a0465d9861228c6edce47c', # social report PDF file
+            '2d545ed79df54d7abd9b0e82f74480b6', # health report form
+            '2ac09eabb8714b9cab0550733ee54b3f', # health report PDF file
+            '284b3b5813914d9487d06a2c681d9a4f', # income report form
+            '7837a9b873f04ff28851676050f54d24', # income report PDF file
+            '4a456aa2c9e943299cf4387717f7e620', # annual report form
+            'b65fbfa0e3fb4011a98b45f773f1dce7', # annual report PDF file
+        ])
+        self.Daily('daily-annual')
         
         # TODO: validate there is no record older than one year
 

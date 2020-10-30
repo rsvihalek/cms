@@ -16,6 +16,7 @@ class PageAccountingSummary extends PageAccounting
     $this->links['AccountingHealthReport'] = '';
     $this->links['AccountingSocialReport'] = '';
     $this->links['AccountingIncomeReport'] = '';
+    $this->links['AccountingAnnualReport'] = '';
     $this->links['AccountingInvoicesIssued'] = '';
     $this->links['AccountingInvoicesReceived'] = '';
     $this->links['AccountingInvoicesProforma'] = '';
@@ -80,9 +81,10 @@ class PageAccountingSummary extends PageAccounting
 
       // generate anual forms
       $forms = [];
+      array_push($forms, $this->createForm(7, $yearno));
       array_push($forms, $this->createForm(6, $yearno));
-      //array_push($forms, $this->createForm(4, $yearno));
-      //array_push($forms, $this->createForm(5, $yearno));
+      array_push($forms, $this->createForm(4, $yearno));
+      array_push($forms, $this->createForm(5, $yearno));
 
       $year = [
         'number' =>   $yearno,

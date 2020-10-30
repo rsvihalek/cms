@@ -113,7 +113,31 @@ class AccountingTest(PhpTest):
             formUuid='bedf420a7b5349e4ac6ad76c4c18246a',
             formUrl='priznani-k-prijmu-fyzickych-osob/2020',
             pdfUuid='52b2852194bc4eeaa0ac20f837572781',
-            subDirectory='form_incomereport'
+            subDirectory='form-incomereport'
+        )
+        
+        # prehled pro VZP
+        self.FormRequests(
+            formUuid='d6c9ae78c3c14417ae91e693df8c5b91',
+            formUrl='prehled/zdravotni-pojisteni/2020',
+            pdfUuid='2890b6dccd364890a0194729738e5dfd',
+            subDirectory='form-healthreport'
+        )
+
+        # prehled pro socialku
+        self.FormRequests(
+            formUuid='114a5bb152624b84b3b00a3ec192a87e',
+            formUrl='prehled/socialni-pojisteni/2020',
+            pdfUuid='9d90b2e833ca4051acfc871d4b98389b',
+            subDirectory='form-socialreport'
+        )
+
+        # rocni prehled pro socialku
+        self.FormRequests(
+            formUuid='f8f33b152e904be9be9ba3719c804472',
+            formUrl='prehled/rocni/2020',
+            pdfUuid='2ed04588d23d45c3a532d02a891a11c3',
+            subDirectory='form-annualreport'
         )
 
         # souhrnne hlaseni - leden
@@ -121,7 +145,7 @@ class AccountingTest(PhpTest):
             formUuid='1caf9557553640ac9a881c415c2ebe34',
             formUrl='souhrnne-hlaseni/2020-1',
             pdfUuid='af9d2bdd5c7349e68dbdb6dd0a8d9569',
-            subDirectory='form_sumreport01'
+            subDirectory='form-sumreport01'
         )
 
         # souhrnne hlaseni - unor
@@ -129,7 +153,7 @@ class AccountingTest(PhpTest):
             formUuid='6a49736394784d319a679a95c108cc0f',
             formUrl='souhrnne-hlaseni/2020-2',
             pdfUuid='2e804c2b6bfa450198f7952a64d84243',
-            subDirectory='form_sumreport02'
+            subDirectory='form-sumreport02'
         )
 
         # souhrnne hlaseni - brezen
@@ -137,7 +161,7 @@ class AccountingTest(PhpTest):
             formUuid='c7793a6b324b4a9f95c232cae02b4ead',
             formUrl='souhrnne-hlaseni/2020-3',
             pdfUuid='eee035b857d64c9ba389b9740b03c939',
-            subDirectory='form_sumreport03'
+            subDirectory='form-sumreport03'
         )
 
         # kontrolni hlaseni
@@ -145,7 +169,7 @@ class AccountingTest(PhpTest):
             formUuid='d1aee4b248e64a4f82f5012c504fc420',
             formUrl='kontrolni-hlaseni/2020-i',
             pdfUuid='ad96aedd9cad488692b202e61eb28cb9',
-            subDirectory='form_controlreport'
+            subDirectory='form-controlreport1'
         )
 
         # kontrolni hlaseni 2020-II (negative credit record amount)
@@ -153,7 +177,7 @@ class AccountingTest(PhpTest):
             formUuid='8e4350335fee4051a53b28d6439ad028',
             formUrl='kontrolni-hlaseni/2020-ii',
             pdfUuid='1dc6345b49b44c75aeedd07e037f5204',
-            subDirectory='form_controlreport2'
+            subDirectory='form-controlreport2'
         )
 
         # priznani k DPH
@@ -161,7 +185,7 @@ class AccountingTest(PhpTest):
             formUuid='1da4d9180cec41bf80542b21d60d4c71',
             formUrl='priznani-k-dph/2020-i',
             pdfUuid='226640679c224504a889d124c40761a6',
-            subDirectory='form_vatreport'
+            subDirectory='form-vatreport'
         )
 
         # save the form
@@ -376,12 +400,12 @@ class AccountingTest(PhpTest):
         ])
         self.Page(
             resource='/cs/ucetnictvi/formular/pdf/' + formUuid,
-            subDirectory=subDirectory + '_pdf',
+            subDirectory=subDirectory + '-pdf',
             extension='pdf'
         )
         self.Page(
             resource='/cs/ucetnictvi/formular/pdf/' + formUuid,
-            subDirectory=subDirectory + '_pdf',
+            subDirectory=subDirectory + '-pdf',
             extension='pdf'
         )
 

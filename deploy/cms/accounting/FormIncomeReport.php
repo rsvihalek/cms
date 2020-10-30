@@ -179,6 +179,35 @@ class FormIncomeReport extends Form
 
     return $amount;
   }
+
+  public function getIncome(): float
+  {
+    $this->ensureGenerated();
+    return $this->results['101'];
+  }
+
+  public function getSpent(): float
+  {
+    $this->ensureGenerated();
+    return $this->results['102'];
+  }
+
+  public function getTaxBase(): float
+  {
+    $this->ensureGenerated();
+    return $this->results['37'];
+  }
+
+  public function getTax(): float
+  {
+    $this->ensureGenerated();
+    return $this->results['57'];
+  }
+
+  public function getNextDeposit(): float
+  {
+    return $this->getTax() * 0.4;
+  }
 }
 
 function formIncomeReport($accountId, $year)

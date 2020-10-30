@@ -12,9 +12,6 @@ class ScriptCronDaily extends ScriptCron
 
     logInformation('Starting daily cron actions...');
 
-//  updateOSLabels();
-//  updateSetupVersion();
-    
     $this->cleanupLogs();
     $this->cleanupShopLists();
   
@@ -173,8 +170,30 @@ class ScriptCronDaily extends ScriptCron
         $attachments[$form->getPdfName()] = $form->getPdf();
       }
 
+      # add annual forms into attachments
+      if ($month == 1)
+      {
+        $reportYear = $year - 1;
+
+        # add social report into the attachments
+        $form = formSocialReport($accountId, $reportYear);
+        $attachments[$form->getPdfName()] = $form->getPdf();
+
+        # add health report into the attachments
+        $form = formHealthReport($accountId, $reportYear);
+        $attachments[$form->getPdfName()] = $form->getPdf();
+
+        # add income tax report into the attachments
+        $form = formIncomeReport($accountId, $reportYear);
+        $attachments[$form->getPdfName()] = $form->getPdf();
+
+        # add annual report into the attachments
+        $form = formAnnualReport($accountId, $reportYear);
+        $attachments[$form->getPdfName()] = $form->getPdf();
+      }
+
       # add VAT forms into the attachments
-      if (($month == 3) || ($month == 6) || ($month == 9) || ($month == 12))
+      else if (($month == 3) || ($month == 6) || ($month == 9) || ($month == 12))
       {
         $quarter = intval(($month - 1) / 3) + 1;
 

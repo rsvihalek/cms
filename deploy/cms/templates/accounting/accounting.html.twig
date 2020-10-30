@@ -7,6 +7,7 @@
 {%   set HealthInsuranceReport = 'Health Insurance Report' %}
 {%   set SocialInsuranceReport = 'Social Insurance Report' %}
 {%   set IncomeTaxReport = 'Income Tax Report' %}
+{%   set AnnualReport = 'Annual Report' %}
 {%   set Actual = '<actual>' %}
 {%   set Invoices = 'Invoices' %}
 {%   set InvoicesProforma = 'Proforma Invoices' %}
@@ -21,6 +22,7 @@
 {%   set HealthInsuranceReport = 'Přehled VZP' %}
 {%   set SocialInsuranceReport = 'Přehled ČSSZ' %}
 {%   set IncomeTaxReport = 'Daňové přiznání k příjmu fyzických osob' %}
+{%   set AnnualReport = 'Roční přehled' %}
 {%   set Actual = '<aktuální>' %}
 {%   set Invoices = 'Faktury' %}
 {%   set InvoicesProforma = 'proforma' %}
@@ -36,7 +38,10 @@
     {{ SocialInsuranceReport }}:&nbsp;<a href='{{ links.AccountingSocialReport }}/{{ year.number }}'>{{ Actual }}</a>
 {% elseif form.type == 6 %}
     {{ IncomeTaxReport }}:&nbsp;<a href='{{ links.AccountingIncomeReport }}/{{ year.number }}'>{{ Actual }}</a>
+{% elseif form.type == 7 %}
+    {{ AnnualReport }}:&nbsp;<a href='{{ links.AccountingAnnualReport }}/{{ year.number }}'>{{ Actual }}</a>
 {% endif %}
+    <br />
 {% endfor %}
 {% for quarter in year.quarters %}
   <h3>{{ quarter.number }}. {{ Quarter }}</h3>

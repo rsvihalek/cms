@@ -3,6 +3,9 @@ include_once(__DIR__ . '/FormControlReport.php');
 include_once(__DIR__ . '/FormSummaryReport.php');
 include_once(__DIR__ . '/FormVatReport.php');
 include_once(__DIR__ . '/FormIncomeReport.php');
+include_once(__DIR__ . '/FormHealthReport.php');
+include_once(__DIR__ . '/FormSocialReport.php');
+include_once(__DIR__ . '/FormAnnualReport.php');
 
 function formInvalidate($dateString): void
 {
@@ -31,7 +34,10 @@ function formFromUuid($uuid, $accountId)
   case 1: $form = new FormSummaryReport($accountId); break;
   case 2: $form = new FormControlReport($accountId); break;
   case 3: $form = new FormVatReport($accountId);     break;
+  case 4: $form = new FormHealthReport($accountId);  break;
+  case 5: $form = new FormSocialReport($accountId);  break;
   case 6: $form = new FormIncomeReport($accountId);  break;
+  case 7: $form = new FormAnnualReport($accountId);  break;
   # TODO: handle unknown form type
   }
   $form->initializeUuid($uuid);

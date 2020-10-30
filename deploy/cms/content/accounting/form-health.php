@@ -1,0 +1,24 @@
+<?php
+include_once(__DIR__ . '/../../accounting/FormHealthReport.php');
+include_once(__DIR__ . '/form.php');
+
+class PageAccountingHealthReport extends PageAccountingForm
+{
+  private $year = 2020;
+
+  public function __construct($parameters)
+  {
+    parent::__construct();
+
+    $this->year = $parameters[0];
+  }
+
+  protected function createForm()
+  {
+    global $account;
+    
+    return formHealthReport($account['id'], $this->year);
+  }
+}
+$page = new PageAccountingHealthReport($parameters);
+?>

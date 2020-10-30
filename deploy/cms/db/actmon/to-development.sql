@@ -144,3 +144,16 @@ INSERT INTO Html (Name, LanguageId, Content) VALUES ('Categories', 1, 'Kategorie
 INSERT INTO Content (Name,Script,Parameters) VALUES ('AdminContentNode','admin/content-node.php',1);
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'administration/content/node', 52, 2, 1, 1);
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'administrace/obsah/uzel', 52, 1, 1, 1);
+
+INSERT INTO Content (Name,Script,Parameters) VALUES ('AccountingHealthReport','accounting/form-health.php',1);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'accounting/report/health-insurance', 53, 2, 1, 1);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'ucetnictvi/prehled/zdravotni-pojisteni', 53, 1, 1, 1);
+
+INSERT INTO Content (Name,Script,Parameters) VALUES ('AccountingSocialReport','accounting/form-social.php',1);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'accounting/report/social-insurance', 54, 2, 1, 1);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'ucetnictvi/prehled/socialni-pojisteni', 54, 1, 1, 1);
+
+INSERT INTO FormType (Id,Name) VALUES (7,'Roční přehled');
+INSERT INTO Content (Name,Script,Parameters) VALUES ('AccountingAnnualReport','accounting/form-annual.php',1);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'accounting/report/annual', 55, 2, 1, 1);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'ucetnictvi/prehled/rocni', 55, 1, 1, 1);
