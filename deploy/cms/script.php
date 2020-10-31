@@ -253,11 +253,12 @@ function scriptProcess()
   // store script output if requested
   if ($environment->storeOutput())
   {
-    $sql = sprintf('INSERT INTO SiteRequestOutput(RequestId, Output) ' .
-                   'VALUES (%u, "%s")',
-                   $requestid,
-                   sqlEscapeString($output));
-    sqlExecute($sql);
+    // store the output into the file
+    // TODO: obtain some usable file extensions
+    $dumpFile = sprintf('%s%d.htm', $environment->getPathOutput(), $requestid);
+    $file = fopen($dumpFile, 'wt');
+    fwrite($file, $output);
+    fclose($file);
   }
 
   $script = null;

@@ -121,6 +121,11 @@ class Environment
     return $this->pathBackup;
   }
 
+  public function getPathOutput(): string
+  {
+    return $this->pathDump . 'responses/';
+  }
+
   public function getPathActivitiesSuccess(): string
   {
     return $this->pathDump . 'success/';

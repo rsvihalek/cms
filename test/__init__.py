@@ -16,6 +16,13 @@ def EmptyTwigCache():
         if os.path.isdir(file_path):
             shutil.rmtree(file_path)
 
+def EmptyDirectory(directory):
+    print('Removing {} directory content...'.format(directory))
+    for filename in os.listdir(directory):
+        if not filename == '.gitignore':
+            file_path = os.path.join(directory, filename)
+            os.remove(file_path)
+
 def Invoke(dbConnectionInfo, setupDb, tests):
 
     # obtain path to PHP executable
@@ -30,6 +37,9 @@ def Invoke(dbConnectionInfo, setupDb, tests):
     print("Removing previously generated files...")
     utils.RemoveGeneratedFiles('test')
     EmptyTwigCache()
+    EmptyDirectory('deploy/dump/responses')
+    EmptyDirectory('deploy/dump/failed')
+    EmptyDirectory('deploy/dump/success')
     print()
     
     # setup database for the test

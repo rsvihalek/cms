@@ -51,12 +51,6 @@ class ScriptCronDaily extends ScriptCron
                       $this->yearAgoDateString);
     sqlExecute($delete);
 
-    // delete scripts' output older than 1 week
-    $delete = sprintf("DELETE sro FROM SiteRequestOutput sro LEFT OUTER JOIN SiteRequest sr ON sro.RequestId=sr.Id " .
-                      "WHERE (sr.Timestamp IS NULL) OR (DATE(sr.Timestamp) < '%s')",
-                      $this->weekAgoDateString);
-    sqlExecute($delete);
-
     sqlCommitTransaction();
   }
 

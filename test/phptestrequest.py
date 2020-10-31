@@ -11,6 +11,7 @@ class PhpTestRequest(object):
     def __init__(self, context, directory, basePath, method, scheme, requestUri, scriptPath, queryString, postData,
         files, cookies, uuids, outputExtension, dateTime, authUser, userAgent, host, referer, remoteAddr, validateRequest):
 
+        self.requestId = None
         self.context = context
         self.directory = directory
         self.basePath = basePath
@@ -106,8 +107,7 @@ class PhpTestRequest(object):
         self.context.dbConnection.commit()
 
         # obtain id of the last performed request
-        sql = 'SELECT sr.Resource, sr.Post, sr.Cookies, sro.Output ' \
-              'FROM SiteRequest sr LEFT OUTER JOIN SiteRequestOutput sro ON sr.Id=sro.RequestId ' \
+        sql = 'SELECT sr.Resource, sr.Post, sr.Cookies FROM SiteRequest sr ' \
               'WHERE sr.Id={}'.format(self.requestId)
         cursor = self.context.dbConnection.cursor()
         cursor.execute(sql)
@@ -118,12 +118,6 @@ class PhpTestRequest(object):
             return
 
         # TODO: validate record data
-
-        # check if database output contains same data as the real one
-        outputFileContent = open(self.outputGenerated, 'rb').read()
-        if not outputFileContent == request[3]:
-            self.errorOutput.append('  !!! Database output does not match the real one')
-            self.succeeded = False
 
         # obtain all error records
         recordsFile = os.path.join(self.directory, 'db-errors.generated.txt')
@@ -161,6 +155,14 @@ class PhpTestRequest(object):
         self.context.dbConnection.commit()
         
     def ValidateOutput(self):
+
+        # check if stored output contains same data as the real one
+        if not self.requestId is None:
+            dumpFileContent = open('deploy/dump/responses/{}.htm'.format(self.requestId), 'rb').read()
+            outputFileContent = open(self.outputGenerated, 'rb').read()
+            if not outputFileContent == dumpFileContent:
+                self.errorOutput.append('  !!! Stored output does not match the real one')
+                self.succeeded = False
 
         try:
             if self.outputExtension == 'htm' or self.outputExtension == 'xml':
