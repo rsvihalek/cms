@@ -149,7 +149,7 @@ class PageShopOrder extends PageShopBase
     $params['%SYMBOL%'] = $orderId;
     $params['%PRICE%'] = frontendMoney($pricetotalvat);
     $attachments['proforma-' . $orderId . '.pdf'] = $pdf;
-    mailSendTemplate($to, 'order', $session['langid'], $params, $attachments);
+    mailSendTemplate($to, 'MailOrder', $session['langid'], $params, $attachments);
 
     $issuer = $invoice->issuer;
     $issuer['AccountCZ'] = ACCOUNT_CZ;

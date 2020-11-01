@@ -92,7 +92,7 @@ class PageShopContact extends PageShopBase
       if (empty($row))
       {
         $cartUuid = $cart->createCopy();
-        confirmAccount($user, $password, 2, 'account-shop', $cartUuid);
+        confirmAccount($user, $password, 2, 'MailAccountShop', $cartUuid);
 
         $this->show = 'accountsent';
       }

@@ -205,7 +205,7 @@ class ScriptCronDaily extends ScriptCron
         $to = [
           'svihalek@activitymon.com' => ''
         ];
-        mailSendTemplate($to, 'accounting-forms', 1, [], $attachments);
+        mailSendTemplate($to, 'MailAccountingForms', 1, [], $attachments);
       }
     }
   }

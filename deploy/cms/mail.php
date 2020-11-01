@@ -6,15 +6,15 @@ function mailSendTemplate($to, $template, $langid, $params=[], $attachments=null
   global $environment;
 
   // obtain HTML template
-  $select = "SELECT Subject, Html FROM MailTemplate mt LEFT OUTER JOIN Mail m ON mt.MailId=m.Id " .
-            "WHERE m.Name='" . $template . "' AND mt.LanguageId=" . $langid;
+  $select = "SELECT Title, Content FROM ContentTemplate ct LEFT OUTER JOIN Content c ON ct.ContentId=c.Id " .
+            "WHERE c.Name='" . $template . "' AND ct.LanguageId=" . $langid;
   $result = sqlSelect($select);
 
   $row = sqlFetchRow($result);
   if (!empty($row))
   {
-    $subject = $row['Subject'];
-    $html = $row['Html'];
+    $subject = $row['Title'];
+    $html = $row['Content'];
   }
   sqlFreeResult($result);
 

@@ -11,6 +11,7 @@ class ScriptPostUpdate extends Script
     logInformation("Post update processing started...");
 
     $this->mailAttachmentsToFiles();
+    $this->mailTemplatesToContent();
     //$this->updateOSLabels();
 
     // finalize database changes
@@ -50,6 +51,40 @@ class ScriptPostUpdate extends Script
     }
     sqlFreeResult($result);
     sqlCommitTransaction();
+  }
+
+  private function mailTemplatesToContent(): void
+  {
+    $mails = [
+      'account' =>          'MailAccount',
+      'account-shop' =>     'MailAccountShop',
+      'account-reset' =>    'MailAccountReset',
+      'order' =>            'MailOrder',
+      'order-cancel' =>     'MailOrderCancel',
+      'payment' =>          'MailPayment',
+      'custom-invoice' =>   'MailCustomInvoice',
+      'accounting-forms' => 'MailAccountingForms',
+      // TODO: no-subscription
+    ];
+
+    foreach($mails as $mail => $content)
+    {
+      $select = sprintf("SELECT Id FROM Mail WHERE Name='%s'",
+                        $mail);
+      $mailid = sqlSelectId($select);
+
+      $insert = sprintf("INSERT INTO Content(Name) ".
+                        "VALUES ('%s')",
+                        $content);
+      sqlExecute($insert);
+      $contentid = sqlInsertId();
+
+      $insert = sprintf("INSERT INTO ContentTemplate(ContentId, LanguageId, Title, Content) " .
+                        "SELECT %d, LanguageId, Subject, Html FROM MailTemplate WHERE MailId=%d",
+                        $contentid,
+                        $mailid);
+      sqlExecute($insert);
+    }
   }
 
   /*  private function updateOSLabels(): void

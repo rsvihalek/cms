@@ -130,7 +130,7 @@ class PageAccountingOrders extends PageAccounting
       $params['%SYMBOL%'] = $invoiceId;
       $params['%PRICE%'] = frontendMoney($pricetotalvat);
       $attachments[$invoiceId . '-faktura.pdf'] = $pdf;
-      mailSendTemplate($to, 'custom-invoice', $session['langid'], $params, $attachments);
+      mailSendTemplate($to, 'MailCustomInvoice', $session['langid'], $params, $attachments);
   
       //sqlCommitTransaction();
 

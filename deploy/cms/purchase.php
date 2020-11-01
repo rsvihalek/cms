@@ -187,7 +187,7 @@ function purchasePayed($purchaseguid)
   // send e-mail to the customer if requested
   if (count($to) > 0)
   {
-    mailSendTemplate($to, 'payment', $session['langid'], $params, $attachments);
+    mailSendTemplate($to, 'MailPayment', $session['langid'], $params, $attachments);
   }
 }
 
@@ -241,7 +241,7 @@ function purchaseCancel($purchaseguid, $sendmail)
       $params['%EMAIL%'] = $email;
       $params['%SYMBOL%'] = $invoice->id;
       $params['%PRICE%'] = frontendMoney($invoice->pricetotalvat, $invoice->langid);
-      mailSendTemplate($to, 'order-cancel', $invoice->langid, $params, $attachments);
+      mailSendTemplate($to, 'MailOrderCancel', $invoice->langid, $params, $attachments);
     }
   }
 }

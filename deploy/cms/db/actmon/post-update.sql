@@ -6,3 +6,6 @@
 ALTER TABLE MailSentAttachment DROP COLUMN Name;
 ALTER TABLE MailSentAttachment DROP COLUMN Attachment;
 ALTER TABLE MailSentAttachment MODIFY COLUMN FileNamedId int(11) NOT NULL;
+
+DROP TABLE Mail;
+DROP TABLE MailTemplate;

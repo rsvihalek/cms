@@ -58,7 +58,7 @@ class PageRegistration extends Page
       sqlFreeResult($result);
       if (empty($row))
       {
-        confirmAccount($user, $password, 1, 'account');
+        confirmAccount($user, $password, 1, 'MailAccount');
         $this->email = $user;
       }
       else

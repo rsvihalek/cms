@@ -64,7 +64,7 @@ class PageAccountPasswordReset extends Page
         return;
       }
 
-      confirmAccount($user, $password, 3, 'account-reset');
+      confirmAccount($user, $password, 3, 'MailAccountReset');
       $this->body = $this->texts['ResetMailSent'];
       return;
     }
