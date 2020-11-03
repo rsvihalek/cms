@@ -72,14 +72,17 @@ class PdfComparator(BinaryComparator):
             secondContent[beginToIgnore:-endToIgnore]
         )
 
-def Get(firstFile, secondFile):
+def Get(firstFile, secondFile, extension=None):
 
-    _, extension = os.path.splitext(firstFile)
-    extension.lower()
-    _, secondExtension = os.path.splitext(secondFile)
-    secondFile.lower()
-    assert extension == secondExtension
-    extension = extension[1:]
+    if extension is None:
+        _, extension = os.path.splitext(firstFile)
+        extension.lower()
+        _, secondExtension = os.path.splitext(secondFile)
+        secondFile.lower()
+        assert extension == secondExtension
+        extension = extension[1:]
+    else:
+        extension.lower()
 
     if extension == 'htm' or extension == 'txt' or extension == 'xml':
         comparator = TextComparator(firstFile, secondFile)

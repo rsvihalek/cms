@@ -256,7 +256,7 @@ function scriptProcess()
     // store the output into the file
     // TODO: obtain some usable file extensions
     $dumpFile = sprintf('%s%d.htm', $environment->getPathOutput(), $requestid);
-    $file = fopen($dumpFile, 'wt');
+    $file = fopen($dumpFile, 'wb');
     fwrite($file, $output);
     fclose($file);
   }

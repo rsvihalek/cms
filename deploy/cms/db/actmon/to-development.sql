@@ -82,8 +82,8 @@ INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId)
     SELECT (SELECT Id FROM Site WHERE Dns='rodicovska-kontrola.cz'), Priority, CategoryId FROM SiteFrontendCategory WHERE SiteId=42;
 
 -- Emulatorica.com
-INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1000, 0, 2);
-INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1000, 4, 4);
+INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1001, 0, 2);
+INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1001, 4, 4);
 
 DELETE FROM AccountUserSession;
 ALTER TABLE AccountUserSession ADD SiteFrontendId INT NOT NULL AFTER AccountUserId;
@@ -116,7 +116,7 @@ INSERT INTO Html (Name, LanguageId, Content) VALUES ('BankAccounts', 2, 'Bank Ac
 INSERT INTO Html (Name, LanguageId, Content) VALUES ('BankAccounts', 1, 'Bankovní účty');
 
 -- Networica.com
-INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1108, 0, 1);
+INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1109, 0, 1);
 
 INSERT INTO Content (Name, Script, Parameters) VALUES ('AdminContent', 'admin/content.php', 0);
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'administration/content', 49, 2, 1, 1);
@@ -154,3 +154,5 @@ INSERT INTO FormType (Id,Name) VALUES (7,'Roční přehled');
 INSERT INTO Content (Name,Script,Parameters) VALUES ('AccountingAnnualReport','accounting/form-annual.php',1);
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'accounting/report/annual', 55, 2, 1, 1);
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'ucetnictvi/prehled/rocni', 55, 1, 1, 1);
+
+DELETE FROM ScriptText WHERE Variable IN ('Footer');

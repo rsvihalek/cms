@@ -5,6 +5,8 @@
 {%   set Home = 'Home' %}
 {%   set HomeDesc = 'Shows the home page of www.ActivityMon.com...' %}
 {%   set AccountingDesc = 'Shows the home page of www.ActivityMon.com...' %}
+{%   set FooterRights = 'All Rights Reserved' %}
+{%   set FooterCookies = 'This web site uses cookies - by browsing this website you acknowledge cookies using and confirming it' %}
 {% else %}
 {%   set Login = 'Přihlásit se' %}
 {%   set Logout = 'Odhlásit' %}
@@ -12,6 +14,8 @@
 {%   set Home = 'Úvod' %}
 {%   set HomeDesc = 'Zobrazí domovskou stránku www.ActivityMon.com...' %}
 {%   set AccountingDesc = 'Personální i firemní účetnictví...' %}
+{%   set FooterRights = 'veškerá práva vyhrazena' %}
+{%   set FooterCookies = 'Tento webový server používá cookies a další nástroje pro sledování pohybu uživatele - používáním těchto stránek berete uvedené na vědomí a s použitím těchto nástrojů a cookies souhlasíte' %}
 {% endif %}
 <!doctype html>
 <html>
@@ -133,7 +137,8 @@
           <div id="block-block-3" class="block block-block">
             <div class="content">
               <p></p><center><a href="http://www.activitymon.com">www.ActivityMon.com</a>&nbsp;&nbsp;<a href="http://www.activitymon.eu">www.ActivityMon.eu</a>&nbsp;&nbsp;<a href="http://www.activitymon.sk">www.ActivityMon.sk</a><br />
-              {{ texts.Footer|raw }}</center>
+              Copyright &copy; 2008 - 2020 ActivityMon Software, {{ FooterRights }}<br />
+              {{ FooterCookies }}</center>
               <p align='right'>{{ version }}</p>
             </div>
           </div>

@@ -158,10 +158,15 @@ class PhpTestRequest(object):
 
         # check if stored output contains same data as the real one
         if not self.requestId is None:
-            dumpFileContent = open('deploy/dump/responses/{}.htm'.format(self.requestId), 'rb').read()
-            outputFileContent = open(self.outputGenerated, 'rb').read()
-            if not outputFileContent == dumpFileContent:
-                self.errorOutput.append('  !!! Stored output does not match the real one')
+            dumpFile = 'deploy/dump/responses/{}.htm'.format(self.requestId)
+            if os.path.exists(dumpFile):
+                dumpFileContent = open(dumpFile, 'rb').read()
+                outputFileContent = open(self.outputGenerated, 'rb').read()
+                if not outputFileContent == dumpFileContent:
+                    self.errorOutput.append('  !!! Stored output does not match the real one')
+                    self.succeeded = False
+            else:
+                self.errorOutput.append('  !!! There is no stored output')
                 self.succeeded = False
 
         try:
