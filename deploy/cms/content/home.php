@@ -169,11 +169,12 @@ class PageHome extends Page
 
           // generate table of downloads for the activation key
           $setups = [];
-          $select = sprintf("SELECT sv.Label AS Build, sr.Released, srf.SetupUrl " .
+          $select = sprintf("SELECT sv.Label AS Build, DATE(sr.Released) AS Released, srf.SetupUrl " .
                             "FROM SetupReleaseFile srf LEFT OUTER JOIN SetupRelease sr ON srf.SetupReleaseId=sr.Id " .
                             "LEFT OUTER JOIN SetupVersion sv ON sr.SetupVersionId=sv.Id " .
-                            "WHERE sr.Published AND sr.SetupProductId=%d AND srf.LanguageId=%d " .
-                            "ORDER BY Released DESC LIMIT 4",
+                            "WHERE sr.Released<='%s' AND sr.Published AND sr.SetupProductId=%d AND srf.LanguageId=%d " .
+                            "ORDER BY sr.Released DESC LIMIT 4",
+                            $updateuntil,
                             $setupproductid,
                             $session['langid']);
           $setresult = sqlSelect($select);
@@ -185,7 +186,7 @@ class PageHome extends Page
 
             $setup = [
               'build' =>    $build,
-              'released' => $released,
+              'released' => frontendDate($released),
               'url' =>      $url
             ];
             array_push($setups, $setup);
