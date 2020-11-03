@@ -2,6 +2,7 @@
 include_once(__DIR__ . '/../../../script.php');
 include_once(__DIR__ . '/../../../xml.php');
 include_once(__DIR__ . '/../../../notification.php');
+include_once(__DIR__ . '/../../../mail.php');
 
 class ApiScript extends Script
 {
@@ -205,30 +206,47 @@ class ApiScript extends Script
         $pswdmd5 = $environment->getParam('pswdmd5');
 
         // obtain account and user information
-        $select = "SELECT HEX(au.PasswordMd5) AS PasswordMd5, au.AccountId FROM AccountUser au " .
-                  "WHERE Login='" . $login . "'";
+        $select = sprintf("SELECT HEX(au.PasswordMd5) AS PasswordMd5, au.AccountId, au.LanguageId " .
+                          "FROM AccountUser au WHERE Login='%s'",
+                          sqlEscapeString($login));
         $result = sqlSelect($select);
         $row = sqlFetchRow($result);
         sqlFreeResult($result);
-        if (empty($row) || (strtolower($pswdmd5) != strtolower($row['PasswordMd5'])))
+        if (empty($row))
         {
-          logWarning("Invalid password for '" . $login . "' account");
+          logWarning("Unknown account: $login account");
+          $environment->exitScript(400);
+        }
+        if (strtolower($pswdmd5) != strtolower($row['PasswordMd5']))
+        {
+          logWarning("Invalid password for '$login ' account");
           $environment->exitScript(400);
         }
         $accountid = $row['AccountId'];
+        $langid = $row['LanguageId'];
 
         // find subscription
         // TODO: check the product
         $select = sprintf("SELECT HEX(Guid) AS Uuid, Licenses, ValidUntil FROM Subscription " .
-                          "WHERE AccountId=%d",
-                          $accountid);
+                          "WHERE AccountId=%d AND ValidUntil>='%s'",
+                          $accountid,
+                          $currentdatetime->format('Y-m-d'));
         $result = sqlSelect($select);
         $row = sqlFetchRow($result);
         sqlFreeResult($result);
         if (empty($row))
         {
           logWarning("No subscription for '$login', account $accountid");
-          $environment->exitScript(400);
+
+          // send e-mail to the account owner
+          $to = [
+            $login => $login
+          ];
+          $params = [];
+          $attachments = [];
+          mailSendTemplate($to, 'MailNoSubscription', $langid, $params, $attachments);
+
+          $environment->exitScript(404);
         }
         $subscriptionguid = $row['Uuid'];
         $licenses =         $row['Licenses'];

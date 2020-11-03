@@ -59,7 +59,7 @@ class AdminTest(PhpTest):
             action='create',
             post=post
         )
-        contentId = 64
+        contentId = 65
 
         # create czech template
         self.Page(

@@ -59,12 +59,12 @@ class ScriptPostUpdate extends Script
       'account' =>          'MailAccount',
       'account-shop' =>     'MailAccountShop',
       'account-reset' =>    'MailAccountReset',
+      'accounting-forms' => 'MailAccountingForms',
       'order' =>            'MailOrder',
       'order-cancel' =>     'MailOrderCancel',
       'payment' =>          'MailPayment',
       'custom-invoice' =>   'MailCustomInvoice',
-      'accounting-forms' => 'MailAccountingForms',
-      // TODO: no-subscription
+      'no-subscription' =>  'MailNoSubscription',
     ];
 
     foreach($mails as $mail => $content)

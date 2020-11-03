@@ -264,15 +264,12 @@ class PhpTest(object):
         }
         self.ApiTest('activate', subDirectory, definition)
 
-    def ActivateSubscription(self, user, password, subDirectory,
-        year=2019, month=11, day=8, hour=16, minute=0, second=25):
+    def ActivateSubscription(self, user, password, subDirectory):
 
         m = hashlib.md5()
         m.update(password.encode('utf-8'))
         passwordMd5 = m.hexdigest()
 
-        dateTime = datetime.datetime(year, month, day, hour, minute, second)
-        self.SetCurrentTime(dateTime)
         definition = {
             'get':       [
                 'type=subscription',

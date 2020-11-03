@@ -229,12 +229,19 @@ class ShopTest(PhpTest):
             '0dbf0671407844769a958f1cff332c7d', # subscription
         ])
         self.MarkPurchaseAsPayed(parentalControl1MonthPurchaseUuid, 'admin_parental1month_payed')
+        self.Logout()
+
         self.PrepareUuids([
             'ffe0e83600744aacacab8175b7d726ee', # activation
         ])
         self.ActivateSubscription(self._user, self._password, 'parental1month_activation')
         self.ActivateSubscription(self._user, self._password, 'parental1month_activation')
-        self.Logout()
+
+        # test subscription activation after its expiration
+        # script should return 404 status code
+        dateTime = datetime.datetime(2020, 6, 11, 16, 6, 52)
+        self.SetCurrentTime(dateTime)
+        self.ActivateSubscription(self._user, self._password, 'parental1month-expired')
 
         # test successfull ActivityMon Workstation activation key purchase
         workstationKeyPurchaseUuid='ba1f73f0c10d4cfca0dd40cf5a312c4c'

@@ -1,5 +1,6 @@
 <?php
 include_once(__DIR__ . '/File.php');
+include_once(__DIR__ . '/constants.php');
 
 function mailSendTemplate($to, $template, $langid, $params=[], $attachments=null)
 {

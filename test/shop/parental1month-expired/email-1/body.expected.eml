@@ -1,0 +1,39 @@
+Date: Sun, 1 Nov 2020 16:15:40 +0100
+From: ActivityMon Software <info@ActivityMon.com>
+Bcc: svihalek@activitymon.com
+Message-ID: <ff0PAkP0NPgtLVR5D8lhutMZRw3qDI7R8p8cYbkxNq8@Ubuntu2004>
+X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+To: "parental@shop.act" <parental@shop.act>
+Subject: =?UTF-8?Q?Neexistuj=C3=ADc=C3=AD_nebo_expirovan=C3=A9_p?=
+ =?UTF-8?Q?=C5=99edplatn=C3=A9?=
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený uživateli,</p>
+
+  <p>Zaznamenali jsme pokus o aktivaci předplatného pro Váš účet a vážíme si Vašeho zájmu o náš produkt. Bohužel
+  aktuálně nemáte žádné platné předplatné. Pro zakoupení předplatného některého z našich produktů navštivte náš
+  online obchod <a href="https://Account.ActivityMon.com/cs/obchod">Account.ActivityMon.com</a>.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>
