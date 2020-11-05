@@ -22,9 +22,13 @@ DELETE FROM Content WHERE Name='TestNew';
 DELETE FROM ContentCategory WHERE Name='new category';
 
 ALTER TABLE Content
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=65;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=67;
 ALTER TABLE ContentCategory
   MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 UPDATE Content SET Name='ShopBilling', Script=NULL, Parameters=0
   WHERE Id=36;
+
+DELETE FROM MailSent WHERE Id>73;
+DELETE FROM MailSentTo WHERE MailSentId>73;
+DELETE FROM MailSentAttachment WHERE MailSentId>73;

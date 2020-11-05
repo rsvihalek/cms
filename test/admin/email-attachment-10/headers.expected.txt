@@ -1,0 +1,4 @@
+200
+Content-type: application/pdf
+content-disposition: attachment; filename="faktura-10012.pdf"
+Set-Cookie: session=bbb30104c51b4d08a8904a1edb460dc6

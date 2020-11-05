@@ -1,0 +1,21 @@
+{% if session.lang == 'en' %}
+{%   set Caption = 'Sent E-mails' %}
+{% else %}
+{%   set Caption = 'Odeslané e-maily' %}
+{% endif %}
+<table>
+  <caption>{{ Caption }}</caption>
+{% for mail in mails %}
+  <tr>
+    <td>{{ mail.id }}</td>
+    <td><a href='mailto:{{ mail.to }}'>{{ mail.to }}</a></td>
+    <td>{{ mail.timestamp }}</td>
+    <td>{{ mail.subject }}</td>
+    <td>
+{% for attachment in mail.attachments %}
+      <a href='{{ links.AdminMailAttachment }}/{{ attachment.id }}'>{{ attachment.name }}</a> ({{ attachment.size }})<br />
+{% endfor %}
+    </td>
+  </tr>
+{% endfor %}
+</table>

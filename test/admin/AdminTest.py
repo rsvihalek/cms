@@ -59,7 +59,7 @@ class AdminTest(PhpTest):
             action='create',
             post=post
         )
-        contentId = 65
+        contentId = 67
 
         # create czech template
         self.Page(
@@ -125,6 +125,18 @@ class AdminTest(PhpTest):
         self.Page(
             resource='/cs/administrace/novinky',
             subDirectory='news'
+        )
+
+        # e-mails
+        self.Page(
+            resource='cs/administrace/e-maily',
+            subDirectory='emails'
+        )
+
+        self.Page(
+            resource='cs/administrace/e-mail/priloha/10',
+            subDirectory='email-attachment-10',
+            extension='pdf'
         )
 
         self.Page(

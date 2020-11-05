@@ -1,5 +1,6 @@
 {% if session.lang == 'en' %}
 {%   set Heading = 'Administration' %}
+{%   set Emails = 'E-mails' %}
 {%   set News = 'News' %}
 {%   set Sites = 'Web Sites' %}
 {%   set SitesCategories = 'Categories' %}
@@ -7,6 +8,7 @@
 {%   set Logs = 'Logs' %}
 {% else %}
 {%   set Heading = 'Administrace' %}
+{%   set Emails = 'E-maily' %}
 {%   set News = 'Novinky' %}
 {%   set Sites = 'Weby' %}
 {%   set SitesCategories = 'Kategorizace' %}
@@ -19,6 +21,7 @@
   <a href='{{ links.AdminContent }}'>{{ texts.Content }}</a><br />
   &nbsp;&nbsp;<a href='{{ links.AdminContentCategories }}'>{{ texts.Categories }}</a><br />
   &nbsp;&nbsp;<a href='{{ links.AdminNews }}'>{{ News }}</a><br />
+  <a href='{{ links.AdminMails }}'>{{ Emails }}</a><br />
   {{ Sites }}<br />
   &nbsp;&nbsp;<a href='{{ links.AdminSitesCategories }}'>{{ SitesCategories }}</a><br />
   &nbsp;&nbsp;<a href='{{ links.AdminSitesImport }}'>{{ texts.AdminImportSites }}</a><br />

@@ -42,10 +42,12 @@ function mailSendTemplate($to, $template, $langid, $params=[], $attachments=null
   $mail->Body = $html;
 
   // create record for the e-mail to be sent
-  $insert = "INSERT INTO MailSent (" .
-            "Subject, Html) VALUES (" .
-            "'" . $subject . "', " .
-            "'" . $html . "')";
+  $datetime = $environment->getCurrentDateTime();
+  $insert = sprintf("INSERT INTO MailSent (Timestamp, Subject, Html) " .
+                    "VALUES ('%s', '%s', '%s')",
+                    $datetime->format('Y-m-d H:i:s'),
+                    $subject,
+                    $html);
   sqlExecute($insert);
   $sentmailid = sqlInsertId();
 

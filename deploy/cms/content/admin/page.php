@@ -18,6 +18,7 @@ class PageAdmin extends Page
     $this->links['AdminSummary'] = '';
     $this->links['AdminContent'] = '';
     $this->links['AdminContentCategories'] = '';
+    $this->links['AdminMails'] = '';
     $this->links['AdminNews'] = '';
     $this->links['AdminSitesCategories'] = '';
     $this->links['AdminSitesImport'] = '';
