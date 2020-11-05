@@ -76,7 +76,7 @@ class PageAdminMails extends PageAdmin
         $size         = $attachmentrow['Size'];
 
         $attachment = [
-          'id' => $attachmentid,
+          'id' =>   $attachmentid,
           'name' => $name,
           'size' => frontendSize($size)
         ];

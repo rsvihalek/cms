@@ -22,8 +22,8 @@ class PageAdminMailAttachment extends Page
                      "FROM MailSentAttachment msa LEFT OUTER JOIN FileNamed fn ON msa.FileNamedId=fn.Id " .
                      "LEFT OUTER JOIN File f ON fn.FileId=f.Id " .
                      "LEFT OUTER JOIN FileType ft ON f.Type=ft.Id " .
-                     "WHERE msa.Id=0x%s",
-                      $this->attachmentId);
+                     "WHERE msa.Id=%d",
+                     $this->attachmentId);
     $result = sqlSelect($query);
     if ($row = sqlFetchRow($result))
     {
