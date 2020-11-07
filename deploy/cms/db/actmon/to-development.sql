@@ -164,3 +164,5 @@ INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Publ
 INSERT INTO Content (Name,Script,Parameters) VALUES ('AdminMailAttachment','admin/mail-attachment.php', 1);
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'administration/e-mail/attachment', 57, 2, 1, 1);
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'administrace/e-mail/priloha', 57, 1, 1, 1);
+
+ALTER TABLE RemoteAddr ADD BannedUntil DATETIME DEFAULT NULL NULL;

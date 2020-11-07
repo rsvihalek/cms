@@ -44,7 +44,7 @@ function actmonBackEndAddrOnly()
     $backendaddr = actmonGetProperty(propertyBackEndAddr);
     $remoteaddr = $environment->getRemoteAddr();
   
-    logWarning('Backend (IP address \'' . $backendaddr . '\') script access denied for remote address: ' . $remoteaddr);
+    logWarning("Backend (IP address '$backendaddr') script access denied for remote address: $remoteaddr");
     $environment->exitScript(403);
   }
 }
@@ -55,18 +55,22 @@ function actmonRemoteAddrId()
   $addr = $environment->getRemoteAddr();
 
   // try to find existing record
+  $currentdatetime = $environment->getCurrentDateTime();
   $escapedAddr = sqlEscapeString($addr);
-  $select = "SELECT Id, Blacklisted FROM RemoteAddr WHERE IpAddress='" . $escapedAddr . "'";
+  $select = sprintf("SELECT Id, Blacklisted, BannedUntil>'%s' AS Banned FROM RemoteAddr WHERE IpAddress='%s'",
+                    $currentdatetime->format('Y-m-d H:i:s'),
+                    $escapedAddr);
   $result = sqlSelect($select);
   $row = sqlFetchRow($result);
   if (!empty($row))
   {
     $remoteaddrid = $row['Id'];
     $blacklisted  = $row['Blacklisted'];
+    $banned  =      $row['Banned'];
 
-    if ($blacklisted)
+    if ($blacklisted || $banned)
     {
-      logWarning("IP address blacklisted: " . $addr);
+      logWarning("IP address blacklisted: $addr");
       $environment->exitScript(403);
     }
   }
@@ -173,7 +177,7 @@ function actmonPurchase($source, $test = 0, $accountid = null)
 
 function actmonRedirect($url)
 {
-  header('Location: ' . $url, TRUE, 307);
+  header("Location: $url", TRUE, 307);
 }
 
 function actmonOSLabel($os, $architecture, $role, $major, $minor, $build)

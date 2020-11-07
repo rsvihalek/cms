@@ -22,7 +22,6 @@ class ExitException extends Exception
 
 class RedirectException extends ExitException
 {
-  private $httpStatus = 303;
   private $url = '';
 
   public function __construct(string $url, int $status = 303)
@@ -35,6 +34,14 @@ class RedirectException extends ExitException
   public function getUrl(): string
   {
     return $this->url;
+  }
+}
+
+class HackerException extends ExitException
+{
+  public function __construct(int $status = 403)
+  {
+    parent::__construct($status);
   }
 }
 
@@ -192,7 +199,7 @@ class Script extends ScriptOutput
   }
 };
 
-function scriptProcess()
+function scriptProcess(): void
 {
   global $environment;
   global $loglevel;
@@ -213,14 +220,25 @@ function scriptProcess()
     $status =  $script->getHttpStatus();
     $headers = $script->getHttpHeaders();
   }
+  catch(HackerException $exception)
+  {
+    $status = $exception->getHttpStatus();
+
+    $banneduntil = $environment->getCurrentDateTime();
+    $banneduntil->add(DateInterval::createFromDateString('10 minute'));
+    $update = sprintf("UPDATE RemoteAddr SET Hacker=1, BannedUntil='%s' " .
+                      "WHERE Id=%d",
+                      $banneduntil->format('Y-m-d H:i:s'));
+    sqlExecute($update);
+  }
   catch(RedirectException $exception)
   {
     $status = $exception->getHttpStatus();
     $url = $exception->getUrl();
-    logDebug('Redirect exception to URL: ' . $url . ', status ' . $status);
+    logDebug("Redirect exception to URL: $url, status $status");
 
     $headers = [
-      'Location: ' . $url
+      "Location: $url"
     ];
   }
   catch(ExitException $exception)

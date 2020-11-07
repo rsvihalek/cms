@@ -1,4 +1,5 @@
 from test.phptest import PhpTest
+import datetime
 
 class AnonymousTest(PhpTest):
     def __init__(self):
@@ -6,10 +7,13 @@ class AnonymousTest(PhpTest):
 
     def _Invoke(self, context):
 
+        dateTime = datetime.datetime(2020, 11, 7, 18, 55, 51)
+        self.SetCurrentTime(dateTime)
+
         # test redirect to https scheme
         self.Page(
             resource='/',
-            subDirectory='scheme_http',
+            subDirectory='root-http',
             scheme="http"
         )
 
@@ -42,6 +46,12 @@ class AnonymousTest(PhpTest):
         )
 
         self.Home()
+
+        self.Page(
+            resource='/cs/uvod',
+            subDirectory='home-http',
+            scheme="http"
+        )
 
         self.Page(
             resource='/cs/aktivity',

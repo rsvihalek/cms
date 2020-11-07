@@ -1,6 +1,8 @@
 <?php
 include_once(__DIR__ . '/../page.php');
 
+define('MAX_SUPPORTED_PARAMS', 2);
+
 class PageNotFoundException extends Exception
 {
   public function __construct($pathNotFound)
@@ -106,56 +108,49 @@ function pageCreate()
 
     // obtain name of page 
     $count = count($items);
-    if ($count > 0)
+    $conditions = [];
+    $maxparams = min(MAX_SUPPORTED_PARAMS, max($count - 1, 0));
+    for ($params = 0; $params <= $maxparams; ++$params)
     {
-      $conditions = [];
-      $maxparams = ($count > 1) ? 2 : ($count - 1);
-      for ($params = 0; $params <= $maxparams; ++$params)
+      // create page path without parameters
+      $pathitems = $items;
+      if ($params > 0)
       {
-        // create page path without parameters
-        $pathitems = $items;
-        if ($params > 0)
-        {
-          array_splice($pathitems, -$params);
-        }
-        $path = implode('/', $pathitems);
-
-        $condition = "ccp.Path='" . sqlEscapeString($path) . "' AND c.Parameters=" . $params;
-        array_push($conditions, $condition);
+        array_splice($pathitems, -$params);
       }
-      $select = sprintf("SELECT c.Id, c.Name, ccp.PathType " .
-                        "FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id " .
-                        "LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId " .
-                        "WHERE (sfc.SiteId=%d) AND (ccp.LanguageId=%d OR ccp.LanguageId IS NULL) AND ((%s)) " .
-                        "ORDER BY sfc.Priority ASC LIMIT 1",
-                        $site['id'],
-                        $langid,
-                        implode(') OR (', $conditions));
-      $result = sqlSelect($select);
-      $row = sqlFetchRow($result);
-      sqlFreeResult($result);
+      $path = implode('/', $pathitems);
 
-      if (empty($row))
-      {
-        throw new PageNotFoundException($uri);
-      }
-
-      $pagename = $row['Name'];
-      $pathtype = $row['PathType'];
-
-      // generate redirect if requested
-      if ($pathtype == 2)
-      {
-        $links = [
-          $pagename => ''
-        ];
-        frontendResolveLinks($links, $langid);
-        throw new RedirectException($links[$pagename]);
-      }
+      $condition = "ccp.Path='" . sqlEscapeString($path) . "' AND c.Parameters=" . $params;
+      array_push($conditions, $condition);
     }
-    else
+    $select = sprintf("SELECT c.Id, c.Name, ccp.PathType " .
+                      "FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id " .
+                      "LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId " .
+                      "WHERE (sfc.SiteId=%d) AND (ccp.LanguageId=%d OR ccp.LanguageId IS NULL) AND ((%s)) " .
+                      "ORDER BY sfc.Priority ASC LIMIT 1",
+                      $site['id'],
+                      $langid,
+                      implode(') OR (', $conditions));
+    $result = sqlSelect($select);
+    $row = sqlFetchRow($result);
+    sqlFreeResult($result);
+
+    if (empty($row))
     {
-      $pagename = 'PageHome';
+      throw new PageNotFoundException($uri);
+    }
+
+    $pagename = $row['Name'];
+    $pathtype = $row['PathType'];
+
+    // generate redirect if requested
+    if ($pathtype == 2)
+    {
+      $links = [
+        $pagename => ''
+      ];
+      frontendResolveLinks($links, $langid);
+      throw new RedirectException($links[$pagename]);
     }
 
     // obtain page definition
