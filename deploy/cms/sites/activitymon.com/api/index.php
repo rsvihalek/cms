@@ -11,6 +11,7 @@ class ApiScript extends Script
   public function handleAction($action)
   {
     global $environment;
+    global $request;
 
     $currentdatetime = $environment->getCurrentDateTime();
     
@@ -45,7 +46,7 @@ class ApiScript extends Script
       $lang =        $environment->getParam('lang');
 
       // obtain remote address id
-      $remoteaddrid = actmonRemoteAddrId();
+      $remoteaddrid = $request['remoteaddrid'];
 
       // prepare stuff for the activation XML
       $domtree = new DOMDocument('1.0', 'UTF-8');
@@ -390,7 +391,7 @@ class ApiScript extends Script
                 "AppVersionId, LanguageId, OSVersionId, Internal, " .
                 "nav, nis, n360, nss, ngc, avast, avg, eset, sedpc, avira, bitd, wdf, " .
                 "UninstallReason, UninstallEmail, UninstallComment) VALUES (" .
-                actmonRemoteAddrId() . ", " .
+                $request['remoteaddrid'] . ", " .
                 "'" . $product . "', " .
                 "'" . $operation . "', " .
                 sqlNullString($result) . ", " .
@@ -445,7 +446,7 @@ class ApiScript extends Script
   public function invoke()
   {
     global $environment;
-    global $requestbot;
+    global $request;
 
     parent::invoke();
 
@@ -456,7 +457,7 @@ class ApiScript extends Script
 
       // TODO: send warning e-mail
       $log = "Unknown API action '" . $action . "', user agent '" . $useragent . "'";
-      if ($requestbot)
+      if ($request['bot'])
       {
         logInformation($log);
       }

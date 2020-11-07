@@ -166,3 +166,43 @@ INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Publ
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'administrace/e-mail/priloha', 57, 1, 1, 1);
 
 ALTER TABLE RemoteAddr ADD BannedUntil DATETIME DEFAULT NULL NULL;
+
+ALTER TABLE ContentCategoryPath ADD Http BIT DEFAULT 0 NOT NULL;
+
+INSERT INTO Content (Name,Script,Parameters) VALUES ('BanIp','ban-ip.php', 0);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http) VALUES
+(4, 'wp-login.php', 58, NULL, 1, 1, 1),
+(4, 'wp-back.php', 58, NULL, 1, 1, 1),
+(4, 'wp_wrong_datlib.php', 58, NULL, 1, 1, 1),
+(4, 'wp-xmlrpc.php', 58, NULL, 1, 1, 1),
+(4, 'wp-admin/admin-ajax.php', 58, NULL, 1, 1, 1),
+(4, 'wp-admin/adminer.php', 58, NULL, 1, 1, 1),
+(4, 'wp-content/plugins/admin.php', 58, NULL, 1, 1, 1),
+(4, 'wp-content/mysql-adminer.php', 58, NULL, 1, 1, 1),
+(4, 'adminer.php', 58, NULL, 1, 1, 1),
+(4, 'mysql-adminer.php', 58, NULL, 1, 1, 1),
+(4, 'phpMyAdmin/scripts/setup.php', 58, NULL, 1, 1, 1),
+(4, 'phpmyadmin/scripts/setup.php', 58, NULL, 1, 1, 1),
+(4, 'phpmyadmin/url.php', 58, NULL, 1, 1, 1),
+(4, 'horde/imp/test.php', 58, NULL, 1, 1, 1),
+(4, 'cgi-bin/test-cgi.php', 58, NULL, 1, 1, 1),
+(4, 'shop/.env', 58, NULL, 1, 1, 1),
+(4, 'public/.env', 58, NULL, 1, 1, 1),
+(4, 'system/.env', 58, NULL, 1, 1, 1),
+(4, 'blog/.env', 58, NULL, 1, 1, 1),
+(4, 'sites/.env', 58, NULL, 1, 1, 1),
+(4, 'vendor/.env', 58, NULL, 1, 1, 1),
+(4, 'admin/.env', 58, NULL, 1, 1, 1),
+(4, 'test/.env', 58, NULL, 1, 1, 1),
+(4, 'laravel/.env', 58, NULL, 1, 1, 1),
+(4, 'api/.env', 58, NULL, 1, 1, 1),
+(4, '.env', 58, NULL, 1, 1, 1),
+(4, 'root.php', 58, NULL, 1, 1, 1),
+(4, 'ClientPage.php', 58, NULL, 1, 1, 1),
+(4, 'media-admin.php', 58, NULL, 1, 1, 1),
+(4, 'assets/images/accesson.php', 58, NULL, 1, 1, 1),
+(4, 'accesson.php', 58, NULL, 1, 1, 1),
+
+-- obsolete scripts
+(4, 'download.php', 58, NULL, 1, 1, 1),
+(4, 'shop.php', 58, NULL, 1, 1, 1);

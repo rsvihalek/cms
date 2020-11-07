@@ -5,7 +5,7 @@ function logEvent($severity, $text)
   global $db;
   global $environment;
   global $loglevel;
-  global $requestid;
+  global $request;
 
   if (empty($loglevel))
   {
@@ -17,7 +17,7 @@ function logEvent($severity, $text)
     $currentDateTime = $environment->getCurrentDateTime();
     $timestamp = $currentDateTime->format('Y-m-d H:i:s');
 
-    if (empty($requestid))
+    if (empty($request))
     {
       $insert = 'INSERT INTO Log (Timestamp, Resource, RemoteAddr, Severity, Text) VALUES (' .
                 '"' . $timestamp . '", ' .
@@ -29,7 +29,7 @@ function logEvent($severity, $text)
     {
       $insert = 'INSERT INTO SiteRequestLog (Timestamp, RequestId, Severity, Text) VALUES (' .
                 '"' . $timestamp . '", ' .
-                $requestid . ', ' .
+                $request['id'] . ', ' .
                 $severity . ', ' .
                 '"' . mysqli_real_escape_string($db, $text) . '")';
     }

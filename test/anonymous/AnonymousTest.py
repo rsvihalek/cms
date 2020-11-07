@@ -9,8 +9,32 @@ class AnonymousTest(PhpTest):
 
         dateTime = datetime.datetime(2020, 11, 7, 18, 55, 51)
         self.SetCurrentTime(dateTime)
+        self.SetRemoteAddr('10.11.12.13')
+
+        # test IP address ban
+        sessionUuid = '683346acd83b4369872511f3a1997065'
+        self.PrepareSessionUuid(sessionUuid)
+        self.Page(
+            resource='/wp-login.php',
+            subDirectory='ban-ip'
+        )
+
+        # IP address has to be banned for 10 minutes
+        dateTime = datetime.datetime(2020, 11, 7, 19, 4, 51)
+        self.SetCurrentTime(dateTime)
+        self.Home(
+            subDirectory='ban-ip-home'
+        )
+        # TODO: test access from another IP address
+
+        # home page has to accessible after 10 minutes
+        dateTime = datetime.datetime(2020, 11, 7, 19, 5, 52)
+        self.SetCurrentTime(dateTime)
+        self.Home()
+        self.SessionUuid(None)
 
         # test redirect to https scheme
+        self.SetRemoteAddr('1.2.3.4')
         self.Page(
             resource='/',
             subDirectory='root-http',
@@ -22,7 +46,7 @@ class AnonymousTest(PhpTest):
         self.PrepareSessionUuid(sessionUuid)
         self.Page(
             resource='/neznama/stranka',
-            subDirectory='page_not_found'
+            subDirectory='page-not-found'
         )
 
         # test redirect from the root to the home page
@@ -44,8 +68,6 @@ class AnonymousTest(PhpTest):
             subDirectory='method_HEAD',
             method="HEAD"
         )
-
-        self.Home()
 
         self.Page(
             resource='/cs/uvod',

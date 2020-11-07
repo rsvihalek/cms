@@ -9,7 +9,7 @@ class CloudScript extends Script
   public function invoke()
   {
     global $environment;
-    global $requestid;
+    global $request;
 
     // obtain posted data
     $act = $environment->getParam('act');
@@ -18,7 +18,7 @@ class CloudScript extends Script
     if (!empty($xml))
     {
       // store the file as the failed one
-      $failedFile = sprintf('%s%d.xml', $environment->getPathActivitiesFailed(), $requestid);
+      $failedFile = sprintf('%s%d.xml', $environment->getPathActivitiesFailed(), $request['id']);
       $file = fopen($failedFile, 'wt');
       fwrite($file, $xml);
       fclose($file);
@@ -29,7 +29,7 @@ class CloudScript extends Script
       // mark obtained XML as processed
       if ($processed)
       {
-        $successFile = sprintf('%s%d.xml', $environment->getPathActivitiesSuccess(), $requestid);
+        $successFile = sprintf('%s%d.xml', $environment->getPathActivitiesSuccess(), $request['id']);
         rename($failedFile, $successFile);
       }
     }

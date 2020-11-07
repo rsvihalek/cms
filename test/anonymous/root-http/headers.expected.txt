@@ -1,2 +1,2 @@
 303
-Location: https://dev.activitymon.com/
+Location: https://dev.activitymon.com/cs/uvod

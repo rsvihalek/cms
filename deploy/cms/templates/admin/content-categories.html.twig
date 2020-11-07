@@ -11,6 +11,7 @@
   <caption>{{ Caption }}</caption>
 {% for category in categories %}
   <tr>
+    <td>{{ category.id }}</td>
     <td>{{ category.name }}</td>
     <td>
       <form method='post'>

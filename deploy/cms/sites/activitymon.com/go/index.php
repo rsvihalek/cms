@@ -83,38 +83,6 @@ class RedirectScript extends Script
       'url' => $url
     ];
     $this->renderTemplateToOutput('go.html.twig', $args);
-
-    // send notification e-mail for human client
-    /*if (!$requestbot)
-    {
-      // create notification e-mail content
-      notificationHtmlStart();
-
-      notificationHtmlTableStart();
-      notificationHtmlTableRow('Redirect', $to);
-      notificationHtmlTableRow('Language', $lang);
-      notificationHtmlTableRow('Source', $src);
-      notificationHtmlTableRow('User Agent', $_SERVER['HTTP_USER_AGENT']);
-      notificationHtmlTableRow('Remote IP address', $_SERVER["REMOTE_ADDR"]);
-      notificationHtmlTableRow('Application version', $appver);
-      notificationHtmlTableRow('Operating System', $os);
-      notificationHtmlTableRow('Customer Number', $cn);
-      notificationHtmlTableRow('Activation Key Hash', $akh);
-      notificationHtmlTableRow('Installation GUID', $guid);
-      notificationHtmlTableRow('Internal Request Id', $requestid);
-
-      $query = $_SERVER["QUERY_STRING"];
-      $link = '<a href="https://go.ActivityMon.com/?' . $query . '">' . $query . '</a>';
-      notificationHtmlTableRow('Query String', $link);
-
-      notificationHtmlTableEnd();
-
-      $html .= "Redirected to URL: <a href=\"" . $url . "\">" . $url . "</a><br />\n";
-
-      notificationHtmlEnd();
-
-      notificationMail('go.ActivityMon.com notification', $html);
-    }*/
   }
 }
 function scriptCreate()

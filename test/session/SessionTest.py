@@ -22,7 +22,7 @@ class SessionTest(PhpTest):
         self.Accounting('accounting1')
 
         # test access from other IP address
-        self.RemoteAddr('9.8.7.6')
+        self.SetRemoteAddr('9.8.7.6')
         sessionUuid = '30d67e1f68a64db1b60e4d58a3fc49b6'
         self.PrepareSessionUuid(sessionUuid)
         self.Accounting('accounting_accessdenied1')

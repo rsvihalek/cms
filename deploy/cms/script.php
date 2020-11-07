@@ -62,7 +62,7 @@ class Script extends ScriptOutput
     global $site;
     global $db;
     global $environment;
-    global $requestid;
+    global $request;
 
     // create database connection
     if (empty($db))
@@ -101,7 +101,7 @@ class Script extends ScriptOutput
       }
     }
   
-    if (empty($requestid))
+    if (empty($request))
     {
       $schemeid = $environment->isHttps() ? 1 : 0;
   
@@ -143,7 +143,7 @@ class Script extends ScriptOutput
         else
         {
           $useragentid = $row['Id'];
-          $bot = $row['Bot'];
+          $bot =         $row['Bot'];
         }
         sqlFreeResult($result);
 
@@ -154,10 +154,11 @@ class Script extends ScriptOutput
       $referer = $environment->getHttpReferer();
   
       // create script request record
+      $remoteaddr = actmonRemoteAddrTransaction();
       $insert = sprintf("INSERT INTO SiteRequest (RemoteAddrId, MethodId, SchemeId, SiteHash, Resource, UserAgentId, Post, " .
                         "Cookies, Referer) " .
                         "VALUES(%d, %s, %d, 0x%s, '%s', %d, %s, %s, %s)",
-                        actmonRemoteAddrIdTransaction(),
+                        $remoteaddr['id'],
                         sqlNull($methodid),
                         $schemeid,
                         $site['id'],
@@ -168,9 +169,27 @@ class Script extends ScriptOutput
                         sqlNullString(sqlEscapeString($referer)));
       sqlExecute($insert);
 //      mysqli_query(sqlConnection(), $insert);
-  
       $requestid = sqlInsertId();
-      $GLOBALS['requestbot'] = $bot;
+
+      $request = [
+        'id' =>           $requestid,
+        'referer' =>      $referer,
+        'bot' =>          $bot,
+        'useragent' =>    $useragent,
+        'remoteaddrid' => $remoteaddr['id']
+      ];
+
+      if ($remoteaddr['blacklisted'])
+      {
+        logWarning("IP address blacklisted: " . $remoteaddr['ipaddr']);
+        $environment->exitScript(403);
+      }
+
+      if ($remoteaddr['banned'])
+      {
+        logWarning("IP address banned: " . $remoteaddr['ipaddr']);
+        $environment->exitScript(403);
+      }
 
       if (is_null($methodid) || ($methodid >= 4))
       {
@@ -203,7 +222,7 @@ function scriptProcess(): void
 {
   global $environment;
   global $loglevel;
-  global $requestid; // TODO: this should be probably taken from script object
+  global $request;
 
   $status = 500;
   $output = '';
@@ -228,7 +247,8 @@ function scriptProcess(): void
     $banneduntil->add(DateInterval::createFromDateString('10 minute'));
     $update = sprintf("UPDATE RemoteAddr SET Hacker=1, BannedUntil='%s' " .
                       "WHERE Id=%d",
-                      $banneduntil->format('Y-m-d H:i:s'));
+                      $banneduntil->format('Y-m-d H:i:s'),
+                      $request['remoteaddrid']);
     sqlExecute($update);
   }
   catch(RedirectException $exception)
@@ -265,7 +285,7 @@ function scriptProcess(): void
   $update = sprintf("UPDATE SiteRequest SET ResponseStatus=%d " .
                     "WHERE Id=%d",
                     $status,
-                    $requestid);
+                    $request['id']);
   sqlExecute($update);
 
   // store script output if requested
@@ -273,7 +293,7 @@ function scriptProcess(): void
   {
     // store the output into the file
     // TODO: obtain some usable file extensions
-    $dumpFile = sprintf('%s%d.htm', $environment->getPathOutput(), $requestid);
+    $dumpFile = sprintf('%s%d.htm', $environment->getPathOutput(), $request['id']);
     $file = fopen($dumpFile, 'wb');
     fwrite($file, $output);
     fclose($file);

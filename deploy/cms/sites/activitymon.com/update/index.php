@@ -7,14 +7,14 @@ class ScriptUpdate extends Script
   public function invoke()
   {
     global $environment;
-    global $requestbot;
+    global $request;
 
     // allow access just for 
     $useragent = $environment->getHttpUserAgent();
     if ($useragent != 'ActivityMon')
     {
       $log = 'Access denied, user agent is not ActivityMon: ' . $useragent;
-      if ($requestbot)
+      if ($request['bot'])
       {
         logInformation($log);
       }
@@ -151,7 +151,7 @@ class ScriptUpdate extends Script
                 "AppVersionId, Source, Activation, CustomerNo, Hash, OSVersionId, " .
                 "nav, nis, n360, nss, ngc, avast, avg, eset, sedpc, avira, bitd, wdf) " .
                 "VALUES (" .
-                actmonRemoteAddrId() . ", " .
+                $request['remoteaddrid'] . ", " .
                 $setupreleaseid . ", " .
                 (empty($fingerprint) ? "NULL" : "UNHEX('" . $fingerprint . "')") . ", " .
                 "UNHEX(REPLACE('" . $guid . "', '-', '')), " .
@@ -179,38 +179,6 @@ class ScriptUpdate extends Script
     // send obtained XML to the client
     $this->appendToOutput($xml);
     logInformation('Update request successfully handled');
-
-    // create notification e-mail content
-    /*notificationHtmlStart();
-
-    notificationHtmlTableStart();
-    notificationHtmlTableRow('Update Request Version', $version);
-    notificationHtmlTableRow('Product', $product);
-    notificationHtmlTableRow('Language', $lang);
-    notificationHtmlTableRow('Source', $src);
-    notificationHtmlTableRow('User Agent', $_SERVER['HTTP_USER_AGENT']);
-    notificationHtmlTableRow('Remote IP address', $_SERVER["REMOTE_ADDR"]);
-    notificationHtmlTableRow('Application version', $appver);
-    notificationHtmlTableRow('Operating System', $os);
-    notificationHtmlTableRow('Customer Number', $cn);
-    notificationHtmlTableRow('Activation Key Hash', $akh);
-    notificationHtmlTableRow('Installation GUID', $guid);
-    notificationHtmlTableRow('Query String', $_SERVER["QUERY_STRING"]);
-    notificationHtmlTableRow('Internal Request Id', $requestid);
-    notificationHtmlTableEnd();
-
-    $xml = str_replace('&', '&amp;', $xml);
-    $xml = str_replace('<', '&lt;', $xml);
-    $xml = str_replace('>', '&gt;', $xml);
-    $xml = str_replace("\t", "&nbsp;&nbsp;&nbsp;", $xml);
-    $xml = str_replace("\n", "<br />\n", $xml);
-
-    $html .= $xml;
-
-    notificationHtmlEnd();
-
-    // send notification e-mail
-    notificationMail("update.ActivityMon.com notification", $html);*/
   }
 }
 function scriptCreate()

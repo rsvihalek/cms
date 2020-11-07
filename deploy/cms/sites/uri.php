@@ -73,17 +73,11 @@ function pageCreate()
     // obtain page URI
     $uri = $environment->getRequestUri();
     logDebug('Uri: ' . $uri);
-    $path = strtok($uri, '?');
+    $originalpath = strtok($uri, '?');
 
     // TODO: check path for invalid characters
 
-    // redirect to https
-    if (!$environment->isHttps())
-    {
-      $url = "https://" . $environment->getHttpHost() . $path;
-      throw new RedirectException($url);
-    }
-    $path = ltrim($path, '/');
+    $path = ltrim($originalpath, '/');
 
     // obtain language
     $langid = $site['deflangid'];
@@ -123,7 +117,7 @@ function pageCreate()
       $condition = "ccp.Path='" . sqlEscapeString($path) . "' AND c.Parameters=" . $params;
       array_push($conditions, $condition);
     }
-    $select = sprintf("SELECT c.Id, c.Name, ccp.PathType " .
+    $select = sprintf("SELECT c.Id, c.Name, ccp.PathType, ccp.Http " .
                       "FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id " .
                       "LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId " .
                       "WHERE (sfc.SiteId=%d) AND (ccp.LanguageId=%d OR ccp.LanguageId IS NULL) AND ((%s)) " .
@@ -142,6 +136,7 @@ function pageCreate()
 
     $pagename = $row['Name'];
     $pathtype = $row['PathType'];
+    $http =     $row['Http'];
 
     // generate redirect if requested
     if ($pathtype == 2)
@@ -150,7 +145,25 @@ function pageCreate()
         $pagename => ''
       ];
       frontendResolveLinks($links, $langid);
-      throw new RedirectException($links[$pagename]);
+
+      // redirect to https
+      if ($environment->isHttps())
+      {
+        $url = $links[$pagename];
+      }
+      else
+      {
+        $url = "https://" . $environment->getHttpHost() . $links[$pagename];
+      }
+
+      throw new RedirectException($url);
+    }
+
+    // if HTTP cannot be used and it is used by thic connection generate just redirect
+    if (!$http && !$environment->isHttps())
+    {
+      $url = "https://" . $environment->getHttpHost() . $originalpath;
+      throw new RedirectException($url);
     }
 
     // obtain page definition
@@ -162,24 +175,26 @@ function pageCreate()
     $row = sqlFetchRow($result);
     sqlFreeResult($result);
 
-    if (!empty($row))
+    if (empty($row))
     {
-      $script = $row['Script'];
-      if (empty($script))
-      {
-        $title = $row['Title'];
-        $html =  $row['Content'];
-        $page = new PageStatic($title, $html);
-      }
-      else
-      {
-        $params = $row['Parameters'];
-        $parameters = $items;
-        array_splice($parameters, 0, -$params);
+      // TODO: handle this case
+    }
 
-        $scriptpath = __DIR__ . '/../content/' . $script;
-        include_once($scriptpath);
-      }
+    $script = $row['Script'];
+    if (empty($script))
+    {
+      $title = $row['Title'];
+      $html =  $row['Content'];
+      $page = new PageStatic($title, $html);
+    }
+    else
+    {
+      $params = $row['Parameters'];
+      $parameters = $items;
+      array_splice($parameters, 0, -$params);
+
+      $scriptpath = __DIR__ . '/../content/' . $script;
+      include_once($scriptpath);
     }
   }
   catch(PageNotFoundException $exception)

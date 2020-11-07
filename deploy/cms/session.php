@@ -8,6 +8,7 @@ define('COOKIE_SESSION', 'session');
 function sessionCreate()
 {
   global $environment;
+  global $request;
   global $site;
 
   // obtain user session identifier
@@ -22,7 +23,7 @@ function sessionCreate()
                     "VALUES (0x%s, 0x%s, %d, %d, '%s')",
                     $sessionuuid,
                     $site['id'],
-                    actmonRemoteAddrId(),
+                    $request['remoteaddrid'],
                     $langid,
                     $currentDateTime->format('Y-m-d H:i:s'));
   sqlExecute($insert);

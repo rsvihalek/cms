@@ -80,8 +80,8 @@ class HttpEnvironment extends Environment
 
   public function getRequestId()
   {
-    global $requestid;
-    return $requestid;
+    global $request;
+    return $request['id'];
   }
 
   public function createDatabaseCredentials($database, $password)

@@ -153,7 +153,7 @@ class PhpTest(object):
     def Host(self, host):
         self.groupDefinition['host'] = host
 
-    def RemoteAddr(self, remoteAddr):
+    def SetRemoteAddr(self, remoteAddr):
         self.groupDefinition['remoteaddr'] = remoteAddr
 
     def Page(self, resource, subDirectory, action=None, get=None, post=None, files=None, method=None, scheme='https',

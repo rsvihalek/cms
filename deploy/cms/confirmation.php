@@ -4,6 +4,7 @@ include_once 'mail.php';
 function confirmAccount($user, $password, $type, $mailtemplate, $cartUuid=null)
 {
   global $environment;
+  global $request;
   global $session;
 
   $confirmation = $environment->generateUuid();
@@ -26,7 +27,7 @@ function confirmAccount($user, $password, $type, $mailtemplate, $cartUuid=null)
   $insert = "INSERT INTO Confirmation (Guid, Type, RemoteAddrId, MailSentId) VALUES (" .
             "UNHEX('" . $confirmation . "'), " .
             $type . ", " .
-            actmonRemoteAddrId() . ", " .
+            $request['remoteaddrid'] . ", " .
             $mailid . ")";
   sqlExecute($insert);
 

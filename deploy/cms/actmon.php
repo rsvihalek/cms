@@ -49,7 +49,7 @@ function actmonBackEndAddrOnly()
   }
 }
 
-function actmonRemoteAddrId()
+function actmonRemoteAddr()
 {
   global $environment;
   $addr = $environment->getRemoteAddr();
@@ -62,40 +62,40 @@ function actmonRemoteAddrId()
                     $escapedAddr);
   $result = sqlSelect($select);
   $row = sqlFetchRow($result);
-  if (!empty($row))
-  {
-    $remoteaddrid = $row['Id'];
-    $blacklisted  = $row['Blacklisted'];
-    $banned  =      $row['Banned'];
-
-    if ($blacklisted || $banned)
-    {
-      logWarning("IP address blacklisted: $addr");
-      $environment->exitScript(403);
-    }
-  }
   sqlFreeResult($result);
 
-  // insert new record when not found
-  if (empty($remoteaddrid))
+  if (empty($row))
   {
     $insert = "INSERT INTO RemoteAddr (IpAddress) VALUES (" .
               "'" . $escapedAddr . "')";
     sqlExecute($insert);
 
-    $remoteaddrid = sqlInsertId();
+    $remoteaddr = [
+      'id' =>          sqlInsertId(),
+      'blacklisted' => 0,
+      'banned' =>      0,
+    ];
   }
+  else
+  {
+    $remoteaddr = [
+      'id' =>          $row['Id'],
+      'blacklisted' => $row['Blacklisted'],
+      'banned' =>      $row['Banned'],
+    ];
+  }
+  $remoteaddr['ipaddr'] = $addr;
 
-  return $remoteaddrid;
+  return $remoteaddr;
 }
 
-function actmonRemoteAddrIdTransaction()
+function actmonRemoteAddrTransaction()
 {
   sqlBeginTransaction();
-  $remoteaddrid = actmonRemoteAddrId();
+  $remoteaddr = actmonRemoteAddr();
   sqlCommitTransaction();
 
-  return $remoteaddrid;
+  return $remoteaddr;
 }
 
 function actmonSerializeVersion($version)
@@ -142,6 +142,7 @@ function actmonAppVersionId($version)
 function actmonPurchase($source, $test = 0, $accountid = null)
 {
   global $environment;
+  global $request;
 
   // obtain Id of the purchase source
   $select = "SELECT Id FROM PurchaseSource WHERE Name='" . $source . "'";
@@ -165,7 +166,7 @@ function actmonPurchase($source, $test = 0, $accountid = null)
   $insert = "INSERT INTO Purchase (Guid, Timestamp, RemoteAddrId, AccountId, SourceId, Test) VALUES (" .
     "UNHEX('" . $purchaseguid . "'), " .
     "'" . $datetime->format('Y-m-d H:i:s') . "', ".
-    actmonRemoteAddrId() . ", " .
+    $request['remoteaddrid'] . ", " .
     sqlNull($accountid) . ", " .
     $sourceid . ", " .
     $test . ")";
