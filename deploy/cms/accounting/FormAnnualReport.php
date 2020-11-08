@@ -42,27 +42,77 @@ class FormAnnualReport extends Form
         'type' =>  'money'
       ],
       [
+        'name' =>  '1.6',
+        'label' => 'Odvedené DPH',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  '1.7',
+        'label' => 'Celkem včetně odvedeného DPH',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  '1.8',
+        'label' => 'Měsíčně včetně odvedeného DPH',
+        'type' =>  'money'
+      ],
+      [
         'name' =>  '2.',
-        'label' => 'Zálohy na příští rok',
+        'label' => 'Příjmy',
         'type' =>  'label'
       ],
       [
         'name' =>  '2.1',
-        'label' => 'Záloha na zdravotní pojištění',
+        'label' => 'Roční obrat',
         'type' =>  'money'
       ],
       [
         'name' =>  '2.2',
-        'label' => 'Záloha na sociální pojištění',
+        'label' => 'Roční příjem',
         'type' =>  'money'
       ],
       [
         'name' =>  '2.3',
-        'label' => 'Měsíčně',
+        'label' => 'Měsíční příjem',
         'type' =>  'money'
       ],
       [
         'name' =>  '2.4',
+        'label' => 'Odečtené DPH',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  '2.5',
+        'label' => 'Roční příjem včetně odečteného DPH',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  '2.6',
+        'label' => 'Měsíční příjem včetně odečteného DPH',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  '3.',
+        'label' => 'Zálohy na příští rok',
+        'type' =>  'label'
+      ],
+      [
+        'name' =>  '3.1',
+        'label' => 'Záloha na zdravotní pojištění',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  '3.2',
+        'label' => 'Záloha na sociální pojištění',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  '3.3',
+        'label' => 'Měsíčně',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  '3.4',
         'label' => 'Záloha na daň z příjmu',
         'type' =>  'money'
       ],
@@ -83,23 +133,71 @@ class FormAnnualReport extends Form
     $incomeTax = $incomeReport->getTax();
     $this->storeResultFloat('1.3', $incomeTax);
 
-    $total = $healthInsurance + $socialInsurance + $incomeTax;
-    $this->storeResultFloat('1.4', $total);
+    $totalTaxes = $healthInsurance + $socialInsurance + $incomeTax;
+    $this->storeResultFloat('1.4', $totalTaxes);
 
-    $monthly = $total / 12.0;
-    $this->storeResultFloat('1.5', $monthly);
+    $monthlyTaxes = $totalTaxes / 12.0;
+    $this->storeResultFloat('1.5', $monthlyTaxes);
+
+    $vatIssued = $this->sumInvoicesVat(2);
+    $vatReceived = $this->sumInvoicesVat(3);
+    $vatPayed = $vatIssued - $vatReceived;
+    $this->storeResultFloat('1.6', $vatPayed);
+
+    $totalTaxesVat = $totalTaxes + $vatPayed;
+    $this->storeResultFloat('1.7', $totalTaxesVat);
+
+    $monthlyTaxes = $totalTaxes / 12.0;
+    $this->storeResultFloat('1.8', $monthlyTaxes);
+
+    $income = $incomeReport->getIncome();
+    $this->storeResultFloat('2.1', $income);
+
+    $income -= $totalTaxes;
+    $this->storeResultFloat('2.2', $income);
+
+    $incomeMonthly = $income / 12.0;
+    $this->storeResultFloat('2.3', $incomeMonthly);
+
+    $this->storeResultFloat('2.4', $vatReceived);
+
+    $income += $vatReceived;
+    $this->storeResultFloat('2.5', $income);
+
+    $incomeMonthly = $income / 12.0;
+    $this->storeResultFloat('2.6', $incomeMonthly);
 
     $healthInsurance = $healthReport->getNextDeposit();
-    $this->storeResultFloat('2.1', $healthInsurance);
+    $this->storeResultFloat('3.1', $healthInsurance);
 
     $socialInsurance = $socialReport->getNextDeposit();
-    $this->storeResultFloat('2.2', $socialInsurance);
+    $this->storeResultFloat('3.2', $socialInsurance);
 
     $total = $healthInsurance + $socialInsurance;
-    $this->storeResultFloat('2.3', $total);
+    $this->storeResultFloat('3.3', $total);
 
     $incomeTax = $incomeReport->getNextDeposit();
-    $this->storeResultFloat('2.4', $incomeTax);
+    $this->storeResultFloat('3.4', $incomeTax);
+  }
+
+  private function sumInvoicesVat(int $type)
+  {
+    $select = sprintf("SELECT SUM(ii.Price * ii.Quantity * ii.Vat) AS Vat " .
+                      "FROM Invoice2Item ii LEFT OUTER JOIN Invoice2 i ON ii.InvoiceUuid=i.Uuid " .
+                      "LEFT OUTER JOIN SubjectBilling sb ON i.SubjectAccountUuid=sb.Uuid " .
+                      "LEFT OUTER JOIN Subject s ON sb.SubjectUuid=s.Uuid " .
+                      "WHERE s.AccountId=%d AND i.Type=%d AND i.Accounted>='%s' AND i.Accounted<'%s'",
+                      $this->accountId,
+                      $type,
+                      $this->minDateString,
+                      $this->maxDateString);
+    $result = sqlSelect($select);
+    $row = sqlFetchRow($result);
+    sqlFreeResult($result);
+
+    $vat = $this->roundUp($row['Vat']);
+
+    return $vat;
   }
 }
 

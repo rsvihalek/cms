@@ -11,6 +11,9 @@
 {%   set Delete = 'Delete' %}
 {%   set Templates = 'Templates' %}
 {%   set Paths = 'URIs' %}
+{%   set Published = 'Published' %}
+{%   set Uri = 'URI' %}
+{%   set Category = 'Category' %}
 {% else %}
 {%   set Content = 'Jméno obsahu' %}
 {%   set Name = 'Jméno' %}
@@ -24,6 +27,9 @@
 {%   set Delete = 'Odstranit' %}
 {%   set Templates = 'Šablony' %}
 {%   set Paths = 'URIs' %}
+{%   set Published = 'Publikováno' %}
+{%   set Uri = 'URI' %}
+{%   set Category = 'Kategorie' %}
 {% endif %}
 <form method='post'>
   <input type='hidden' id='action' name='action' value='save' />
@@ -63,10 +69,16 @@
 
 <table>
   <caption>{{ Paths }}</caption>
+  <tr>
+    <th>{{ Published }}</th>
+    <th>{{ Language }}</th>
+    <th>{{ Uri }}</th>
+    <th>{{ Category }}</th>
+  </tr>
 {% for path in paths %}
   <tr>
     <td>{{ path.published }}</td>
-    <td>{{ path.language }}</td>
+    <td>{% if path.language == '' %}{{ Neutral }}{% else %}{{ path.language }}{% endif %}</td>
     <td>{{ path.uri }}</td>
     <td>{{ path.category }}</td>
   </tr>

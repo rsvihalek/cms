@@ -350,8 +350,18 @@ class Form
 
   protected function roundUp($number): float
   {
+    if (empty($number))
+    {
+      $number = 0.0;
+    }
+
     $number += 0.999;
     return floatval(intval($number));
+  }
+
+  protected function roundUp100($number): float
+  {
+    return $this->roundUp($number / 100.0) * 100.0;
   }
 
   protected function forEachMonth($lambda): void

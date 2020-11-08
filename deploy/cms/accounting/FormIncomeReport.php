@@ -118,7 +118,9 @@ class FormIncomeReport extends Form
     $sales = $this->sumInvoices();
     $this->storeResultFloat('101', $sales);
 
-    $spent = $this->roundUp($sales * 0.6);
+    $top = 2000000.0;
+    $salesTop = min($sales, $top);
+    $spent = $this->roundUp($salesTop * 0.6);
     $this->storeResultFloat('102', $spent);
 
     $income = $sales - $spent;
@@ -206,7 +208,7 @@ class FormIncomeReport extends Form
 
   public function getNextDeposit(): float
   {
-    return $this->getTax() * 0.4;
+    return $this->roundUp100($this->getTax() * 0.4);
   }
 }
 
