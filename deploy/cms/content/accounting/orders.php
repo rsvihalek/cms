@@ -108,7 +108,7 @@ class PageAccountingOrders extends PageAccounting
       sqlExecute($insert);
 
       // create hardcoded invoice item
-      $label = "CoolPeople.cz, programování C++";
+      $label = "Objednávka č. 10478, programování C++";
       $price = 9500;
       $vat = 0.21;
       $insert = sprintf("INSERT INTO Invoice2Item (InvoiceUuid, Label, Quantity, Price, Vat) " .

@@ -83,18 +83,18 @@ class AccountingTest(PhpTest):
         ]
         self.Page(
             resource='/cs/ucetnictvi/objednavky',
-            subDirectory='orders_coolpeople',
+            subDirectory='orders-coolpeople',
             action='purchase',
             post=post
         )
 
         self.MarkPurchaseAsPayed(
             purchaseUuid='ac4eb8cc68ad44e186b6b9992570ea22',
-            subDirectory='orders_coolpeoplepayed'
+            subDirectory='orders-coolpeoplepayed'
         )
         self.MarkPurchaseAsTest(
             purchaseUuid='ac4eb8cc68ad44e186b6b9992570ea22',
-            subDirectory='orders_coolpeoplemarktest'
+            subDirectory='orders-coolpeoplemarktest'
         )
         self.DeleteTestPurchases()
 
