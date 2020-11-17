@@ -93,9 +93,9 @@ class AnonymousTest(PhpTest):
         )
 
         self.Page('/cs/ke-stazeni', 'download')
-        self.Page('/cs/ke-stazeni/rodicovska-kontrola', 'download_parental')
-        self.Page('/cs/ke-stazeni/sledovani-zamestnancu', 'download_commercial')
-        self.Page('/cs/ke-stazeni/sledovani-site', 'download_network')
+        self.Page('/cs/ke-stazeni/rodicovska-kontrola', 'download-parental')
+        self.Page('/cs/ke-stazeni/sledovani-zamestnancu', 'download-commercial')
+        self.Page('/cs/ke-stazeni/sledovani-site', 'download-network')
 
         self.Page('/cs/podpora', 'support')
 
