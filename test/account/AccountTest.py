@@ -12,7 +12,7 @@ class AccountTest(PhpTest):
         self.PrepareSessionUuid(session1Uuid)
         self.Page(
             resource='/cs/ucet/registrace',
-            subDirectory='registration_form'
+            subDirectory='registration-form'
         )
         self.SessionUuid(session1Uuid)
 
@@ -23,7 +23,7 @@ class AccountTest(PhpTest):
         ]
         self.Page(
             resource='/cs/ucet/registrace',
-            subDirectory='registration_invalidemail',
+            subDirectory='registration-invalidemail',
             action='register',
             post=post
         )
@@ -35,7 +35,7 @@ class AccountTest(PhpTest):
         ]
         self.Page(
             resource='/cs/ucet/registrace',
-            subDirectory='registration_diffpassword',
+            subDirectory='registration-diffpassword',
             action='register',
             post=post
         )
@@ -72,7 +72,7 @@ class AccountTest(PhpTest):
         ])
         self.Confirmation(
             confirmationUuid=confirmationUuid,
-            subDirectory='confirmation_alreadyregistered'
+            subDirectory='confirmation-alreadyregistered'
         )
         self.SessionUuid(session2Uuid)
 
@@ -80,7 +80,7 @@ class AccountTest(PhpTest):
 
         # try to change password with invalid old password
         self.ChangePassword(
-            subDirectory='pswdchange_invalid',
+            subDirectory='pswdchange-invalid',
             oldPassword='old',
             newPassword1='third',
             newPassword2='third'
@@ -88,7 +88,7 @@ class AccountTest(PhpTest):
 
         # try to change password with different new passwords
         self.ChangePassword(
-            subDirectory='pswdchange_diff',
+            subDirectory='pswdchange-diff',
             oldPassword='old',
             newPassword1='third',
             newPassword2='diff'
@@ -175,7 +175,7 @@ class AccountTest(PhpTest):
         self.PrepareSessionUuid(session3Uuid)
         self.Confirmation(
             confirmationUuid=confirmationUuid,
-            subDirectory='reset_confirm'
+            subDirectory='reset-confirm'
         )
 
         self.Logout('reset_logout')

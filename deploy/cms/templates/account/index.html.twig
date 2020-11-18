@@ -1,0 +1,26 @@
+{% if session.lang == 'en' %}
+{%   set Heading = 'Account' %}
+{%   set Summary = 'Summary' %}
+{%   set Settings = 'Settings' %}
+{%   set Login = 'Login' %}
+{%   set Logout = 'Logout' %}
+{%   set Register = 'Register' %}
+{% else %}
+{%   set Heading = 'Účet' %}
+{%   set Summary = 'Přehled' %}
+{%   set Settings = 'Nastavení' %}
+{%   set Login = 'Přihlásit se' %}
+{%   set Logout = 'Odhlásit' %}
+{%   set Register = 'Vytvořit účet' %}
+{% endif %}
+<h2>{{ Heading }}</h2>
+<div class='content'>
+{% if session.anonymous %}
+  <a href='{{ links.AccountLogin }}'>{{ Login }}</a><br />
+  <a href='{{ links.AccountRegistration }}'>{{ Register }}</a><br />
+{% else %}
+  <a href='{{ links.Account }}'>{{ Summary }}</a><br />
+  <a href='{{ links.AccountSettings }}'>{{ Settings }}</a><br />
+  <a href='{{ links.AccountLogout }}'>{{ Logout }}</a><br />
+{% endif %}
+</div>

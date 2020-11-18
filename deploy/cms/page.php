@@ -66,7 +66,6 @@ class Page extends ScriptOutput
     'Keywords' => '',
     'News' => '',
     'Accounting' => '',
-    'AccountingDesc' => '',
   );
   protected $links = array(
     'PageHome' => '',
@@ -77,9 +76,9 @@ class Page extends ScriptOutput
     'Support' => '',
     'AdminSummary' => '',
     'Account' => '',
+    'AccountLogin' => '',
     'AccountLogout' => '',
     'AccountRegistration' => '',
-    'AccountSettings' => '',
     'OlderEvents' => '',
     'Accounting' => '',
   );
@@ -131,17 +130,15 @@ class Page extends ScriptOutput
     $result = sqlSelect($select);
 
     $row = sqlFetchRow($result);
-    while (!empty($row))
+    while ($row = sqlFetchRow($result))
     {
         $variable = $row['Variable'];
         $text =     $row['Text'];
 
         $this->texts[$variable] = $text;
-        //logDebug($variable . " => " . $this->texts[$variable]);
-
-        $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
+    frontendWarnEmpty($this->texts);
 
     if (sizeof($this->links) > 0)
     {

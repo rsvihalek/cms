@@ -15,7 +15,7 @@ class SessionTest(PhpTest):
 
         dateTime = datetime.datetime(2020, 5, 20, 10, 48, 15)
         self.SetCurrentTime(dateTime)
-        self.LoginAsAdmin('admin_login1')
+        self.LoginAsAdmin('admin-login1')
 
         dateTime = datetime.datetime(2020, 5, 20, 12, 47, 49)
         self.SetCurrentTime(dateTime)
@@ -29,7 +29,7 @@ class SessionTest(PhpTest):
 
         dateTime = datetime.datetime(2020, 5, 20, 14, 47, 45)
         self.SetCurrentTime(dateTime)
-        self.LoginAsAdmin('admin_login2')
+        self.LoginAsAdmin('admin-login2')
 
         dateTime = datetime.datetime(2020, 5, 20, 12, 50, 30)
         self.SetCurrentTime(dateTime)

@@ -60,10 +60,10 @@ class ShareItTest(PhpTest):
         
         self.Confirmation(
             confirmationUuid=confirmationUuid,
-            subDirectory='assign_confirmation'
+            subDirectory='assign-confirmation'
         )
 
-        self.Home(subDirectory='assign_home')
+        self.AccountSummary(subDirectory='assign-account')
 
         # cleanup: login as administrator and delete testing purchases
         self.SessionUuid(None)
@@ -72,13 +72,13 @@ class ShareItTest(PhpTest):
         self.LoginAsAdmin()
 
         # check if ActivityMon Parental has been assigned to the account
-        self.Home()
+        self.AccountSummary()
 
-        self.MarkPurchaseAsPayed(parentalControlPurchaseUuid, 'admin_parental_payed')
-        #self.MarkPurchaseAsPayed(terminalServerPurchaseUuid, 'admin_terminal_payed')
+        self.MarkPurchaseAsPayed(parentalControlPurchaseUuid, 'admin-parental-payed')
+        #self.MarkPurchaseAsPayed(terminalServerPurchaseUuid, 'admin-terminal-payed')
 
         self.DeleteTestPurchases()
-        self.Logout('admin_logout')
+        self.Logout('admin-logout')
 
     def Purchase(self, productName, subDirectory, productId, purchaseId, purchaseUuid, activationKeyUuid,
         quantity=1, email='lojza@company.cz'):

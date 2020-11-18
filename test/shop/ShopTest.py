@@ -172,13 +172,13 @@ class ShopTest(PhpTest):
         )
 
         # cancel the order from the home page
-        self.Home()
+        self.AccountSummary()
 
         post = [
             'action=cancelorder',
             'purchase=c61a2cb47b0348b89f639441df4d7a62'
         ]
-        self.Home('home_cancel', post)
+        self.AccountSummary('account-summary-cancel', post)
 
         # test successfull ActivityMon Parental Control activation key purchase
         parentalKeyPurchaseUuid='ce1a12bfc5d1493eba29ebf5c6102024'

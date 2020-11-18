@@ -20,7 +20,6 @@ class PageShopContact extends PageShopBase
     $this->texts['MustAgree'] = '';
     $this->texts['InvalidVatId'] = '';
     $this->texts['ConfirmationSent'] = '';
-    $this->texts['EnterContacts'] = '';
     $this->texts['AgreeTerms'] = '';
 
     $this->links['ShopCart'] = '';

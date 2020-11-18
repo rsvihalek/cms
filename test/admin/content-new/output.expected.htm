@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="UTF-8" />
-<title>Obsah - ActivityMon Account</title>
+<title>Obsah | www.ActivityMon.com</title>
 <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/account/v1/styles.css" />
 <link rel="icon" type="image/png" href="https://static.activitymon.com/account/favicon.ico" />
 <meta name="copyright" content="(c) Copyright 2009 - 2020 Roman Svihalek, ActivityMon Software" />
@@ -23,8 +23,8 @@
         <div id="site-description">Komplexní monitorovací řešení</div>
       </h1>
       </td><td class="headeraccount">
-        <a href="/cs/ucet/nastaveni" title="">info@activitymon.com</a>
-        <a href="/cs/ucet/odhlasit" title="">Odhlásit</a>
+        <a href="/cs/ucet">info@activitymon.com</a>
+        <a href="/cs/ucet/odhlasit">Odhlásit</a>
     <br /><br />
       <a href='/cs/obchod/1-ze-3-nakupni-kosik'><img src='https://static.activitymon.com/img/cart/48.png' align='right' width='40' />
       0,00 Kč včetně DPH<br />
@@ -72,8 +72,13 @@
   <caption>Obsahové uzly</caption>
   <tr>
     <td><a href='/cs/administrace/obsah/uzel/26'>Account</a></td>
-    <td>user.php</td>
+    <td>account/summary.php</td>
     <td>0</td>
+  </tr>
+  <tr>
+    <td><a href='/cs/administrace/obsah/uzel/23'>AccountConfirmation</a></td>
+    <td>account/confirmation.php</td>
+    <td>1</td>
   </tr>
   <tr>
     <td><a href='/cs/administrace/obsah/uzel/15'>Accounting</a></td>
@@ -161,23 +166,28 @@
     <td>1</td>
   </tr>
   <tr>
+    <td><a href='/cs/administrace/obsah/uzel/59'>AccountLogin</a></td>
+    <td>account/login.php</td>
+    <td>0</td>
+  </tr>
+  <tr>
     <td><a href='/cs/administrace/obsah/uzel/27'>AccountLogout</a></td>
     <td>account/logout.php</td>
     <td>0</td>
   </tr>
   <tr>
     <td><a href='/cs/administrace/obsah/uzel/24'>AccountPasswordReset</a></td>
-    <td>password-reset.php</td>
+    <td>account/password-reset.php</td>
     <td>0</td>
   </tr>
   <tr>
     <td><a href='/cs/administrace/obsah/uzel/22'>AccountRegistration</a></td>
-    <td>registration.php</td>
+    <td>account/registration.php</td>
     <td>0</td>
   </tr>
   <tr>
     <td><a href='/cs/administrace/obsah/uzel/25'>AccountSettings</a></td>
-    <td>settings.php</td>
+    <td>account/settings.php</td>
     <td>0</td>
   </tr>
   <tr>
@@ -266,11 +276,6 @@
     <td>0</td>
   </tr>
   <tr>
-    <td><a href='/cs/administrace/obsah/uzel/23'>Confirmation</a></td>
-    <td>confirmation.php</td>
-    <td>1</td>
-  </tr>
-  <tr>
     <td><a href='/cs/administrace/obsah/uzel/17'>Download</a></td>
     <td>download.php</td>
     <td>0</td>
@@ -306,47 +311,47 @@
     <td>0</td>
   </tr>
   <tr>
-    <td><a href='/cs/administrace/obsah/uzel/59'>MailAccount</a></td>
+    <td><a href='/cs/administrace/obsah/uzel/60'>MailAccount</a></td>
     <td></td>
     <td>0</td>
   </tr>
   <tr>
-    <td><a href='/cs/administrace/obsah/uzel/62'>MailAccountingForms</a></td>
+    <td><a href='/cs/administrace/obsah/uzel/63'>MailAccountingForms</a></td>
     <td></td>
     <td>0</td>
   </tr>
   <tr>
-    <td><a href='/cs/administrace/obsah/uzel/61'>MailAccountReset</a></td>
+    <td><a href='/cs/administrace/obsah/uzel/62'>MailAccountReset</a></td>
     <td></td>
     <td>0</td>
   </tr>
   <tr>
-    <td><a href='/cs/administrace/obsah/uzel/60'>MailAccountShop</a></td>
+    <td><a href='/cs/administrace/obsah/uzel/61'>MailAccountShop</a></td>
     <td></td>
     <td>0</td>
   </tr>
   <tr>
-    <td><a href='/cs/administrace/obsah/uzel/66'>MailCustomInvoice</a></td>
+    <td><a href='/cs/administrace/obsah/uzel/67'>MailCustomInvoice</a></td>
     <td></td>
     <td>0</td>
   </tr>
   <tr>
-    <td><a href='/cs/administrace/obsah/uzel/67'>MailNoSubscription</a></td>
+    <td><a href='/cs/administrace/obsah/uzel/68'>MailNoSubscription</a></td>
     <td></td>
     <td>0</td>
   </tr>
   <tr>
-    <td><a href='/cs/administrace/obsah/uzel/63'>MailOrder</a></td>
+    <td><a href='/cs/administrace/obsah/uzel/64'>MailOrder</a></td>
     <td></td>
     <td>0</td>
   </tr>
   <tr>
-    <td><a href='/cs/administrace/obsah/uzel/64'>MailOrderCancel</a></td>
+    <td><a href='/cs/administrace/obsah/uzel/65'>MailOrderCancel</a></td>
     <td></td>
     <td>0</td>
   </tr>
   <tr>
-    <td><a href='/cs/administrace/obsah/uzel/65'>MailPayment</a></td>
+    <td><a href='/cs/administrace/obsah/uzel/66'>MailPayment</a></td>
     <td></td>
     <td>0</td>
   </tr>
@@ -357,7 +362,7 @@
   </tr>
   <tr>
     <td><a href='/cs/administrace/obsah/uzel/16'>PageHome</a></td>
-    <td>home.php</td>
+    <td></td>
     <td>0</td>
   </tr>
   <tr>
@@ -406,7 +411,7 @@
     <td>0</td>
   </tr>
   <tr>
-    <td><a href='/cs/administrace/obsah/uzel/68'>TestNew</a></td>
+    <td><a href='/cs/administrace/obsah/uzel/69'>TestNew</a></td>
     <td></td>
     <td>0</td>
   </tr>

@@ -58,14 +58,14 @@ class AnonymousTest(PhpTest):
         # test unknown method (405)
         self.Page(
             resource='/cs/uvod',
-            subDirectory='method_unknown',
+            subDirectory='method-unknown',
             method="DELETEALL"
         )
 
         # test HEAD method
         self.Page(
             resource='/cs/uvod',
-            subDirectory='method_HEAD',
+            subDirectory='method-HEAD',
             method="HEAD"
         )
 
@@ -102,13 +102,13 @@ class AnonymousTest(PhpTest):
         self.Settings()
 
         self.Page(
-            resource='/cs/ucet',
-            subDirectory='login_form'
+            resource='/cs/ucet/prihlaseni',
+            subDirectory='login-form'
         )
 
         self.Host('rodicovska-kontrola.cz')
-        self.Home('rkcz_home')
+        self.Home('rkcz-home')
 
         self.Host('www.rodicovska-kontrola.cz')
-        self.Home('wwwrkcz_home')
+        self.Home('wwwrkcz-home')
         self.SessionUuid(None)

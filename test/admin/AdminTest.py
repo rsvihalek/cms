@@ -59,7 +59,7 @@ class AdminTest(PhpTest):
             action='create',
             post=post
         )
-        contentId = 68
+        contentId = 69
 
         # create czech template
         self.Page(
@@ -112,7 +112,7 @@ class AdminTest(PhpTest):
 
         # delete content category
         post = [
-            'category=9'
+            'category=11'
         ]
         self.Page(
             resource='cs/administrace/obsah/kategorie',

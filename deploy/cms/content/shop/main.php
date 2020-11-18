@@ -13,7 +13,6 @@ class PageShop extends PageShopBase
     parent::__construct();
 
     $this->texts['AgreeTerms'] = '';
-    $this->texts['ApplyCoupon'] = '';
     $this->texts['InvoiceProforma'] = '';
     $this->texts['Provider'] = '';
     $this->texts['Customer'] = '';

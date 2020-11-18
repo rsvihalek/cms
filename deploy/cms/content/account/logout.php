@@ -1,14 +1,13 @@
 <?php
-include_once(__DIR__ . '/../user.php');
+include_once(__DIR__ . '/login.php');
 
-class PageAccountLogout extends PageUser
+class PageAccountLogout extends PageAccountLogin
 {
   public function __construct()
   {
     parent::__construct();
 
     $this->texts['LoginTitle'] = '';
-    $this->texts['CreateAccount'] = '';
   }
 
   protected function title(): string
@@ -16,14 +15,11 @@ class PageAccountLogout extends PageUser
     return $this->texts['LoginTitle'];
   }
 
-  protected function generateBody(): string
+  protected function generateAccountBody(): string
   {
-    if (!sessionIsAnonymous())
-    {
-      sessionLogout();
-    }
+    sessionLogout();
 
-    return parent::generateBody();
+    return $this->loginForm();
   }
 }
 $page = new PageAccountLogout();

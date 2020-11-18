@@ -1,3 +1,0 @@
-303
-Location: /cs/uvod
-Set-Cookie: session=8f07ab728b0049f9aa62962d06b33703

@@ -316,4 +316,21 @@ function frontendResolveLinks(array &$links, int $langid): void
   }
   sqlFreeResult($result);
 }
+
+function frontendWarnEmpty($texts): void
+{
+  $empty = [];
+  foreach($texts as $key => $value)
+  {
+    if (empty($value))
+    {
+      array_push($empty, $key);
+    }
+  }
+
+  if (count($empty) > 0)
+  {
+    logWarning("There are empty keys: " . join(", ", $empty));
+  }
+}
 ?>

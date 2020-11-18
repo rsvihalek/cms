@@ -207,19 +207,26 @@ class PhpTest(object):
             post=post
         )
 
+    def AccountSummary(self, subDirectory='account-summary', post=None):
+        self.Page(
+            resource='/cs/ucet',
+            subDirectory=subDirectory,
+            post=post
+        )
+
     def Login(self, user, password, subDirectory='login'):
         post = [
             'user=' + user,
             'password=' + password
         ]
         self.Page(
-            resource='/cs/ucet',
+            resource='/cs/ucet/prihlaseni',
             subDirectory=subDirectory,
             action='login',
             post=post
         )
 
-    def LoginAsAdmin(self, subDirectory='admin_login'):
+    def LoginAsAdmin(self, subDirectory='admin-login'):
         self.Login(
             user='info@activitymon.com',
             password='info@activitymon.com',

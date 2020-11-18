@@ -37,11 +37,11 @@
       </h1>
       </td><td class="headeraccount">
 {% if session.anonymous %}
-        <a href="{{ links.Account }}" title="">{{ Login }}</a>
-        <a href="{{ links.AccountRegistration }}" title="">{{ texts.Registration }}</a>
+        <a href="{{ links.AccountLogin }}">{{ Login }}</a>
+        <a href="{{ links.AccountRegistration }}">{{ texts.Registration }}</a>
 {% else %}
-        <a href="{{ links.AccountSettings }}" title="">{{ session.user }}</a>
-        <a href="{{ links.AccountLogout }}" title="">{{ Logout }}</a>
+        <a href="{{ links.Account }}">{{ session.user }}</a>
+        <a href="{{ links.AccountLogout }}">{{ Logout }}</a>
 {% endif %}
     <br /><br />
       <a href='{{ links.ShopCart }}'><img src='https://static.activitymon.com/img/cart/48.png' align='right' width='40' />

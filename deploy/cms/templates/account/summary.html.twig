@@ -1,0 +1,98 @@
+{% if session.lang == 'en' %}
+{%   set AvailableActKeys = 'Owned Activation Keys' %}
+{%   set Product = 'Product' %}
+{%   set Details = 'Details' %}
+{%   set ActivationKey = 'Activation Key' %}
+{%   set Setups = 'Installation Package' %}
+{%   set Versions = 'Application versions asked for update' %}
+{%   set Products = 'Products Installations' %}
+{%   set Languages = 'Installations Languages' %}
+{%   set AvailableSubscriptions = 'Available Subscriptions' %}
+{%   set OrdersNoPayment = 'Not Yet Payed Orders' %}
+{%   set Ordered = 'Ordered' %}
+{%   set Products = 'Product(s)' %}
+{%   set Price = 'Price' %}
+{%   set Details = 'Details' %}
+{% else %}
+{%   set AvailableActKeys = 'Vlastněné aktivační klíče' %}
+{%   set Product = 'Produkt' %}
+{%   set Details = 'Detaily' %}
+{%   set ActivationKey = 'Aktivační klíč' %}
+{%   set Setups = 'Instalační balíky' %}
+{%   set Versions = 'Verze aplikace dotazující se na aktualizace' %}
+{%   set Products = 'Instalace podle produktů' %}
+{%   set Languages = 'Instalace podle jazyků' %}
+{%   set AvailableSubscriptions = 'Aktivní předplatné' %}
+{%   set OrdersNoPayment = 'Dosud neuhrazené objednávky' %}
+{%   set Ordered = 'Objednáno' %}
+{%   set Products = 'Produkt(y)' %}
+{%   set Price = 'Částka' %}
+{%   set Details = 'Detaily' %}
+{% endif %}
+{% if orders|length == 0 and subscriptions|length == 0 and actkeys|length == 0 %}
+<p>Zatím tu nemáte aktivní žádné naše produkty, ale stačí navštívit náš <a href='{{ links.Shop }}'>online obchod</a>
+nebo si zdarma nějaký náš produkt vyzkoušet.</p>
+{% else %}
+{% if orders|length > 0 %}
+<script>
+function cancelOrder(orderguid)
+{
+  if (confirm("Opravdu chcete zrušit objednávku?"))
+  {
+    //window.location.pathname = '/summary.php';
+    window.location.search = 'action=cancelorder&amp;purchase=' + orderguid;
+  }
+}
+</script>
+<table><caption>{{ OrdersNoPayment }}</caption>
+  <tr><th width="8">{{ Details }}</th>
+  <th width="7">{{ Ordered }}</th>
+  <th width="70">{{ Products }}</th>
+  <th width="10">{{ Price }}</th>
+  <th width="5">{# frontendEchoText('Ordered'); #}</th></tr>
+{% for order in orders %}
+  <tr>
+    <td><a href='{{ links.DownloadInvoice }}/{{ order.proforma.uuid|lower }}'><img src='https://static.activitymon.com/img/pdf/64.png' width='32' />{{ order.proforma.id }}</a></td>
+    <td>{{ order.created }}</td>
+    <td>{% for product in order.products %}{{ product.label }}{% if not loop.last %}<br />{% endif %}{% endfor %}</td>
+    <td>{{ order.totalvat }}</td>
+    <td><button type='button' onclick="cancelOrder('{{ order.uuid }}')">{{ texts.OrderCancel }}</button></td>
+  </tr>
+{% endfor %}
+</table>
+{% endif %}
+{% if subscriptions|length > 0 %}
+<table><caption>{{ AvailableSubscriptions }}</caption>
+{% for subscription in subscriptions %}
+  <tr>
+    <td><img src='https://static.activitymon.com/img/boxes/subscription.png' /></td>
+    <td>{{ subscription.validuntil }}</td>
+  </tr>
+{% endfor %}
+</table>
+{% endif %}
+{% if actkeys|length > 0 %}
+<table><caption>{{ AvailableActKeys }}</caption>
+  <tr>
+    <th>{{ Product }}</th>
+    <th>{{ Details }}</th>
+    <th>{{ ActivationKey }}</th>
+    <th>{{ Setups }}</th>
+  </tr>
+{% for actkey in actkeys %}
+  <tr>
+    <td>
+      <center><img src='{{ actkey.boxurl }}' width='80' /><br />
+      {{ actkey.producttype }}</center>
+    </td>
+    <td>
+      Počet licencí:{{ actkey.licenses }}<br />
+      Aktualizace: do {{ actkey.updateuntil }}<br />
+      Platnost: {{ actkey.validuntil }}</td>
+    <td><a href='{{ links.DownloadActKey }}/{{ actkey.uuid|lower }}'>{{ actkey.full }}</a></td>
+    <td>{% for setup in actkey.setups %}<a href='{{ setup.url }}'>{{ setup.build }} ({{ setup.released }})</a><br />{% endfor %}</td>
+    </tr>
+{% endfor %}
+</table>
+{% endif %}
+{% endif %}
