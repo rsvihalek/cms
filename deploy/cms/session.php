@@ -20,7 +20,7 @@ function sessionCreate()
 
   $currentDateTime = $environment->getCurrentDateTime();
   $insert = sprintf("INSERT INTO AccountUserSession(Guid, SiteFrontendId, RemoteAddrId, LanguageId, LastAccess) " .
-                    "VALUES (0x%s, 0x%s, %d, %d, '%s')",
+                    "VALUES (0x%s, %d, %d, %d, '%s')",
                     $sessionuuid,
                     $site['id'],
                     $request['remoteaddrid'],

@@ -3,7 +3,7 @@
 include_once(__DIR__ . '/../../chart.php');
 include_once(__DIR__ . '/page.php');
 
-class frontendAdminSummary extends PageAdmin
+class PageAdminSummary extends PageAdmin
 {
   public function __construct ()
   {
@@ -91,5 +91,5 @@ class frontendAdminSummary extends PageAdmin
     return $output;
   }
 }
-$page = new frontendAdminSummary();
+$page = new PageAdminSummary();
 ?>

@@ -235,7 +235,6 @@ INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Publ
 (4, 'assets/images/accesson.php', 58, NULL, 1, 1, 1),
 (4, 'accesson.php', 58, NULL, 1, 1, 1),
 (4, '.git/HEAD', 58, NULL, 1, 1, 1),
-(4, 'sitemap.xml', 58, NULL, 1, 1, 1),
 (4, 'wp-json/wp/v2/users', 58, NULL, 1, 1, 1),
 (4, '.listing', 58, NULL, 1, 1, 1),
 (4, 'misc/drupal.js', 58, NULL, 1, 1, 1),
@@ -478,3 +477,18 @@ DELETE FROM Html WHERE Id=129;
 DELETE FROM Html WHERE Id=130;
 
 UPDATE Content SET Script='account/confirmation.php', Name='AccountConfirmation' WHERE Id=23;
+
+ALTER TABLE SiteRequest ADD SiteId INT NULL AFTER SiteHash;
+UPDATE SiteRequest sr SET sr.SiteId=(SELECT s.Id FROM Site s WHERE s.Hash=sr.SiteHash);
+ALTER TABLE SiteRequest DROP COLUMN SiteHash;
+ALTER TABLE SiteRequest MODIFY COLUMN SiteId int(11) NOT NULL;
+
+DELETE FROM ScriptText WHERE Variable IN('Logs');
+
+CREATE TABLE SiteRequestScheme (
+	Id TINYINT NOT NULL,
+	Name varchar(10) NOT NULL
+)
+ENGINE=InnoDB;
+INSERT INTO SiteRequestScheme (Id, Name) VALUES(0, 'http');
+INSERT INTO SiteRequestScheme (Id, Name) VALUES(1, 'https');

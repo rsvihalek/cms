@@ -1,113 +1,107 @@
 <?php
 include_once(__DIR__ . '/page.php');
 
-function severity($value, $label, $name, $check)
+class PageAdminLogs extends PageAdmin
 {
-  echo('      <input type="checkbox" id="' . $name . '" name="' . $name . '" value="1"');
-  if ($check)
+  public function __construct ()
   {
-    echo(' checked');
-
-    $where = $GLOBALS['where'];
-    if (strlen($where) == 0)
-    {
-      $where = 'Severity IN (';
-    }
-    else
-    {
-      $where = $where . ',';
-    }
-    $where = $where . $value;
-    $GLOBALS['where'] = $where;
-  }
-  echo(" />\n");
-
-  echo('      <label for="' . $name . '">' . $label . '</label>' . "\n");
-}
-
-class frontendAdminLogs extends frontendAdminPage
-{
-  function title()
-  {
-    return frontendText('Logs');
+    parent::__construct();
   }
 
-  function handleAction($action)
+  protected function title(): string
   {
+    // TODO: make the title localizable
+    return 'Logy';
+  }
+
+  function handleAdminAction($action): bool
+  {
+    global $environment;
+
     if ($action == 'filter')
     {
       if (empty($_SESSION['logsorder']))
       {
-        $_SESSION['logsorder'] = 1;
+        $environment->setSession('logsorder', 1);
       }
-      $_SESSION['logsdebug2'] = $_GET['debug2'];
-      $_SESSION['logsdebug'] = $_GET['debug'];
-      $_SESSION['logsinfo'] = $_GET['info'];
-      $_SESSION['logswarn'] = $_GET['warn'];
-      $_SESSION['logserror'] = $_GET['error'];
-      $_SESSION['logscritical'] = $_GET['critical'];
-      $_SESSION['logspagesize'] = 50;
+      $environment->setSession('logsdebug2',   $this->checkParam('debug2'));
+      $environment->setSession('logsdebug',    $this->checkParam('debug'));
+      $environment->setSession('logsinfo',     $this->checkParam('info'));
+      $environment->setSession('logswarn',     $this->checkParam('warn'));
+      $environment->setSession('logserror',    $this->checkParam('error'));
+      $environment->setSession('logscritical', $this->checkParam('critical'));
+      $environment->setSession('logspagesize', 50);
 
-      return;
+      return true;
     }
 
-    parent::handleAction($action);
+    parent::handleAdminAction($action);
   }
 
-  function generateAdminBody()
+  protected function generateAdminBody(): string
   {
+    global $environment;
+    global $loglevel;
+
     // call parent implementation
     parent::generateAdminBody();
     
     // obtain filter settings from the session
-    $order = $_SESSION['logsorder'];
+    $order = $environment->getSession('logsorder');
     if (empty($order))
     {
-      $_SESSION['logsorder'] = 1;
-      $_SESSION['logsdebug2'] = 0;
-      $_SESSION['logsdebug'] = 0;
-      $_SESSION['logsinfo'] = 1;
-      $_SESSION['logswarn'] = 1;
-      $_SESSION['logserror'] = 1;
-      $_SESSION['logscritical'] = 1;
-      $_SESSION['logspagesize'] = 50;
+      $environment->setSession('logsorder', 1);
+      $environment->setSession('logsdebug2', 0);
+      $environment->setSession('logsdebug', 0);
+      $environment->setSession('logsinfo', 1);
+      $environment->setSession('logswarn', 1);
+      $environment->setSession('logserror', 1);
+      $environment->setSession('logscritical', 1);
+      $environment->setSession('logspagesize', 50);
   
-      $order = $_SESSION['logsorder'];
+      $order = $environment->getSession('logsorder');
     }
   
-    $debug2 = $_SESSION['logsdebug2'];
-    $debug = $_SESSION['logsdebug'];
-    $info = $_SESSION['logsinfo'];
-    $warn = $_SESSION['logswarn'];
-    $error = $_SESSION['logserror'];
-    $critical = $_SESSION['logscritical'];
-    $pagesize = $_SESSION['logspagesize'];
-?>
-  <form action="logs.php" method="get">
-    <input type="hidden" id="action" name="action" value="filter" />
+    $debug2 =   $environment->getSession('logsdebug2');
+    $debug =    $environment->getSession('logsdebug');
+    $info =     $environment->getSession('logsinfo');
+    $warn =     $environment->getSession('logswarn');
+    $error =    $environment->getSession('logserror');
+    $critical = $environment->getSession('logscritical');
+    $pagesize = $environment->getSession('logspagesize');
   
-    <table>
-      <tr><td>
-  <?php
+    $severities = [];
+    array_push($severities, $this->severity(0, 'debug2',   $debug2));
+    array_push($severities, $this->severity(1, 'debug',    $debug));
+    array_push($severities, $this->severity(2, 'info',     $info));
+    array_push($severities, $this->severity(3, 'warn',     $warn));
+    array_push($severities, $this->severity(4, 'error',    $error));
+    array_push($severities, $this->severity(5, 'critical', $critical));
   
-    // generate severity checkboxes
-    $GLOBALS['where'] = '';
-    severity(0, $GLOBALS['fe_LogDebug2'],      'debug2',   $debug2);
-    severity(1, $GLOBALS['fe_LogDebug'],       'debug',    $debug);
-    severity(2, $GLOBALS['fe_LogInformation'], 'info',     $info);
-    severity(3, $GLOBALS['fe_LogWarning'],     'warn',     $warn);
-    severity(4, $GLOBALS['fe_LogError'],       'error',    $error);
-    severity(5, $GLOBALS['fe_LogCritical'],    'critical', $critical);
-  
-    // prepare where statement
-    $where = $GLOBALS['where'];
+    // generate WHERE claause
+    $where = '';
+    foreach($severities as $severity)
+    {
+      if ($severity['checked'])
+      {
+        if (strlen($where) == 0)
+        {
+          $where = 'Severity IN (';
+        }
+        else
+        {
+          $where .= ',';
+        }
+        $where .= $severity['id'];
+      }
+    }
     if (strlen($where) == 0)
     {
       $where = ' 1';
     }
     else
     {
-      $where = $where . ')';
+      $where .= ')';
     }
   
   /*  $select = 'SELECT Script FROM Log GROUP BY Script ORDER BY Script ASC';
@@ -125,143 +119,107 @@ class frontendAdminLogs extends frontendAdminPage
   
     // obtain logs statistics
     $total = sqlSelectCount('SELECT COUNT(*) AS Count FROM SiteRequest');
-  //  $filtered = sqlSelectCount('SELECT COUNT(*) AS Count FROM Log WHERE ' . $where);
-  ?>
-      </td></tr>
-  
-      <tr><td>
-        <input type="submit" value="<?php frontendEchoText('Filter'); ?>" />
-      </td></tr>
-    </table>
-  
-  </form>
-  
-  <?php echo($filtered); ?> filtered log records from <?php echo($total); ?> total.<br />
-  
-  <table>
-  <?php
-    // TODO: allow user to select type of logs view
-    if (true)
-    {
-  ?>
-  <tr>
-  <!-- <th>Timestamp</th><th>Script</th><th>IP Address</th><th>Method</th> -->
-  <!-- <th>Severity</th> -->
-  <th>Log</th></tr>
-  <?php
-    $select = 'SELECT sr.Id, sr.Timestamp, s.Host, s.Path, sr.RemoteAddr, srm.Method, sr.Https, ua.Name AS UserAgent FROM ' .
-              'SiteRequest sr LEFT OUTER JOIN Script s ON sr.ScriptId=s.Id ' .
+//  $filtered = sqlSelectCount('SELECT COUNT(*) AS Count FROM Log WHERE ' . $where);
+
+    $select = 'SELECT sr.Id, sr.Timestamp, s.Dns, sr.Resource, srs.Name AS Scheme, ua.Name AS UserAgent, ' .
+              'ra.IpAddress, hm.Method, sr.ResponseStatus, sr.Referer ' .
+              'FROM SiteRequest sr LEFT OUTER JOIN Site s ON sr.SiteId=s.Id ' .
               'LEFT OUTER JOIN HttpMethod hm ON sr.MethodId=hm.Id ' .
               'LEFT OUTER JOIN UserAgent ua ON sr.UserAgentId=ua.Id ' .
+              'LEFT OUTER JOIN SiteRequestScheme srs ON sr.SchemeId=srs.Id ' .
+              'LEFT OUTER JOIN RemoteAddr ra ON sr.RemoteAddrId=ra.Id ' .
               'WHERE sr.Id IN (SELECT RequestId FROM SiteRequestLog WHERE ' . $where . ') ' .
-              ' ORDER BY sr.Id DESC ' .
+              'ORDER BY sr.Id DESC ' .
               'LIMIT ' . $pagesize;
     $result = sqlSelect($select);
 
     // do not log each query for the row
-    $GLOBALS['loglevel'] = 1;
+    $loglevel = 1;
 
     // generate table rows
-    $row = sqlFetchRow($result);
-    while (!empty($row))
+    $requests = [];
+    while ($row = sqlFetchRow($result))
     {
       // obtain row data
-      $reqid = $row['Id'];
+      $id =        $row['Id'];
       $timestamp = $row['Timestamp'];
-      $host = $row['Host'];
-      $path = $row['Path'];
-      $remoteaddr = $row['RemoteAddr'];
-      $method = $row['Method'];
-      $https = $row['Https'];
+      $scheme =    $row['Scheme'];
+      $dns =       $row['Dns'];
+      $resource =  $row['Resource'];
+      $ipaddress = $row['IpAddress'];
+      $method =    $row['Method'];
       $useragent = $row['UserAgent'];
+      $referer =   $row['Referer'];
+      $status =    $row['ResponseStatus'];
 
-      $url = ($https ? "https://" : "http://") . $host . $path;
-/*      echo("<tr>" .
-            "<td>" . $timestamp . "</td>" .
-            "<td>" . ($https ? "https://" : "http://") . $host . $path . "</td>" .
-            "<td>" . $remoteaddr . "</td>" .
-            "<td>" . $method . "</td><td>");*/
+      $url = "$scheme://$dns" . $resource;
 
-      $select = 'SELECT Severity, Text AS Log FROM ScriptRequestLog WHERE ' .
-                $where . 
-                ' AND RequestId=' . $reqid;
+      $select = "SELECT Timestamp, Severity, Text AS Log FROM SiteRequestLog WHERE $where " . 
+                "AND RequestId=$id";
       $logresult = sqlSelect($select);
 
       // generate table rows
-      $logs = '';
-      $logrow = sqlFetchRow($logresult);
-      while (!empty($logrow))
+      $logs = [];
+      while ($logrow = sqlFetchRow($logresult))
       {
         // obtain row data
-        $severity = $logrow['Severity'];
-        $log = $logrow['Log'];
+        $timestamp = $logrow['Timestamp'];
+        $severity =  $logrow['Severity'];
+        $logtext =   $logrow['Log'];
 
-        $logs .= htmlentities($log) . "<br />";
-
-        $logrow = sqlFetchRow($logresult);
+        $log = [
+          'timestamp' => $timestamp,
+          'severity' =>  $severity,
+          'text' =>      $logtext
+        ];
+        array_push($logs, $log);
       }
       sqlFreeResult($logresult);
 
-/*      echo("</td>" .
-            "</tr>\n");*/
-?>
-<tr><td><table><tr>
-
-<td><table>
-<tr><td><table><tr>
-<td><?php echo($timestamp); ?></td>
-<td><?php echo($method); ?></td>
-<td><a href="<?php echo($url); ?>"><?php echo($url); ?></a></td>
-<td><?php echo($remoteaddr); ?></td>
-</tr></table></td></tr>
-<tr><td><?php echo($useragent); ?></td></tr>
-<tr><td><?php echo($logs); ?></td></tr>
-</table></td>
-
-</tr></table></td></tr>
-<?php
-        $row = sqlFetchRow($result);
-      }
-      sqlFreeResult($result);
+      $request = [
+        'id' =>         $id,
+        'timestamp' =>  $timestamp,
+        'remoteaddr' => $ipaddress,
+        'url' =>        $url,
+        'scheme' =>     $scheme,
+        'method' =>     $method,
+        'dns' =>        $dns,
+        'resource' =>   $resource,
+        'useragent' =>  $useragent,
+        'status' =>     $status,
+        'referer' =>    $referer,
+        'logs' =>       $logs,
+      ];
+      array_push($requests, $request);
     }
-    else
-    {
-?>
-<tr><th>Timestamp</th><th>Script</th><th>IP Address</th><th>Severity</th><th>Log</th></tr>
-<?php
-      $select = 'SELECT Timestamp, Script, RemoteAddr, Severity, Text AS Log FROM Log ' .
-                $where .
-                ' ORDER BY Timestamp DESC';
-      $result = sqlSelect($select);
-  
-      // generate table rows
-      $row = sqlFetchRow($result);
-      while (!empty($row))
-      {
-        // obtain row data
-        $timestamp = $row['Timestamp'];
-        $script = $row['Script'];
-        $remoteaddr = $row['RemoteAddr'];
-        $severity = $row['Severity'];
-        $log = $row['Log'];
-  
-        echo("<tr>" .
-             "<td>" . $timestamp . "</td>" .
-             "<td>" . $script . "</td>" .
-             "<td>" . $remoteaddr . "</td>" .
-             "<td>" . $severity . "</td>" .
-             "<td>" . $log . "</td>" .
-             "</tr>\n");
-  
-        $row = sqlFetchRow($result);
-      }
-  
-      sqlFreeResult($result);
-    }
-?>
-</table>
-<?php
+    sqlFreeResult($result);
+
+    $args = [
+      'total' =>      $total,
+      'requests' =>   $requests,
+      'severities' => $severities,
+//      'filtered' => $filtered,
+    ];
+    return $this->renderTemplate('admin/logs.html.twig', $args);
+  }
+
+  private function checkParam($param): int
+  {
+    global $environment;
+
+    $value = $environment->getParam($param);
+    return empty($value) ? 0 : 1;
+  }
+
+  private function severity($id, $name, $checked)
+  {
+    $severity = [
+      'id' =>      $id,
+      'name' =>    $name,
+      'checked' => $checked,
+    ];
+    return $severity;
   }
 }
-$page = new frontendAdminLogs();
+$page = new PageAdminLogs();
 ?>

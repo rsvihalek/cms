@@ -141,70 +141,65 @@ class PageAccountSummary extends PageAccount
       $result = sqlSelect($select);
 
       $actkeys = [];
-      $row = sqlFetchRow($result);
-      if (!empty($row))
+      while ($row = sqlFetchRow($result))
       {
-        do {
+        // obtain activation key data
+        $actkeyguid =     $row['Uuid'];
+        $actkey =         $row['Full'];
+        $producttype =    $row['ProductType'];
+        $licenses =       $row['Licenses'];
+        $validuntil =     $row['ValidUntil'];
+        $updateuntil =    $row['UpdateUntil'];
+        $purchaseguid =   $row['PurchaseGuid'];
+        $boxurl =         $row['BoxUrl'];
+        $setupproductid = $row['SetupProductId'];
 
-          // obtain activation key data
-          $actkeyguid =     $row['Uuid'];
-          $actkey =         $row['Full'];
-          $producttype =    $row['ProductType'];
-          $licenses =       $row['Licenses'];
-          $validuntil =     $row['ValidUntil'];
-          $updateuntil =    $row['UpdateUntil'];
-          $purchaseguid =   $row['PurchaseGuid'];
-          $boxurl =         $row['BoxUrl'];
-          $setupproductid = $row['SetupProductId'];
+        if (empty($validuntil))
+        {
+          $validuntil = $this->texts['NeverExpires'];
+        }
+        else
+        {
+          $validuntil = frontendDate($validuntil);
+        }
 
-          if (empty($validuntil))
-          {
-            $validuntil = $this->texts['NeverExpires'];
-          }
-          else
-          {
-            $validuntil = frontendDate($validuntil);
-          }
+        // generate table of downloads for the activation key
+        $setups = [];
+        $select = sprintf("SELECT sv.Label AS Build, DATE(sr.Released) AS Released, srf.SetupUrl " .
+                          "FROM SetupReleaseFile srf LEFT OUTER JOIN SetupRelease sr ON srf.SetupReleaseId=sr.Id " .
+                          "LEFT OUTER JOIN SetupVersion sv ON sr.SetupVersionId=sv.Id " .
+                          "WHERE sr.Released<='%s' AND sr.Published AND sr.SetupProductId=%d AND srf.LanguageId=%d " .
+                          "ORDER BY sr.Released DESC LIMIT 5",
+                          $updateuntil,
+                          $setupproductid,
+                          $session['langid']);
+        $setresult = sqlSelect($select);
+        while ($setrow = sqlFetchRow($setresult))
+        {
+          $build =    $setrow['Build'];
+          $released = $setrow['Released'];
+          $url =      $setrow['SetupUrl'];
 
-          // generate table of downloads for the activation key
-          $setups = [];
-          $select = sprintf("SELECT sv.Label AS Build, DATE(sr.Released) AS Released, srf.SetupUrl " .
-                            "FROM SetupReleaseFile srf LEFT OUTER JOIN SetupRelease sr ON srf.SetupReleaseId=sr.Id " .
-                            "LEFT OUTER JOIN SetupVersion sv ON sr.SetupVersionId=sv.Id " .
-                            "WHERE sr.Released<='%s' AND sr.Published AND sr.SetupProductId=%d AND srf.LanguageId=%d " .
-                            "ORDER BY sr.Released DESC LIMIT 5",
-                            $updateuntil,
-                            $setupproductid,
-                            $session['langid']);
-          $setresult = sqlSelect($select);
-          while ($setrow = sqlFetchRow($setresult))
-          {
-            $build =    $setrow['Build'];
-            $released = $setrow['Released'];
-            $url =      $setrow['SetupUrl'];
-
-            $setup = [
-              'build' =>    $build,
-              'released' => frontendDate($released),
-              'url' =>      $url
-            ];
-            array_push($setups, $setup);
-          }
-          sqlFreeResult($setresult);
-
-          $actkey = [
-            'uuid' =>        $actkeyguid,
-            'full' =>        $actkey,
-            'boxurl' =>      $boxurl,
-            'producttype' => $producttype,
-            'licenses' =>    $licenses,
-            'updateuntil' => frontendDate($updateuntil),
-            'validuntil' =>  $validuntil,
-            'setups' =>      $setups
+          $setup = [
+            'build' =>    $build,
+            'released' => frontendDate($released),
+            'url' =>      $url
           ];
-          array_push($actkeys, $actkey);
+          array_push($setups, $setup);
+        }
+        sqlFreeResult($setresult);
 
-        } while ($row = sqlFetchRow($result));
+        $actkey = [
+          'uuid' =>        $actkeyguid,
+          'full' =>        $actkey,
+          'boxurl' =>      $boxurl,
+          'producttype' => $producttype,
+          'licenses' =>    $licenses,
+          'updateuntil' => frontendDate($updateuntil),
+          'validuntil' =>  $validuntil,
+          'setups' =>      $setups
+        ];
+        array_push($actkeys, $actkey);
       }
       sqlFreeResult($result);
 

@@ -49,12 +49,12 @@ def Invoke(dbConnectionInfo, setupDb, tests):
     test.databases.PrepareTestDb(dbConnectionInfo)
     
     testGroups = [
+        'admin', # this test should be the first because of the logs page
         'anonymous',
         'session',
         'account',
         'accounting',
         'activities',
-        'admin',
         'cart',
         'shop',
         'cron',

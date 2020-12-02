@@ -1,0 +1,85 @@
+{% if session.lang == 'en' %}
+{%   set Filter = 'Filter' %}
+{% else %}
+{%   set Filter = 'Filtr' %}
+{% endif %}
+{% set Debug2 = 'Debug2' %}
+{% set Debug = 'Debug' %}
+{% set Information = 'Information' %}
+{% set Warning = 'Warning' %}
+{% set Error = 'Error' %}
+{% set Critical = 'Critical' %}
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='filter' />
+  
+  <table>
+    <tr>
+      <!-- <th>Timestamp</th><th>Script</th><th>IP Address</th><th>Method</th> -->
+      <!-- <th>Severity</th> -->
+      <th>Log</th>
+    </tr>
+    <tr>
+      <td>
+{% for severity in severities %}
+{% if severity.id == 0 %}
+{%   set Name = Debug2 %}
+{% elseif severity.id == 1 %}
+{%   set Name = Debug %}
+{% elseif severity.id == 2 %}
+{%   set Name = Information %}
+{% elseif severity.id == 3 %}
+{%   set Name = Warning %}
+{% elseif severity.id == 4 %}
+{%   set Name = Error %}
+{% elseif severity.id == 5 %}
+{%   set Name = Critical %}
+{% endif %}
+        <label for='{{ severity.name }}'>{{ Name }}</label>
+        <input type='checkbox' id='{{ severity.name }}' name='{{ severity.name }}' {% if severity.checked %}checked {% endif %}/>&nbsp;&nbsp;
+{% endfor %}
+      </td>
+    </tr>
+  
+    <tr>
+      <td><input type="submit" value="{{ Filter }}" /></td>
+    </tr>
+  </table>
+</form>
+  
+  {{ filtered }} filtered log records from {{ total }} total.<br />
+  
+<table>
+{% for request in requests %}
+  <tr><td>
+    <table><tr>
+      <td><table>
+        <tr><td><table><tr>
+          <td>{{ request.timestamp }}</td>
+          <td>{{ request.method }}</td>
+          <td><a href='{{ request.url }}'>{{ request.url }}</a></td>
+          <td>{{ request.remoteaddr }}</td>
+        </tr></table></td></tr>
+        <tr><td>{{ request.useragent }}</td></tr>
+        <tr><td>
+{% for log in request.logs %}
+{% if log.severity == 0 %}
+{%   set Name = Debug2 %}
+{% elseif log.severity == 1 %}
+{%   set Name = Debug %}
+{% elseif log.severity == 2 %}
+{%   set Name = Information %}
+{% elseif log.severity == 3 %}
+{%   set Name = Warning %}
+{% elseif log.severity == 4 %}
+{%   set Name = Error %}
+{% elseif log.severity == 5 %}
+{%   set Name = Critical %}
+{% endif %}
+          {{ log.timestamp }} {{ Name }} {{ log.text }}<br />
+{% endfor %}
+        </td></tr>
+      </table></td>
+    </tr></table>
+  </td></tr>
+{% endfor %}
+</table>

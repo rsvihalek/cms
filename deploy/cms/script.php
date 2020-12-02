@@ -154,10 +154,11 @@ class Script extends ScriptOutput
       $referer = $environment->getHttpReferer();
   
       // create script request record
+      $datetime = $environment->getCurrentDateTime();
       $remoteaddr = actmonRemoteAddrTransaction();
-      $insert = sprintf("INSERT INTO SiteRequest (RemoteAddrId, MethodId, SchemeId, SiteHash, Resource, UserAgentId, Post, " .
-                        "Cookies, Referer) " .
-                        "VALUES(%d, %s, %d, 0x%s, '%s', %d, %s, %s, %s)",
+      $insert = sprintf("INSERT INTO SiteRequest (RemoteAddrId, MethodId, SchemeId, SiteId, Resource, UserAgentId, Post, " .
+                        "Cookies, Referer, TimeStamp) " .
+                        "VALUES(%d, %s, %d, %d, '%s', %d, %s, %s, %s, '%s')",
                         $remoteaddr['id'],
                         sqlNull($methodid),
                         $schemeid,
@@ -166,7 +167,8 @@ class Script extends ScriptOutput
                         sqlNull($useragentid),
                         sqlNullString(sqlEscapeString($environment->getPostData())),
                         sqlNullString(sqlEscapeString($environment->getCookies())),
-                        sqlNullString(sqlEscapeString($referer)));
+                        sqlNullString(sqlEscapeString($referer)),
+                        $datetime->format('Y-m-d H:i:s'));
       sqlExecute($insert);
 //      mysqli_query(sqlConnection(), $insert);
       $requestid = sqlInsertId();

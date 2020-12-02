@@ -129,7 +129,6 @@ class Page extends ScriptOutput
               "WHERE LanguageId IS NULL OR LanguageId=" . $session['langid'];
     $result = sqlSelect($select);
 
-    $row = sqlFetchRow($result);
     while ($row = sqlFetchRow($result))
     {
         $variable = $row['Variable'];

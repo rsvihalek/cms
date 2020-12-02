@@ -178,6 +178,22 @@ class AdminTest(PhpTest):
             subDirectory='coi',
         )
 
+        # logs
+        self.Page(
+            resource='cs/administrace/logy',
+            subDirectory='admin-logs'
+        )
+
+        post = [
+            'debug2=on',
+            'debug=on',
+        ]
+        self.Page(
+            resource='cs/administrace/logy',
+            subDirectory='admin-logs-filter',
+            action='filter'
+        )
+
         self.Logout()
 
     def DownloadInvoicePdf(self, invoiceUuid, subDirectory):
