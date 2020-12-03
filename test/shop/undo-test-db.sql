@@ -10,6 +10,9 @@ DELETE FROM Purchase WHERE Guid=0xc61a2cb47b0348b89f639441df4d7a62;
 DELETE FROM Subject WHERE Uuid=0x331d40cb1f0b4383aca5abd6918fa79c;
 DELETE FROM SubjectBilling WHERE Uuid=0x3c928f1551fc431fbcd814b3aaf7aab4;
 
+DELETE FROM Subject WHERE Uuid=0x795d951ad11b4b8cbbee26a39c42953e;
+DELETE FROM SubjectBilling WHERE Uuid=0x795d951ad11b4b8cbbee26a39c42953e;
+
 -- ActivityMon Parental Control activation key
 DELETE FROM Activation WHERE Guid=0x609e8421078547ae8dfb62fe4ac2f5eb;
 DELETE FROM Invoice2Item WHERE InvoiceUuid=0x847b6bdb402448929180e24ed4da99af;

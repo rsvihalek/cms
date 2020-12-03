@@ -13,7 +13,7 @@ class ShareItTest(PhpTest):
         parentalControlPurchaseUuid = 'b9990c0772944803b3430047c2a66e6c'
         self.Purchase(
             productName =       'ActivityMon Parental Control',
-            subDirectory =      'parental_control',
+            subDirectory =      'parental-control',
             productId =         '300323950',
             purchaseId =        '300323950',
             purchaseUuid =      parentalControlPurchaseUuid,
@@ -29,7 +29,7 @@ class ShareItTest(PhpTest):
         self.Purchase(
             productName =       'ActivityMon Terminal Server',
             quantity =          50,
-            subDirectory =      'terminal_server',
+            subDirectory =      'terminal-server',
             productId =         '300390140',
             purchaseId =        '651051183',
             purchaseUuid =      terminalServerPurchaseUuid,
@@ -53,7 +53,7 @@ class ShareItTest(PhpTest):
         ])
         self.Page(
             resource='/cs/ucet/registrace',
-            subDirectory='assign_registration',
+            subDirectory='assign-registration',
             action='register',
             post=post
         )

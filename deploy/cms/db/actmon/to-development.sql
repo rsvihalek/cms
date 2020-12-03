@@ -493,3 +493,8 @@ CREATE TABLE SiteRequestScheme (
 ENGINE=InnoDB;
 INSERT INTO SiteRequestScheme (Id, Name) VALUES(0, 'http');
 INSERT INTO SiteRequestScheme (Id, Name) VALUES(1, 'https');
+
+INSERT INTO `ShopCoupon` (`Uuid`, `Coupon`, `AccountId`, `ValidUntil`) VALUES
+(0xed05aa7ed50943e9ba6a56dc1d2fd4db, 'SOFECZDISTRIBUTOR30', 22, NULL);
+INSERT INTO `ProductShop` (`Guid`, `Enabled`, `ProductId`, `Subscription`, `Months`) VALUES
+(0xed05aa7ed50943e9ba6a56dc1d2fd4db, 1, 7, NULL, NULL);

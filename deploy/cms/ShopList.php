@@ -94,7 +94,8 @@ class ShopList
         $productUuid =  strtolower($row['ProductShopUuid']);
     
         // check for discount coupon
-        if ($productUuid == '87a5b7a4700b417394a78c32eb73b90a')
+        if (($productUuid == '87a5b7a4700b417394a78c32eb73b90a') ||
+            ($productUuid == 'ed05aa7ed50943e9ba6a56dc1d2fd4db'))
         {
           $couponRow = $row;
         }

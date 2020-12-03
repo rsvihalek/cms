@@ -5,6 +5,7 @@
 
 -- set accounts' passwords
 UPDATE AccountUser SET PasswordMd5=UNHEX('dcd9e8f9a88f48220b1eea4773890537') WHERE Login='info@activitymon.com';
+UPDATE AccountUser SET PasswordMd5=UNHEX('dcd9e8f9a88f48220b1eea4773890537') WHERE Login='obchod@sofe.cz';
 
 -- remove all user sessions
 DELETE FROM AccountUserSession;
