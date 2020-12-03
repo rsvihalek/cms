@@ -7,8 +7,108 @@ include_once(__DIR__ . '/actmon.php');
 // initialize twig templating engine stuff
 $loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/templates');
 $twig = new \Twig\Environment($loader, [
-    'cache' => $environment->getPathTwigCache(),
+    'cache' => $environment->getPathCacheTwig(),
 ]);
+$function = new \Twig\TwigFunction('path', function ($content) {
+  global $session;
+  global $site;
+
+  $sitemap = getSiteMap($site);
+
+  switch ($session['langid']) {
+  case 1: $language = 'cs'; break;
+  case 2: $language = 'en'; break;
+  }
+  $path = sprintf("/%s/%s",
+                  $language,
+                  $sitemap[$content][$session['langid']]);
+  return $path;
+});
+$twig->addFunction($function);
+
+function getSiteMap($site)
+{
+  global $environment;
+  global $request;
+  global $twig;
+
+  // generate site map file if needed
+  $sitefile = $environment->getPathCacheSites() . str_replace('.', '-', $site['dns']) . '.php';
+  if (!file_exists($sitefile))
+  {
+    $select = sprintf("SELECT ccp.Path, ccp.LanguageId, c.Name AS Content, l.Name AS Language " .
+                      "FROM ContentCategoryPath ccp LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId " .
+                      "LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id " .
+                      "LEFT OUTER JOIN Language l ON ccp.LanguageId=l.Id " .
+                      "WHERE sfc.SiteId=%d " .
+                      "ORDER BY sfc.Priority ASC, Language ASC, Path ASC",
+                      $site['id']);
+    $result = sqlSelect($select);
+
+    // build dictionary from the database query
+    $pathmap = [];
+    while ($row = sqlFetchRow($result))
+    {
+      $content =    $row['Content'];
+      $path =       $row['Path'];
+      $language =   $row['Language'];
+      $languageid = $row['LanguageId'];
+
+      if (empty($languageid))
+      {
+        $languageid = 0;
+      }
+
+      if (array_key_exists($content, $pathmap))
+      {
+        $pathmap[$content][$languageid] = $path;
+      }
+      else
+      {
+        $pathmap[$content] = [
+          $languageid => $path
+        ];
+      }
+    }
+    sqlFreeResult($result);
+
+    // build contents from the path dictionary
+    $contents = [];
+    foreach($pathmap as $name => $dictionary)
+    {
+      $languages = [];
+      foreach ($dictionary as $langid => $path)
+      {
+        $language = [
+          'id' =>   $langid,
+          'path' => $path
+        ];
+        array_push($languages, $language);
+      }
+
+      $content = [
+        'name' =>      $name,
+        'languages' => $languages
+      ];
+      array_push($contents, $content);
+    }
+
+    // generate temporary file
+    $tempfile = sprintf("%d-sites.tmp", $request['id']);
+    $file = fopen($tempfile, 'wt');
+    $args = [
+      'contents' => $contents
+    ];
+    fwrite($file, $twig->render('sitemap.php.twig', $args));
+    fclose($file);
+
+    // move temporary file to the proper location
+    rename($tempfile, $sitefile);
+  }
+
+  include($sitefile);
+  return $sitemap;
+}
 
 class ScriptOutput
 {

@@ -42,7 +42,7 @@ class AdminTest(PhpTest):
             subDirectory='actkey_parental'
         )
 
-        self.Page('cs/administrace', 'admin_summary')
+        self.Page('cs/administrace', 'admin-summary')
 
         # content
         self.Page('cs/administrace/obsah', 'content')

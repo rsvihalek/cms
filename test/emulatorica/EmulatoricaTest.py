@@ -14,7 +14,7 @@ class EmulatoricaTest(PhpTest):
         self.PrepareSessionUuid(sessionUuid)
         self.Page(
             resource='/unknown/page',
-            subDirectory='page_not_found'
+            subDirectory='page-not-found'
         )
 
         # test redirect from the root to the home page

@@ -450,6 +450,55 @@ function actmonRemoveDirectory($path)
   rmdir($path);
 }
 
+function actmonCleanupCacheTwig(): void
+{
+  global $environment;
+
+  $path = $environment->getPathCacheTwig();
+  $items = scandir($path);
+  foreach ($items as $item)
+  {
+    if (($item == '.') || ($item == '..'))
+    {
+      continue;
+    }
+
+    $itemPath = $path . $item;
+    if (is_dir($itemPath))
+    {
+      logDebug("Removing $itemPath directory");
+      actmonRemoveDirectory($itemPath);
+    }
+  }
+}
+
+function actmonCleanupCacheSites(): void
+{
+  global $environment;
+
+  $path = $environment->getPathCacheSites();
+  $items = scandir($path);
+  foreach ($items as $item)
+  {
+    if (($item == '.') || ($item == '..') || ($item == '.gitignore'))
+    {
+      continue;
+    }
+
+    $itemPath = $path . $item;
+    if (is_dir($itemPath))
+    {
+      logDebug("Removing $itemPath directory");
+      actmonRemoveDirectory($itemPath);
+    }
+    else
+    {
+      logDebug("Removing $itemPath file");
+      unlink($itemPath);
+    }
+  }
+}
+
 function actmonIsEmail(string $email): bool
 {
   return filter_var($email, FILTER_VALIDATE_EMAIL);

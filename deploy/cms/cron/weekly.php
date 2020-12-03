@@ -9,31 +9,10 @@ class ScriptCronWeekly extends ScriptCron
   
     logInformation('Starting weekly cron actions...');
   
-    $this->cleanupTwigCache();
+    actmonCleanupCacheTwig();
+    actmonCleanupCacheSites();
     
     logInformation('Weekly cron actions successfully finished...');
-  }
-
-  private function cleanupTwigCache(): void
-  {
-    global $environment;
-
-    $path = $environment->getPathTwigCache();
-    $items = scandir($path);
-    foreach ($items as $item)
-    {
-      if (($item == '.') || ($item == '..'))
-      {
-        continue;
-      }
-
-      $itemPath = $path . $item;
-      if (is_dir($itemPath))
-      {
-        logDebug("Removing $itemPath directory");
-        actmonRemoveDirectory($itemPath);
-      }
-    }
   }
 }
 ?>

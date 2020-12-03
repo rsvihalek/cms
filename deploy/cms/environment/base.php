@@ -7,20 +7,21 @@ include_once(__DIR__ . '/../sql.php');
 
 class Environment
 {
-  protected $httpHost      = 'undefined.cz';
-  protected $remoteAddr    = '0.0.0.0';
-  protected $https         = 1;
-  protected $session       = [];
-  protected $requestMethod = '';
-  protected $requestUri    = '';
-  protected $httpReferer   = '';
-  protected $httpUserAgent = 'unknown';
-  protected $authUser      = '';
-  protected $pathBlobs     = __DIR__ . '/../../blobs/';
-  protected $pathTwigCache = __DIR__ . '/../../cache/';
-  protected $pathTemp      = __DIR__ . '/../../temp/';
-  protected $pathBackup    = __DIR__ . '/../../backup/';
-  protected $pathDump      = __DIR__ . '/../../dump/';
+  protected $httpHost       = 'undefined.cz';
+  protected $remoteAddr     = '0.0.0.0';
+  protected $https          = 1;
+  protected $session        = [];
+  protected $requestMethod  = '';
+  protected $requestUri     = '';
+  protected $httpReferer    = '';
+  protected $httpUserAgent  = 'unknown';
+  protected $authUser       = '';
+  protected $pathBlobs      = __DIR__ . '/../../blobs/';
+  protected $pathCacheTwig  = __DIR__ . '/../../cache/twig/';
+  protected $pathCacheSites = __DIR__ . '/../../cache/sites/';
+  protected $pathTemp       = __DIR__ . '/../../temp/';
+  protected $pathBackup     = __DIR__ . '/../../backup/';
+  protected $pathDump       = __DIR__ . '/../../dump/';
 
   public function __construct()
   {
@@ -107,9 +108,14 @@ class Environment
     return $this->pathBlobs;
   }
 
-  public function getPathTwigCache(): string
+  public function getPathCacheTwig(): string
   {
-    return $this->pathTwigCache;
+    return $this->pathCacheTwig;
+  }
+
+  public function getPathCacheSites(): string
+  {
+    return $this->pathCacheSites;
   }
 
   public function getPathTemp(): string

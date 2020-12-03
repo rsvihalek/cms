@@ -67,21 +67,9 @@ class Page extends ScriptOutput
     'News' => '',
     'Accounting' => '',
   );
-  protected $links = array(
-    'PageHome' => '',
-    'ActivitiesSummary' => '',
-    'Shop' => '',
-    'ShopCart' => '',
-    'Download' => '',
-    'Support' => '',
-    'AdminSummary' => '',
-    'Account' => '',
-    'AccountLogin' => '',
-    'AccountLogout' => '',
-    'AccountRegistration' => '',
+  protected $links = [ // TODO: subject to remove, link should be generated inside of template
     'OlderEvents' => '',
-    'Accounting' => '',
-  );
+  ];
 
   public function __construct()
   {

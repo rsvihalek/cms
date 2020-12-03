@@ -1,0 +1,11 @@
+<?php
+$sitemap = [
+{% for content in contents %}
+    '{{ content.name }}' => [
+{% for language in content.languages %}
+        {{ language.id }} => '{{ language.path }}',
+{% endfor %}
+    ],
+{% endfor %}
+];
+?>

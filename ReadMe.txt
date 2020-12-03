@@ -18,7 +18,11 @@ sudo apt-get install php7.4-mysql
 sudo apt-get install php7.4-xml
 sudo apt-get install php7.4-zip
 
+MariaDb installation:
 sudo apt install mariadb-server
 sudo mysql_secure_installation
+
+MariaDb root password reset:
+https://www.digitalocean.com/community/tutorials/how-to-reset-your-mysql-or-mariadb-root-password
 
 DBeaver Community - MySQL client

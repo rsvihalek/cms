@@ -17,14 +17,14 @@
 {% endif %}
 <h2>{{ Heading }}</h2>
 <div class='content'>
-  <a href='{{ links.AdminSummary }}'>{{ texts.Summary }}</a><br />
-  <a href='{{ links.AdminContent }}'>{{ texts.Content }}</a><br />
-  &nbsp;&nbsp;<a href='{{ links.AdminContentCategories }}'>{{ texts.Categories }}</a><br />
-  &nbsp;&nbsp;<a href='{{ links.AdminNews }}'>{{ News }}</a><br />
-  <a href='{{ links.AdminMails }}'>{{ Emails }}</a><br />
+  <a href='{{ path('AdminSummary') }}'>{{ texts.Summary }}</a><br />
+  <a href='{{ path('AdminContent') }}'>{{ texts.Content }}</a><br />
+  &nbsp;&nbsp;<a href='{{ path('AdminContentCategories') }}'>{{ texts.Categories }}</a><br />
+  &nbsp;&nbsp;<a href='{{ path('AdminNews') }}'>{{ News }}</a><br />
+  <a href='{{ path('AdminMails') }}'>{{ Emails }}</a><br />
   {{ Sites }}<br />
-  &nbsp;&nbsp;<a href='{{ links.AdminSitesCategories }}'>{{ SitesCategories }}</a><br />
-  &nbsp;&nbsp;<a href='{{ links.AdminSitesImport }}'>{{ texts.AdminImportSites }}</a><br />
-  &nbsp;&nbsp;<a href='{{ links.AdminCoi }}'>{{ SitesCoi }}</a><br />
-  <a href='{{ links.AdminLogs }}'>{{ Logs }}</a><br />
+  &nbsp;&nbsp;<a href='{{ path('AdminSitesCategories') }}'>{{ SitesCategories }}</a><br />
+  &nbsp;&nbsp;<a href='{{ path('AdminSitesImport') }}'>{{ texts.AdminImportSites }}</a><br />
+  &nbsp;&nbsp;<a href='{{ path('AdminCoi') }}'>{{ SitesCoi }}</a><br />
+  <a href='{{ path('AdminLogs') }}'>{{ Logs }}</a><br />
 </div>

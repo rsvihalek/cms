@@ -95,6 +95,10 @@ INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId)
 INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1001, 10, 2);
 INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1001, 70, 4);
 
+-- Networica.com
+INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId)
+    SELECT (SELECT Id FROM Site WHERE Dns='networica.com'), Priority, CategoryId FROM SiteFrontendCategory WHERE SiteId=42;
+
 DELETE FROM AccountUserSession;
 ALTER TABLE AccountUserSession ADD SiteFrontendId INT NOT NULL AFTER AccountUserId;
 ALTER TABLE AccountUserSession DROP COLUMN SiteFrontendHash;
@@ -124,9 +128,6 @@ INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Publ
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (7, 'ucetnictvi/bankovni-ucty', 48, 1, 1, 1);
 INSERT INTO Html (Name, LanguageId, Content) VALUES ('BankAccounts', 2, 'Bank Accounts');
 INSERT INTO Html (Name, LanguageId, Content) VALUES ('BankAccounts', 1, 'Bankovní účty');
-
--- Networica.com
-INSERT INTO SiteFrontendCategory (SiteId, Priority, CategoryId) VALUES (1109, 0, 1);
 
 INSERT INTO Content (Name, Script, Parameters) VALUES ('AdminContent', 'admin/content.php', 0);
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'administration/content', 49, 2, 1, 1);
@@ -165,7 +166,7 @@ INSERT INTO Content (Name,Script,Parameters) VALUES ('AccountingAnnualReport','a
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (7, 'accounting/report/annual', 55, 2, 1, 1);
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (7, 'ucetnictvi/prehled/rocni', 55, 1, 1, 1);
 
-DELETE FROM ScriptText WHERE Variable IN ('Footer');
+DELETE FROM ScriptText WHERE Variable IN ('Footer', 'ActivitiesDesc', 'ShopDesc', 'DownloadDesc', 'SupportDesc', 'Invoices');
 
 INSERT INTO Content (Name,Script,Parameters) VALUES ('AdminMails','admin/mails.php', 0);
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType) VALUES (3, 'administration/e-mails', 56, 2, 1, 1);

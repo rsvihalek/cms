@@ -14,16 +14,6 @@ class PageAdmin extends Page
     $this->texts['AdminReceived'] = '';
     $this->texts['AdminImportSites'] = '';
     $this->texts['Categories'] = '';
-
-    $this->links['AdminSummary'] = '';
-    $this->links['AdminContent'] = '';
-    $this->links['AdminContentCategories'] = '';
-    $this->links['AdminMails'] = '';
-    $this->links['AdminNews'] = '';
-    $this->links['AdminSitesCategories'] = '';
-    $this->links['AdminSitesImport'] = '';
-    $this->links['AdminCoi'] = '';
-    $this->links['AdminLogs'] = '';
   }
 
   public function handleAction($action)
@@ -66,8 +56,7 @@ class PageAdmin extends Page
 
   protected function generateIndex(): string
   {
-    $args = [
-    ];
+    $args = [];
     return $this->renderTemplate('admin/index.html.twig', $args);
   }
 

@@ -10,6 +10,9 @@ class ScriptPostUpdate extends Script
 
     logInformation("Post update processing started...");
 
+    actmonCleanupCacheTwig();
+    actmonCleanupCacheSites();
+    
     $this->mailAttachmentsToFiles();
     $this->mailTemplatesToContent();
     //$this->updateOSLabels();

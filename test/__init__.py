@@ -10,7 +10,7 @@ from test.context import Context
 
 def EmptyTwigCache():
     print("Removing TWIG cache content...")
-    folder = 'deploy/cache'
+    folder = 'deploy/cache/twig'
     for filename in os.listdir(folder):
         file_path = os.path.join(folder, filename)
         if os.path.isdir(file_path):
@@ -37,6 +37,7 @@ def Invoke(dbConnectionInfo, setupDb, tests):
     print("Removing previously generated files...")
     utils.RemoveGeneratedFiles('test')
     EmptyTwigCache()
+    EmptyDirectory('deploy/cache/sites')
     EmptyDirectory('deploy/dump/responses')
     EmptyDirectory('deploy/dump/failed')
     EmptyDirectory('deploy/dump/success')
