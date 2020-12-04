@@ -89,7 +89,7 @@ class PageAccountingOrders extends PageAccounting
 
       // create invoice record
       $invoiceUuid = $environment->generateUuid();
-      $insert = sprintf("INSERT INTO Invoice2 (Uuid, OrderUuid, Id, VariableSymbol, Type, LanguageId, CurrencyId, Accounted, " .
+      $insert = sprintf("INSERT INTO Invoice (Uuid, OrderUuid, Id, VariableSymbol, Type, LanguageId, CurrencyId, Accounted, " .
                         "IssueDate, VatDate, DueDate, SubjectAccountUuid, CounterpartyUuid) " .
                         "VALUES (0x%s, 0x%s, '%s', '%s', %d, %d, %d, '%s', '%s', '%s', '%s', 0x%s, 0x%s)",
                         $invoiceUuid,
@@ -111,7 +111,7 @@ class PageAccountingOrders extends PageAccounting
       $label = "Objednávka č. 10478, programování C++";
       $price = 9500;
       $vat = 0.21;
-      $insert = sprintf("INSERT INTO Invoice2Item (InvoiceUuid, Label, Quantity, Price, Vat) " .
+      $insert = sprintf("INSERT INTO InvoiceItem (InvoiceUuid, Label, Quantity, Price, Vat) " .
                         "VALUES (0x%s, %s, %f, %f, %f)",
                         $invoiceUuid,
                         sqlNullString($label),
@@ -182,7 +182,7 @@ class PageAccountingOrders extends PageAccounting
       // obtain request parameters
       $orderUuid = $environment->getParam('purchase');
 
-      $select = sprintf("SELECT HEX(Uuid) AS Uuid FROM Invoice2 i " .
+      $select = sprintf("SELECT HEX(Uuid) AS Uuid FROM Invoice i " .
                         "WHERE OrderUuid=0x%s",
                         $orderUuid);
       $result = sqlSelect($select);
@@ -239,7 +239,7 @@ class PageAccountingOrders extends PageAccounting
 
       // obtain files of purchase invoices
       $select = sprintf("SELECT HEX(invf.Uuid) AS Uuid, fn.Name " .
-                        "FROM Invoice2File invf LEFT OUTER JOIN Invoice2 i ON invf.InvoiceUuid=i.Uuid " .
+                        "FROM InvoiceFile invf LEFT OUTER JOIN Invoice i ON invf.InvoiceUuid=i.Uuid " .
                         "LEFT OUTER JOIN FileNamed fn ON invf.FileNamedId=fn.Id " .
                         "WHERE i.OrderUuid=0x%s " .
                         "ORDER BY i.Type ASC",
@@ -345,11 +345,11 @@ class PageAccountingOrders extends PageAccounting
     sqlExecute($insert);
 
     // delete invoices items
-    $delete = 'DELETE FROM Invoice2Item WHERE InvoiceUuid IN (SELECT Uuid FROM Invoice2 WHERE OrderUuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0))';
+    $delete = 'DELETE FROM InvoiceItem WHERE InvoiceUuid IN (SELECT Uuid FROM Invoice WHERE OrderUuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0))';
     sqlExecute($delete);
 
     // delete order invoices
-    $delete = 'DELETE FROM Invoice2 WHERE OrderUuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
+    $delete = 'DELETE FROM Invoice WHERE OrderUuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
     sqlExecute($delete);
 
     // delete test purchases activation keys

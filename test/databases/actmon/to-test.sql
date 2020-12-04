@@ -44,18 +44,18 @@ INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES
 
 UPDATE ActivityDatabase SET Name='testcloud', Password='actmontest' WHERE Id=1;
 
-DELETE FROM Invoice2Item WHERE InvoiceUuid IN
-	(SELECT Uuid FROM Invoice2 WHERE IssueDate > '2020-05-21' GROUP BY Uuid);
-DELETE FROM Invoice2File WHERE InvoiceUuid IN
-	(SELECT Uuid FROM Invoice2 WHERE IssueDate > '2020-05-21' GROUP BY Uuid);
+DELETE FROM InvoiceItem WHERE InvoiceUuid IN
+	(SELECT Uuid FROM Invoice WHERE IssueDate > '2020-05-21' GROUP BY Uuid);
+DELETE FROM InvoiceFile WHERE InvoiceUuid IN
+	(SELECT Uuid FROM Invoice WHERE IssueDate > '2020-05-21' GROUP BY Uuid);
 DELETE FROM Purchase WHERE Timestamp > '2020-05-21';
-DELETE FROM Invoice2 WHERE IssueDate > '2020-05-21';
+DELETE FROM Invoice WHERE IssueDate > '2020-05-21';
 
 -- DELETE FROM `File`;
 -- DELETE FROM FileNamed;
--- DELETE FROM Invoice2;
--- DELETE FROM Invoice2Item;
--- DELETE FROM Invoice2File;
+-- DELETE FROM Invoice;
+-- DELETE FROM InvoiceItem;
+-- DELETE FROM InvoiceFile;
 
 INSERT INTO ShopCoupon(Uuid, Coupon) VALUES (0x87a5b7a4700b417394a78c32eb73b90a, 'RTSOFTDISTRIBUTOR30')
 	ON DUPLICATE KEY UPDATE AccountId=NULL;

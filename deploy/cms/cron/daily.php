@@ -71,7 +71,7 @@ class ScriptCronDaily extends ScriptCron
   private function cancelOrders(): void
   {
     $select = sprintf("SELECT HEX(i.OrderUuid) AS OrderUuid " .
-                      "FROM Invoice2 i LEFT OUTER JOIN Purchase p ON i.OrderUuid=p.Guid " .
+                      "FROM Invoice i LEFT OUTER JOIN Purchase p ON i.OrderUuid=p.Guid " .
                       "WHERE (i.Type=1) AND (p.Payed IS NULL) AND (p.Canceled IS NULL) AND (i.DueDate < '%s')",
                       $this->nowDateString);
     $result = sqlSelect($select);

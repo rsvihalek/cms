@@ -26,7 +26,7 @@ class FormSummaryReport extends Form
   {
     $select = sprintf("SELECT cpb.VatId AS CounterpartyVatId, COUNT(*) AS Count, " .
                       "SUM(ii.Price * ii.Quantity * IFNULL((SELECT Rate FROM CurrencyRate WHERE CurrencyId=i.CurrencyId AND Date<=i.VatDate AND BaseCurrencyId=%d ORDER BY Date DESC LIMIT 1), 1.0)) AS Amount " .
-                      "FROM Invoice2Item ii LEFT OUTER JOIN Invoice2 i ON ii.InvoiceUuid=i.Uuid " .
+                      "FROM InvoiceItem ii LEFT OUTER JOIN Invoice i ON ii.InvoiceUuid=i.Uuid " .
                       //"LEFT OUTER JOIN (SELECT CurrencyId, Rate FROM CurrencyRate WHERE CurrencyId=i.CurrencyId AND Date<=i.VatDate AND BaseCurrencyId=%d ORDER BY Date DESC LIMIT 1) cr ON i.CurrencyId=cr.CurrencyId " .
                       "LEFT OUTER JOIN SubjectBilling sb ON i.SubjectAccountUuid=sb.Uuid " .
                       "LEFT OUTER JOIN Subject s ON sb.SubjectUuid=s.Uuid " .

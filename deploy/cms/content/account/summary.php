@@ -46,7 +46,7 @@ class PageAccountSummary extends PageAccount
     {
       // generate list of orders with no payment
       $select = "SELECT HEX(p.Guid) AS PurchaseGuid, DATE(Timestamp) AS Ordered, HEX(i.Uuid) AS InvoiceUuid, i.Id AS InvoiceId " .
-                "FROM Purchase p INNER JOIN Invoice2 i ON (i.OrderUuid=p.Guid AND i.Type=1) " .
+                "FROM Purchase p INNER JOIN Invoice i ON (i.OrderUuid=p.Guid AND i.Type=1) " .
                 "WHERE (AccountId=" . $account['id'] . ") AND (p.Payed IS NULL) AND (p.Canceled IS NULL) " .
                 "ORDER BY Timestamp DESC";
       $result = sqlSelect($select);
@@ -62,7 +62,7 @@ class PageAccountSummary extends PageAccount
           $invoiceUuid =  $row['InvoiceUuid'];
           $invoiceid =    $row['InvoiceId'];
 
-          $select = "SELECT Label, Quantity, Price, Vat FROM Invoice2Item " .
+          $select = "SELECT Label, Quantity, Price, Vat FROM InvoiceItem " .
                     "WHERE InvoiceUuid=UNHEX('" . $invoiceUuid . "')";
           $itemresult = sqlSelect($select);
 

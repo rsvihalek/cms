@@ -19,7 +19,7 @@ class PageDownloadInvoice extends Page
     // TODO: check for access rights
 
     $select = sprintf("SELECT HEX(HashSha1) AS HashSha1, fn.Name, f.Size, ft.Mime " .
-                      "FROM Invoice2File invf LEFT OUTER JOIN FileNamed fn ON invf.FileNamedId=fn.Id " .
+                      "FROM InvoiceFile invf LEFT OUTER JOIN FileNamed fn ON invf.FileNamedId=fn.Id " .
                       "LEFT OUTER JOIN File f ON fn.FileId=f.Id " .
                       "LEFT OUTER JOIN FileType ft ON f.Type=ft.Id " .
                       "WHERE invf.Uuid=0x%s",

@@ -66,7 +66,7 @@ class PageShopOrder extends PageShopBase
 
     // create proforma invoice record
     $this->invoiceUuid = $environment->generateUuid();
-    $insert = sprintf("INSERT INTO Invoice2 (Uuid, OrderUuid, Id, VariableSymbol, Type, LanguageId, Accounted, IssueDate, " .
+    $insert = sprintf("INSERT INTO Invoice (Uuid, OrderUuid, Id, VariableSymbol, Type, LanguageId, Accounted, IssueDate, " .
                       "DueDate, SubjectAccountUuid, CounterpartyUuid) " .
                       "VALUES(0x%s, 0x%s, %s, %s, %d, %d, '%s', '%s', '%s', 0x%s, 0x%s)",
                       $this->invoiceUuid,
@@ -124,7 +124,7 @@ class PageShopOrder extends PageShopBase
       }
 
       // create proforma invoice item
-      $insert = "INSERT INTO Invoice2Item (InvoiceUuid, Label, Quantity, Price, Vat) VALUES (" .
+      $insert = "INSERT INTO InvoiceItem (InvoiceUuid, Label, Quantity, Price, Vat) VALUES (" .
                 "UNHEX('" . $this->invoiceUuid . "'), " .
                 "'" . $label . "', " .
                 $quantity . ", " .

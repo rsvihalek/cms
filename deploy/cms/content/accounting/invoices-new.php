@@ -117,7 +117,7 @@ class PageAccountingReceivedInsert extends PageAccounting
 
       // create invoice record
       $invoiceUuid = $environment->generateUuid();
-      $insert = sprintf("INSERT INTO Invoice2 (Uuid, Type, Id, VariableSymbol, SubjectAccountUuid, CounterpartyUuid, " .
+      $insert = sprintf("INSERT INTO Invoice (Uuid, Type, Id, VariableSymbol, SubjectAccountUuid, CounterpartyUuid, " .
                         "Accounted, IssueDate, VatDate, DueDate, CurrencyId) " .
                         "VALUES (0x%s, %d, %s, %s, %s, %s, '%s', %s, %s, %s, %d)",
                         $invoiceUuid,
@@ -137,7 +137,7 @@ class PageAccountingReceivedInsert extends PageAccounting
       foreach ($items as $item)
       {
         //$itemUuid = $environment->generateUuid();
-        $insert = sprintf("INSERT INTO Invoice2Item (InvoiceUuid, Label, Quantity, Price, Vat, `Order`) " .
+        $insert = sprintf("INSERT INTO InvoiceItem (InvoiceUuid, Label, Quantity, Price, Vat, `Order`) " .
                           "VALUES (%s, %s, %f, %f, %f, %d)",
                           //sqlNullUuid($itemUuid),
                           sqlNullUuid($invoiceUuid),
@@ -166,7 +166,7 @@ class PageAccountingReceivedInsert extends PageAccounting
           $file = new FileUploaded($name, $tmpFilePath, $type);
 
           $uuid = $environment->generateUuid();
-          $insert = sprintf("INSERT INTO Invoice2File(Uuid, FileNamedId, InvoiceUuid, `Order`) " .
+          $insert = sprintf("INSERT INTO InvoiceFile(Uuid, FileNamedId, InvoiceUuid, `Order`) " .
                             "VALUES(0x%s, %d, 0x%s, %d)",
                             $uuid,
                             $file->getFileNamedId(),

@@ -40,7 +40,7 @@ function purchasePayed($purchaseguid)
   $params = [];
 
   // obtain proforma invoice guid
-  $select = "SELECT HEX(Uuid) AS Uuid FROM Invoice2 " .
+  $select = "SELECT HEX(Uuid) AS Uuid FROM Invoice " .
             "WHERE OrderUuid=UNHEX('" . $purchaseguid . "') AND Type=1";
   $result = sqlSelect($select);
   $row = sqlFetchRow($result);
@@ -58,7 +58,7 @@ function purchasePayed($purchaseguid)
     formInvalidate($currentDate);
 
     // create invoice record
-    $insert = "INSERT INTO Invoice2 (Uuid, OrderUuid, Id, VariableSymbol, Type, Payed, LanguageId, Accounted, IssueDate, " .
+    $insert = "INSERT INTO Invoice (Uuid, OrderUuid, Id, VariableSymbol, Type, Payed, LanguageId, Accounted, IssueDate, " .
               "VatDate, DueDate, SubjectAccountUuid, CounterpartyUuid) " .
               "SELECT 0x" . $invoiceguid . ", OrderUuid, '" . $invoiceId . "', VariableSymbol, 2, 1, LanguageId, " .
               "'" . $currentDate . "', " .
@@ -66,13 +66,13 @@ function purchasePayed($purchaseguid)
               "'" . $currentDate . "', " .
               "'" . $currentDate . "', " .
               "SubjectAccountUuid, CounterpartyUuid " .
-              "FROM Invoice2 " .
+              "FROM Invoice " .
               "WHERE Uuid=0x" . $proformaguid;
     sqlExecute($insert);
 
     // create invoice record items from the proforma ones
-    $insert = "INSERT INTO Invoice2Item (InvoiceUuid, Label, Quantity, Price, Vat) " .
-              "SELECT UNHEX('" . $invoiceguid . "'), Label, Quantity, Price, Vat FROM Invoice2Item " .
+    $insert = "INSERT INTO InvoiceItem (InvoiceUuid, Label, Quantity, Price, Vat) " .
+              "SELECT UNHEX('" . $invoiceguid . "'), Label, Quantity, Price, Vat FROM InvoiceItem " .
               "WHERE InvoiceUuid=UNHEX('" . $proformaguid . "') ORDER BY Id ASC";
     sqlExecute($insert);
 
@@ -221,7 +221,7 @@ function purchaseCancel($purchaseguid, $sendmail)
   if ($sendmail)
   {
     $select = sprintf("SELECT HEX(Uuid) AS Uuid " .
-                      "FROM Invoice2 WHERE OrderUuid=0x%s AND Type=1",
+                      "FROM Invoice WHERE OrderUuid=0x%s AND Type=1",
                       $purchaseguid);
     //$select = "SELECT HEX(Guid) AS Guid, Pdf FROM Invoice WHERE PurchaseGuid=0x" . $purchaseguid . " AND Type=1";
     $result = sqlSelect($select);

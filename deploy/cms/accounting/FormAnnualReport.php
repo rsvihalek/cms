@@ -183,7 +183,7 @@ class FormAnnualReport extends Form
   private function sumInvoicesVat(int $type)
   {
     $select = sprintf("SELECT SUM(ii.Price * ii.Quantity * ii.Vat) AS Vat " .
-                      "FROM Invoice2Item ii LEFT OUTER JOIN Invoice2 i ON ii.InvoiceUuid=i.Uuid " .
+                      "FROM InvoiceItem ii LEFT OUTER JOIN Invoice i ON ii.InvoiceUuid=i.Uuid " .
                       "LEFT OUTER JOIN SubjectBilling sb ON i.SubjectAccountUuid=sb.Uuid " .
                       "LEFT OUTER JOIN Subject s ON sb.SubjectUuid=s.Uuid " .
                       "WHERE s.AccountId=%d AND i.Type=%d AND i.Accounted>='%s' AND i.Accounted<'%s'",

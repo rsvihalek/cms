@@ -31,7 +31,7 @@ class invoice
 
     $select = sprintf("SELECT Id, Type, LanguageId, IssueDate, VatDate, DueDate, Payed, VariableSymbol, " .
                       "HEX(SubjectAccountUuid) AS SubjectAccountUuid, HEX(CounterpartyUuid) AS CounterpartyUuid " .
-                      "FROM Invoice2 " .
+                      "FROM Invoice " .
                       "WHERE Uuid=0x%s",
                       $this->uuid);
     $result = sqlSelect($select);
@@ -71,7 +71,7 @@ class invoice
         $this->receiver = $subjectAccount;
       }
 
-      $select = sprintf("SELECT Label, Quantity, Price, Vat FROM Invoice2Item " .
+      $select = sprintf("SELECT Label, Quantity, Price, Vat FROM InvoiceItem " .
                         "WHERE InvoiceUuid=0x%s " .
                         "ORDER BY Id ASC",
                         $this->uuid);
@@ -228,7 +228,7 @@ class invoice
     global $environment;
 
     // delete previous invoice files
-    $delete = sprintf("DELETE FROM Invoice2File " .
+    $delete = sprintf("DELETE FROM InvoiceFile " .
                       "WHERE InvoiceUuid=0x%s AND Generated",
                       $this->uuid);
     sqlExecute($delete);
@@ -248,7 +248,7 @@ class invoice
     $pdf = $this->generatePdf();
     $file = new FileContent($name, $pdf, 1);
     $invoiceFileUuid = $environment->generateUuid();
-    $insert = sprintf("INSERT INTO Invoice2File(Uuid, InvoiceUuid, FileNamedId, `Order`, Generated) " .
+    $insert = sprintf("INSERT INTO InvoiceFile(Uuid, InvoiceUuid, FileNamedId, `Order`, Generated) " .
                       "VALUES(0x%s, 0x%s, %d, %d, %d)",
                       $invoiceFileUuid,
                       $this->uuid,
@@ -267,7 +267,7 @@ class invoice
     $files = [];
 
     $select = sprintf("SELECT fn.Name, f.Size, HEX(f.HashSha1) AS HashSha1 " .
-                      "FROM Invoice2File invf LEFT OUTER JOIN FileNamed fn ON invf.FileNamedId=fn.Id " .
+                      "FROM InvoiceFile invf LEFT OUTER JOIN FileNamed fn ON invf.FileNamedId=fn.Id " .
                       "LEFT OUTER JOIN File f ON fn.FileId=f.Id " .
                       "WHERE invf.InvoiceUuid=0x%s " .
                       "ORDER BY invf.`Order`",

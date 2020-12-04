@@ -193,7 +193,7 @@ class FormControlReport extends Form
     // create list of invoices
     // TODO: handle invoices with different currency then CZK
     $select = sprintf("SELECT HEX(i.Uuid) AS Uuid, SUM(ii.Price * ii.Quantity * (1 + ii.Vat)) AS PriceVat " .
-                      "FROM Invoice2Item ii LEFT OUTER JOIN Invoice2 i ON ii.InvoiceUuid=i.Uuid " .
+                      "FROM InvoiceItem ii LEFT OUTER JOIN Invoice i ON ii.InvoiceUuid=i.Uuid " .
                       "LEFT OUTER JOIN SubjectBilling sb ON i.SubjectAccountUuid=sb.Uuid " .
                       "LEFT OUTER JOIN Subject s ON sb.SubjectUuid=s.Uuid " .
                       "WHERE s.AccountId=%d AND i.Type=%d AND i.Accounted>='%s' AND i.Accounted<'%s' " .
@@ -238,7 +238,7 @@ class FormControlReport extends Form
     $amount10vat = 0.0;
 
     $select = sprintf("SELECT ii.Vat, SUM(ii.Price * ii.Quantity) AS Amount " .
-                      "FROM Invoice2Item ii LEFT OUTER JOIN Invoice2 i ON ii.InvoiceUuid=i.Uuid " .
+                      "FROM InvoiceItem ii LEFT OUTER JOIN Invoice i ON ii.InvoiceUuid=i.Uuid " .
                       "LEFT OUTER JOIN SubjectBilling sb ON i.SubjectAccountUuid=sb.Uuid " .
                       "LEFT OUTER JOIN Subject s ON sb.SubjectUuid=s.Uuid " .
                       "WHERE s.AccountId=%d AND i.Type=%d AND i.Accounted>='%s' AND i.Accounted<'%s' AND ii.Vat>0.0 AND " .
@@ -321,10 +321,10 @@ class FormControlReport extends Form
   {
     $select = sprintf("SELECT HEX(i.Uuid) AS Uuid, sb.VatId, i.Id, i.Accounted, i.VatDate, vat21.Price21, " .
                       "vat15.Price15, vat10.Price10 " .
-                      "FROM FormListInvoice fli LEFT OUTER JOIN Invoice2 i ON fli.InvoiceUuid=i.Uuid " .
-                      "LEFT OUTER JOIN (SELECT InvoiceUuid AS Uuid, SUM(Price * Quantity) AS Price21 FROM Invoice2Item WHERE Vat=0.21 GROUP BY InvoiceUuid) vat21 ON i.Uuid=vat21.Uuid " .
-                      "LEFT OUTER JOIN (SELECT InvoiceUuid AS Uuid, SUM(Price * Quantity) AS Price15 FROM Invoice2Item WHERE Vat=0.15 GROUP BY InvoiceUuid) vat15 ON i.Uuid=vat15.Uuid " .
-                      "LEFT OUTER JOIN (SELECT InvoiceUuid AS Uuid, SUM(Price * Quantity) AS Price10 FROM Invoice2Item WHERE Vat=0.10 GROUP BY InvoiceUuid) vat10 ON i.Uuid=vat10.Uuid " .
+                      "FROM FormListInvoice fli LEFT OUTER JOIN Invoice i ON fli.InvoiceUuid=i.Uuid " .
+                      "LEFT OUTER JOIN (SELECT InvoiceUuid AS Uuid, SUM(Price * Quantity) AS Price21 FROM InvoiceItem WHERE Vat=0.21 GROUP BY InvoiceUuid) vat21 ON i.Uuid=vat21.Uuid " .
+                      "LEFT OUTER JOIN (SELECT InvoiceUuid AS Uuid, SUM(Price * Quantity) AS Price15 FROM InvoiceItem WHERE Vat=0.15 GROUP BY InvoiceUuid) vat15 ON i.Uuid=vat15.Uuid " .
+                      "LEFT OUTER JOIN (SELECT InvoiceUuid AS Uuid, SUM(Price * Quantity) AS Price10 FROM InvoiceItem WHERE Vat=0.10 GROUP BY InvoiceUuid) vat10 ON i.Uuid=vat10.Uuid " .
                       "LEFT OUTER JOIN SubjectBilling sb ON i.CounterpartyUuid=sb.Uuid " .
                       //"LEFT OUTER JOIN Subject s ON sb.SubjectUuid=s.Uuid " .
                       "WHERE fli.ListId=%d ORDER BY i.Accounted ASC, sb.VatId DESC, vat21.Price21 DESC",

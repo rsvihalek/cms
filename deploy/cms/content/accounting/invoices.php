@@ -59,7 +59,7 @@ class PageAccountingInvoices extends PageAccounting
     $select = sprintf("SELECT HEX(i.Uuid) AS Uuid, i.Id AS InvoiceId, cp.Name AS Counterparty, cpb.FirstName AS CounterpartyFirstName, " .
                       "cpb.LastName AS CounterpartyLastName, cpb.Company AS CounterpartyCompany, i.Accounted, i.VatDate, " .
                       "ii.Label, ii.Quantity, ii.Price, ii.Vat, i.CurrencyId " .
-                      "FROM Invoice2Item ii LEFT OUTER JOIN Invoice2 i ON ii.InvoiceUuid=i.Uuid " .
+                      "FROM InvoiceItem ii LEFT OUTER JOIN Invoice i ON ii.InvoiceUuid=i.Uuid " .
                       "LEFT OUTER JOIN SubjectBilling sb ON i.SubjectAccountUuid=sb.Uuid " .
                       "LEFT OUTER JOIN Subject s ON sb.SubjectUuid=s.Uuid " .
                       "LEFT OUTER JOIN SubjectBilling cpb ON i.CounterpartyUuid=cpb.Uuid " .
@@ -192,7 +192,7 @@ class PageAccountingInvoices extends PageAccounting
     $files = [];
 
     $select = sprintf("SELECT HEX(invf.Uuid) AS Uuid, fn.Name FROM " .
-                      "Invoice2File invf LEFT OUTER JOIN FileNamed fn ON invf.FileNamedId=fn.Id " .
+                      "InvoiceFile invf LEFT OUTER JOIN FileNamed fn ON invf.FileNamedId=fn.Id " .
                       "WHERE invf.InvoiceUuid=0x%s " .
                       "ORDER BY `Order` ASC",
                       $invoiceuuid);

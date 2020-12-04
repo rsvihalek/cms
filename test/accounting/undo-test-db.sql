@@ -1,12 +1,12 @@
-DELETE FROM Invoice2 WHERE Uuid=0xc66b9a964f7a4051bf07d1ed54dee5e3;
-DELETE FROM Invoice2Item WHERE InvoiceUuid=0xc66b9a964f7a4051bf07d1ed54dee5e3;
-DELETE FROM FileNamed WHERE Id=(SELECT FileNamedId FROM Invoice2File WHERE InvoiceUuid=0xc66b9a964f7a4051bf07d1ed54dee5e3);
-DELETE FROM Invoice2File WHERE InvoiceUuid=0xc66b9a964f7a4051bf07d1ed54dee5e3;
+DELETE FROM Invoice WHERE Uuid=0xc66b9a964f7a4051bf07d1ed54dee5e3;
+DELETE FROM InvoiceItem WHERE InvoiceUuid=0xc66b9a964f7a4051bf07d1ed54dee5e3;
+DELETE FROM FileNamed WHERE Id=(SELECT FileNamedId FROM InvoiceFile WHERE InvoiceUuid=0xc66b9a964f7a4051bf07d1ed54dee5e3);
+DELETE FROM InvoiceFile WHERE InvoiceUuid=0xc66b9a964f7a4051bf07d1ed54dee5e3;
 
-DELETE FROM Invoice2 WHERE Uuid=0x3beaad9fc79949f68b5bc441f2a69069;
-DELETE FROM Invoice2Item WHERE InvoiceUuid=0x3beaad9fc79949f68b5bc441f2a69069;
-DELETE FROM FileNamed WHERE Id=(SELECT FileNamedId FROM Invoice2File WHERE InvoiceUuid=0x3beaad9fc79949f68b5bc441f2a69069);
-DELETE FROM Invoice2File WHERE InvoiceUuid=0x3beaad9fc79949f68b5bc441f2a69069;
+DELETE FROM Invoice WHERE Uuid=0x3beaad9fc79949f68b5bc441f2a69069;
+DELETE FROM InvoiceItem WHERE InvoiceUuid=0x3beaad9fc79949f68b5bc441f2a69069;
+DELETE FROM FileNamed WHERE Id=(SELECT FileNamedId FROM InvoiceFile WHERE InvoiceUuid=0x3beaad9fc79949f68b5bc441f2a69069);
+DELETE FROM InvoiceFile WHERE InvoiceUuid=0x3beaad9fc79949f68b5bc441f2a69069;
 
 DELETE FROM Form WHERE Saved IS NULL;
 DELETE FROM Form WHERE Uuid=0x1da4d9180cec41bf80542b21d60d4c71;
@@ -17,13 +17,13 @@ DELETE FROM FormSubject WHERE NOT FormUuid IN (SELECT Uuid FROM Form);
 DELETE FROM FormFile; -- WHERE NOT FormUuid IN (SELECT Uuid FROM Form);
 
 -- testAdminOrdersAltersis creates the following records
-DELETE FROM Invoice2Item WHERE InvoiceUuid=0xa5a89e4f84594aabbbf7c5193f696582;
-DELETE FROM Invoice2 WHERE Uuid=0xa5a89e4f84594aabbbf7c5193f696582;
+DELETE FROM InvoiceItem WHERE InvoiceUuid=0xa5a89e4f84594aabbbf7c5193f696582;
+DELETE FROM Invoice WHERE Uuid=0xa5a89e4f84594aabbbf7c5193f696582;
 DELETE FROM Purchase WHERE Guid=0xac4eb8cc68ad44e186b6b9992570ea22;
 
 -- regenerate PDF
-DELETE FROM Invoice2File WHERE InvoiceUuid=0x233c68a59ed4473bbae3f861d5677505;
-INSERT INTO Invoice2File (`Uuid`, `InvoiceUuid`, `FileNamedId`, `Order`, `Generated`)
+DELETE FROM InvoiceFile WHERE InvoiceUuid=0x233c68a59ed4473bbae3f861d5677505;
+INSERT INTO InvoiceFile (`Uuid`, `InvoiceUuid`, `FileNamedId`, `Order`, `Generated`)
     VALUES (0x233c68a59ed4473bbae3f861d5677505, 0x233c68a59ed4473bbae3f861d5677505, 25, 1, b'1');
 
 UPDATE Purchase SET Canceled=NULL WHERE Guid=0x0A9A2754B5F711E992D6E353F5D54CFA;
