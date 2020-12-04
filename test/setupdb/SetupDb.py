@@ -7,7 +7,7 @@ class SetupDb(PhpTest):
 
     def _Invoke(self, context):
 
-        dateTime = datetime.datetime(2020, 6, 2)
+        dateTime = datetime.datetime(2020, 11, 19, 16, 52, 0)
         self.SetCurrentTime(dateTime)
 
         # backup old database

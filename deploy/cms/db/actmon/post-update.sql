@@ -9,3 +9,6 @@ ALTER TABLE MailSentAttachment MODIFY COLUMN FileNamedId int(11) NOT NULL;
 
 DROP TABLE Mail;
 DROP TABLE MailTemplate;
+
+ALTER TABLE ContentTemplate MODIFY COLUMN Created datetime NOT NULL;
+ALTER TABLE ContentTemplate MODIFY COLUMN Changed datetime NOT NULL;

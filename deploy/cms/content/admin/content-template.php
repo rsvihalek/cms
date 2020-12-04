@@ -30,17 +30,23 @@ class PageAdminContentPage extends PageAdmin
       $title =    $environment->getParam('title');
       $template = $environment->getParam('template');
 
+      $currentdatetime = $environment->getCurrentDateTime();
+      $timestamp = $currentdatetime->format('Y-m-d H:i:s');
+
       $escapedTitle = sqlEscapeString($title);
       $escapedContent = sqlEscapeString($template);
-      $insert = sprintf("INSERT INTO ContentTemplate(ContentId, LanguageId, Title, Content) " .
-                        "VALUES (%d, %d, '%s', '%s') " .
-                        "ON DUPLICATE KEY UPDATE Title='%s', Content='%s'",
+      $insert = sprintf("INSERT INTO ContentTemplate(ContentId, LanguageId, Title, Content, Created, Changed) " .
+                        "VALUES (%d, %d, '%s', '%s', '%s', '%s') " .
+                        "ON DUPLICATE KEY UPDATE Title='%s', Content='%s', Changed='%s'",
                         $this->contentid,
                         $this->languageid,
                         $escapedTitle,
                         $escapedContent,
+                        $timestamp,
+                        $timestamp,
                         $escapedTitle,
-                        $escapedContent);
+                        $escapedContent,
+                        $timestamp);
       sqlExecute($insert);
 
       return true;

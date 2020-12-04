@@ -498,3 +498,6 @@ INSERT INTO `ShopCoupon` (`Uuid`, `Coupon`, `AccountId`, `ValidUntil`) VALUES
 (0xed05aa7ed50943e9ba6a56dc1d2fd4db, 'SOFECZDISTRIBUTOR30', 22, NULL);
 INSERT INTO `ProductShop` (`Guid`, `Enabled`, `ProductId`, `Subscription`, `Months`) VALUES
 (0xed05aa7ed50943e9ba6a56dc1d2fd4db, 1, 7, NULL, NULL);
+
+ALTER TABLE ContentTemplate ADD Created DATETIME NULL AFTER LanguageId;
+ALTER TABLE ContentTemplate ADD Changed DATETIME NULL AFTER Created;

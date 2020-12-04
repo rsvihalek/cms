@@ -15,6 +15,7 @@ class ScriptPostUpdate extends Script
     
     $this->mailAttachmentsToFiles();
     $this->mailTemplatesToContent();
+    $this->setContentTimestamps();
     //$this->updateOSLabels();
 
     // finalize database changes
@@ -88,6 +89,17 @@ class ScriptPostUpdate extends Script
                         $mailid);
       sqlExecute($insert);
     }
+  }
+
+  private function setContentTimestamps(): void
+  {
+    global $environment;
+
+    $currentdatetime = $environment->getCurrentDateTime();
+    $timestamp = $currentdatetime->format('Y-m-d H:i:s');
+    $update = sprintf("UPDATE ContentTemplate SET Created='%s', Changed='%s'",
+                      $timestamp, $timestamp);
+    sqlExecute($update);
   }
 
   /*  private function updateOSLabels(): void
