@@ -11,7 +11,7 @@
   <tr class="invisible">
     <td class="invisible"><img src="{{STATIC_ROOT}}login.png" width="92" height="92" /></td>
     <td class="invisible">
-      <form action="{{ links.AccountLogin }}" method="post">
+      <form action="{{ path('AccountLogin') }}" method="post">
         <input type="hidden" id="action" name="action" value="login" />
         <table class="invisible">
           <tr class="invisible"><td class="invisible"><table class="invisible">
@@ -25,9 +25,9 @@
   </tr>
 </table>
 {% if session.lang == 'en' %}
-Do not have an account? <a href='{{ links.AccountRegistration }}'>Create it</a>, it is free.<br />
-Forgot your password? <a href='{{ links.AccountPasswordReset }}'>Try to reset it</a>.<br />
+Do not have an account? <a href='{{ path('AccountRegistration') }}'>Create it</a>, it is free.<br />
+Forgot your password? <a href='{{ path('AccountPasswordReset') }}'>Try to reset it</a>.<br />
 {% else %}
-Nemáte dosud účet? <a href='{{ links.AccountRegistration }}'>Vytvořte si jej</a>, je to zdarma.<br />
-Zapomněli jste své heslo? Zažádejte o <a href='{{ links.AccountPasswordReset }}'>resetování hesla</a>.<br />
+Nemáte dosud účet? <a href='{{ path('AccountRegistration') }}'>Vytvořte si jej</a>, je to zdarma.<br />
+Zapomněli jste své heslo? Zažádejte o <a href='{{ path('AccountPasswordReset') }}'>obnovení hesla</a>.<br />
 {% endif %}

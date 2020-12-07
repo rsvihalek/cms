@@ -10,17 +10,6 @@ class PageShopCart extends PageShopBase
   public function __construct()
   {
     parent::__construct();
-
-    $this->links['Shop'] = '';
-    $this->links['ShopCartRemove'] = '';
-    $this->links['ShopContact'] = '';
-    $this->links['DownloadInvoice'] = '';
-    $this->links['TermsConditions'] = '';
-  }
-
-  protected function title(): string
-  {
-    return $this->texts['Shop'];
   }
 
   public function handleAction($action)

@@ -1,4 +1,11 @@
-<h2 >Ušetřete s předplatným!</h2>
+{% if request.lang == 'en' %}
+<h2>Save With Subscription!</h2>
+<div class="content">
+  <p><img src="https://static.activitymon.com/img/money/128.png" width="64" height="64" align="right" hspace="5" />Latest version of our parental control can be used just for 110CZK per month!</p>
+</div>
+{% else %}
+<h2>Ušetřete s předplatným!</h2>
 <div class="content">
   <p><img src="https://static.activitymon.com/img/money/128.png" width="64" height="64" align="right" hspace="5" />Nejnovější verzi našeho produktu pro rodičovskou kontrolu je možné používat již od necelých 110Kč za měsíc!</p>
 </div>
+{% endif %}

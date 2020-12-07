@@ -9,22 +9,37 @@ $loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/templates');
 $twig = new \Twig\Environment($loader, [
     'cache' => $environment->getPathCacheTwig(),
 ]);
-$function = new \Twig\TwigFunction('path', function ($content) {
+$function = new \Twig\TwigFunction('path', function ($content, $langid=null) {
+  return path($content, $langid);
+});
+$twig->addFunction($function);
+
+function path($content, $langid=null): string
+{
   global $session;
   global $site;
 
+  if (empty($content))
+  {
+    return '';
+  }
+
+  if (empty($langid))
+  {
+    $langid = $session['langid'];
+  }
+
   $sitemap = getSiteMap($site);
 
-  switch ($session['langid']) {
+  switch ($langid) {
   case 1: $language = 'cs'; break;
   case 2: $language = 'en'; break;
   }
   $path = sprintf("/%s/%s",
                   $language,
-                  $sitemap[$content][$session['langid']]);
+                  $sitemap[$content][$langid]);
   return $path;
-});
-$twig->addFunction($function);
+}
 
 function getSiteMap($site)
 {
@@ -165,10 +180,8 @@ class ScriptOutput
 
   protected function renderTemplate($template, $args=[])
   {
-    global $environment;
     global $twig;
     global $site;
-    global $session;
 
     $args['STATIC_ROOT'] = 'https://static.activitymon.com/account/v1/';
     $args['site'] =        $site;

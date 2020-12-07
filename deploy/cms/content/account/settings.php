@@ -12,8 +12,6 @@ class PageAccountSettings extends PageAccount
     $this->texts['SettingsTitle'] = '';
     $this->texts['DifferentPswd'] = '';
     $this->texts['DifferentOldPswd'] = '';
-
-    $this->links['AccountSettings'] = '';
   }
 
   public function handleAction($action)

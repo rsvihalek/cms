@@ -1,4 +1,5 @@
 {% if session.lang == 'en' %}
+{%   set PageTitle = 'Step 2 of 3 - User Account' %}
 {%   set LoginName = 'Login name (e-mail address)' %}
 {%   set Password = 'Password' %}
 {%   set Password2 = 'Password again' %}
@@ -6,6 +7,7 @@
 {%   set BackToCart = '< Back To Cart' %}
 {%   set Register = 'Register Account' %}
 {% else %}
+{%   set PageTitle = 'Krok 2 ze 3 - uživatelský účet' %}
 {%   set LoginName = 'Přihlašovací jméno (e-mailová adresa):' %}
 {%   set Password = 'Heslo' %}
 {%   set Password2 = 'Heslo znovu' %}
@@ -13,10 +15,10 @@
 {%   set BackToCart = '< Zpět do košíku' %}
 {%   set Register = 'Vytvořit účet' %}
 {% endif %}
-{% if errormsg|length > 0 %}
+{{ page_title(PageTitle) }}{% if errormsg|length > 0 %}
 <h3>{{ errormsg|raw }}</h3>
 {% endif %}
-<form action='{{ links.ShopContact }}' method='post'>
+<form action='{{ path('ShopContact') }}' method='post'>
   <input type='hidden' name='action' value='login' />
 
   <table class='invisible'>
@@ -33,7 +35,7 @@
 
   <table class="invisible">
     <tr class="invisible">
-      <td class="invisible" width="10"><input type="submit" value="{{ BackToCart }}" formaction="{{ links.ShopCart }}" /></td>
+      <td class="invisible" width="10"><input type="submit" value="{{ BackToCart }}" formaction="{{ path('ShopCart') }}" /></td>
       <td class="invisible" width="800"></td>
       <td class="invisible" width="10"><input type="submit" value="{{ Login }}" /></td>
     </tr>
@@ -48,7 +50,7 @@
 <p>Zadejte platnou e-mailovou adresu, na kterou chcete obdržet potvrzovací e-mail, a se kterou se budete přihlašovat do svého účtu.</p>
 {% endif %}
 
-<form action='{{ links.ShopContact }}' method='post'>
+<form action='{{ path('ShopContact') }}' method='post'>
   <input type='hidden' name='action' value='register' />
 
   <table class="invisible">

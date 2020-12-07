@@ -22,15 +22,6 @@ class PageShop extends PageShopBase
     $this->texts['VariableSymbol'] = '';
     $this->texts['IssueDate'] = '';
     $this->texts['ExpireDate'] = '';
-
-    $this->links['ShopCart'] = '';
-    $this->links['DownloadInvoice'] = '';
-    $this->links['TermsConditions'] = '';
-  }
-
-  protected function title(): string
-  {
-    return $this->texts['Shop'];
   }
 
   protected function generateBody(): string

@@ -28,6 +28,12 @@ class PageShopBase extends PageContact
     $this->texts['Months'] = '';
   }
 
+  protected function generateIndex(): string
+  {
+    $args = [];
+    return $this->renderTemplate('shop/index.html.twig', $args);
+  }
+
   protected function licenseType($subscription, $months): string
   {
     if ($subscription)

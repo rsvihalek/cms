@@ -6,3 +6,15 @@
 RENAME TABLE Invoice2 TO Invoice;
 RENAME TABLE Invoice2Item TO InvoiceItem;
 RENAME TABLE Invoice2File TO InvoiceFile;
+
+DELETE FROM ScriptText WHERE Variable IN ('Registration', 'Shop');
+
+UPDATE ContentCategoryPath SET LanguageId=2 WHERE Id=49;
+
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('ProductCategory1', 2, 'Parental Control Setup Package');
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('ProductCategory2', 2, 'Employee Surveillance Setup Packge');
+INSERT INTO Html (Name, LanguageId, Content) VALUES ('ProductCategory3', 2, 'Network Surveillance Setup Package');
+
+-- 'BeforeContact', 'FAQ'
+DELETE FROM Html WHERE Name IN ('ConfirmationSent');
+UPDATE Html SET Content='(c) Copyright 2008 - 2021 Roman Svihalek, ActivityMon Software' WHERE Id=80;

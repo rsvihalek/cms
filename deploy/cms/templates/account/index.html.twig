@@ -5,6 +5,7 @@
 {%   set Login = 'Login' %}
 {%   set Logout = 'Logout' %}
 {%   set Register = 'Register' %}
+{%   set PasswordReset = 'Reset Password' %}
 {% else %}
 {%   set Heading = 'Účet' %}
 {%   set Summary = 'Přehled' %}
@@ -12,15 +13,17 @@
 {%   set Login = 'Přihlásit se' %}
 {%   set Logout = 'Odhlásit' %}
 {%   set Register = 'Vytvořit účet' %}
+{%   set PasswordReset = 'Obnovení hesla' %}
 {% endif %}
 <h2>{{ Heading }}</h2>
 <div class='content'>
 {% if session.anonymous %}
-  <a href='{{ links.AccountLogin }}'>{{ Login }}</a><br />
-  <a href='{{ links.AccountRegistration }}'>{{ Register }}</a><br />
+  <a href='{{ path('AccountLogin') }}'>{{ Login }}</a><br />
+  <a href='{{ path('AccountRegistration') }}'>{{ Register }}</a><br />
+  <a href='{{ path('AccountPasswordReset') }}'>{{ PasswordReset }}</a><br />
 {% else %}
-  <a href='{{ links.Account }}'>{{ Summary }}</a><br />
-  <a href='{{ links.AccountSettings }}'>{{ Settings }}</a><br />
-  <a href='{{ links.AccountLogout }}'>{{ Logout }}</a><br />
+  <a href='{{ path('Account') }}'>{{ Summary }}</a><br />
+  <a href='{{ path('AccountSettings') }}'>{{ Settings }}</a><br />
+  <a href='{{ path('AccountLogout') }}'>{{ Logout }}</a><br />
 {% endif %}
 </div>

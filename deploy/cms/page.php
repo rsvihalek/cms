@@ -3,6 +3,13 @@ include_once(__DIR__ . '/script.php');
 include_once(__DIR__ . '/frontend.php'); // TODO: remove when all content ported
 include_once(__DIR__ . '/session.php');
 
+$function = new \Twig\TwigFunction('page_title', function ($title) {
+  global $script;
+
+  $script->getPage()->setTitle($title);
+});
+$twig->addFunction($function);
+
 class ScriptPage extends Script
 {
   private $page = null;
@@ -49,6 +56,11 @@ class ScriptPage extends Script
     $page = $this->page;
     return $page->getHttpHeaders();
   }
+
+  public function getPage()
+  {
+    return $this->page;
+  }
 }
 function scriptCreate()
 {
@@ -57,7 +69,7 @@ function scriptCreate()
 
 class Page extends ScriptOutput
 {
-  protected $scriptid = 0;
+  protected $title = '';
   protected $downloadurl = '';
 
   protected $texts = array(
@@ -81,8 +93,8 @@ class Page extends ScriptOutput
     global $environment;
     global $site;
 
-    $head =          $this->generateHead();
     $body =          $this->generateBody();
+    $head =          $this->generateHead();
     $leftpane =      $this->generateLeftPane();
     $advertisement = $this->generateAdvertisement();
     $index =         $this->generateIndex();
@@ -136,13 +148,11 @@ class Page extends ScriptOutput
 
   protected function title(): string
   {
-    return $this->texts['PageTitle'];
+    return $this->title;
   }
 
   protected function generateHead()
   {
-    global $session;
-
     // render head template to the output
     $args = [
       'title' =>     $this->title(),
@@ -178,6 +188,7 @@ class Page extends ScriptOutput
   {
     global $cart;
     global $environment;
+    global $request;
     global $session;
 
     $feature = [
@@ -196,6 +207,7 @@ class Page extends ScriptOutput
     $args['texts'] =   $this->texts;
     $args['links'] =   $this->links;
     $args['feature'] = $feature;
+    $args['request'] = $request;
 
     // call parent implementation
     return parent::renderTemplate($template, $args);
@@ -370,6 +382,12 @@ class PageContact extends Page
       $newAccountBilling['SubjectBillingUuid'] = $subjectBillingUuid;
       $this->accountBilling = $newAccountBilling;
     }
+  }
+
+  public function setTitle(string $title): void
+  {
+    logDebug("Page title: $title");
+    $this->title = $title;
   }
 }
 

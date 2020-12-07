@@ -8,9 +8,6 @@ class PageAccountLogin extends PageAccount
     parent::__construct();
 
     $this->texts['LoginTitle'] = '';
-
-    $this->links['AccountLogin'] = '';
-    $this->links['AccountPasswordReset'] = '';
   }
 
   public function handleAction($action)
@@ -31,7 +28,7 @@ class PageAccountLogin extends PageAccount
           $userid =    $session['userid'];
 
           // redirect to the account summary
-          $url = $this->links['Account'];
+          $url = path('Account');
           $this->setHttpHeader("Location: $url", TRUE, 303);
 
           logInformation("Session $sessionid created for $user user ($userid)");

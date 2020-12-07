@@ -13,7 +13,6 @@ class PageNotFoundException extends Exception
 
 class PageStatic extends Page
 {
-  private $title = '';
   private $body = '';
 
   public function __construct($title, $body)
@@ -22,11 +21,6 @@ class PageStatic extends Page
 
     $this->title = $title;
     $this->body =  $body;
-  }
-
-  protected function title(): string
-  {
-    return $this->title;
   }
 
   public function handleAction($action)
@@ -66,13 +60,14 @@ class PageStaticInternal extends PageStatic
 function pageCreate()
 {
   global $environment;
+  global $request;
+  global $session;
   global $site;
 
   try
   {
     // obtain page URI
     $uri = $environment->getRequestUri();
-    logDebug('Uri: ' . $uri);
     $originalpath = strtok($uri, '?');
 
     // TODO: check path for invalid characters
@@ -98,6 +93,11 @@ function pageCreate()
         $langid = $languages[$language];
         array_splice($items, 0, 1);
       }
+    }
+
+    switch ($langid) {
+      case 1: $request['lang'] = 'cs'; break;
+      case 2: $request['lang'] = 'en'; break;
     }
 
     // obtain name of page 
@@ -137,6 +137,8 @@ function pageCreate()
     $pagename = $row['Name'];
     $pathtype = $row['PathType'];
     $http =     $row['Http'];
+
+    $request['content'] = $pagename;
 
     // generate redirect if requested
     if ($pathtype == 2)
@@ -211,6 +213,18 @@ function pageCreate()
     $html =  $row['Content'];
     $page = new PageStatic($title, $html);
     $page->setHttpStatus(404);
+  }
+
+  // update session language
+  if ($langid != $session['langid'])
+  {
+    $update = sprintf("UPDATE AccountUserSession SET LanguageId=%d WHERE Guid=0x%s",
+                      $langid,
+                      $session['id']);
+    sqlExecute($update);
+
+    $session['lang'] = $request['lang'];
+    $session['langid'] = $langid;
   }
 
   return $page;

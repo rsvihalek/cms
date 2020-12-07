@@ -84,15 +84,10 @@ class PageAccountingForm extends PageAccounting
     return $this->form;
   }
 
-  protected function generateHead(): string
+  protected function generateAdminBody(): string
   {
     $this->ensureForm();
 
-    return parent::generateHead();
-  }
-
-  protected function generateAdminBody(): string
-  {
     $output = parent::generateAdminBody();
 
     // obtain form files

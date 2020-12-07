@@ -226,6 +226,7 @@ function scriptProcess(): void
   global $environment;
   global $loglevel;
   global $request;
+  global $script;
 
   $status = 500;
   $output = '';

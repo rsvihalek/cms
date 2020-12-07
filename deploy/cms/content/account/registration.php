@@ -19,11 +19,6 @@ class PageAccountRegistration extends PageAccount
     $this->texts['AccountMail'] = '';
   }
 
-  protected function title(): string
-  {
-    return $this->texts['Registration'];
-  }
-
   public function handleAction($action)
   {
     global $environment;

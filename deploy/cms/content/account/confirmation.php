@@ -4,8 +4,9 @@ include_once(__DIR__ . '/../../confirmation.php');
 
 class PageAccountConfirmation extends PageAccount
 {
-  private $uuid = '';
   private $message = '';
+  private $uuid = '';
+  private $url = '';
 
   public function __construct($params)
   {
@@ -17,9 +18,6 @@ class PageAccountConfirmation extends PageAccount
     $this->texts['InvalidConfirmation'] = '';
     $this->texts['AccountCreated'] = '';
     $this->texts['PasswordReset'] = '';
-
-    $this->links['Account'] = '';
-    $this->links['ShopContact'] = '';
   }
 
   protected function title(): string
@@ -27,7 +25,7 @@ class PageAccountConfirmation extends PageAccount
     return $this->texts['TitleConfirmation'];
   }
 
-  protected function generateHead(): string
+  protected function generateBody(): string
   {
     global $environment;
 
@@ -55,7 +53,7 @@ class PageAccountConfirmation extends PageAccount
       {
         if ($this->typeAccount())
         {
-          $url = 'https://' . $environment->getHttpHost() . $this->links['Account'];
+          $this->url = 'https://' . $environment->getHttpHost() . path('Account');
         }
       }
 
@@ -63,7 +61,7 @@ class PageAccountConfirmation extends PageAccount
       {
         if ($this->typeAccount())
         {
-          $url = 'https://' . $environment->getHttpHost() . $this->links['ShopContact'];
+          $this->url = 'https://' . $environment->getHttpHost() . path('ShopContact');
         }
       }
 
@@ -88,7 +86,7 @@ class PageAccountConfirmation extends PageAccount
           sessionLoginMd5($email, $pswdmd5);
 
           $this->message = $this->texts['PasswordReset'];
-          $url = 'https://' . $environment->getHttpHost() . $this->links['Account'];
+          $this->url = 'https://' . $environment->getHttpHost() . path('Account');
         }
       }
 
@@ -99,20 +97,20 @@ class PageAccountConfirmation extends PageAccount
       }
     }
 
+    return $this->message;
+  }
+
+  protected function generateHead(): string
+  {
     // call parent implementation
     $output = parent::generateHead();
 
-    if (!empty($url))
+    if (!empty($this->url))
     {
-      $output .= "\n<META http-equiv='Refresh' content='5;URL=" . $url . "' />";
+      $output .= "\n<META http-equiv='Refresh' content='5;URL=$this->url' />";
     }
 
     return $output;
-  }
-
-  protected function generateBody(): string
-  {
-    return $this->message;
   }
 
   private function confirmAccountUserPswd()

@@ -19,18 +19,7 @@ class PageShopContact extends PageShopBase
     $this->texts['EmptyField'] = '';
     $this->texts['MustAgree'] = '';
     $this->texts['InvalidVatId'] = '';
-    $this->texts['ConfirmationSent'] = '';
     $this->texts['AgreeTerms'] = '';
-
-    $this->links['ShopCart'] = '';
-    $this->links['ShopContact'] = '';
-    $this->links['ShopOrder'] = '';
-    $this->links['TermsConditions'] = '';
-  }
-
-  protected function title(): string
-  {
-    return $this->texts['Shop'];
   }
 
   public function handleAction($action)
@@ -151,7 +140,7 @@ class PageShopContact extends PageShopBase
 
       // generate redirect
       $this->updateAccountBilling($newAccountBilling);
-      throw new RedirectException($this->links['ShopOrder']);
+      throw new RedirectException(path('ShopOrder'));
     }
 
     // call parent implementation
@@ -176,7 +165,7 @@ class PageShopContact extends PageShopBase
       break;
 
     case 'accountsent':
-      $output = $this->texts['ConfirmationSent'];
+      $output = $this->confirmation();
       break;
     }
 
@@ -193,13 +182,17 @@ class PageShopContact extends PageShopBase
 
   private function contact(): string
   {
-    global $account;
-
     $args = [
       'errormsg' => $this->errormsg, // TODO: mark the text as the error
       'contact' =>  $this->invoiceContact(' *')
     ];
     return $this->renderTemplate('shop/2-contact.html.twig', $args);
+  }
+
+  private function confirmation(): string
+  {
+    $args = [];
+    return $this->renderTemplate('shop/2-confirmation.html.twig', $args);
   }
 }
 $page = new PageShopContact();

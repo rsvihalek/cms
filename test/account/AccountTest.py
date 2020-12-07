@@ -125,7 +125,7 @@ class AccountTest(PhpTest):
             'vatid=new vatid'
         ]
         self.Settings(
-            subDirectory='settings_contact',
+            subDirectory='settings-contact',
             post=post
         )
 
@@ -134,7 +134,7 @@ class AccountTest(PhpTest):
         # try to reset account password
         self.Page(
             resource='/cs/ucet/obnova-hesla',
-            subDirectory='reset_form'
+            subDirectory='reset-form'
         )
 
         # test unknown e-mail
@@ -147,7 +147,7 @@ class AccountTest(PhpTest):
         ]
         self.Page(
             resource='/cs/ucet/obnova-hesla',
-            subDirectory='reset_invalidemail',
+            subDirectory='reset-invalidemail',
             post=post
         )
 
@@ -165,7 +165,7 @@ class AccountTest(PhpTest):
         ])
         self.Page(
             resource='/cs/ucet/obnova-hesla',
-            subDirectory='reset_request',
+            subDirectory='reset-request',
             post=post
         )
 
@@ -178,11 +178,11 @@ class AccountTest(PhpTest):
             subDirectory='reset-confirm'
         )
 
-        self.Logout('reset_logout')
+        self.Logout('reset-logout')
 
         # login with new password
-        self.Login(userEmail, newPassword, 'reset_login')
-        self.Logout('reset_logout')
+        self.Login(userEmail, newPassword, 'reset-login')
+        self.Logout('reset-logout')
 
     def ChangePassword(self, subDirectory, oldPassword, newPassword1, newPassword2=None):
 

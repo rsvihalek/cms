@@ -1,9 +1,11 @@
 {% if session.lang == 'en' %}
+{%   set PageTitle = 'Step 3 of 3 - Order' %}
 {%   set DownloadPdf = 'Download PDF' %}
 {% else %}
+{%   set PageTitle = 'Krok 3 ze 3 - Objednávka' %}
 {%   set DownloadPdf = 'Stáhnout PDF' %}
 {% endif %}
-{{ texts.InvoiceProforma }} {{ invoice.id }}<br />
+{{ page_title(PageTitle) }}{{ texts.InvoiceProforma }} {{ invoice.id }}<br />
 <table>
 
 <tr><td width="50">

@@ -24,14 +24,6 @@ class PageShopOrder extends PageShopBase
     $this->texts['IssueDate'] = '';
 //    'VatDate'         => '',
     $this->texts['ExpireDate'] = '';
-
-    $this->links['DownloadInvoice'] = '';
-    $this->links['TermsConditions'] = '';
-  }
-
-  protected function title(): string
-  {
-    return $this->texts['Shop'];
   }
 
   protected function generateBody(): string
@@ -156,7 +148,7 @@ class PageShopOrder extends PageShopBase
     $issuer['IBAN'] = IBAN;
     $issuer['BIC'] = BIC;
     
-    $url = $this->links['DownloadInvoice'] . '/' . strtolower($this->invoiceUuid);
+    $url = path('DownloadInvoice') . '/' . strtolower($this->invoiceUuid);
     $this->downloadurl = $url;
 
     $items = [];

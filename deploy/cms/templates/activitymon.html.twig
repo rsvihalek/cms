@@ -1,4 +1,5 @@
-{% if session.lang == 'en' %}
+{% if request.lang == 'en' %}
+{%   set Registration = 'Create Account' %}
 {%   set Login = 'Login' %}
 {%   set Logout = 'Logout' %}
 {%   set SiteDescription = 'The Ultimate Monitoring Solution' %}
@@ -16,6 +17,7 @@
 {%   set FooterRights = 'All Rights Reserved' %}
 {%   set FooterCookies = 'This web site uses cookies - by browsing this website you acknowledge cookies using and confirming it' %}
 {% else %}
+{%   set Registration = 'Vytvořit účet' %}
 {%   set Login = 'Přihlásit se' %}
 {%   set Logout = 'Odhlásit' %}
 {%   set SiteDescription = 'Komplexní monitorovací řešení' %}
@@ -52,11 +54,17 @@
         <div id="site-description">{{ SiteDescription }}</div>
       </h1>
       </td><td class="headeraccount">
+{% if request.lang != 'en' %}
+        <a href="{{ path(request.content, 2) }}"><img width='12' src='https://static.activitymon.com/flags48/usa.png' />&nbsp;English</a>&nbsp;&nbsp;
+{% endif %}
+{% if request.lang != 'cs' %}
+        <a href="{{ path(request.content, 1) }}"><img width='12' src='https://static.activitymon.com/flags48/czech_republic.png' />&nbsp;Česky</a>&nbsp;&nbsp;
+{% endif %}
 {% if session.anonymous %}
-        <a href="{{ path('AccountLogin') }}">{{ Login }}</a>
-        <a href="{{ path('AccountRegistration') }}">{{ texts.Registration }}</a>
+        <a href="{{ path('AccountLogin') }}">{{ Login }}</a>&nbsp;&nbsp;
+        <a href="{{ path('AccountRegistration') }}">{{ Registration }}</a>
 {% else %}
-        <a href="{{ path('Account') }}">{{ session.user }}</a>
+        <a href="{{ path('Account') }}">{{ session.user }}</a>&nbsp;&nbsp;
         <a href="{{ path('AccountLogout') }}">{{ Logout }}</a>
 {% endif %}
     <br /><br />
@@ -153,7 +161,7 @@
           <div id="block-block-3" class="block block-block">
             <div class="content">
               <p></p><center><a href="http://www.activitymon.com">www.ActivityMon.com</a>&nbsp;&nbsp;<a href="http://www.activitymon.eu">www.ActivityMon.eu</a>&nbsp;&nbsp;<a href="http://www.activitymon.sk">www.ActivityMon.sk</a><br />
-              Copyright &copy; 2008 - 2020 ActivityMon Software, {{ FooterRights }}<br />
+              Copyright &copy; 2008 - 2021 ActivityMon Software, {{ FooterRights }}<br />
               {{ FooterCookies }}</center>
               <p align='right'>{{ version }}</p>
             </div>

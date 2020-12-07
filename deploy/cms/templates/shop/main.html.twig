@@ -1,12 +1,14 @@
 {% if session.lang == 'en' %}
+{%   set PageTitle = 'Online Shop' %}
 {%   set ToCart = 'Add To Cart' %}
 {%   set PricePerLicense = 'Price Per License' %}
 {% else %}
+{%   set PageTitle = 'Online Obchod' %}
 {%   set ToCart = 'Přidat do košíku' %}
 {%   set PricePerLicense = 'Cena za licenci' %}
 {% endif %}
 {{ texts.ShareIt|raw }}
-
+{{ page_title(PageTitle) }}
 {% for category in categories %}
 <table class="invisible">
 {% for row in category.rows %}
@@ -18,7 +20,7 @@
     <tr><td>{{ product.validity }}</td></tr>
     <tr><td>{{ product.updates }}</td></tr>
     <tr><td>
-    <form action="{{ links.ShopCart }}" method="post">
+    <form action="{{ path('ShopCart') }}" method="post">
       <input type="hidden" id="action" name="action" value="tocart" />
       <input type="hidden" id="product" name="product" value="{{ product.guid }}" />
       <input type="number" id="quantity" name="quantity" min="{{ product.min }}" max="{{ product.max }}" value="{{ product.min }}" />

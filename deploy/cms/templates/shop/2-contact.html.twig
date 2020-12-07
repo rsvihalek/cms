@@ -1,24 +1,26 @@
 {% if session.lang == 'en' %}
+{%   set PageTitle = 'Step 2 of 3 - User Account' %}
 {%   set EnterContacts = 'Enter your contact information for the invoice to be generated. This contact information will be also associated with your account.' %}
 {%   set Order = 'Order' %}
 {%   set BackToCart = '< Back To Cart' %}
 {%   set FieldRequired = 'This field is required and must be filled' %}
 {% else %}
+{%   set PageTitle = 'Krok 2 ze 3 - uživatelský účet' %}
 {%   set EnterContacts = 'Zadejte kontaktní informace, které chcete aby byly použity pro vytvoření faktury. Zadané údaje budou také uloženy u Vašeho účtu pro další použití, např. pro další nákupy.' %}
 {%   set Order = 'Závazně objednat' %}
 {%   set BackToCart = '< Zpět do košíku' %}
 {%   set FieldRequired = 'Toto pole je povinné a musí být vyplněno' %}
 {% endif %}
-<p>{{ EnterContacts|raw }}</p>
+{{ page_title(PageTitle) }}<p>{{ EnterContacts|raw }}</p>
 {% if errormsg|length > 0 %}
 {{ errormsg|raw }}
 {% endif %}
-<form action='{{ links.ShopContact }}' method='post'>
+<form action='{{ path('ShopContact') }}' method='post'>
   <input type='hidden' name='action' value='contact' />
-{{ contact|raw }}
-<input type='checkbox' name='terms' id='terms' value='agree' /><a href='{{ links.TermsConditions }}' target='_blank'>{{ texts.AgreeTerms }}</a>*<br />
+{{ contact|raw }} 
+<input type='checkbox' name='terms' id='terms' value='agree' /><a href='{{ path('TermsConditions') }}' target='_blank'>{{ texts.AgreeTerms }}</a>*<br />
 <p>* {{ FieldRequired|raw }}</p>
-<table class="invisible"><tr class="invisible"><td class="invisible" width="10"><input type="submit" value="{{ BackToCart }}" formaction="{{ links.ShopCart }}" /></td>
+<table class="invisible"><tr class="invisible"><td class="invisible" width="10"><input type="submit" value="{{ BackToCart }}" formaction="{{ path('ShopCart') }}" /></td>
 <td class="invisible" width="800"></td>
 <td class="invisible" width="10"><input type="submit" value="{{ Order }}" /></td></tr></table>
 <!-- <input type="hidden" name="action" id="action" value="invoice" /> -->

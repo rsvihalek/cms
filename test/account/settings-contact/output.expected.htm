@@ -1,0 +1,219 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<title>Nastavení | www.ActivityMon.com</title>
+<link rel="stylesheet" type="text/css" href="https://static.activitymon.com/account/v1/styles.css" />
+<link rel="icon" type="image/png" href="https://static.activitymon.com/account/favicon.ico" />
+<meta name="copyright" content="(c) Copyright 2008 - 2021 Roman Svihalek, ActivityMon Software" />
+<meta name="author" content="Roman Svihalek, ActivityMon Software" />
+<meta name="keywords" content="activitymon,activity monitor,keylogger,employee monitor,surveillance,parental control,big brother,user monitor,activity watch,user watch,idle time,solitaire,odposlechy,Asistent,sledovaní zaměstnanců,ActivityMon Software,výpoveď,cancellation,audit,angestellte beobachtung,Terminal Server" />
+</head>
+
+<body class="html front not-logged-in one-sidebar sidebar-first page-node">
+
+<div id="header_wrapper">
+  <div id="inner_header_wrapper">
+
+    <header id="header" role="banner">
+      <table class="invisible"><tr class="invisible"><td class="invisible">
+      <div id="logo"><a href="/cs/uvod" title="Zobrazí domovskou stránku www.ActivityMon.com..."><img src="https://static.activitymon.com/account/v1/logo.png" width="48" height="48" /></a></div>
+      <h1 id="site-title">
+        <a href='/cs/uvod' title='Zobrazí domovskou stránku www.ActivityMon.com...'>dev.ActivityMon.com</a>
+        <div id="site-description">Komplexní monitorovací řešení</div>
+      </h1>
+      </td><td class="headeraccount">
+        <a href="/en/account/settings"><img width='12' src='https://static.activitymon.com/flags48/usa.png' />&nbsp;English</a>&nbsp;&nbsp;
+        <a href="/cs/ucet">xyz@domain.org</a>&nbsp;&nbsp;
+        <a href="/cs/ucet/odhlasit">Odhlásit</a>
+    <br /><br />
+      <a href='/cs/obchod/1-ze-3-nakupni-kosik'><img src='https://static.activitymon.com/img/cart/48.png' align='right' width='40' />
+      0,00 Kč včetně DPH<br />
+      0,00 Kč bez DPH</a>
+      </td></tr></table>
+<!--      <div class="clear"></div> -->
+    </header>
+
+    <div class="menu_wrapper">
+      <nav id="main-menu"  role="navigation">
+        <a class="nav-toggle" href="#">Menu</a>
+        <div class="menu-navigation-container">
+          <ul class="menu">
+            <li class="first leaf"><a href="/cs/uvod" title="Zobrazí domovskou stránku www.ActivityMon.com...">Úvod</a></li>
+            <li class="leaf"><a href="/cs/aktivity" title="Zobrazí zaznamenané aktivity...">Aktivity</a></li>
+            <li class="leaf"><a href="/cs/obchod" title="Zobrazí online obchod a umožní nákup našich produktů...">Koupit nyní</a></li>
+            <li class="leaf"><a href="/cs/ke-stazeni" title="Umožní stáhnout instalační balíky našich produktů...">Ke stažení</a></li>
+            <li class="leaf"><a href="/cs/podpora" title="Zobrazí informace o kontaktování naší podpory...">Podpora</a></li>
+          </ul>
+          <div class="clear"></div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<div id="container">
+  <div class="content-sidebar-wrap">
+    <div id="content">
+      <section id="post-content" role="main">
+        <div class="region region-content">
+          <div id="block-system-main" class="block block-system">
+            <div class="content">
+
+              <article class="node node-page node-promoted node-teaser contextual-links-region clearfix" typeof="foaf:Document">
+
+                <!-- page content -->
+                <div class="content node-page">
+                  <div class="field field-name-body field-type-text-with-summary field-label-hidden">
+                    <div class="field-items">
+                      <div class="field-item even" property="content:encoded">
+<form id="password" name="password" action="/cs/ucet/nastaveni" method="post">
+  <input type="hidden" id="action" name="action" value="changepwd" />
+
+  <table>
+    <tr><td>Stávající heslo:</td>
+    <td><input type="password" name="password" id="password" /></td></tr>
+
+    <tr><td>Nové heslo:</td>
+    <td><input type="password" name="newpassword1" id="newpassword1" /></td></tr>
+
+    <tr><td>Nové heslo znovu:</td>
+    <td><input type="password" name="newpassword2" id="newpassword2" /></td></tr>
+  </table>
+
+  <input type="submit" value="Změnit heslo" />
+</form>
+
+<br /><br />
+
+<form id="contact" name="contact" action="/cs/ucet/nastaveni" method="post">
+  <input type="hidden" id="action" name="action" value="updatecontact" />
+<table>
+
+  <!-- e-mail -->
+  <tr><td>E-mail:</td>
+  <td><input type="text" name="email" value="new email" /></td></tr>
+
+  <!-- phone -->
+  <tr><td>Telefonní číslo:</td>
+  <td><input type="text" name="phone" value="new phone" /></td></tr>
+
+  <!-- first name -->
+  <tr><td>Jméno:</td>
+  <td><input type="text" name="firstname" value="new firstname" /></td></tr>
+
+  <!-- last name -->
+  <tr><td>Příjmení:</td>
+  <td><input type="text" name="lastname" value="new lastname" /></td></tr>
+
+  <!-- company -->
+  <tr><td>Společnost:</td>
+  <td><input type="text" name="company" value="new company" /></td></tr>
+
+  <!-- street -->
+  <tr><td>Ulice:</td>
+  <td><input type="text" name="street" value="new street" /></td></tr>
+
+  <!-- city -->
+  <tr><td>Město:</td>
+  <td><input type="text" name="city" value="new city" /></td></tr>
+
+  <!-- ZIP code -->
+  <tr><td>PSČ:</td>
+  <td><input type="text" name="zip" value="newzip" maxlength="6" /></td></tr>
+
+  <!-- state -->
+  <tr><td>Oblast:</td>
+  <td><input type="text" name="state" value="new state" /></td></tr>
+
+  <!-- country -->
+  <tr><td>Země:</td>
+  <td><input type="text" name="country" value="new country" /></td></tr>
+
+  <!-- registration id -->
+  <tr><td>IČ:</td>
+  <td><input type="text" name="taxid" value="123456789012345" maxlength="15" /></td></tr>
+
+  <!-- VAT id -->
+  <tr><td>DIČ:</td>
+  <td><input type="text" name="vatid" value="new vatid" maxlength="15" /></td></tr>
+
+</table>
+  <input type="submit" value="Aktualizovat kontaktní údaje" />
+</form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ActivityMon announcements -->
+    <aside id="sidebar-first" role="complementary">
+      <div class="region region-sidebar-first">
+        <div id="block-block-9" class="block block-block contextual-links-region">
+<h2>Ušetřete s předplatným!</h2>
+<div class="content">
+  <p><img src="https://static.activitymon.com/img/money/128.png" width="64" height="64" align="right" hspace="5" />Nejnovější verzi našeho produktu pro rodičovskou kontrolu je možné používat již od necelých 110Kč za měsíc!</p>
+</div>
+
+        </div>
+        <div id="block-block-9" class="block block-block contextual-links-region">
+<h2>Účet</h2>
+<div class='content'>
+  <a href='/cs/ucet'>Přehled</a><br />
+  <a href='/cs/ucet/nastaveni'>Nastavení</a><br />
+  <a href='/cs/ucet/odhlasit'>Odhlásit</a><br />
+</div>
+        </div>
+        <div id="block-block-9" class="block block-block contextual-links-region">
+<h2>Novinky</h2>
+<div class='content'>
+<p>01.10. 2019 Česká událost ve sloupci</p>
+
+<a href="/cs/starsi-udalosti">Starší události...</a>
+</div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+<!-- page footer -->
+<div id="footer">
+  <div id="footer_wrapper">
+  </div>
+  <div class="footer_credit">
+    <div class="footer_inner_credit">
+      <div id="foot">
+        <div class="region region-footer">
+          <div id="block-block-3" class="block block-block">
+            <div class="content">
+              <p></p><center><a href="http://www.activitymon.com">www.ActivityMon.com</a>&nbsp;&nbsp;<a href="http://www.activitymon.eu">www.ActivityMon.eu</a>&nbsp;&nbsp;<a href="http://www.activitymon.sk">www.ActivityMon.sk</a><br />
+              Copyright &copy; 2008 - 2021 ActivityMon Software, veškerá práva vyhrazena<br />
+              Tento webový server používá cookies a další nástroje pro sledování pohybu uživatele - používáním těchto stránek berete uvedené na vědomí a s použitím těchto nástrojů a cookies souhlasíte</center>
+              <p align='right'>cmdline, 01.01. 2021</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-10531605-4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-10531605-4');
+</script>
+
+</body>
+</html>

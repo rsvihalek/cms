@@ -1,21 +1,23 @@
 {% if session.lang == 'en' %}
+{%   set PageTitle = 'Create Account' %}
 {%   set LoginName = 'Login Name (E-mail Address)' %}
 {%   set Password = 'Password' %}
 {%   set Password2 = 'Password again' %}
 {%   set Register = 'Register Account' %}
 {% else %}
+{%   set PageTitle = 'Vytvořit účet' %}
 {%   set LoginName = 'Přihlašovací jméno (e-mailová adresa)' %}
 {%   set Password = 'Heslo' %}
 {%   set Password2 = 'Heslo znovu' %}
 {%   set Register = 'Vytvořit účet' %}
 {% endif %}
-{% if errormsg|length > 0 %}
+{{ page_title(PageTitle) }}{% if errormsg|length > 0 %}
 <h3>{{ errormsg|raw }}</h3>
 {% endif %}
 {% if email|length > 0 %}
 {{ texts.AccountMail|raw }}
 {% else %}
-<form action='{{ links.AccountRegistration }}' method='post'>
+<form action='{{ path('AccountRegistration') }}' method='post'>
   <input type="hidden" name="action" id="action" value="register" />
 
   <table class="invisible">

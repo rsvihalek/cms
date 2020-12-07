@@ -98,7 +98,7 @@ class ShopTest(PhpTest):
 
         self.Page(
             resource='/cs/obchod/2-ze-3-fakturacni-udaje',
-            subDirectory='contact_form'
+            subDirectory='contact-form'
         )
 
         self.Page(
@@ -115,25 +115,25 @@ class ShopTest(PhpTest):
 
         # test form without agreement
         self.Contact(
-            subDirectory='contact_agree',
+            subDirectory='contact-agree',
             terms=None
         )
 
         # test form without the first name
         self.Contact(
-            subDirectory='contact_firstname'
+            subDirectory='contact-firstname'
         )
 
         # test form without the last name
         self._contact['FirstName'] = 'First'
         self.Contact(
-            subDirectory='contact_lastname'
+            subDirectory='contact-lastname'
         )
 
         # test form without the street
         self._contact['LastName'] = 'Last'
         self.Contact(
-            subDirectory='contact_street'
+            subDirectory='contact-street'
         )
 
         # test form without the city

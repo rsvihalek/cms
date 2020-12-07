@@ -367,7 +367,7 @@ class CmdLineEnvironment extends Environment
   public function getVersion()
   {
     $version['label'] =    'cmdline';
-    $version['released'] = '2020-01-01';
+    $version['released'] = '2021-01-01';
     return $version;
   }
 

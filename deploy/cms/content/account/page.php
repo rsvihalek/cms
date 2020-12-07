@@ -8,14 +8,6 @@ class PageAccount extends PageContact
   public function __construct ()
   {
     parent::__construct();
-
-    $this->texts['Registration'] = '';
-
-    $this->links['Account'] = '';
-    $this->links['AccountSettings'] = '';
-    $this->links['AccountLogout'] = '';
-    $this->links['AccountLogin'] = '';
-    $this->links['AccountRegistration'] = '';
   }
 
   protected function generateBody(): string
@@ -41,8 +33,7 @@ class PageAccount extends PageContact
 
   protected function generateIndex(): string
   {
-    $args = [
-    ];
+    $args = [];
     return $this->renderTemplate('account/index.html.twig', $args);
   }
 
