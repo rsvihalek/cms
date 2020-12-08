@@ -3,7 +3,7 @@
 {%   set Product = 'Product' %}
 {%   set Details = 'Details' %}
 {%   set ActivationKey = 'Activation Key' %}
-{%   set Setups = 'Installation Package' %}
+{%   set Setups = 'Installation Packages' %}
 {%   set Versions = 'Application versions asked for update' %}
 {%   set Products = 'Products Installations' %}
 {%   set Languages = 'Installations Languages' %}
@@ -13,6 +13,9 @@
 {%   set Products = 'Product(s)' %}
 {%   set Price = 'Price' %}
 {%   set Details = 'Details' %}
+{%   set Licenses = 'Number of licenses' %}
+{%   set Updates = 'Updates until' %}
+{%   set Validity = 'Valid until' %}
 {% else %}
 {%   set AvailableActKeys = 'Vlastněné aktivační klíče' %}
 {%   set Product = 'Produkt' %}
@@ -28,6 +31,9 @@
 {%   set Products = 'Produkt(y)' %}
 {%   set Price = 'Částka' %}
 {%   set Details = 'Detaily' %}
+{%   set Licenses = 'Počet licencí' %}
+{%   set Updates = 'Aktualizace do' %}
+{%   set Validity = 'Platnost do' %}
 {% endif %}
 {% if orders|length == 0 and subscriptions|length == 0 and actkeys|length == 0 %}
 <p>Zatím tu nemáte aktivní žádné naše produkty, ale stačí navštívit náš <a href='{{ links.Shop }}'>online obchod</a>
@@ -86,9 +92,9 @@ function cancelOrder(orderguid)
       {{ actkey.producttype }}</center>
     </td>
     <td>
-      Počet licencí:{{ actkey.licenses }}<br />
-      Aktualizace: do {{ actkey.updateuntil }}<br />
-      Platnost: {{ actkey.validuntil }}</td>
+      {{ Licenses }}: {{ actkey.licenses }}<br />
+      {{ Updates }}: {{ actkey.updateuntil }}<br />
+      {{ Validity }}: {{ actkey.validuntil }}</td>
     <td><a href='{{ links.DownloadActKey }}/{{ actkey.uuid|lower }}'>{{ actkey.full }}</a></td>
     <td>{% for setup in actkey.setups %}<a href='{{ setup.url }}'>{{ setup.build }} ({{ setup.released }})</a><br />{% endfor %}</td>
     </tr>

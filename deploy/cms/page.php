@@ -70,12 +70,13 @@ function scriptCreate()
 class Page extends ScriptOutput
 {
   protected $title = '';
+  protected $template = '';
+  protected $templateName = '';  
   protected $downloadurl = '';
+  protected $args = [];
 
   protected $texts = array(
     'OlderEventsLink' => '',
-    'CopyrightHeader' => '',
-    'Keywords' => '',
     'News' => '',
     'Accounting' => '',
   );
@@ -83,9 +84,12 @@ class Page extends ScriptOutput
     'OlderEvents' => '',
   ];
 
-  public function __construct()
+  public function __construct(string $title='', string $template='')
   {
     sessionHandle();
+
+    $this->title = $title;
+    $this->template = $template;
   }
   
   public function invoke()
@@ -93,8 +97,9 @@ class Page extends ScriptOutput
     global $environment;
     global $site;
 
+    $this->generateArgs($this->args);
+
     $body =          $this->generateBody();
-    $head =          $this->generateHead();
     $leftpane =      $this->generateLeftPane();
     $advertisement = $this->generateAdvertisement();
     $index =         $this->generateIndex();
@@ -106,7 +111,6 @@ class Page extends ScriptOutput
 
     // render resulting page
     $args = [
-      'head' =>          $head,
       'body' =>          $body,
       'advertisement' => $advertisement,
       'index' =>         $index,
@@ -151,17 +155,7 @@ class Page extends ScriptOutput
     return $this->title;
   }
 
-  protected function generateHead()
-  {
-    // render head template to the output
-    $args = [
-      'title' =>     $this->title(),
-      'copyright' => $this->texts['CopyrightHeader'],
-      'keywords' =>  $this->texts['Keywords'],
-    ];
-    return $this->renderTemplate('head.html.twig', $args);
-  }
-
+  // TODO: remove this method when accounting and activities indexes will use TWIG templates
   protected function generateALink($name, $label): string
   {
     $atag = '<a href="' . $this->links[$name] . '">' . $label . '</a>';
@@ -179,12 +173,7 @@ class Page extends ScriptOutput
     return $news;
   }
 
-  protected function generateBody(): string
-  {
-    return '';
-  }
-
-  protected function renderTemplate($template, $args=[]): string
+  protected function generateArgs(array &$args): void
   {
     global $cart;
     global $environment;
@@ -203,11 +192,40 @@ class Page extends ScriptOutput
     $argsession['carttotalvat'] =  frontendMoney($cart->totalvat);
     $argsession['lang'] =          $session['lang'];
 
+    // HEAD
+    $args['title'] =   $this->title();
+    $args['scripts'] = [];
+    $args['metas'] =   [];
+
     $args['session'] = $argsession;
     $args['texts'] =   $this->texts;
-    $args['links'] =   $this->links;
+    $args['links'] =   $this->links; // TODO: subject to remove
     $args['feature'] = $feature;
     $args['request'] = $request;
+  }
+
+  protected function generateBody(): string
+  {
+    if (empty($this->templateName))
+    {
+      global $twig;
+      
+      $twigTemplate = $twig->createTemplate($this->template);
+      $output = $twigTemplate->render($this->args);
+    }
+    else
+    {
+      // we call parent to avoid another generateArgs() method call
+      $output = parent::renderTemplate($this->templateName, $this->args);
+    }
+
+    return $output;
+  }
+
+  // legacy template rending
+  protected function renderTemplate($template, $args=[]): string
+  {
+    $this->generateArgs($args);
 
     // call parent implementation
     return parent::renderTemplate($template, $args);

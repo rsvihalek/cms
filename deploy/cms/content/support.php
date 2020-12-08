@@ -11,12 +11,15 @@ class PageSupport extends Page
     $this->texts['FAQ'] = 0;
   }
 
-  protected function generateHead(): string
+  protected function generateArgs(array &$args): void
   {
-    $output = parent::generateHead();
-    $output .= "\n<script type='text/javascript' src='https://static.activitymon.com/account/v1/collapse.js'></script>";
+    parent::generateArgs($args);
 
-    return $output;
+    $script = [
+      'type' => 'text/javascript',
+      'src' =>  'https://static.activitymon.com/account/v1/collapse.js',
+    ];
+    array_push($args['scripts'], $script);
   }
 
   public function handleAction($action)

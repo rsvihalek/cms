@@ -100,17 +100,18 @@ class PageAccountConfirmation extends PageAccount
     return $this->message;
   }
 
-  protected function generateHead(): string
+  protected function generateArgs(array &$args): void
   {
-    // call parent implementation
-    $output = parent::generateHead();
+    parent::generateArgs($args);
 
     if (!empty($this->url))
     {
-      $output .= "\n<META http-equiv='Refresh' content='5;URL=$this->url' />";
+      $meta = [
+        'equiv' =>   'Refresh',
+        'content' => "5;URL=$this->url",
+      ];
+      array_push($args['metas'], $meta);
     }
-
-    return $output;
   }
 
   private function confirmAccountUserPswd()

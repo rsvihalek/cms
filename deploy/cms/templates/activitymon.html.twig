@@ -38,7 +38,19 @@
 <!doctype html>
 <html>
 <head>
-{{ head|raw }}
+  <meta charset="UTF-8" />
+  <title>{{title}} | www.ActivityMon.com</title>
+  <link rel="stylesheet" type="text/css" href="{{STATIC_ROOT}}styles.css" />
+  <link rel="icon" type="image/png" href="https://static.activitymon.com/account/favicon.ico" />
+  <meta name="copyright" content="(c) Copyright 2008 - 2021 Roman Svihalek, ActivityMon Software" />
+  <meta name="author" content="Roman Svihalek, ActivityMon Software" />
+  <meta name="keywords" content="activitymon,activity monitor,keylogger,employee monitor,surveillance,parental control,big brother,user monitor,activity watch,user watch,idle time,solitaire,odposlechy,Asistent,sledovaní zaměstnanců,ActivityMon Software,výpoveď,cancellation,audit,angestellte beobachtung,Terminal Server" />
+{% for meta in metas %}
+  <meta http-equiv='{{ meta.equiv }}' content='{{ meta.content }}' />
+{% endfor %}
+{% for script in scripts %}
+  <script type='{{ script.type }}' src='{{ script.src }}'></script>
+{% endfor %}
 </head>
 
 <body class="html front not-logged-in one-sidebar sidebar-first page-node">
@@ -116,6 +128,7 @@
                   <div class="field field-name-body field-type-text-with-summary field-label-hidden">
                     <div class="field-items">
                       <div class="field-item even" property="content:encoded">
+                        <h1 class='page-title'>{{ title }}</h1>
 {{ body|raw }}
                       </div>
                     </div>

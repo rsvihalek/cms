@@ -16,5 +16,5 @@ INSERT INTO Html (Name, LanguageId, Content) VALUES ('ProductCategory2', 2, 'Emp
 INSERT INTO Html (Name, LanguageId, Content) VALUES ('ProductCategory3', 2, 'Network Surveillance Setup Package');
 
 -- 'BeforeContact', 'FAQ'
-DELETE FROM Html WHERE Name IN ('ConfirmationSent');
+DELETE FROM Html WHERE Name IN ('ConfirmationSent', 'CopyrightHeader');
 UPDATE Html SET Content='(c) Copyright 2008 - 2021 Roman Svihalek, ActivityMon Software' WHERE Id=80;

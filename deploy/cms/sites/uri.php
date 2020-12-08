@@ -11,52 +11,6 @@ class PageNotFoundException extends Exception
   }
 }
 
-class PageStatic extends Page
-{
-  private $body = '';
-
-  public function __construct($title, $body)
-  {
-    parent::__construct();
-
-    $this->title = $title;
-    $this->body =  $body;
-  }
-
-  public function handleAction($action)
-  {
-    // static page should do nothing
-    // TODO: ban the client when some action is passed - probably it is a hacker
-  }
-  
-  protected function generateBody(): string
-  {
-    $output = "<h1 class='page-title'>" . $this->title . "</h1>\n";
-    $output .= $this->body;
-    return $output;
-  }
-}
-
-class PageStaticInternal extends PageStatic
-{
-  public function __construct($name, $langid)
-  {
-    $select = "SELECT sph.Title, sph.Html FROM SitePageHtml sph LEFT OUTER JOIN SitePage sp ON sph.PageId=sp.Id " .
-              "WHERE sp.Name='" . $name . "' AND sph.LanguageId=" . sqlEscapeString($langid);
-    $result = sqlSelect($select);
-    $row = sqlFetchRow($result);
-    if (empty($row))
-    {
-      logCritical('Internal page not found: ' . $name);
-      // TODO: throw exception
-    }
-    sqlFreeResult($result);
-
-    // call parent implementation
-    parent::__construct($row['Title'], $row['Html']);
-  }
-}
-
 function pageCreate()
 {
   global $environment;
@@ -185,9 +139,10 @@ function pageCreate()
     $script = $row['Script'];
     if (empty($script))
     {
-      $title = $row['Title'];
-      $html =  $row['Content'];
-      $page = new PageStatic($title, $html);
+      $title =    $row['Title'];
+      $template = $row['Content'];
+
+      $page = new Page($title, $template);
     }
     else
     {
@@ -209,9 +164,10 @@ function pageCreate()
     $row = sqlFetchRow($result);
     sqlFreeResult($result);
 
-    $title = $row['Title'];
-    $html =  $row['Content'];
-    $page = new PageStatic($title, $html);
+    $title =    $row['Title'];
+    $template = $row['Content'];
+
+    $page = new Page($title, $template);
     $page->setHttpStatus(404);
   }
 

@@ -110,12 +110,15 @@ class frontendActivitiesPage extends Page
     return false;
   }
 
-  public function generateHead()
+  protected function generateArgs(array &$args): void
   {
-    $output = parent::generateHead();
-    $output .= "<script type='text/javascript' src='https://www.gstatic.com/charts/loader.js'></script>\n";
+    parent::generateArgs($args);
 
-    return $output;
+    $script = [
+      'type' => 'text/javascript',
+      'src' =>  'https://www.gstatic.com/charts/loader.js',
+    ];
+    array_push($args['scripts'], $script);
   }
 
   private function dateRangeOption($id, $label)

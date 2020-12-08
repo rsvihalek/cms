@@ -17,11 +17,15 @@ class PageAccountingBankAccounts extends PageAccounting
     return $this->texts['Summary'];
   }
 
-  public function generateHead(): string
+  protected function generateArgs(array &$args): void
   {
-    $output = parent::generateHead();
-    $output .= "\n<script type='text/javascript' src='https://www.gstatic.com/charts/loader.js'></script>";
-    return $output;
+    parent::generateArgs($args);
+
+    $script = [
+      'type' => 'text/javascript',
+      'src' =>  'https://www.gstatic.com/charts/loader.js',
+    ];
+    array_push($args['scripts'], $script);
   }
 
   protected function generateAdminBody(): string
