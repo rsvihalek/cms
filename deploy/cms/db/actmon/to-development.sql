@@ -15,16 +15,14 @@ INSERT INTO Html (Name, LanguageId, Content) VALUES ('ProductCategory1', 2, 'Par
 INSERT INTO Html (Name, LanguageId, Content) VALUES ('ProductCategory2', 2, 'Employee Surveillance Setup Packge');
 INSERT INTO Html (Name, LanguageId, Content) VALUES ('ProductCategory3', 2, 'Network Surveillance Setup Package');
 
-DELETE FROM Html WHERE Name IN ('ConfirmationSent', 'CopyrightHeader', 'BeforeContact', 'FAQ');
+DELETE FROM Html WHERE Name IN ('ConfirmationSent', 'CopyrightHeader', 'BeforeContact', 'FAQ', 'avast', 'avg', 'nav', 'cis');
 UPDATE Html SET Content='(c) Copyright 2008 - 2021 Roman Svihalek, ActivityMon Software' WHERE Id=80;
 
---UPDATE Content SET Script=NULL WHERE Id=18;
 UPDATE Content SET Script='download/summary.php' WHERE Id=17;
 UPDATE Content SET Script='download/parental.php' WHERE Id=19;
 UPDATE Content SET Script='download/commercial.php' WHERE Id=20;
 UPDATE Content SET Script='download/network.php' WHERE Id=21;
 
---  Auto-generated SQL script #202012091523
 UPDATE ContentTemplate
 	SET Content='<p>Před tím než budete kontaktovat technickou podporu podívejte se na <a href="#faq">často kladené otázky</a>, odpověď možná naleznete již tam.</p>
 
@@ -123,7 +121,6 @@ samozřejmě přijdete o dosud zaznamenaná data.</div>
 <p>Tel.: +420 725 365 757</p>'
 	WHERE Id=36;
 
---  Auto-generated SQL script #202012091547
 UPDATE ContentTemplate
 	SET Content='<p>Before you contact our technical support see the <a href="#faq">Frequently Asked Question</a>, please.</p>
 

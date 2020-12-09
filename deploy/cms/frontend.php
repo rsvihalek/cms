@@ -245,15 +245,12 @@ function frontendLoadHtml(&$html, $langid = null): void
             "((LanguageId=" . $langid . ") OR (LanguageId IS NULL))";
   $result = sqlSelect($select);
 
-  $row = sqlFetchRow($result);
-  while (!empty($row))
+  while ($row = sqlFetchRow($result))
   {
     $name =    $row['Name'];
     $content = $row['Content'];
 
     $html[$name] = $content;
-
-    $row = sqlFetchRow($result);
   }
   sqlFreeResult($result);
 }
@@ -261,12 +258,12 @@ function frontendLoadHtml(&$html, $langid = null): void
 function frontendAntivirGuides()
 {
   // load HTML for antiviruses guides
-  $html = array(
+  $html = [
     'avast' => '',
     'avg'   => '',
     'nav'   => '',
     'cis'   => ''
-  );
+  ];
   frontendLoadHtml($html);
   return $html;
 }

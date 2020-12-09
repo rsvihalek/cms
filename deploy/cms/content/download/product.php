@@ -5,7 +5,7 @@ class PageDownloadProduct extends PageDownloadBase
 {
   private $product = '';
 
-  public function __construct($product)
+  public function __construct(string $product)
   {
     parent::__construct();
 
@@ -23,7 +23,35 @@ class PageDownloadProduct extends PageDownloadBase
     global $session;
 
     // load HTML for antiviruses guides
-    $html = frontendAntivirGuides();
+    $html = [
+      'avast' => '',
+      'avg'   => '',
+      'nav'   => '',
+      'cis'   => ''
+    ];
+    $select = sprintf("SELECT c.Name, ct.Content " .
+                      "FROM ContentTemplate ct LEFT OUTER JOIN Content c ON ct.ContentId=c.Id " .
+                      "WHERE Name IN ('GuideAvast', 'GuideAvg', 'GuideNav', 'GuideCis') AND " .
+                      "((LanguageId=%d) OR (LanguageId IS NULL))",
+                      $session['langid']);
+    $result = sqlSelect($select);
+
+    while ($row = sqlFetchRow($result))
+    {
+      $name =    $row['Name'];
+      $content = $row['Content'];
+
+      // translate guide name
+      switch ($name) {
+        case 'GuideAvast': $name='avast'; break;
+        case 'GuideAvg':   $name='avg';   break;
+        case 'GuideNav':   $name='nav';   break;
+        case 'GuideCis':   $name='cis';   break;
+      }
+
+      $html[$name] = $content;
+    }
+    sqlFreeResult($result);
 
     // obtain query to obtain file to be downloaded
 /*    if (!empty($fileid))

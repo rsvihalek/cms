@@ -10,10 +10,6 @@ class PageDownload extends PageDownloadBase
     $this->texts['ProductCategory1'] = '';
     $this->texts['ProductCategory2'] = '';
     $this->texts['ProductCategory3'] = '';
-
-    $this->links['DownloadCategory1'] = '';
-    $this->links['DownloadCategory2'] = '';
-    $this->links['DownloadCategory3'] = '';
   }
 
   protected function generateBody(): string
@@ -50,7 +46,7 @@ class PageDownload extends PageDownloadBase
 
       $product = [
         'label' => $this->texts['ProductCategory' . $setupproductid],
-        'url' =>   $this->links['DownloadCategory' . $setupproductid],
+        'url' =>   path("DownloadCategory$setupproductid"),
         'boxes' => $this->generateProductBoxes($setupproductid),
         'build' => $build
       ];
