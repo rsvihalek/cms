@@ -135,7 +135,7 @@ class AnonymousTest(PhpTest):
         #self.Page('/en/download/network-monitoring', 'en-download-network')
 
         self.Page('/cs/podpora', 'cs-support')
-        #self.Page('/en/support', 'en-support')
+        self.Page('/en/support', 'en-support')
 
         self.Settings()
 

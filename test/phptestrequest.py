@@ -189,6 +189,10 @@ class PhpTestRequest(object):
                     #doc = xml.dom.minidom.parseString(xmlOutput)
 
                     # TODO: retrieve and validate generated links
+        except xml.parsers.expat.ExpatError as e:
+            self.errorOutput.append('  !!! XML parsing failed:' + str(e))
+            self.succeeded = False
+
         except:
             self.errorOutput.append('  !!! XML parsing failed')
             self.succeeded = False

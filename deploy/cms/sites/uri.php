@@ -136,12 +136,12 @@ function pageCreate()
       // TODO: handle this case
     }
 
-    $script = $row['Script'];
+    $title =    $row['Title'];
+    $template = $row['Content'];
+    $script =   $row['Script'];
+
     if (empty($script))
     {
-      $title =    $row['Title'];
-      $template = $row['Content'];
-
       $page = new Page($title, $template);
     }
     else
@@ -152,6 +152,8 @@ function pageCreate()
 
       $scriptpath = __DIR__ . '/../content/' . $script;
       include_once($scriptpath);
+
+      $page->setTitleTemplate($title, $template);
     }
   }
   catch(PageNotFoundException $exception)

@@ -88,10 +88,15 @@ class Page extends ScriptOutput
   {
     sessionHandle();
 
-    $this->title = $title;
-    $this->template = $template;
+    $this->setTitleTemplate($title, $template);
   }
   
+  public function setTitleTemplate($title, $template): void
+  {
+    $this->title = empty($title) ? '' : $title;
+    $this->template = empty($template) ? '' : $template;
+  }
+
   public function invoke()
   {
     global $environment;
