@@ -1,5 +1,5 @@
 <?php
-include_once(__DIR__ . '/../page.php');
+include_once(__DIR__ . '/../../page.php');
 
 class PageDownloadBase extends Page
 {
@@ -14,6 +14,12 @@ class PageDownloadBase extends Page
   protected function title(): string
   {
     return $this->texts['Download'];
+  }
+
+  protected function generateIndex(): string
+  {
+    $args = [];
+    return $this->renderTemplate('download/index.html.twig', $args);
   }
 
   protected function generateProductBoxes($setupproductid)

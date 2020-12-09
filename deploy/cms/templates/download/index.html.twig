@@ -1,0 +1,14 @@
+{% if session.lang == 'en' %}
+{%   set Heading = 'Download' %}
+{%   set Products = 'Products' %}
+{%   set Boxes = 'Boxes of Products' %}
+{% else %}
+{%   set Heading = 'Ke stažení' %}
+{%   set Products = 'Produkty' %}
+{%   set Boxes = 'Krabice produktů' %}
+{% endif %}
+<h2>{{ Heading }}</h2>
+<div class='content'>
+  <a href='{{ path('Download') }}'>{{ Products }}</a><br />
+  <a href='{{ path('DownloadBoxes') }}'>{{ Boxes }}</a><br />
+</div>

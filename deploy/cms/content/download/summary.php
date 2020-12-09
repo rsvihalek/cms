@@ -1,5 +1,5 @@
 <?php
-include_once(__DIR__ . '/download-base.php');
+include_once(__DIR__ . '/page.php');
 
 class PageDownload extends PageDownloadBase
 {
@@ -63,7 +63,7 @@ class PageDownload extends PageDownloadBase
     $args = [
       'products' => $products
     ];
-    return $this->renderTemplate('download.html.twig', $args);
+    return $this->renderTemplate('download/summary.html.twig', $args);
   }
 }
 $page = new PageDownload();

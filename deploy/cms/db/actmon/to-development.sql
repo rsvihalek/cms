@@ -18,3 +18,9 @@ INSERT INTO Html (Name, LanguageId, Content) VALUES ('ProductCategory3', 2, 'Net
 -- 'BeforeContact', 'FAQ'
 DELETE FROM Html WHERE Name IN ('ConfirmationSent', 'CopyrightHeader');
 UPDATE Html SET Content='(c) Copyright 2008 - 2021 Roman Svihalek, ActivityMon Software' WHERE Id=80;
+
+UPDATE Content SET Script=NULL WHERE Id=18;
+UPDATE Content SET Script='download/summary.php' WHERE Id=17;
+UPDATE Content SET Script='download/parental.php' WHERE Id=19;
+UPDATE Content SET Script='download/commercial.php' WHERE Id=20;
+UPDATE Content SET Script='download/network.php' WHERE Id=21;

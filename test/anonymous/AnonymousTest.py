@@ -135,7 +135,6 @@ class AnonymousTest(PhpTest):
         #self.Page('/en/download/network-monitoring', 'en-download-network')
 
         self.Page('/cs/podpora', 'cs-support')
-        # TODO: implement English version of support page
         #self.Page('/en/support', 'en-support')
 
         self.Settings()

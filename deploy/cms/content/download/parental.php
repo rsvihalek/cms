@@ -1,4 +1,4 @@
 <?php
-include_once(__DIR__ . '/download-product.php');
+include_once(__DIR__ . '/product.php');
 $page = new PageDownloadProduct('parental');
 ?>
