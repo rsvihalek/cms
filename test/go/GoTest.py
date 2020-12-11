@@ -23,26 +23,33 @@ class GoTest(PhpTest):
         ]
 
         languages = [
-            'cz',
-            'en',
+            ['cz', 'cs'],
+            ['cs', 'cs'],
+            ['en', 'en'],
         ]
 
         for destination in destinations:
 
-            for language in languages:
-                self.Go(destination, language)
+            for spec in languages:
+                language = spec[0]
+                prefix = spec[1]
+
+                self.Go(destination, language, prefix, site='go.activitymon.com')
 
         for destination in destinations:
 
-            for language in languages:
-                self.Go(destination, language, 'redirect.activitymon.com')
+            for spec in languages:
+                language = spec[0]
+                prefix = spec[1]
+
+                self.Go(destination, language, prefix, site='redirect.activitymon.com')
 
         # try SQL injection
         for injection in context.sqlInjection:
             self.GoRaw('unknown', injection, injection)
 
-    def Go(self, destination, language, site='go.activitymon.com'):
-        subDirectory = '{}_{}'.format(destination, language)
+    def Go(self, destination, language, dirPrefix, site):
+        subDirectory = '{}-{}'.format(dirPrefix, destination)
         self.GoRaw(subDirectory, destination, language, site)
 
     def GoRaw(self, subDirectory, destination, language, site='go.activitymon.com'):

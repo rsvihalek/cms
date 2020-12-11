@@ -88,13 +88,15 @@ class ScriptUpdate extends Script
       $langid = 2;
       if (!empty($lang))
       {
-        $select = "SELECT Id FROM Language WHERE Name='" . $lang . "'";
+        $select = sprintf("SELECT Id, AliasId FROM Language WHERE Name='%s'",
+                          sqlEscapeString($lang));
         $result = sqlSelect($select);
 
         $row = sqlFetchRow($result);
         if (!empty($row))
         {
-          $langid = $row['Id'];
+          $aliasid = $row['AliasId'];
+          $langid = empty($aliasid) ? $row['Id'] : $aliasid;
         }
         sqlFreeResult($result);
       }

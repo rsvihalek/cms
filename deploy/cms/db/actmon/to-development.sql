@@ -202,3 +202,7 @@ We are sorry but are not able to provide our users with lifetime updates.</div>
 </table> -->
 <p>Phone: +420 725 365 757</p>'
 	WHERE Id=37;
+
+UPDATE `Language` SET Name='cs' WHERE Id=1;
+ALTER TABLE `Language` ADD AliasId TINYINT NULL;
+INSERT INTO `Language` (Id, Name, AliasId) VALUES (3, 'cz', 1);
