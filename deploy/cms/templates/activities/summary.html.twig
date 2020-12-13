@@ -1,0 +1,6 @@
+{% if session.lang == 'en' %}
+{%   set PageTitle = 'Activities' %}
+{% else %}
+{%   set PageTitle = 'Aktivity' %}
+{% endif %}
+{{ page_title(PageTitle) }}<p>activities body</p>

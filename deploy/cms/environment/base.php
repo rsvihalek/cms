@@ -10,7 +10,6 @@ class Environment
   protected $httpHost       = 'undefined.cz';
   protected $remoteAddr     = '0.0.0.0';
   protected $https          = 1;
-  protected $session        = [];
   protected $requestMethod  = '';
   protected $requestUri     = '';
   protected $httpReferer    = '';
@@ -159,16 +158,6 @@ class Environment
     return [
       'actmon' => $this->createDatabaseCredentials($dbcredentials['database'], $dbcredentials['password'])
     ];
-  }
-
-  public function getSession($key): string
-  {
-    return array_key_exists($key, $this->session) ? $this->session[$key] : '';
-  }
-
-  public function setSession($key, $value): void
-  {
-    $this->session[$key] = $value;
   }
 }
 ?>

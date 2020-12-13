@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8" />
-  <title>Activities | www.ActivityMon.com</title>
+  <title>Login | www.ActivityMon.com</title>
   <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/account/v1/styles.css" />
   <link rel="icon" type="image/png" href="https://static.activitymon.com/account/favicon.ico" />
   <meta name="copyright" content="(c) Copyright 2008 - 2021 Roman Svihalek, ActivityMon Software" />
@@ -68,7 +68,26 @@
                   <div class="field field-name-body field-type-text-with-summary field-label-hidden">
                     <div class="field-items">
                       <div class="field-item even" property="content:encoded">
-                        <h1 class='page-title'>Activities</h1>
+                        <h1 class='page-title'>Login</h1>
+<table class="invisible">
+  <tr class="invisible">
+    <td class="invisible"><img src="https://static.activitymon.com/account/v1/login.png" width="92" height="92" /></td>
+    <td class="invisible">
+      <form action="/en/account/login" method="post">
+        <input type="hidden" id="action" name="action" value="login" />
+        <table class="invisible">
+          <tr class="invisible"><td class="invisible"><table class="invisible">
+            <tr><td class="invisible">Login Name (E-mail Address):</td><td class="invisible"><input type="email" name="user" /></td></tr>
+            <tr><td class="invisible">Password:</td><td class="invisible"><input type="password" name="password" /></td></tr>
+          </table></td></tr>
+          <tr class="invisible"><td class="invisible"><input type="submit" value="Login" /></td></tr>
+        </table>
+      </form>
+    </td>
+  </tr>
+</table>
+Do not have an account? <a href='/en/account/registration'>Create it</a>, it is free.<br />
+Forgot your password? <a href='/en/account/password-reset'>Try to reset it</a>.<br />
 
                       </div>
                     </div>

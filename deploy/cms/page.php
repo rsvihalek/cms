@@ -252,6 +252,11 @@ class Page extends ScriptOutput
     $index = '';
     return $index;
   }
+
+  protected function loginForm(): string
+  {
+    return $this->renderTemplate('account/login.html.twig');
+  }
 }
 
 class PageContact extends Page

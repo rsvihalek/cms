@@ -1,7 +1,9 @@
-{% if lang == 'en' %}
+{% if session.lang == 'en' %}
+{%   set PageTitle = 'Websites' %}
 {% else %}
+{%   set PageTitle = 'Webové stránky' %}
 {% endif %}
-<script type="text/javascript">
+{{ page_title(PageTitle) }}<script type="text/javascript">
 var data;
 var chart;
 

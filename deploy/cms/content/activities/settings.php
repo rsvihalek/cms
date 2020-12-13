@@ -21,7 +21,8 @@ class frontendActivitiesSettings extends frontendActivitiesPage
     }
     $dbconn->freeResult($result);*/
 
-    return "<p>activities settings</p>";
+    $args = [];
+    return $this->renderTemplate('activities/settings.html.twig', $args);
   }
 }
 $page = new frontendActivitiesSettings();

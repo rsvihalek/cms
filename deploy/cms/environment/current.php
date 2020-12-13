@@ -92,6 +92,7 @@ class CmdLineEnvironment extends Environment
   protected $testPath =        '';
   protected $queryString =     [];
   protected $postData =        [];
+  protected $session =         [];
   protected $files =           [];
   protected $cookies =         [];
   protected $uuids =           [];
@@ -402,6 +403,16 @@ class CmdLineEnvironment extends Environment
     $databases['actmoncloud'] = $this->createDatabaseCredentials('testcloud', 'actmontest');
 
     return $databases;
+  }
+
+  public function getSession($key): string
+  {
+    return array_key_exists($key, $this->session) ? $this->session[$key] : '';
+  }
+
+  public function setSession($key, $value): void
+  {
+    $this->session[$key] = $value;
   }
 }
 

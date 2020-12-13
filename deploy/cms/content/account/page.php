@@ -25,12 +25,6 @@ class PageAccount extends PageContact
     return $output;
   }
 
-  protected function loginForm(): string
-  {
-    $output = $this->renderTemplate('account/login.html.twig');
-    return $output;
-  }
-
   protected function generateIndex(): string
   {
     $args = [];

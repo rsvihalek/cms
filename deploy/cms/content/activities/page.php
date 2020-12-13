@@ -77,11 +77,6 @@ class frontendActivitiesPage extends Page
     $this->links['ActivitiesSettings'] = '';
   }
 
-  protected function title(): string
-  {
-    return $this->texts['Activities'];
-  }
-
   public function handleAction($action)
   {
     if (!sessionIsAnonymous())
@@ -230,8 +225,8 @@ class frontendActivitiesPage extends Page
     }
     else
     {
-      // TODO: show some info to the user
-      $output = '';
+      $this->setHttpStatus(403);
+      $output = $this->loginForm();
     }
 
     return $output;

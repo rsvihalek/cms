@@ -236,13 +236,15 @@ class AdminTest(PhpTest):
         )
 
         post = [
-            'debug2=on',
             'debug=on',
+            'error=on',
+            'critical=on',
         ]
         self.Page(
             resource='cs/administrace/logy',
             subDirectory='logs-filter',
-            action='filter'
+            action='filter',
+            post=post
         )
 
         self.Logout()

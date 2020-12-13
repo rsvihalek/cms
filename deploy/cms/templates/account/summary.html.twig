@@ -1,4 +1,5 @@
 {% if session.lang == 'en' %}
+{%   set PageTitle = 'Summary' %}
 {%   set AvailableActKeys = 'Owned Activation Keys' %}
 {%   set Product = 'Product' %}
 {%   set Details = 'Details' %}
@@ -17,6 +18,7 @@
 {%   set Updates = 'Updates until' %}
 {%   set Validity = 'Valid until' %}
 {% else %}
+{%   set PageTitle = 'Souhrn' %}
 {%   set AvailableActKeys = 'Vlastněné aktivační klíče' %}
 {%   set Product = 'Produkt' %}
 {%   set Details = 'Detaily' %}
@@ -35,8 +37,8 @@
 {%   set Updates = 'Aktualizace do' %}
 {%   set Validity = 'Platnost do' %}
 {% endif %}
-{% if orders|length == 0 and subscriptions|length == 0 and actkeys|length == 0 %}
-<p>Zatím tu nemáte aktivní žádné naše produkty, ale stačí navštívit náš <a href='{{ links.Shop }}'>online obchod</a>
+{{ page_title(PageTitle) }}{% if orders|length == 0 and subscriptions|length == 0 and actkeys|length == 0 %}
+<p>Zatím tu nemáte aktivní žádné naše produkty, ale stačí navštívit náš <a href='{{ path('Shop') }}'>online obchod</a>
 nebo si zdarma nějaký náš produkt vyzkoušet.</p>
 {% else %}
 {% if orders|length > 0 %}
@@ -58,7 +60,7 @@ function cancelOrder(orderguid)
   <th width="5">{# frontendEchoText('Ordered'); #}</th></tr>
 {% for order in orders %}
   <tr>
-    <td><a href='{{ links.DownloadInvoice }}/{{ order.proforma.uuid|lower }}'><img src='https://static.activitymon.com/img/pdf/64.png' width='32' />{{ order.proforma.id }}</a></td>
+    <td><a href='{{ path('DownloadInvoice') }}/{{ order.proforma.uuid|lower }}'><img src='https://static.activitymon.com/img/pdf/64.png' width='32' />{{ order.proforma.id }}</a></td>
     <td>{{ order.created }}</td>
     <td>{% for product in order.products %}{{ product.label }}{% if not loop.last %}<br />{% endif %}{% endfor %}</td>
     <td>{{ order.totalvat }}</td>
@@ -95,7 +97,7 @@ function cancelOrder(orderguid)
       {{ Licenses }}: {{ actkey.licenses }}<br />
       {{ Updates }}: {{ actkey.updateuntil }}<br />
       {{ Validity }}: {{ actkey.validuntil }}</td>
-    <td><a href='{{ links.DownloadActKey }}/{{ actkey.uuid|lower }}'>{{ actkey.full }}</a></td>
+    <td><a href='{{ path('DownloadActKey') }}/{{ actkey.uuid|lower }}'>{{ actkey.full }}</a></td>
     <td>{% for setup in actkey.setups %}<a href='{{ setup.url }}'>{{ setup.build }} ({{ setup.released }})</a><br />{% endfor %}</td>
     </tr>
 {% endfor %}

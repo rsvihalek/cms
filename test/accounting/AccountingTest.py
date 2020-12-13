@@ -195,7 +195,7 @@ class AccountingTest(PhpTest):
         ]
         self.Page(
             resource='/cs/ucetnictvi/formular/1da4d9180cec41bf80542b21d60d4c71',
-            subDirectory='form_save',
+            subDirectory='form-save',
             action='save',
             post=post
         )
@@ -212,7 +212,7 @@ class AccountingTest(PhpTest):
         ]
         self.Page(
             resource='/cs/ucetnictvi/formular/1da4d9180cec41bf80542b21d60d4c71',
-            subDirectory='form_deletesaved',
+            subDirectory='form-deletesaved',
             action='delete',
             post=post
         )
@@ -226,7 +226,7 @@ class AccountingTest(PhpTest):
         # saved kontrolni hlaseni 2020-I
         self.Page(
             resource='/cs/ucetnictvi/formular/672619df754a42858dd0537df6139e3b',
-            subDirectory='form_savedconrep1'
+            subDirectory='form-savedconrep1'
         )
 
         # add file to saved kontrolni hlaseni 2020-I
@@ -238,7 +238,7 @@ class AccountingTest(PhpTest):
         ]
         self.Page(
             resource='/cs/ucetnictvi/formular/672619df754a42858dd0537df6139e3b',
-            subDirectory='form_addfile',
+            subDirectory='form-addfile',
             action='addfile',
             files=files
         )
@@ -246,7 +246,7 @@ class AccountingTest(PhpTest):
         # download added file
         self.Page(
             resource='/cs/ucetnictvi/formular/soubor/7b3b8c89a04e415096eb8d4d33f41017',
-            subDirectory='form_file',
+            subDirectory='form-file',
             extension='txt'
         )
 
@@ -264,19 +264,19 @@ class AccountingTest(PhpTest):
         # received invoices
         self.Page(
             resource='/cs/ucetnictvi/faktury/prijate/2020-i',
-            subDirectory='invoices_received'
+            subDirectory='invoices-received'
         )
 
         # issued invoices
         self.Page(
             resource='/cs/ucetnictvi/faktury/vydane/2020-i',
-            subDirectory='invoices_issued'
+            subDirectory='invoices-issued'
         )
 
         # proforma invoices
         self.Page(
             resource='/cs/ucetnictvi/faktury/proforma/2020-i',
-            subDirectory='invoices_proforma'
+            subDirectory='invoices-proforma'
         )
 
         # new invoice
@@ -345,12 +345,12 @@ class AccountingTest(PhpTest):
 
         self.Page(
             resource='/cs/ucetnictvi/faktury/prijate/2020-i',
-            subDirectory='invoices_received2'
+            subDirectory='invoices-received2'
         )
 
         self.DownloadInvoicePdf(
             invoiceUuid='78436d31a463487aa7b45316112f2ecd',
-            subDirectory='invoices_file'
+            subDirectory='invoices-file'
         )
 
         # test submit the invoice with same file and name
@@ -375,7 +375,7 @@ class AccountingTest(PhpTest):
 
         self.Page(
             resource='/cs/ucetnictvi/faktury/prijate/2020-i',
-            subDirectory='invoices_received3'
+            subDirectory='invoices-received3'
         )
 
         self.Page('cs/ucetnictvi/bankovni-ucty', 'bank-accounts')

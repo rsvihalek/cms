@@ -22,8 +22,8 @@ class frontendActivitiesSummary extends frontendActivitiesPage
     }
     $dbconn->freeResult($result);*/
 
-    $output = "<p>activities body</p>";
-    return $output;
+    $args = [];
+    return $this->renderTemplate('activities/summary.html.twig', $args);
   }
 }
 $page = new frontendActivitiesSummary();

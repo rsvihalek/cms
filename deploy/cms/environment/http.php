@@ -123,5 +123,15 @@ class HttpEnvironment extends Environment
 
     return $databases;
   }
+
+  public function getSession($key): string
+  {
+    return $_SESSION[$key];
+  }
+
+  public function setSession($key, $value): void
+  {
+    $_SESSION[$key] = $value;
+  }
 }
 ?>

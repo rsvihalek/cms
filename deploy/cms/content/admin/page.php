@@ -37,7 +37,8 @@ class PageAdmin extends Page
     }
     else
     {
-      // TODO: show access denied information
+      $this->setHttpStatus(403);
+      $output = $this->loginForm();
     }
 
     return $output;

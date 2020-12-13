@@ -1,4 +1,5 @@
 {% if session.lang == 'en' %}
+{%   set PageTitle = 'Accounting' %}
 {%   set Year = 'Year' %}
 {%   set Quarter = 'Quarter' %}
 {%   set ControlReport = 'Control Report' %}
@@ -14,6 +15,7 @@
 {%   set InvoicesIssued = 'Issued Invoices' %}
 {%   set InvoicesReceived = 'Received Invoices' %}
 {% else %}
+{%   set PageTitle = 'Účetnictví' %}
 {%   set Year = 'rok' %}
 {%   set Quarter = 'čtvrtletí' %}
 {%   set ControlReport = 'Kontrolní hlášení' %}
@@ -29,17 +31,17 @@
 {%   set InvoicesIssued = 'vydané' %}
 {%   set InvoicesReceived = 'přijaté' %}
 {% endif %}
-{% for year in years %}
+{{ page_title(PageTitle) }}{% for year in years %}
 <h2>{{ year.number }} {{ Year }}</h2>
 {% for form in year.forms %}
 {% if form.type == 4 %}
-    {{ HealthInsuranceReport }}:&nbsp;<a href='{{ links.AccountingHealthReport }}/{{ year.number }}'>{{ Actual }}</a>
+    {{ HealthInsuranceReport }}:&nbsp;<a href='{{ path('AccountingHealthReport') }}/{{ year.number }}'>{{ Actual }}</a>
 {% elseif form.type == 5 %}
-    {{ SocialInsuranceReport }}:&nbsp;<a href='{{ links.AccountingSocialReport }}/{{ year.number }}'>{{ Actual }}</a>
+    {{ SocialInsuranceReport }}:&nbsp;<a href='{{ path('AccountingSocialReport') }}/{{ year.number }}'>{{ Actual }}</a>
 {% elseif form.type == 6 %}
-    {{ IncomeTaxReport }}:&nbsp;<a href='{{ links.AccountingIncomeReport }}/{{ year.number }}'>{{ Actual }}</a>
+    {{ IncomeTaxReport }}:&nbsp;<a href='{{ path('AccountingIncomeReport') }}/{{ year.number }}'>{{ Actual }}</a>
 {% elseif form.type == 7 %}
-    {{ AnnualReport }}:&nbsp;<a href='{{ links.AccountingAnnualReport }}/{{ year.number }}'>{{ Actual }}</a>
+    {{ AnnualReport }}:&nbsp;<a href='{{ path('AccountingAnnualReport') }}/{{ year.number }}'>{{ Actual }}</a>
 {% endif %}
     <br />
 {% endfor %}
@@ -47,20 +49,20 @@
   <h3>{{ quarter.number }}. {{ Quarter }}</h3>
 {% for form in quarter.forms %}
 {% if form.type == 1 %}
-    {{ form.month }}. {{ SummaryReport }}:&nbsp;<a href='{{ links.AccountingSummaryReport }}/{{ year.number }}-{{ month.number }}'>{{ Actual }}</a>
+    {{ form.month }}. {{ SummaryReport }}:&nbsp;<a href='{{ path('AccountingSummaryReport') }}/{{ year.number }}-{{ month.number }}'>{{ Actual }}</a>
 {% elseif form.type == 2 %}
-    {{ ControlReport }}:&nbsp;<a href='{{ links.AccountingControlReport }}/{{ year.number }}-{{ quarter.label }}'>{{ Actual }}</a>
+    {{ ControlReport }}:&nbsp;<a href='{{ path('AccountingControlReport') }}/{{ year.number }}-{{ quarter.label }}'>{{ Actual }}</a>
 {% elseif form.type == 3 %}
-    {{ VatReport }}:&nbsp;<a href='{{ links.AccountingVatReport }}/{{ year.number }}-{{ quarter.label }}'>{{ Actual }}</a>
+    {{ VatReport }}:&nbsp;<a href='{{ path('AccountingVatReport') }}/{{ year.number }}-{{ quarter.label }}'>{{ Actual }}</a>
 {% endif %}
 {% for saved in form.saved %}
-    <a href='{{ links.AccountingForm }}/{{ saved.uuid|lower }}'>{{ saved.name }} ({{ saved.saved }})</a>
+    <a href='{{ path('AccountingForm') }}/{{ saved.uuid|lower }}'>{{ saved.name }} ({{ saved.saved }})</a>
 {% endfor %}
     <br />
 {% endfor %}
 
-    {{ Invoices }}: <a href='{{ links.AccountingInvoicesProforma }}/{{ year.number }}-{{ quarter.label }}'>{{ InvoicesProforma }}</a>
-    <a href='{{ links.AccountingInvoicesIssued }}/{{ year.number }}-{{ quarter.label }}'>{{ InvoicesIssued }}</a>
-    <a href='{{ links.AccountingInvoicesReceived }}/{{ year.number }}-{{ quarter.label }}'>{{ InvoicesReceived }}</a>
+    {{ Invoices }}: <a href='{{ path('AccountingInvoicesProforma') }}/{{ year.number }}-{{ quarter.label }}'>{{ InvoicesProforma }}</a>
+    <a href='{{ path('AccountingInvoicesIssued') }}/{{ year.number }}-{{ quarter.label }}'>{{ InvoicesIssued }}</a>
+    <a href='{{ path('AccountingInvoicesReceived') }}/{{ year.number }}-{{ quarter.label }}'>{{ InvoicesReceived }}</a>
 {% endfor %}
 {% endfor %}

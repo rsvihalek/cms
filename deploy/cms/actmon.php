@@ -466,7 +466,7 @@ function actmonCleanupCacheTwig(): void
     $itemPath = $path . $item;
     if (is_dir($itemPath))
     {
-      logDebug("Removing $itemPath directory");
+      logInformation("Removing $itemPath directory");
       actmonRemoveDirectory($itemPath);
     }
   }
@@ -488,12 +488,12 @@ function actmonCleanupCacheSites(): void
     $itemPath = $path . $item;
     if (is_dir($itemPath))
     {
-      logDebug("Removing $itemPath directory");
+      logInformation("Removing $itemPath directory");
       actmonRemoveDirectory($itemPath);
     }
     else
     {
-      logDebug("Removing $itemPath file");
+      logInformation("Removing $itemPath file");
       unlink($itemPath);
     }
   }

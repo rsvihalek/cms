@@ -8,18 +8,6 @@ class PageAccountingSummary extends PageAccounting
   public function __construct ()
   {
     parent::__construct();
-
-    $this->links['AccountingForm'] = '';
-    $this->links['AccountingControlReport'] = '';
-    $this->links['AccountingVatReport'] = '';
-    $this->links['AccountingSummaryReport'] = '';
-    $this->links['AccountingHealthReport'] = '';
-    $this->links['AccountingSocialReport'] = '';
-    $this->links['AccountingIncomeReport'] = '';
-    $this->links['AccountingAnnualReport'] = '';
-    $this->links['AccountingInvoicesIssued'] = '';
-    $this->links['AccountingInvoicesReceived'] = '';
-    $this->links['AccountingInvoicesProforma'] = '';
   }
 
   protected function handleAdminAction(string $action): bool
@@ -27,11 +15,6 @@ class PageAccountingSummary extends PageAccounting
     return parent::handleAdminAction($action);
   }
   
-  protected function title(): string
-  {
-    return $this->texts['Accounting'];
-  }
-
   protected function generateAdminBody(): string
   {
     global $environment;
@@ -96,14 +79,10 @@ class PageAccountingSummary extends PageAccounting
       $currentMonth = 12;
     }
 
-    // call parent implementation
-    $output = parent::generateAdminBody();
-
     $args = [
       'years' => $years
     ];
-    $output .= $this->renderTemplate('accounting/accounting.html.twig', $args);
-    return $output;
+    return $this->renderTemplate('accounting/accounting.html.twig', $args);
   }
 
   private function createForm($type, $year, $quarter=null, $month=null): array

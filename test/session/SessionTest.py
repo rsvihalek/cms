@@ -25,7 +25,7 @@ class SessionTest(PhpTest):
         self.SetRemoteAddr('9.8.7.6')
         sessionUuid = '30d67e1f68a64db1b60e4d58a3fc49b6'
         self.PrepareSessionUuid(sessionUuid)
-        self.Accounting('accounting_accessdenied1')
+        self.Accounting('accounting-accessdenied1')
 
         dateTime = datetime.datetime(2020, 5, 20, 14, 47, 45)
         self.SetCurrentTime(dateTime)
@@ -40,4 +40,4 @@ class SessionTest(PhpTest):
         self.PrepareSessionUuid(sessionUuid)
         dateTime = datetime.datetime(2020, 5, 20, 14, 50, 31)
         self.SetCurrentTime(dateTime)
-        self.Accounting('accounting_accessdenied2')
+        self.Accounting('accounting-accessdenied2')

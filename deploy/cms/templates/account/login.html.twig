@@ -1,13 +1,15 @@
 {% if session.lang == 'en' %}
+{%   set PageTitle = 'Login' %}
 {%   set LoginName = 'Login Name (E-mail Address)' %}
 {%   set Password = 'Password' %}
 {%   set Login = 'Login' %}
 {% else %}
+{%   set PageTitle = 'Přihlášení' %}
 {%   set LoginName = 'Přihlašovací jméno (e-mailová adresa)' %}
 {%   set Password = 'Heslo' %}
 {%   set Login = 'Přihlásit se' %}
 {% endif %}
-<table class="invisible">
+{{ page_title(PageTitle) }}<table class="invisible">
   <tr class="invisible">
     <td class="invisible"><img src="{{STATIC_ROOT}}login.png" width="92" height="92" /></td>
     <td class="invisible">

@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8" />
-  <title>Účetnictví | www.ActivityMon.com</title>
+  <title>Přihlášení | www.ActivityMon.com</title>
   <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/account/v1/styles.css" />
   <link rel="icon" type="image/png" href="https://static.activitymon.com/account/favicon.ico" />
   <meta name="copyright" content="(c) Copyright 2008 - 2021 Roman Svihalek, ActivityMon Software" />
@@ -23,7 +23,7 @@
         <div id="site-description">Komplexní monitorovací řešení</div>
       </h1>
       </td><td class="headeraccount">
-        <a href="/en/accounting"><img width='12' src='https://static.activitymon.com/flags48/usa.png' />&nbsp;English</a>&nbsp;&nbsp;
+        <a href="/en/account"><img width='12' src='https://static.activitymon.com/flags48/usa.png' />&nbsp;English</a>&nbsp;&nbsp;
         <a href="/cs/ucet/prihlaseni">Přihlásit se</a>&nbsp;&nbsp;
         <a href="/cs/ucet/registrace">Vytvořit účet</a>
     <br /><br />
@@ -67,7 +67,26 @@
                   <div class="field field-name-body field-type-text-with-summary field-label-hidden">
                     <div class="field-items">
                       <div class="field-item even" property="content:encoded">
-                        <h1 class='page-title'>Účetnictví</h1>
+                        <h1 class='page-title'>Přihlášení</h1>
+<table class="invisible">
+  <tr class="invisible">
+    <td class="invisible"><img src="https://static.activitymon.com/account/v1/login.png" width="92" height="92" /></td>
+    <td class="invisible">
+      <form action="/cs/ucet/prihlaseni" method="post">
+        <input type="hidden" id="action" name="action" value="login" />
+        <table class="invisible">
+          <tr class="invisible"><td class="invisible"><table class="invisible">
+            <tr><td class="invisible">Přihlašovací jméno (e-mailová adresa):</td><td class="invisible"><input type="email" name="user" /></td></tr>
+            <tr><td class="invisible">Heslo:</td><td class="invisible"><input type="password" name="password" /></td></tr>
+          </table></td></tr>
+          <tr class="invisible"><td class="invisible"><input type="submit" value="Přihlásit se" /></td></tr>
+        </table>
+      </form>
+    </td>
+  </tr>
+</table>
+Nemáte dosud účet? <a href='/cs/ucet/registrace'>Vytvořte si jej</a>, je to zdarma.<br />
+Zapomněli jste své heslo? Zažádejte o <a href='/cs/ucet/obnova-hesla'>obnovení hesla</a>.<br />
 
                       </div>
                     </div>
@@ -85,13 +104,19 @@
     <aside id="sidebar-first" role="complementary">
       <div class="region region-sidebar-first">
         <div id="block-block-9" class="block block-block contextual-links-region">
-<h2>Účetnictví</h2>
-<div class='content'>
-<a href="/cs/ucetnictvi">Účetnictví</a><br />
-<a href="/cs/ucetnictvi/objednavky">Objednávky</a><br />
-<a href="/cs/ucetnictvi/bankovni-ucty">Bankovní účty</a><br />
+<h2>Ušetřete s předplatným!</h2>
+<div class="content">
+  <p><img src="https://static.activitymon.com/img/money/128.png" width="64" height="64" align="right" hspace="5" />Nejnovější verzi našeho produktu pro rodičovskou kontrolu je možné používat již od necelých 110Kč za měsíc!</p>
 </div>
 
+        </div>
+        <div id="block-block-9" class="block block-block contextual-links-region">
+<h2>Účet</h2>
+<div class='content'>
+  <a href='/cs/ucet/prihlaseni'>Přihlásit se</a><br />
+  <a href='/cs/ucet/registrace'>Vytvořit účet</a><br />
+  <a href='/cs/ucet/obnova-hesla'>Obnovení hesla</a><br />
+</div>
         </div>
         <div id="block-block-9" class="block block-block contextual-links-region">
 <h2>Novinky</h2>

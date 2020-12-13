@@ -144,6 +144,11 @@ class AnonymousTest(PhpTest):
             subDirectory='login-form'
         )
 
+        self.Page(
+            resource='/cs/ucet',
+            subDirectory='account'
+        )
+
         self.Host('rodicovska-kontrola.cz')
         self.Home('rkcz-home')
 
