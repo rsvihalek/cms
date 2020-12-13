@@ -3,11 +3,6 @@ include_once(__DIR__ . '/page.php');
 
 class PageAdminImportSites extends PageAdmin
 {
-  function title(): string
-  {
-    return $this->texts['AdminImportSites'];
-  }
-
   public function handleAdminAction(string $action): bool
   {
     global $environment;

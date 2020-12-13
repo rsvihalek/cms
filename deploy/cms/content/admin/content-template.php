@@ -49,6 +49,9 @@ class PageAdminContentPage extends PageAdmin
                         $timestamp);
       sqlExecute($insert);
 
+      // make sure the cache will be rebuilt
+      actmonCleanupCacheSites();
+      
       return true;
     }
 

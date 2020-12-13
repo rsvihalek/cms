@@ -1,17 +1,19 @@
 {% if lang == 'en' %}
+{%   set PageTitle = 'Summary' %}
 {%   set Database = 'Database' %}
 {%   set ServerPath = 'Path on the server' %}
 {%   set PhpVersion = 'PHP version' %}
 {%   set DbVersion = 'Database version' %}
 {%   set CmsVersion = 'CMS version' %}
 {% else %}
+{%   set PageTitle = 'Souhrn' %}
 {%   set Database = 'Databáze' %}
 {%   set ServerPath = 'Adresář na serveru' %}
 {%   set PhpVersion = 'Verze PHP' %}
 {%   set DbVersion = 'Verze databáze' %}
 {%   set CmsVersion = 'Verze CMS' %}
 {% endif %}
-<p>{{ Database }}: {{ info.database }}<br />
+{{ page_title(PageTitle) }}<p>{{ Database }}: {{ info.database }}<br />
 {{ ServerPath }}: {{ info.serverpath }}<br />
 {{ PhpVersion }}: {{ info.phpversion }}<br />
 {{ DbVersion }}: {{ info.dbversion }}<br />

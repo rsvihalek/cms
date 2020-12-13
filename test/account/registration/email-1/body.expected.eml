@@ -1,14 +1,14 @@
-Date: Tue, 3 Mar 2020 20:56:58 +0000
+Date: Fri, 11 Dec 2020 22:28:13 +0100
 From: ActivityMon Software <info@ActivityMon.com>
 Bcc: svihalek@activitymon.com
-Message-ID: <dQAVtYXdiFOA5hcNjkcBkAYuoqmraZQZOruF7fKNSzA@Win10Develop>
+Message-ID: <XDBmsyKun00cNMtLzhwJPDhpebfYEqEird8eiw4MxU@Ubuntu2004>
 X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
 MIME-Version: 1.0
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 To: "xyz@domain.org" <xyz@domain.org>
 Subject: =?UTF-8?Q?Potvrzen=C3=AD_z=C5=99=C3=ADzen=C3=AD_=C3=BA?=
- =?UTF-8?Q?=C4=8Dtu_dev.activitymon.com?=
+ =?UTF-8?Q?=C4=8Dtu_www.activitymon.com?=
 
 <!doctype html>
 <html>
@@ -22,10 +22,10 @@ Subject: =?UTF-8?Q?Potvrzen=C3=AD_z=C5=99=C3=ADzen=C3=AD_=C3=BA?=
   <p>Vážený uživateli,</p>
 
   <p>obdrželi jsme žádost o vytvoření uživatelského účtu na portálu
-  <a href="https://dev.activitymon.com">dev.activitymon.com</a> pro tuto mailovou adresu.
+  <a href="https://www.activitymon.com">www.activitymon.com</a> pro tuto mailovou adresu.
   Pokud jste tuto žádost zaslal(a) Vy klepněte pro potvrzení na tento odkaz:</p>
 
-  <p><a href="https://dev.activitymon.com/cs/potvrzeni/87e0129906714adb94f51c641e97cd8c">https://dev.activitymon.com/cs/potvrzeni/87e0129906714adb94f51c641e97cd8c</a></p>
+  <p><a href="https://www.activitymon.com/cs/potvrzeni/87e0129906714adb94f51c641e97cd8c">https://www.activitymon.com/cs/potvrzeni/87e0129906714adb94f51c641e97cd8c</a></p>
 
   <table><tr>
     <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>

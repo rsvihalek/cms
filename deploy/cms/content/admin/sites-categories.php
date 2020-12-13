@@ -26,11 +26,6 @@ class PageAdminWebSites extends PageAdmin
     return parent::handleAction($action);
   }
   
-  protected function title(): string
-  {
-    return 'Kategorizace webů'; // TODO: make the string localizable
-  }
-
   protected function generateAdminBody(): string
   {
     // call parent implementation

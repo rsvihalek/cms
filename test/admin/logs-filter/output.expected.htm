@@ -19,7 +19,7 @@
       <table class="invisible"><tr class="invisible"><td class="invisible">
       <div id="logo"><a href="/cs/uvod" title="Zobrazí domovskou stránku www.ActivityMon.com..."><img src="https://static.activitymon.com/account/v1/logo.png" width="48" height="48" /></a></div>
       <h1 id="site-title">
-        <a href='/cs/uvod' title='Zobrazí domovskou stránku www.ActivityMon.com...'>dev.ActivityMon.com</a>
+        <a href='/cs/uvod' title='Zobrazí domovskou stránku www.ActivityMon.com...'>www.ActivityMon.com</a>
         <div id="site-description">Komplexní monitorovací řešení</div>
       </h1>
       </td><td class="headeraccount">
@@ -102,7 +102,7 @@
   </table>
 </form>
   
-   filtered log records from 23 total.<br />
+   filtered log records from 29 total.<br />
   
 <table>
   <tr><td>
@@ -111,18 +111,18 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>POST</td>
-          <td><a href='https://dev.activitymon.comcs/administrace/logy'>https://dev.activitymon.comcs/administrace/logy</a></td>
+          <td><a href='https://activitymon.comcs/administrace/logy'>https://activitymon.comcs/administrace/logy</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/logy&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/logy&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminLogs&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
           2020-04-08 16:06:51 Debug2 SELECT COUNT(*) AS Count FROM SiteRequest<br />
@@ -137,18 +137,18 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>GET</td>
-          <td><a href='https://dev.activitymon.comcs/administrace/logy'>https://dev.activitymon.comcs/administrace/logy</a></td>
+          <td><a href='https://activitymon.comcs/administrace/logy'>https://activitymon.comcs/administrace/logy</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/logy&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/logy&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminLogs&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
           2020-04-08 16:06:51 Debug2 SELECT COUNT(*) AS Count FROM SiteRequest<br />
@@ -163,21 +163,21 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>GET</td>
-          <td><a href='https://dev.activitymon.com/cs/administrace/coi'>https://dev.activitymon.com/cs/administrace/coi</a></td>
+          <td><a href='https://activitymon.com/cs/administrace/coi'>https://activitymon.com/cs/administrace/coi</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/coi&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/coi&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminCoi&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -188,23 +188,23 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>POST</td>
-          <td><a href='https://dev.activitymon.com/cs/administrace/import-webu'>https://dev.activitymon.com/cs/administrace/import-webu</a></td>
+          <td><a href='https://activitymon.com/cs/administrace/import-webu'>https://activitymon.com/cs/administrace/import-webu</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/import-webu&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/import-webu&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminSitesImport&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
           2020-04-08 16:06:51 Debug2 INSERT INTO Site (Hash, Dns, CategoryId) VALUES (UNHEX(&#039;0e1eebd315668f906fb2e13b548900083a371866&#039;), &#039;test.activitymon.com&#039;, NULL) ON DUPLICATE KEY UPDATE CategoryId=VALUES(CategoryId)<br />
           2020-04-08 16:06:51 Debug2 SELECT second.Id, IF(second.ParentId IS NULL, second.Label, first.Label) AS FirstLabel, IF(second.ParentId IS NULL, NULL, second.Label) AS SecondLabel FROM SiteCategory second LEFT OUTER JOIN SiteCategory first ON second.ParentId=first.Id ORDER BY FirstLabel, SecondLabel ASC<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -215,18 +215,18 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>POST</td>
-          <td><a href='https://dev.activitymon.com/cs/administrace/kategorizace-webu'>https://dev.activitymon.com/cs/administrace/kategorizace-webu</a></td>
+          <td><a href='https://activitymon.com/cs/administrace/kategorizace-webu'>https://activitymon.com/cs/administrace/kategorizace-webu</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/kategorizace-webu&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/kategorizace-webu&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminSitesCategories&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
           2020-04-08 16:06:51 Debug Site: 7FF9A33E4807FB22656EF536A46399635958302D<br />
@@ -234,7 +234,7 @@
           2020-04-08 16:06:51 Debug2 UPDATE Site SET CategoryId=0 WHERE Hash=0x7FF9A33E4807FB22656EF536A46399635958302D<br />
           2020-04-08 16:06:51 Debug2 SELECT HEX(Hash) AS Hash, Dns FROM Site WHERE CategoryId IS NULL ORDER BY Dns ASC<br />
           2020-04-08 16:06:51 Debug2 SELECT second.Id, IF(second.ParentId IS NULL, second.Label, first.Label) AS FirstLabel, IF(second.ParentId IS NULL, NULL, second.Label) AS SecondLabel FROM SiteCategory second LEFT OUTER JOIN SiteCategory first ON second.ParentId=first.Id ORDER BY FirstLabel, SecondLabel ASC<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -245,23 +245,23 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>GET</td>
-          <td><a href='https://dev.activitymon.com/cs/administrace/kategorizace-webu'>https://dev.activitymon.com/cs/administrace/kategorizace-webu</a></td>
+          <td><a href='https://activitymon.com/cs/administrace/kategorizace-webu'>https://activitymon.com/cs/administrace/kategorizace-webu</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/kategorizace-webu&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/kategorizace-webu&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminSitesCategories&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
           2020-04-08 16:06:51 Debug2 SELECT HEX(Hash) AS Hash, Dns FROM Site WHERE CategoryId IS NULL ORDER BY Dns ASC<br />
           2020-04-08 16:06:51 Debug2 SELECT second.Id, IF(second.ParentId IS NULL, second.Label, first.Label) AS FirstLabel, IF(second.ParentId IS NULL, NULL, second.Label) AS SecondLabel FROM SiteCategory second LEFT OUTER JOIN SiteCategory first ON second.ParentId=first.Id ORDER BY FirstLabel, SecondLabel ASC<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -272,22 +272,22 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>GET</td>
-          <td><a href='https://dev.activitymon.com/cs/administrace/import-webu'>https://dev.activitymon.com/cs/administrace/import-webu</a></td>
+          <td><a href='https://activitymon.com/cs/administrace/import-webu'>https://activitymon.com/cs/administrace/import-webu</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/import-webu&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/import-webu&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminSitesImport&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
           2020-04-08 16:06:51 Debug2 SELECT second.Id, IF(second.ParentId IS NULL, second.Label, first.Label) AS FirstLabel, IF(second.ParentId IS NULL, NULL, second.Label) AS SecondLabel FROM SiteCategory second LEFT OUTER JOIN SiteCategory first ON second.ParentId=first.Id ORDER BY FirstLabel, SecondLabel ASC<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -298,12 +298,12 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>GET</td>
-          <td><a href='https://dev.activitymon.comcs/administrace/e-mail/priloha/10'>https://dev.activitymon.comcs/administrace/e-mail/priloha/10</a></td>
+          <td><a href='https://activitymon.com/cs/administrace/e-mail/priloha/10'>https://activitymon.com/cs/administrace/e-mail/priloha/10</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/e-mail/priloha/10&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/e-mail/priloha&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace/e-mail&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/e-mail/priloha/10&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/e-mail/priloha&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace/e-mail&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminMailAttachment&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
@@ -323,20 +323,20 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>GET</td>
-          <td><a href='https://dev.activitymon.comcs/administrace/e-maily'>https://dev.activitymon.comcs/administrace/e-maily</a></td>
+          <td><a href='https://activitymon.com/cs/administrace/e-maily'>https://activitymon.com/cs/administrace/e-maily</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/e-maily&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/e-maily&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminMails&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
-          2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;,&#039;AdminContentNode&#039;,&#039;AdminMailAttachment&#039;)<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
           2020-04-08 16:06:51 Debug2 SELECT ms.Id, ms.Subject, ms.Timestamp, mst.Email AS &#039;To&#039; FROM MailSent ms LEFT OUTER JOIN MailSentTo mst ON mst.MailSentId=ms.Id ORDER BY ms.Timestamp DESC, ms.Id DESC<br />
           2020-04-08 16:06:51 Debug2 SELECT msa.Id, fn.Name, f.Size FROM MailSentAttachment msa LEFT OUTER JOIN FileNamed fn ON msa.FileNamedId=fn.Id LEFT OUTER JOIN File f ON fn.FileId=f.Id WHERE msa.MailSentId=73<br />
           2020-04-08 16:06:51 Debug2 SELECT msa.Id, fn.Name, f.Size FROM MailSentAttachment msa LEFT OUTER JOIN FileNamed fn ON msa.FileNamedId=fn.Id LEFT OUTER JOIN File f ON fn.FileId=f.Id WHERE msa.MailSentId=72<br />
@@ -410,7 +410,7 @@
           2020-04-08 16:06:51 Debug2 SELECT msa.Id, fn.Name, f.Size FROM MailSentAttachment msa LEFT OUTER JOIN FileNamed fn ON msa.FileNamedId=fn.Id LEFT OUTER JOIN File f ON fn.FileId=f.Id WHERE msa.MailSentId=3<br />
           2020-04-08 16:06:51 Debug2 SELECT msa.Id, fn.Name, f.Size FROM MailSentAttachment msa LEFT OUTER JOIN FileNamed fn ON msa.FileNamedId=fn.Id LEFT OUTER JOIN File f ON fn.FileId=f.Id WHERE msa.MailSentId=2<br />
           2020-04-08 16:06:51 Debug2 SELECT msa.Id, fn.Name, f.Size FROM MailSentAttachment msa LEFT OUTER JOIN FileNamed fn ON msa.FileNamedId=fn.Id LEFT OUTER JOIN File f ON fn.FileId=f.Id WHERE msa.MailSentId=1<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -421,25 +421,25 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>GET</td>
-          <td><a href='https://dev.activitymon.com/cs/administrace/novinky'>https://dev.activitymon.com/cs/administrace/novinky</a></td>
+          <td><a href='https://activitymon.com/cs/administrace/novinky'>https://activitymon.com/cs/administrace/novinky</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/novinky&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/novinky&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminNews&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=2 AND Visible=1 ORDER BY Created DESC<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=2 AND Visible=2 ORDER BY Created DESC<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=2 ORDER BY Created DESC<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=2 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=2 AND Visible=2 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=2 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -450,23 +450,23 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>POST</td>
-          <td><a href='https://dev.activitymon.comcs/administrace/obsah/kategorie'>https://dev.activitymon.comcs/administrace/obsah/kategorie</a></td>
+          <td><a href='https://activitymon.com/cs/administrace/obsah/kategorie'>https://activitymon.com/cs/administrace/obsah/kategorie</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/kategorie&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/kategorie&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminContentCategories&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
           2020-04-08 16:06:51 Debug2 DELETE FROM ContentCategory WHERE Id=11<br />
           2020-04-08 16:06:51 Debug2 SELECT Id, Name FROM ContentCategory ORDER BY Name ASC<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -477,23 +477,23 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>POST</td>
-          <td><a href='https://dev.activitymon.comcs/administrace/obsah/kategorie'>https://dev.activitymon.comcs/administrace/obsah/kategorie</a></td>
+          <td><a href='https://activitymon.com/cs/administrace/obsah/kategorie'>https://activitymon.com/cs/administrace/obsah/kategorie</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/kategorie&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/kategorie&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminContentCategories&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
           2020-04-08 16:06:51 Debug2 INSERT INTO ContentCategory (Name) VALUES (&#039;new category&#039;)<br />
           2020-04-08 16:06:51 Debug2 SELECT Id, Name FROM ContentCategory ORDER BY Name ASC<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -504,22 +504,22 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>GET</td>
-          <td><a href='https://dev.activitymon.comcs/administrace/obsah/kategorie'>https://dev.activitymon.comcs/administrace/obsah/kategorie</a></td>
+          <td><a href='https://activitymon.com/cs/administrace/obsah/kategorie'>https://activitymon.com/cs/administrace/obsah/kategorie</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/kategorie&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/kategorie&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminContentCategories&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
           2020-04-08 16:06:51 Debug2 SELECT Id, Name FROM ContentCategory ORDER BY Name ASC<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -530,24 +530,64 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>GET</td>
-          <td><a href='https://dev.activitymon.comcs/administrace/obsah/uzel/36'>https://dev.activitymon.comcs/administrace/obsah/uzel/36</a></td>
+          <td><a href='https://activitymon.com/cs/administrace/obsah/weby'>https://activitymon.com/cs/administrace/obsah/weby</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/uzel/36&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah/uzel&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/weby&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminContentSites&#039;<br />
+          2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
+          2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
+          2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
+          2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
+          2020-04-08 16:06:51 Debug2 SELECT s.Id, HEX(s.Hash) AS Hash, s.Dns FROM SiteFrontend sf LEFT OUTER JOIN Site s ON sf.SiteId=s.Id ORDER BY Dns ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT sfc.Id, cc.Name, sfc.Priority FROM SiteFrontendCategory sfc LEFT OUTER JOIN ContentCategory cc ON sfc.CategoryId=cc.Id WHERE sfc.SiteId=42 ORDER BY Priority ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT sfc.Id, cc.Name, sfc.Priority FROM SiteFrontendCategory sfc LEFT OUTER JOIN ContentCategory cc ON sfc.CategoryId=cc.Id WHERE sfc.SiteId=45 ORDER BY Priority ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT sfc.Id, cc.Name, sfc.Priority FROM SiteFrontendCategory sfc LEFT OUTER JOIN ContentCategory cc ON sfc.CategoryId=cc.Id WHERE sfc.SiteId=47 ORDER BY Priority ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT sfc.Id, cc.Name, sfc.Priority FROM SiteFrontendCategory sfc LEFT OUTER JOIN ContentCategory cc ON sfc.CategoryId=cc.Id WHERE sfc.SiteId=48 ORDER BY Priority ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT sfc.Id, cc.Name, sfc.Priority FROM SiteFrontendCategory sfc LEFT OUTER JOIN ContentCategory cc ON sfc.CategoryId=cc.Id WHERE sfc.SiteId=1105 ORDER BY Priority ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT sfc.Id, cc.Name, sfc.Priority FROM SiteFrontendCategory sfc LEFT OUTER JOIN ContentCategory cc ON sfc.CategoryId=cc.Id WHERE sfc.SiteId=118 ORDER BY Priority ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT sfc.Id, cc.Name, sfc.Priority FROM SiteFrontendCategory sfc LEFT OUTER JOIN ContentCategory cc ON sfc.CategoryId=cc.Id WHERE sfc.SiteId=157 ORDER BY Priority ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT sfc.Id, cc.Name, sfc.Priority FROM SiteFrontendCategory sfc LEFT OUTER JOIN ContentCategory cc ON sfc.CategoryId=cc.Id WHERE sfc.SiteId=1001 ORDER BY Priority ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT sfc.Id, cc.Name, sfc.Priority FROM SiteFrontendCategory sfc LEFT OUTER JOIN ContentCategory cc ON sfc.CategoryId=cc.Id WHERE sfc.SiteId=1107 ORDER BY Priority ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT sfc.Id, cc.Name, sfc.Priority FROM SiteFrontendCategory sfc LEFT OUTER JOIN ContentCategory cc ON sfc.CategoryId=cc.Id WHERE sfc.SiteId=1109 ORDER BY Priority ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT sfc.Id, cc.Name, sfc.Priority FROM SiteFrontendCategory sfc LEFT OUTER JOIN ContentCategory cc ON sfc.CategoryId=cc.Id WHERE sfc.SiteId=1108 ORDER BY Priority ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT sfc.Id, cc.Name, sfc.Priority FROM SiteFrontendCategory sfc LEFT OUTER JOIN ContentCategory cc ON sfc.CategoryId=cc.Id WHERE sfc.SiteId=406 ORDER BY Priority ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT sfc.Id, cc.Name, sfc.Priority FROM SiteFrontendCategory sfc LEFT OUTER JOIN ContentCategory cc ON sfc.CategoryId=cc.Id WHERE sfc.SiteId=1106 ORDER BY Priority ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+        </td></tr>
+      </table></td>
+    </tr></table>
+  </td></tr>
+  <tr><td>
+    <table><tr>
+      <td><table>
+        <tr><td><table><tr>
+          <td>2020-04-08 16:06:51</td>
+          <td>GET</td>
+          <td><a href='https://activitymon.com/cs/administrace/obsah/uzel/36'>https://activitymon.com/cs/administrace/obsah/uzel/36</a></td>
+          <td>1.2.3.4</td>
+        </tr></table></td></tr>
+        <tr><td>cmdline</td></tr>
+        <tr><td>
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/uzel/36&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah/uzel&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminContentNode&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
-          2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;,&#039;AdminContent&#039;,&#039;AdminContentTemplate&#039;)<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, c.Script, c.Parameters FROM Content c WHERE c.Id=36<br />
-          2020-04-08 16:06:51 Debug2 SELECT ct.Id, l.Name AS Language, ct.LanguageId, Title FROM ContentTemplate ct LEFT OUTER JOIN Language l ON ct.LanguageId=l.Id WHERE ContentId=36 ORDER BY LanguageId ASC<br />
-          2020-04-08 16:06:51 Debug2 SELECT ccp.Id, ccp.Path, l.Name AS Language, ccp.LanguageId, ccp.Published, cc.Name AS Category FROM ContentCategoryPath ccp LEFT OUTER JOIN Language l ON ccp.LanguageId=l.Id LEFT OUTER JOIN ContentCategory cc ON ccp.CategoryId=cc.Id WHERE ContentId=36 ORDER BY ccp.Path ASC<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT ct.Id, l.Name AS Language, ct.LanguageId, Title, Created, Changed FROM ContentTemplate ct LEFT OUTER JOIN Language l ON ct.LanguageId=l.Id WHERE ContentId=36 ORDER BY LanguageId ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT ccp.Id, ccp.Path, l.Name AS Language, ccp.LanguageId, ccp.Published, cc.Name AS Category, ccp.PathType FROM ContentCategoryPath ccp LEFT OUTER JOIN Language l ON ccp.LanguageId=l.Id LEFT OUTER JOIN ContentCategory cc ON ccp.CategoryId=cc.Id WHERE ContentId=36 ORDER BY Language ASC, ccp.Path ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Id, Name FROM ContentCategory ORDER BY Name ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -558,24 +598,28 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>POST</td>
-          <td><a href='https://dev.activitymon.comcs/administrace/obsah/uzel/1000'>https://dev.activitymon.comcs/administrace/obsah/uzel/1000</a></td>
+          <td><a href='https://activitymon.com/cs/administrace/obsah/uzel/1000'>https://activitymon.com/cs/administrace/obsah/uzel/1000</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/uzel/1000&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah/uzel&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/uzel/1000&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah/uzel&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminContentNode&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
-          2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;,&#039;AdminContent&#039;,&#039;AdminContentTemplate&#039;)<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
+          2020-04-08 16:06:51 Debug2 START TRANSACTION<br />
           2020-04-08 16:06:51 Debug2 DELETE FROM ContentTemplate WHERE ContentId=1000<br />
           2020-04-08 16:06:51 Debug2 DELETE FROM ContentCategoryPath WHERE ContentId=1000<br />
           2020-04-08 16:06:51 Debug2 DELETE FROM Content WHERE Id=1000<br />
-          2020-04-08 16:06:51 Debug Redirect exception to URL: https://dev.activitymon.com/cs/administrace/obsah, status 303<br />
+          2020-04-08 16:06:51 Debug2 COMMIT<br />
+          2020-04-08 16:06:51 Debug Removing /home/svihalek/development/cloud/cms/development/mantis0000116/deploy/cms/environment/../../cache/sites/activitymon-com.php file<br />
+          2020-04-08 16:06:51 Debug2 SELECT ccp.Path, ccp.LanguageId, c.Name AS Content, l.Name AS Language FROM ContentCategoryPath ccp LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN Language l ON ccp.LanguageId=l.Id WHERE sfc.SiteId=45 ORDER BY sfc.Priority ASC, Language ASC, Path ASC<br />
+          2020-04-08 16:06:51 Debug Redirect exception to URL: https://www.activitymon.com/cs/administrace/obsah, status 303<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -586,23 +630,60 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>POST</td>
-          <td><a href='https://dev.activitymon.comcs/administrace/obsah/sablona/1000/1'>https://dev.activitymon.comcs/administrace/obsah/sablona/1000/1</a></td>
+          <td><a href='https://activitymon.com/cs/administrace/obsah/uzel/1000'>https://activitymon.com/cs/administrace/obsah/uzel/1000</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/sablona/1000/1&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah/sablona/1000&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace/obsah/sablona&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
-          2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminContentTemplate&#039;<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/uzel/1000&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah/uzel&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminContentNode&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
-          2020-04-08 16:06:51 Debug2 INSERT INTO ContentTemplate(ContentId, LanguageId, Title, Content, Created, Changed) VALUES (1000, 1, &#039;template title&#039;, &#039;famous template content&#039;, &#039;2020-04-08 16:06:51&#039;, &#039;2020-04-08 16:06:51&#039;) ON DUPLICATE KEY UPDATE Title=&#039;template title&#039;, Content=&#039;famous template content&#039;, Changed=&#039;2020-04-08 16:06:51&#039;<br />
-          2020-04-08 16:06:51 Debug2 SELECT ct.Title, ct.Content AS Template FROM ContentTemplate ct WHERE ct.ContentId=1000 AND ct.LanguageId=1<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 DELETE FROM ContentTemplate WHERE Id=1000<br />
+          2020-04-08 16:06:51 Debug Removing /home/svihalek/development/cloud/cms/development/mantis0000116/deploy/cms/environment/../../cache/sites/activitymon-com.php file<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Name, c.Script, c.Parameters FROM Content c WHERE c.Id=1000<br />
+          2020-04-08 16:06:51 Debug2 SELECT ct.Id, l.Name AS Language, ct.LanguageId, Title, Created, Changed FROM ContentTemplate ct LEFT OUTER JOIN Language l ON ct.LanguageId=l.Id WHERE ContentId=1000 ORDER BY LanguageId ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT ccp.Id, ccp.Path, l.Name AS Language, ccp.LanguageId, ccp.Published, cc.Name AS Category, ccp.PathType FROM ContentCategoryPath ccp LEFT OUTER JOIN Language l ON ccp.LanguageId=l.Id LEFT OUTER JOIN ContentCategory cc ON ccp.CategoryId=cc.Id WHERE ContentId=1000 ORDER BY Language ASC, ccp.Path ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Id, Name FROM ContentCategory ORDER BY Name ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT ccp.Path, ccp.LanguageId, c.Name AS Content, l.Name AS Language FROM ContentCategoryPath ccp LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN Language l ON ccp.LanguageId=l.Id WHERE sfc.SiteId=45 ORDER BY sfc.Priority ASC, Language ASC, Path ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+        </td></tr>
+      </table></td>
+    </tr></table>
+  </td></tr>
+  <tr><td>
+    <table><tr>
+      <td><table>
+        <tr><td><table><tr>
+          <td>2020-04-08 16:06:51</td>
+          <td>POST</td>
+          <td><a href='https://activitymon.com/cs/administrace/obsah/uzel/1000'>https://activitymon.com/cs/administrace/obsah/uzel/1000</a></td>
+          <td>1.2.3.4</td>
+        </tr></table></td></tr>
+        <tr><td>cmdline</td></tr>
+        <tr><td>
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/uzel/1000&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah/uzel&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminContentNode&#039;<br />
+          2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
+          2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
+          2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
+          2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
+          2020-04-08 16:06:51 Debug2 DELETE FROM ContentCategoryPath WHERE Id=1000<br />
+          2020-04-08 16:06:51 Debug Removing /home/svihalek/development/cloud/cms/development/mantis0000116/deploy/cms/environment/../../cache/sites/activitymon-com.php file<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Name, c.Script, c.Parameters FROM Content c WHERE c.Id=1000<br />
+          2020-04-08 16:06:51 Debug2 SELECT ct.Id, l.Name AS Language, ct.LanguageId, Title, Created, Changed FROM ContentTemplate ct LEFT OUTER JOIN Language l ON ct.LanguageId=l.Id WHERE ContentId=1000 ORDER BY LanguageId ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT ccp.Id, ccp.Path, l.Name AS Language, ccp.LanguageId, ccp.Published, cc.Name AS Category, ccp.PathType FROM ContentCategoryPath ccp LEFT OUTER JOIN Language l ON ccp.LanguageId=l.Id LEFT OUTER JOIN ContentCategory cc ON ccp.CategoryId=cc.Id WHERE ContentId=1000 ORDER BY Language ASC, ccp.Path ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Id, Name FROM ContentCategory ORDER BY Name ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT ccp.Path, ccp.LanguageId, c.Name AS Content, l.Name AS Language FROM ContentCategoryPath ccp LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN Language l ON ccp.LanguageId=l.Id WHERE sfc.SiteId=45 ORDER BY sfc.Priority ASC, Language ASC, Path ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -613,22 +694,21 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>GET</td>
-          <td><a href='https://dev.activitymon.comcs/administrace/obsah/sablona/1000/1'>https://dev.activitymon.comcs/administrace/obsah/sablona/1000/1</a></td>
+          <td><a href='https://activitymon.com/cs/nova/cesta'>https://activitymon.com/cs/nova/cesta</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/sablona/1000/1&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah/sablona/1000&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace/obsah/sablona&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
-          2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminContentTemplate&#039;<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;nova/cesta&#039; AND c.Parameters=0) OR (ccp.Path=&#039;nova&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;TestNew&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT ct.Title, ct.Content AS Template FROM ContentTemplate ct WHERE ct.ContentId=1000 AND ct.LanguageId=1<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -639,23 +719,135 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>POST</td>
-          <td><a href='https://dev.activitymon.comcs/administrace/obsah'>https://dev.activitymon.comcs/administrace/obsah</a></td>
+          <td><a href='https://activitymon.com/cs/administrace/obsah/uzel/1000'>https://activitymon.com/cs/administrace/obsah/uzel/1000</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/uzel/1000&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah/uzel&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminContentNode&#039;<br />
+          2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
+          2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
+          2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
+          2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
+          2020-04-08 16:06:51 Debug2 INSERT INTO ContentCategoryPath(ContentId, CategoryId, Path, LanguageId, PathType, Http) VALUES(1000, 1, &#039;nova/cesta&#039;, 1, 1, 0)<br />
+          2020-04-08 16:06:51 Debug Removing /home/svihalek/development/cloud/cms/development/mantis0000116/deploy/cms/environment/../../cache/sites/activitymon-com.php file<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Name, c.Script, c.Parameters FROM Content c WHERE c.Id=1000<br />
+          2020-04-08 16:06:51 Debug2 SELECT ct.Id, l.Name AS Language, ct.LanguageId, Title, Created, Changed FROM ContentTemplate ct LEFT OUTER JOIN Language l ON ct.LanguageId=l.Id WHERE ContentId=1000 ORDER BY LanguageId ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT ccp.Id, ccp.Path, l.Name AS Language, ccp.LanguageId, ccp.Published, cc.Name AS Category, ccp.PathType FROM ContentCategoryPath ccp LEFT OUTER JOIN Language l ON ccp.LanguageId=l.Id LEFT OUTER JOIN ContentCategory cc ON ccp.CategoryId=cc.Id WHERE ContentId=1000 ORDER BY Language ASC, ccp.Path ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Id, Name FROM ContentCategory ORDER BY Name ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT ccp.Path, ccp.LanguageId, c.Name AS Content, l.Name AS Language FROM ContentCategoryPath ccp LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN Language l ON ccp.LanguageId=l.Id WHERE sfc.SiteId=45 ORDER BY sfc.Priority ASC, Language ASC, Path ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+        </td></tr>
+      </table></td>
+    </tr></table>
+  </td></tr>
+  <tr><td>
+    <table><tr>
+      <td><table>
+        <tr><td><table><tr>
+          <td>2020-04-08 16:06:51</td>
+          <td>GET</td>
+          <td><a href='https://activitymon.com/cs/nova/cesta'>https://activitymon.com/cs/nova/cesta</a></td>
+          <td>1.2.3.4</td>
+        </tr></table></td></tr>
+        <tr><td>cmdline</td></tr>
+        <tr><td>
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;nova/cesta&#039; AND c.Parameters=0) OR (ccp.Path=&#039;nova&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT ct.Title, ct.Content FROM ContentTemplate ct LEFT OUTER JOIN Content c ON ct.ContentId=c.Id WHERE c.Name=&#039;PageNotFound&#039; AND ct.LanguageId=1<br />
+          2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
+          2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
+          2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
+          2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+        </td></tr>
+      </table></td>
+    </tr></table>
+  </td></tr>
+  <tr><td>
+    <table><tr>
+      <td><table>
+        <tr><td><table><tr>
+          <td>2020-04-08 16:06:51</td>
+          <td>POST</td>
+          <td><a href='https://activitymon.com/cs/administrace/obsah/sablona/1000/1'>https://activitymon.com/cs/administrace/obsah/sablona/1000/1</a></td>
+          <td>1.2.3.4</td>
+        </tr></table></td></tr>
+        <tr><td>cmdline</td></tr>
+        <tr><td>
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/sablona/1000/1&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah/sablona/1000&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace/obsah/sablona&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminContentTemplate&#039;<br />
+          2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
+          2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
+          2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
+          2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
+          2020-04-08 16:06:51 Debug2 INSERT INTO ContentTemplate(ContentId, LanguageId, Title, Content, Created, Changed) VALUES (1000, 1, &#039;template title&#039;, &#039;famous template content&#039;, &#039;2020-04-08 16:06:51&#039;, &#039;2020-04-08 16:06:51&#039;) ON DUPLICATE KEY UPDATE Title=&#039;template title&#039;, Content=&#039;famous template content&#039;, Changed=&#039;2020-04-08 16:06:51&#039;<br />
+          2020-04-08 16:06:51 Debug Removing /home/svihalek/development/cloud/cms/development/mantis0000116/deploy/cms/environment/../../cache/sites/activitymon-com.php file<br />
+          2020-04-08 16:06:51 Debug2 SELECT ct.Title, ct.Content AS Template FROM ContentTemplate ct WHERE ct.ContentId=1000 AND ct.LanguageId=1<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT ccp.Path, ccp.LanguageId, c.Name AS Content, l.Name AS Language FROM ContentCategoryPath ccp LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN Language l ON ccp.LanguageId=l.Id WHERE sfc.SiteId=45 ORDER BY sfc.Priority ASC, Language ASC, Path ASC<br />
+        </td></tr>
+      </table></td>
+    </tr></table>
+  </td></tr>
+  <tr><td>
+    <table><tr>
+      <td><table>
+        <tr><td><table><tr>
+          <td>2020-04-08 16:06:51</td>
+          <td>GET</td>
+          <td><a href='https://activitymon.com/cs/administrace/obsah/sablona/1000/1'>https://activitymon.com/cs/administrace/obsah/sablona/1000/1</a></td>
+          <td>1.2.3.4</td>
+        </tr></table></td></tr>
+        <tr><td>cmdline</td></tr>
+        <tr><td>
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah/sablona/1000/1&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace/obsah/sablona/1000&#039; AND c.Parameters=1) OR (ccp.Path=&#039;administrace/obsah/sablona&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminContentTemplate&#039;<br />
+          2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
+          2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
+          2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
+          2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
+          2020-04-08 16:06:51 Debug2 SELECT ct.Title, ct.Content AS Template FROM ContentTemplate ct WHERE ct.ContentId=1000 AND ct.LanguageId=1<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+        </td></tr>
+      </table></td>
+    </tr></table>
+  </td></tr>
+  <tr><td>
+    <table><tr>
+      <td><table>
+        <tr><td><table><tr>
+          <td>2020-04-08 16:06:51</td>
+          <td>POST</td>
+          <td><a href='https://activitymon.com/cs/administrace/obsah'>https://activitymon.com/cs/administrace/obsah</a></td>
+          <td>1.2.3.4</td>
+        </tr></table></td></tr>
+        <tr><td>cmdline</td></tr>
+        <tr><td>
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminContent&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Content&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;,&#039;AdminContentNode&#039;)<br />
           2020-04-08 16:06:51 Debug2 INSERT INTO Content(Name, Script, Parameters) VALUES (&#039;TestNew&#039;, NULL, 0)<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, c.Script, c.Parameters FROM Content c ORDER BY c.Name ASC<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -666,22 +858,22 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>GET</td>
-          <td><a href='https://dev.activitymon.comcs/administrace/obsah'>https://dev.activitymon.comcs/administrace/obsah</a></td>
+          <td><a href='https://activitymon.com/cs/administrace/obsah'>https://activitymon.com/cs/administrace/obsah</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace/obsah&#039; AND c.Parameters=0) OR (ccp.Path=&#039;administrace&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminContent&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Content&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;,&#039;AdminContentNode&#039;)<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, c.Script, c.Parameters FROM Content c ORDER BY c.Name ASC<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -692,23 +884,23 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>GET</td>
-          <td><a href='https://dev.activitymon.comcs/administrace'>https://dev.activitymon.comcs/administrace</a></td>
+          <td><a href='https://activitymon.com/cs/administrace'>https://activitymon.com/cs/administrace</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace&#039; AND c.Parameters=0)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;administrace&#039; AND c.Parameters=0)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AdminSummary&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET LastAccess=&#039;2020-04-08 16:06:51&#039; WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;Summary&#039;,&#039;Content&#039;,&#039;AdminReceived&#039;,&#039;AdminImportSites&#039;,&#039;Categories&#039;,&#039;OperatingSystems&#039;,&#039;Statistics&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
+          2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;,&#039;OperatingSystems&#039;,&#039;Statistics&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
           2020-04-08 16:06:51 Debug2 SELECT osv.Label AS Label, COUNT(*) AS Count FROM UpdateRequest ur LEFT OUTER JOIN OSVersion osv ON ur.OSVersionId=osv.Id GROUP BY ur.OSVersionId ORDER BY osv.Major DESC, osv.Minor DESC, osv.RoleId ASC, osv.Build DESC, osv.ArchitectureId DESC<br />
           2020-04-08 16:06:51 Debug2 SELECT sv.Label AS Label, COUNT(*) AS Count FROM UpdateRequest ur LEFT OUTER JOIN SetupVersion sv ON ur.AppVersionId=sv.Id GROUP BY sv.Label ORDER BY sv.Label DESC<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -719,12 +911,12 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>GET</td>
-          <td><a href='https://dev.activitymon.com/cs/ke-stazeni/aktivacni-klic/80a774326f8b46659f56f197b3d108a5'>https://dev.activitymon.com/cs/ke-stazeni/aktivacni-klic/80a774326f8b46659f56f197b3d108a5</a></td>
+          <td><a href='https://activitymon.com/cs/ke-stazeni/aktivacni-klic/80a774326f8b46659f56f197b3d108a5'>https://activitymon.com/cs/ke-stazeni/aktivacni-klic/80a774326f8b46659f56f197b3d108a5</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;ke-stazeni/aktivacni-klic/80a774326f8b46659f56f197b3d108a5&#039; AND c.Parameters=0) OR (ccp.Path=&#039;ke-stazeni/aktivacni-klic&#039; AND c.Parameters=1) OR (ccp.Path=&#039;ke-stazeni&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;ke-stazeni/aktivacni-klic/80a774326f8b46659f56f197b3d108a5&#039; AND c.Parameters=0) OR (ccp.Path=&#039;ke-stazeni/aktivacni-klic&#039; AND c.Parameters=1) OR (ccp.Path=&#039;ke-stazeni&#039; AND c.Parameters=2)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;DownloadActKey&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
@@ -745,12 +937,12 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>GET</td>
-          <td><a href='https://dev.activitymon.com/cs/uvod'>https://dev.activitymon.com/cs/uvod</a></td>
+          <td><a href='https://activitymon.com/cs/uvod'>https://activitymon.com/cs/uvod</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;uvod&#039; AND c.Parameters=0)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;uvod&#039; AND c.Parameters=0)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;PageHome&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: bbb30104c51b4d08a8904a1edb460dc6<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
@@ -759,7 +951,7 @@
           2020-04-08 16:06:51 Debug2 SELECT Name, Content FROM Html WHERE Name IN (&#039;OlderEventsLink&#039;,&#039;News&#039;,&#039;Accounting&#039;) AND ((LanguageId=1) OR (LanguageId IS NULL))<br />
           2020-04-08 16:06:51 Debug2 SELECT Variable, Text FROM ScriptText st WHERE LanguageId IS NULL OR LanguageId=1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Name, ccp.Path, ccp.LanguageId FROM Content c LEFT OUTER JOIN ContentCategoryPath ccp ON ((c.Id = ccp.ContentId) AND (LanguageId=1 OR (LanguageId IS NULL))) WHERE ccp.PathType=1 AND c.Name IN (&#039;OlderEvents&#039;)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -770,15 +962,15 @@
         <tr><td><table><tr>
           <td>2020-04-08 16:06:51</td>
           <td>POST</td>
-          <td><a href='https://dev.activitymon.com/cs/ucet/prihlaseni'>https://dev.activitymon.com/cs/ucet/prihlaseni</a></td>
+          <td><a href='https://activitymon.com/cs/ucet/prihlaseni'>https://activitymon.com/cs/ucet/prihlaseni</a></td>
           <td>1.2.3.4</td>
         </tr></table></td></tr>
         <tr><td>cmdline</td></tr>
         <tr><td>
-          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=157) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;ucet/prihlaseni&#039; AND c.Parameters=0) OR (ccp.Path=&#039;ucet&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
+          2020-04-08 16:06:51 Debug2 SELECT c.Id, c.Name, ccp.PathType, ccp.Http FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId WHERE (sfc.SiteId=45) AND (ccp.LanguageId=1 OR ccp.LanguageId IS NULL) AND ((ccp.Path=&#039;ucet/prihlaseni&#039; AND c.Parameters=0) OR (ccp.Path=&#039;ucet&#039; AND c.Parameters=1)) ORDER BY sfc.Priority ASC LIMIT 1<br />
           2020-04-08 16:06:51 Debug2 SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=1)) WHERE c.Name=&#039;AccountLogin&#039;<br />
           2020-04-08 16:06:51 Debug Cookie session: <br />
-          2020-04-08 16:06:51 Debug2 INSERT INTO AccountUserSession(Guid, SiteFrontendId, RemoteAddrId, LanguageId, LastAccess) VALUES (0xbbb30104c51b4d08a8904a1edb460dc6, 157, 7782, 1, &#039;2020-04-08 16:06:51&#039;)<br />
+          2020-04-08 16:06:51 Debug2 INSERT INTO AccountUserSession(Guid, SiteFrontendId, RemoteAddrId, LanguageId, LastAccess) VALUES (0xbbb30104c51b4d08a8904a1edb460dc6, 45, 7782, 1, &#039;2020-04-08 16:06:51&#039;)<br />
           2020-04-08 16:06:51 Information Anonymous session bbb30104c51b4d08a8904a1edb460dc6 created<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information Anonymous session bbb30104c51b4d08a8904a1edb460dc6: lang=cs<br />
@@ -792,9 +984,9 @@
           2020-04-08 16:06:51 Debug2 UPDATE AccountUserSession SET AccountUserId=1, LanguageId=1 WHERE Guid=UNHEX(&#039;bbb30104c51b4d08a8904a1edb460dc6&#039;)<br />
           2020-04-08 16:06:51 Debug2 SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id LEFT OUTER JOIN Account a ON au.AccountId=a.Id LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id WHERE aus.Guid=0xbbb30104c51b4d08a8904a1edb460dc6 AND LastAccess&gt;=&#039;2020-04-08 14:06:51&#039;<br />
           2020-04-08 16:06:51 Information User&#039;s info@activitymon.com(1) session bbb30104c51b4d08a8904a1edb460dc6: lang=cs, administrator=1<br />
-          2020-04-08 16:06:51 Debug2 SELECT ccp.Path, ccp.LanguageId, c.Name AS Content, l.Name AS Language FROM ContentCategoryPath ccp LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN Language l ON ccp.LanguageId=l.Id WHERE sfc.SiteId=157 ORDER BY sfc.Priority ASC, Language ASC, Path ASC<br />
+          2020-04-08 16:06:51 Debug2 SELECT ccp.Path, ccp.LanguageId, c.Name AS Content, l.Name AS Language FROM ContentCategoryPath ccp LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id LEFT OUTER JOIN Language l ON ccp.LanguageId=l.Id WHERE sfc.SiteId=45 ORDER BY sfc.Priority ASC, Language ASC, Path ASC<br />
           2020-04-08 16:06:51 Information Session bbb30104c51b4d08a8904a1edb460dc6 created for info@activitymon.com user (1)<br />
-          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=157) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
+          2020-04-08 16:06:51 Debug2 SELECT Created, Text FROM Announcement WHERE CategoryId IN (SELECT CategoryId FROM SiteFrontendCategory WHERE SiteId=45) AND LanguageId=1 AND Visible=1 ORDER BY Created DESC<br />
         </td></tr>
       </table></td>
     </tr></table>
@@ -820,6 +1012,7 @@
 <div class='content'>
   <a href='/cs/administrace'>Souhrn</a><br />
   <a href='/cs/administrace/obsah'>Obsah</a><br />
+  &nbsp;&nbsp;<a href='/cs/administrace/obsah/weby'>Weby</a><br />
   &nbsp;&nbsp;<a href='/cs/administrace/obsah/kategorie'>Kategorie</a><br />
   &nbsp;&nbsp;<a href='/cs/administrace/novinky'>Novinky</a><br />
   <a href='/cs/administrace/e-maily'>E-maily</a><br />
@@ -865,13 +1058,13 @@
   </div>
 </div>
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-10531605-4"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-10531605-1"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
-  gtag('config', 'UA-10531605-4');
+  gtag('config', 'UA-10531605-1');
 </script>
 
 </body>

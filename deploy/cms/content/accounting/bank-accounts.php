@@ -7,14 +7,6 @@ class PageAccountingBankAccounts extends PageAccounting
   public function __construct ()
   {
     parent::__construct();
-
-    $this->texts['OperatingSystems'] = '';
-    $this->texts['Statistics'] = '';
-  }
-
-  function title(): string
-  {
-    return $this->texts['Summary'];
   }
 
   protected function generateArgs(array &$args): void

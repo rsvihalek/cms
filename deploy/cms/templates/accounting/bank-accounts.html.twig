@@ -1,7 +1,9 @@
 {% if lang == 'en' %}
+{%   set PageTitle = 'Bank Accounts' %}
 {% else %}
+{%   set PageTitle = 'Bankovní účty' %}
 {% endif %}
-<table>
+{{ page_title(PageTitle) }}<table>
 {% for category in categories %}
 <tr>
   <th>{{ category.name }}</th>

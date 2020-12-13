@@ -1,9 +1,11 @@
 {% if session.lang == 'en' %}
+{%   set PageTitle = 'Websites Categorization' %}
 {%   set Assign = 'Assign' %}
 {% else %}
+{%   set PageTitle = 'Kategorizace webů' %}
 {%   set Assign = 'Přiřadit' %}
 {% endif %}
-<form method='post'>
+{{ page_title(PageTitle) }}<form method='post'>
   <input type='hidden' id='action' name='action' value='assign' />
   <select name='site' size='30'>
 {% for site in sites %}

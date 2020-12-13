@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8" />
-  <title> | www.ActivityMon.com</title>
+  <title>Obsahový uzel | www.ActivityMon.com</title>
   <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/account/v1/styles.css" />
   <link rel="icon" type="image/png" href="https://static.activitymon.com/account/favicon.ico" />
   <meta name="copyright" content="(c) Copyright 2008 - 2021 Roman Svihalek, ActivityMon Software" />
@@ -19,7 +19,7 @@
       <table class="invisible"><tr class="invisible"><td class="invisible">
       <div id="logo"><a href="/cs/uvod" title="Zobrazí domovskou stránku www.ActivityMon.com..."><img src="https://static.activitymon.com/account/v1/logo.png" width="48" height="48" /></a></div>
       <h1 id="site-title">
-        <a href='/cs/uvod' title='Zobrazí domovskou stránku www.ActivityMon.com...'>dev.ActivityMon.com</a>
+        <a href='/cs/uvod' title='Zobrazí domovskou stránku www.ActivityMon.com...'>www.ActivityMon.com</a>
         <div id="site-description">Komplexní monitorovací řešení</div>
       </h1>
       </td><td class="headeraccount">
@@ -69,7 +69,7 @@
                   <div class="field field-name-body field-type-text-with-summary field-label-hidden">
                     <div class="field-items">
                       <div class="field-item even" property="content:encoded">
-                        <h1 class='page-title'></h1>
+                        <h1 class='page-title'>Obsahový uzel</h1>
 <form method='post'>
   <input type='hidden' id='action' name='action' value='save' />
 
@@ -88,44 +88,107 @@
 <table>
   <caption>Šablony</caption>
   <tr>
-    <th>Jazyk</th>
-    <th>Titulek</th>
+    <th width='10%'>Jazyk</th>
+    <th width='50%'>Titulek</th>
+    <th width='20%'>Změněno</th>
+    <th width='20%'>Akce</th>
   </tr>
   <tr>
     <td><a href='/cs/administrace/obsah/sablona/36/0'>&lt;neutrální&gt;</a></td>
     <td>&lt;n/a&gt;</td>
+    <td></td>
+    <td>
+          </td>
   </tr>
   <tr>
     <td><a href='/cs/administrace/obsah/sablona/36/1'>cs</a></td>
     <td>Fakturační údaje</td>
+    <td>2020-12-04 14:03:35</td>
+    <td>
+      <form><input type='hidden' id='action' name='action' value='deltemplate' /><input type='hidden' id='template' name='template' value='6' /><input type='submit' value='Odstranit' /></form>    </td>
   </tr>
   <tr>
     <td><a href='/cs/administrace/obsah/sablona/36/2'>en</a></td>
     <td>Billing Information</td>
+    <td>2020-12-04 14:03:35</td>
+    <td>
+      <form><input type='hidden' id='action' name='action' value='deltemplate' /><input type='hidden' id='template' name='template' value='7' /><input type='submit' value='Odstranit' /></form>    </td>
   </tr>
 </table>
 
 <table>
   <caption>URIs</caption>
   <tr>
-    <th>Publikováno</th>
-    <th>Jazyk</th>
-    <th>URI</th>
-    <th>Kategorie</th>
+    <th width='10%'>Publikováno</th>
+    <th width='10%'>Jazyk</th>
+    <th width='30%'>URI</th>
+    <th width='10%'>Typ URI</th>
+    <th width='20%'>Kategorie</th>
+    <th width='20%'>Akce</th>
   </tr>
   <tr>
     <td>1</td>
     <td>cs</td>
     <td>obchod/fakturacni-udaje</td>
+    <td>obsah</td>
     <td>ActivityMon.com</td>
+    <td>
+      <form><input type='hidden' id='action' name='action' value='delpath' /><input type='hidden' id='path' name='path' value='69' /><input type='submit' value='Odstranit' /></form>
+    </td>
   </tr>
   <tr>
     <td>1</td>
     <td>en</td>
     <td>shop/billing-information</td>
+    <td>obsah</td>
     <td>ActivityMon.com</td>
+    <td>
+      <form><input type='hidden' id='action' name='action' value='delpath' /><input type='hidden' id='path' name='path' value='70' /><input type='submit' value='Odstranit' /></form>
+    </td>
   </tr>
 </table>
+
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='adduri' />
+
+  <label for='published'>Publikováno</label>
+  <input type='checkbox' id='published' name='published' checked />
+
+  <label for='category'>Kategorie:</label>
+  <select id='category' name='category'>
+    <option value='9 '>account</option>
+    <option value='7 '>accounting</option>
+    <option value='10 '>activities</option>
+    <option value='1 '>ActivityMon.com</option>
+    <option value='3 '>CMS administration</option>
+    <option value='2 '>Emulatorica.com</option>
+    <option value='4 '>hackers</option>
+    <option value='6 '>Networica.com</option>
+    <option value='5 '>online shop</option>
+    <option value='8 '>rodicovska-kontrola.cz</option>
+  </select>
+
+  <label for='uri'>URI:</label>
+  <input type='text' id='uri' name='uri' value='' /><br />
+
+  <label for='http'>HTTP</label>
+  <input type='checkbox' id='http' name='http' />
+
+  <label for='type'>Typ URI:</label>
+  <select id='type' name='type'>
+    <option value='1'>obsah</option>
+    <option value='2'>přesměrování</option>
+  </select>
+
+  <label for='lang'>Jazyk:</label>
+  <select id='lang' name='lang'>
+    <option value='0'>&lt;neutrální&gt;</option>
+    <option value='1'>cs</option>
+    <option value='2'>en</option>
+  </select>
+
+  <input type='submit' value='Přidat URI' />
+</form>
 
 <form method='post'>
   <input type='hidden' id='action' name='action' value='delete' />
@@ -152,6 +215,7 @@
 <div class='content'>
   <a href='/cs/administrace'>Souhrn</a><br />
   <a href='/cs/administrace/obsah'>Obsah</a><br />
+  &nbsp;&nbsp;<a href='/cs/administrace/obsah/weby'>Weby</a><br />
   &nbsp;&nbsp;<a href='/cs/administrace/obsah/kategorie'>Kategorie</a><br />
   &nbsp;&nbsp;<a href='/cs/administrace/novinky'>Novinky</a><br />
   <a href='/cs/administrace/e-maily'>E-maily</a><br />
@@ -197,13 +261,13 @@
   </div>
 </div>
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-10531605-4"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-10531605-1"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
-  gtag('config', 'UA-10531605-4');
+  gtag('config', 'UA-10531605-1');
 </script>
 
 </body>

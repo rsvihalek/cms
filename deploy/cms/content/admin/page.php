@@ -8,12 +8,6 @@ class PageAdmin extends Page
   public function __construct ()
   {
     parent::__construct();
-
-    $this->texts['Summary'] = '';
-    $this->texts['Content'] = '';
-    $this->texts['AdminReceived'] = '';
-    $this->texts['AdminImportSites'] = '';
-    $this->texts['Categories'] = '';
   }
 
   public function handleAction($action)

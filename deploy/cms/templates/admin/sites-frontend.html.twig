@@ -1,0 +1,16 @@
+{% if session.lang == 'en' %}
+{%   set PageTitle = 'Web Sites' %}
+{% else %}
+{%   set PageTitle = 'Weby' %}
+{% endif %}
+{{ page_title(PageTitle) }}{% for site in sites %}
+<table>
+  <caption>{{ site.dns|raw }}</caption>
+{% for category in site.categories %}
+  <tr>
+    <td>{{ category.priority }}</td>
+    <td>{{ category.name }}</td>
+  </tr>
+{% endfor %}
+</table>
+{% endfor %}

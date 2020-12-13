@@ -1,9 +1,11 @@
 {% if session.lang == 'en' %}
+{%   set PageTitle = 'E-mails' %}
 {%   set Caption = 'Sent E-mails' %}
 {% else %}
+{%   set PageTitle = 'E-maily' %}
 {%   set Caption = 'Odeslané e-maily' %}
 {% endif %}
-<table>
+{{ page_title(PageTitle) }}<table>
   <caption>{{ Caption }}</caption>
 {% for mail in mails %}
   <tr>
@@ -13,7 +15,7 @@
     <td>{{ mail.subject }}</td>
     <td>
 {% for attachment in mail.attachments %}
-      <a href='{{ links.AdminMailAttachment }}/{{ attachment.id }}'>{{ attachment.name }}</a> ({{ attachment.size }})<br />
+      <a href='{{ path('AdminMailAttachment') }}/{{ attachment.id }}'>{{ attachment.name }}</a> ({{ attachment.size }})<br />
 {% endfor %}
     </td>
   </tr>

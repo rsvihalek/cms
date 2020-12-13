@@ -1,13 +1,13 @@
-Date: Thu, 3 Dec 2020 23:26:46 +0000
+Date: Fri, 11 Dec 2020 22:31:15 +0100
 From: ActivityMon Software <info@ActivityMon.com>
 Bcc: svihalek@activitymon.com
-Message-ID: <TkWLojmJSLsADjcQ83PtCBMcGpj9Wxt9MkyQYzglc@Win10Develop>
+Message-ID: <mrmfPZIyx9J4YBMyQcx5oaTgMi81eP1YMjm17BRvhhY@Ubuntu2004>
 X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
 MIME-Version: 1.0
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 To: First Last <invoice@shop.act>
-Subject: =?UTF-8?Q?Objedn=C3=A1vka_v_obchod=C4=9B_dev.activitymon.com?=
+Subject: =?UTF-8?Q?Objedn=C3=A1vka_v_obchod=C4=9B_www.activitymon.com?=
 
 <!doctype html>
 <html>
@@ -20,7 +20,7 @@ Subject: =?UTF-8?Q?Objedn=C3=A1vka_v_obchod=C4=9B_dev.activitymon.com?=
 
   <p>Vážený zákazníku,</p>
 
-  <p>děkujeme Vám za objednávku na našem online obchodě <a href="https://dev.activitymon.com">dev.activitymon.com</a> a zasíláme Vám
+  <p>děkujeme Vám za objednávku na našem online obchodě <a href="https://www.activitymon.com">www.activitymon.com</a> a zasíláme Vám
   platební údaje pro úhradu zmíněné objednávky:</p>
 
   <p>Bankovní spojení<br />

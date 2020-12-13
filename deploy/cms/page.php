@@ -93,7 +93,7 @@ class Page extends ScriptOutput
   
   public function setTitleTemplate($title, $template): void
   {
-    $this->title = empty($title) ? '' : $title;
+    $this->setTitle(empty($title) ? '' : $title);
     $this->template = empty($template) ? '' : $template;
   }
 
@@ -117,6 +117,7 @@ class Page extends ScriptOutput
     // render resulting page
     $args = [
       'body' =>          $body,
+      'title' =>         $this->title(),
       'advertisement' => $advertisement,
       'index' =>         $index,
       'leftpane' =>      $leftpane,
@@ -160,6 +161,11 @@ class Page extends ScriptOutput
     return $this->title;
   }
 
+  public function setTitle(string $title): void
+  {
+    $this->title = $title;
+  }
+
   // TODO: remove this method when accounting and activities indexes will use TWIG templates
   protected function generateALink($name, $label): string
   {
@@ -198,7 +204,6 @@ class Page extends ScriptOutput
     $argsession['lang'] =          $session['lang'];
 
     // HEAD
-    $args['title'] =   $this->title();
     $args['scripts'] = [];
     $args['metas'] =   [];
 
@@ -253,9 +258,7 @@ class PageContact extends Page
 {
   protected $accountBilling = null;
 
-  private $billingDbToItems = [
-
-  ];
+  private $billingDbToItems = [];
 
   public function __construct()
   {
@@ -405,12 +408,6 @@ class PageContact extends Page
       $newAccountBilling['SubjectBillingUuid'] = $subjectBillingUuid;
       $this->accountBilling = $newAccountBilling;
     }
-  }
-
-  public function setTitle(string $title): void
-  {
-    logDebug("Page title: $title");
-    $this->title = $title;
   }
 }
 

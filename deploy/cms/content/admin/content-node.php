@@ -10,15 +10,6 @@ class PageAdminContentPage extends PageAdmin
     parent::__construct();
 
     $this->id = $parameters[0];
-
-    $this->links['AdminContent'] = '';
-    $this->links['AdminContentTemplate'] = '';
-  }
-
-  function title(): string
-  {
-    // TODO: create some localizable page title
-    return '';//$this->texts['Content'];
   }
 
   public function handleAdminAction(string $action): bool
@@ -40,15 +31,68 @@ class PageAdminContentPage extends PageAdmin
                         $this->id);
       sqlExecute($update);
 
+      // make sure the cache will be rebuilt
+      actmonCleanupCacheSites();
+
+      return true;
+    }
+
+    if ($action == 'adduri')
+    {
+      $uri =        $environment->getParam('uri');
+      $uritype =    $environment->getParam('type');
+      $langid =     $environment->getParam('lang');
+      $http =       $environment->getParam('http');
+      $categoryid = $environment->getParam('category');
+
+      $insert = sprintf("INSERT INTO ContentCategoryPath(ContentId, CategoryId, Path, LanguageId, PathType, Http) " .
+                        "VALUES(%d, %d, '%s', %d, %d, %d)",
+                        $this->id,
+                        $categoryid,
+                        sqlEscapeString($uri),
+                        $langid,
+                        $uritype,
+                        empty($http) ? 0 : 1);
+      sqlExecute($insert);
+
+      // make sure the cache will be rebuilt
+      actmonCleanupCacheSites();
+
+      return true;
+    }
+
+    if ($action == 'deltemplate')
+    {
+      $template = $environment->getParam('template');
+
+      $delete = sprintf("DELETE FROM ContentTemplate WHERE Id=%d",
+                        $template);
+      sqlExecute($delete);
+
+       // make sure the cache will be rebuilt
+      actmonCleanupCacheSites();
+
+      return true;
+    }
+
+    if ($action == 'delpath')
+    {
+      $path = $environment->getParam('path');
+
+      $delete = sprintf("DELETE FROM ContentCategoryPath WHERE Id=%d",
+                        $path);
+      sqlExecute($delete);
+
+       // make sure the cache will be rebuilt
+      actmonCleanupCacheSites();
+
       return true;
     }
 
     if ($action == 'delete')
     {
-      //$content = $environment->getParam('content');
-
       // start transaction
-      // TODO: implement this
+      sqlBeginTransaction();
 
       $delete = sprintf("DELETE FROM ContentTemplate WHERE ContentId=%d",
                         $this->id);
@@ -63,10 +107,13 @@ class PageAdminContentPage extends PageAdmin
       sqlExecute($delete);
 
       // commit transaction
-      // TODO: implement this
+      sqlCommitTransaction();
+
+      // make sure the cache will be rebuilt
+      actmonCleanupCacheSites();
 
       // generate redirect to the content page
-      $url = "https://" . $environment->getHttpHost() . $this->links['AdminContent'];
+      $url = "https://" . $environment->getHttpHost() . path('AdminContent');
       throw new RedirectException($url);
     }
 
@@ -103,8 +150,8 @@ class PageAdminContentPage extends PageAdmin
       1 => [],
       2 => []
     ];
-    $select = sprintf("SELECT ct.Id, l.Name AS Language, ct.LanguageId, Title FROM ContentTemplate ct " .
-                      "LEFT OUTER JOIN Language l ON ct.LanguageId=l.Id " .
+    $select = sprintf("SELECT ct.Id, l.Name AS Language, ct.LanguageId, Title, Created, Changed " .
+                      "FROM ContentTemplate ct LEFT OUTER JOIN Language l ON ct.LanguageId=l.Id " .
                       "WHERE ContentId=%d " .
                       "ORDER BY LanguageId ASC",
                       $this->id);
@@ -115,6 +162,8 @@ class PageAdminContentPage extends PageAdmin
       $language =   $row['Language'];
       $languageid = $row['LanguageId'];
       $title =      $row['Title'];
+      $created =    $row['Created'];
+      $changed =    $row['Changed'];
 
       if (empty($languageid))
       {
@@ -125,24 +174,27 @@ class PageAdminContentPage extends PageAdmin
         'id' =>         $id,
         'language' =>   $language,
         'languageid' => $languageid,
-        'title' =>      $title
+        'title' =>      $title,
+        'created' =>    $created,
+        'changed' =>    $changed,
       ];
       $templates[$languageid] = $template;
     }
     sqlFreeResult($result);
 
     $paths = [];
-    $select = sprintf("SELECT ccp.Id, ccp.Path, l.Name AS Language, ccp.LanguageId, ccp.Published, cc.Name AS Category " .
+    $select = sprintf("SELECT ccp.Id, ccp.Path, l.Name AS Language, ccp.LanguageId, ccp.Published, cc.Name AS Category, ccp.PathType " .
                       "FROM ContentCategoryPath ccp LEFT OUTER JOIN Language l ON ccp.LanguageId=l.Id " .
                       "LEFT OUTER JOIN ContentCategory cc ON ccp.CategoryId=cc.Id " .
                       "WHERE ContentId=%d " .
-                      "ORDER BY ccp.Path ASC",
+                      "ORDER BY Language ASC, ccp.Path ASC",
                       $this->id);
     $result = sqlSelect($select);
     while ($row = sqlFetchRow($result))
     {
       $id =        $row['Id'];
       $uri =       $row['Path'];
+      $uritype =   $row['PathType'];
       $language =  $row['Language'];
       $published = $row['Published'];
       $category =  $row['Category'];
@@ -150,6 +202,7 @@ class PageAdminContentPage extends PageAdmin
       $path = [
         'id' =>        $id,
         'uri' =>       $uri,
+        'uritype' =>   $uritype,
         'language' =>  $language,
         'published' => $published,
         'category' =>  $category,
@@ -158,10 +211,27 @@ class PageAdminContentPage extends PageAdmin
     }
     sqlFreeResult($result);
 
+    $categories = [];
+    $select = "SELECT Id, Name FROM ContentCategory ORDER BY Name ASC";
+    $result = sqlSelect($select);
+    while ($row = sqlFetchRow($result))
+    {
+      $id =   $row['Id'];
+      $name = $row['Name'];
+
+      $category = [
+        'id' =>   $id,
+        'name' => $name
+      ];
+      array_push($categories, $category);
+    }
+    sqlFreeResult($result);
+
     $args = [
-      'content' =>   $content,
-      'templates' => $templates,
-      'paths' =>     $paths,
+      'content' =>    $content,
+      'templates' =>  $templates,
+      'paths' =>      $paths,
+      'categories' => $categories,
     ];
     $output .= $this->renderTemplate('admin/content-node.html.twig', $args);
     return $output;

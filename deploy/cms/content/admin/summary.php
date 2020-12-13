@@ -13,11 +13,6 @@ class PageAdminSummary extends PageAdmin
     $this->texts['Statistics'] = '';
   }
 
-  function title(): string
-  {
-    return $this->texts['Summary'];
-  }
-
   protected function generateArgs(array &$args): void
   {
     parent::generateArgs($args);

@@ -1,4 +1,5 @@
 {% if session.lang == 'en' %}
+{%   set PageTitle = 'Content Node' %}
 {%   set Content = 'Content Name' %}
 {%   set Name = 'Name' %}
 {%   set Script = 'Script' %}
@@ -8,13 +9,21 @@
 {%   set Neutral = '<neutral>' %}
 {%   set NotAvailable = '<n/a>' %}
 {%   set Title = 'Title' %}
+{%   set Modified = 'Modified' %}
+{%   set Actions = 'Actions' %}
 {%   set Delete = 'Delete' %}
 {%   set Templates = 'Templates' %}
 {%   set Paths = 'URIs' %}
 {%   set Published = 'Published' %}
 {%   set Uri = 'URI' %}
+{%   set UriType = 'URI Type' %}
+{%   set TypeContent = 'content' %}
+{%   set TypeRedirect = 'redirect' %}
+{%   set TypeUnknown = '<unknown>' %}
 {%   set Category = 'Category' %}
+{%   set AddUri = 'Add URI' %}
 {% else %}
+{%   set PageTitle = 'Obsahový uzel' %}
 {%   set Content = 'Jméno obsahu' %}
 {%   set Name = 'Jméno' %}
 {%   set Script = 'Script' %}
@@ -24,14 +33,21 @@
 {%   set Neutral = '<neutrální>' %}
 {%   set NotAvailable = '<n/a>' %}
 {%   set Title = 'Titulek' %}
+{%   set Modified = 'Změněno' %}
+{%   set Actions = 'Akce' %}
 {%   set Delete = 'Odstranit' %}
 {%   set Templates = 'Šablony' %}
 {%   set Paths = 'URIs' %}
 {%   set Published = 'Publikováno' %}
 {%   set Uri = 'URI' %}
+{%   set UriType = 'Typ URI' %}
+{%   set TypeContent = 'obsah' %}
+{%   set TypeRedirect = 'přesměrování' %}
+{%   set TypeUnknown = '<neznámý>' %}
 {%   set Category = 'Kategorie' %}
+{%   set AddUri = 'Přidat URI' %}
 {% endif %}
-<form method='post'>
+{{ page_title(PageTitle) }}<form method='post'>
   <input type='hidden' id='action' name='action' value='save' />
 
   <label for='name'>{{ Name }}</label>
@@ -49,8 +65,10 @@
 <table>
   <caption>{{ Templates }}</caption>
   <tr>
-    <th>{{ Language }}</th>
-    <th>{{ Title }}</th>
+    <th width='10%'>{{ Language }}</th>
+    <th width='50%'>{{ Title }}</th>
+    <th width='20%'>{{ Modified }}</th>
+    <th width='20%'>{{ Actions }}</th>
   </tr>
 {% for langid,template in templates %}
 {% if langid == 0 %}
@@ -61,8 +79,12 @@
 {%   set lang = 'en' %}
 {% endif %}
   <tr>
-    <td><a href='{{ links.AdminContentTemplate }}/{{ content.id }}/{{ langid }}'>{{ lang }}</a></td>
+    <td><a href='{{ path('AdminContentTemplate') }}/{{ content.id }}/{{ langid }}'>{{ lang }}</a></td>
     <td>{% if template.title == '' %}{{ NotAvailable }}{% else %}{{ template.title }}{% endif %}</td>
+    <td>{{ template.changed }}</td>
+    <td>
+      {% if template.changed|length > 0 %}<form><input type='hidden' id='action' name='action' value='deltemplate' /><input type='hidden' id='template' name='template' value='{{ template.id }}' /><input type='submit' value='{{ Delete }}' /></form>{% endif %}
+    </td>
   </tr>
 {% endfor %}
 </table>
@@ -70,20 +92,68 @@
 <table>
   <caption>{{ Paths }}</caption>
   <tr>
-    <th>{{ Published }}</th>
-    <th>{{ Language }}</th>
-    <th>{{ Uri }}</th>
-    <th>{{ Category }}</th>
+    <th width='10%'>{{ Published }}</th>
+    <th width='10%'>{{ Language }}</th>
+    <th width='30%'>{{ Uri }}</th>
+    <th width='10%'>{{ UriType }}</th>
+    <th width='20%'>{{ Category }}</th>
+    <th width='20%'>{{ Actions }}</th>
   </tr>
 {% for path in paths %}
   <tr>
     <td>{{ path.published }}</td>
     <td>{% if path.language == '' %}{{ Neutral }}{% else %}{{ path.language }}{% endif %}</td>
     <td>{{ path.uri }}</td>
+{% if path.uritype == 1 %}
+{%   set Type = TypeContent %}
+{% elseif path.uritype == 2 %}
+{%   set Type = TypeRedirect %}
+{% else %}
+{%   set Type = TypeUnknown %}
+{% endif %}
+    <td>{{ Type }}</td>
     <td>{{ path.category }}</td>
+    <td>
+      <form><input type='hidden' id='action' name='action' value='delpath' /><input type='hidden' id='path' name='path' value='{{ path.id }}' /><input type='submit' value='{{ Delete }}' /></form>
+    </td>
   </tr>
 {% endfor %}
 </table>
+
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='adduri' />
+
+  <label for='published'>{{ Published }}</label>
+  <input type='checkbox' id='published' name='published' checked />
+
+  <label for='category'>{{ Category }}:</label>
+  <select id='category' name='category'>
+{% for category in categories %}
+    <option value='{{ category.id }} '>{{ category.name }}</option>
+{% endfor %}
+  </select>
+
+  <label for='uri'>{{ Uri }}:</label>
+  <input type='text' id='uri' name='uri' value='' /><br />
+
+  <label for='http'>HTTP</label>
+  <input type='checkbox' id='http' name='http' />
+
+  <label for='type'>{{ UriType }}:</label>
+  <select id='type' name='type'>
+    <option value='1'>{{ TypeContent }}</option>
+    <option value='2'>{{ TypeRedirect }}</option>
+  </select>
+
+  <label for='lang'>{{ Language }}:</label>
+  <select id='lang' name='lang'>
+    <option value='0'>{{ Neutral }}</option>
+    <option value='1'>cs</option>
+    <option value='2'>en</option>
+  </select>
+
+  <input type='submit' value='{{ AddUri }}' />
+</form>
 
 <form method='post'>
   <input type='hidden' id='action' name='action' value='delete' />

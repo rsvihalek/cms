@@ -1,13 +1,13 @@
-Date: Sat, 22 Feb 2020 16:44:32 +0000
+Date: Fri, 11 Dec 2020 22:31:16 +0100
 From: ActivityMon Software <info@ActivityMon.com>
 Bcc: svihalek@activitymon.com
-Message-ID: <8Oc8YDimwqn158zyObNUCaWVFuaGUlmlrxDTPxBKr4@Win10Develop>
+Message-ID: <pNi26KfjMjPnlGlGeKFfTgnhYzlijkwW4p0uszXDye0@Ubuntu2004>
 X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
 MIME-Version: 1.0
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 To: First Last <invoice@shop.act>
-Subject: =?UTF-8?Q?Zakoupen=C3=A9_produkty_z_obchodu_dev.activitymon.?=
+Subject: =?UTF-8?Q?Zakoupen=C3=A9_produkty_z_obchodu_www.activitymon.?=
  =?UTF-8?Q?com?=
 
 <!doctype html>
@@ -21,11 +21,11 @@ Subject: =?UTF-8?Q?Zakoupen=C3=A9_produkty_z_obchodu_dev.activitymon.?=
 
   <p>Vážený zákazníku,</p>
 
-  <p>děkujeme Vám ještě jednou za nákup na našem online obchodě <a href="https://dev.activitymon.com">dev.activitymon.com</a>. Vaše platba
+  <p>děkujeme Vám ještě jednou za nákup na našem online obchodě <a href="https://www.activitymon.com">www.activitymon.com</a>. Vaše platba
   byla v pořádku připsána na náš účet.</p>
 
   <p>Zakoupené produkty byly přiřazeny k Vašemu účtu <a href="mailto:invoice@shop.act">invoice@shop.act</a> a budou Vám zobrazeny
-  hned na úvodní stránce po přihlášení do Vašeho účtu <a href="https://dev.activitymon.com">dev.activitymon.com</a>.</p>
+  hned na úvodní stránce po přihlášení do Vašeho účtu <a href="https://www.activitymon.com">www.activitymon.com</a>.</p>
 
   <p>Pokud mezi zakoupenými produkty byl(y) i aktivační klíč(e) pak je naleznete v příloze.</p>
 

@@ -203,6 +203,18 @@ We are sorry but are not able to provide our users with lifetime updates.</div>
 <p>Phone: +420 725 365 757</p>'
 	WHERE Id=37;
 
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, Published, PathType, Http) VALUES (4, 'xmlrpc.php', 58, 1, 1, 1);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, Published, PathType, Http) VALUES (4, 'blog/xmlrpc.php', 58, 1, 1, 1);
+
+UPDATE SiteRequest SET ResponseStatus=NULL WHERE Id<=42016;
+UPDATE SiteFrontend SET PageTemplate='activitymon.html.twig', DefaultLanguageId=1 WHERE SiteId=45;
+
 UPDATE `Language` SET Name='cs' WHERE Id=1;
 ALTER TABLE `Language` ADD AliasId TINYINT NULL;
 INSERT INTO `Language` (Id, Name, AliasId) VALUES (3, 'cz', 1);
+
+INSERT INTO Content (Name, Script, Parameters) VALUES ('AdminContentSites', 'admin/sites-frontend.php', 0);
+INSERT INTO ContentCategoryPath (LanguageId, CategoryId, `Path`, ContentId, Published, PathType, Http)
+        VALUES (1, 4, 'administrace/obsah/weby', (SELECT Id FROM Content WHERE Name='AdminContentSites'), 1, 1, 0);
+INSERT INTO ContentCategoryPath (LanguageId, CategoryId, `Path`, ContentId, Published, PathType, Http)
+        VALUES (2, 4, 'administration/content/sites', (SELECT Id FROM Content WHERE Name='AdminContentSites'), 1, 1, 0);

@@ -41,6 +41,8 @@ def Invoke(dbConnectionInfo, setupDb, tests):
     EmptyDirectory('deploy/dump/responses')
     EmptyDirectory('deploy/dump/failed')
     EmptyDirectory('deploy/dump/success')
+    EmptyDirectory('deploy/backup')
+    EmptyDirectory('deploy/temp')
     print()
     
     # setup database for the test

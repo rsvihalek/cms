@@ -13,7 +13,7 @@ class PhpTest(object):
             'name': subDirectory,
             'hostpath':   'deploy/cms/sites/activitymon.com/www/',
             'datetime':   '2019-10-17 22:45:00',
-            'host':       'dev.activitymon.com',
+            'host':       'www.activitymon.com',
             'remoteaddr': '1.2.3.4',
             #'authuser': 'keygen',
         }

@@ -1,4 +1,9 @@
-<form method="post">
+{% if session.lang == 'en' %}
+{%   set PageTitle = 'Import Websites' %}
+{% else %}
+{%   set PageTitle = 'Import webů' %}
+{% endif %}
+{{ page_title(PageTitle) }}<form method="post">
   <input type="hidden" name="action" value="import" />
   <textarea name="sites" rows="30" cols="30"></textarea>
   

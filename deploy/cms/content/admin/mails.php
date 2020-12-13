@@ -6,16 +6,6 @@ class PageAdminMails extends PageAdmin
   public function __construct ()
   {
     parent::__construct();
-
-    $this->links['AdminContentNode'] = '';
-    $this->links['AdminMailAttachment'] = '';
-
-    $this->texts['Content'] = '';
-  }
-
-  function title(): string
-  {
-    return $this->texts['Content'];
   }
 
   public function handleAdminAction(string $action): bool

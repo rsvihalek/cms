@@ -35,9 +35,29 @@ function path($content, $langid=null): string
   case 1: $language = 'cs'; break;
   case 2: $language = 'en'; break;
   }
+
+  if (!array_key_exists($langid, $sitemap[$content]))
+  {
+    // if there is language neutral path use it
+    if (array_key_exists(0, $sitemap[$content]))
+    {
+      $langid = 0;
+    }
+    else
+    {
+      // otherwise use the first available path
+      foreach($sitemap[$content] as $langid => $path)
+      {
+        break;
+      }
+    }
+  }
+
+  // create final path
   $path = sprintf("/%s/%s",
-                  $language,
-                  $sitemap[$content][$langid]);
+          $language,
+          $sitemap[$content][$langid]);
+
   return $path;
 }
 

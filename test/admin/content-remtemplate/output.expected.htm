@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8" />
-  <title>Import webů | www.ActivityMon.com</title>
+  <title>Obsahový uzel | www.ActivityMon.com</title>
   <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/account/v1/styles.css" />
   <link rel="icon" type="image/png" href="https://static.activitymon.com/account/favicon.ico" />
   <meta name="copyright" content="(c) Copyright 2008 - 2021 Roman Svihalek, ActivityMon Software" />
@@ -19,11 +19,11 @@
       <table class="invisible"><tr class="invisible"><td class="invisible">
       <div id="logo"><a href="/cs/uvod" title="Zobrazí domovskou stránku www.ActivityMon.com..."><img src="https://static.activitymon.com/account/v1/logo.png" width="48" height="48" /></a></div>
       <h1 id="site-title">
-        <a href='/cs/uvod' title='Zobrazí domovskou stránku www.ActivityMon.com...'>dev.ActivityMon.com</a>
+        <a href='/cs/uvod' title='Zobrazí domovskou stránku www.ActivityMon.com...'>www.ActivityMon.com</a>
         <div id="site-description">Komplexní monitorovací řešení</div>
       </h1>
       </td><td class="headeraccount">
-        <a href="/en/administration/sites-import"><img width='12' src='https://static.activitymon.com/flags48/usa.png' />&nbsp;English</a>&nbsp;&nbsp;
+        <a href="/en/administration/content/node"><img width='12' src='https://static.activitymon.com/flags48/usa.png' />&nbsp;English</a>&nbsp;&nbsp;
         <a href="/cs/ucet">info@activitymon.com</a>&nbsp;&nbsp;
         <a href="/cs/ucet/odhlasit">Odhlásit</a>
     <br /><br />
@@ -69,49 +69,111 @@
                   <div class="field field-name-body field-type-text-with-summary field-label-hidden">
                     <div class="field-items">
                       <div class="field-item even" property="content:encoded">
-                        <h1 class='page-title'>Import webů</h1>
-<form method="post">
-  <input type="hidden" name="action" value="import" />
-  <textarea name="sites" rows="30" cols="30"></textarea>
-  
-  <select name='category' size='30'>
-    <option value=''>&lt;bez kategorie&gt;</option>
-    <option value='1'>Download Server</option>
-    <option value='6'>E-shops</option>
-    <option value='8'>&nbsp;&nbsp;Clothing</option>
-    <option value='11'>&nbsp;&nbsp;Shoes</option>
-    <option value='29'>&nbsp;&nbsp;Software</option>
-    <option value='30'>Finance</option>
-    <option value='12'>&nbsp;&nbsp;Banks</option>
-    <option value='17'>&nbsp;&nbsp;Internetbanking</option>
-    <option value='18'>Gaming</option>
-    <option value='28'>&nbsp;&nbsp;Consoles</option>
-    <option value='19'>&nbsp;&nbsp;Online</option>
-    <option value='15'>Government</option>
-    <option value='25'>Health</option>
-    <option value='26'>&nbsp;&nbsp;Hospitals</option>
-    <option value='3'>News</option>
-    <option value='7'>&nbsp;&nbsp;Bulvar</option>
-    <option value='27'>&nbsp;&nbsp;Fakenews</option>
-    <option value='2'>Porn</option>
-    <option value='16'>&nbsp;&nbsp;Amateurs</option>
-    <option value='20'>&nbsp;&nbsp;Animal</option>
-    <option value='21'>&nbsp;&nbsp;Cartoon</option>
-    <option value='14'>&nbsp;&nbsp;Gay</option>
-    <option value='13'>&nbsp;&nbsp;Transgender</option>
-    <option value='33'>Search</option>
-    <option value='22'>Security</option>
-    <option value='23'>&nbsp;&nbsp;Antivirus</option>
-    <option value='24'>&nbsp;&nbsp;Surveillance</option>
-    <option value='5'>Social Media</option>
-    <option value='4'>Travel</option>
-    <option value='9'>Unknown</option>
-    <option value='31'>&nbsp;&nbsp;For Sale</option>
-    <option value='10'>&nbsp;&nbsp;LAN</option>
-    <option value='32'>&nbsp;&nbsp;Unreachable</option>
+                        <h1 class='page-title'>Obsahový uzel</h1>
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='save' />
+
+  <label for='name'>Jméno</label>
+  <input type='text' id='name' name='name' value='TestNew' /><br />
+
+  <label for='script'>Script</label>
+  <input type='text' id='script' name='script' value='' /><br />
+
+  <label>Parametry</label>
+  <input type='number' id='parameters' name='parameters' value='0' /><br />
+
+  <input type='submit' value='Uložit' />
+</form>
+
+<table>
+  <caption>Šablony</caption>
+  <tr>
+    <th width='10%'>Jazyk</th>
+    <th width='50%'>Titulek</th>
+    <th width='20%'>Změněno</th>
+    <th width='20%'>Akce</th>
+  </tr>
+  <tr>
+    <td><a href='/cs/administrace/obsah/sablona/1000/0'>&lt;neutrální&gt;</a></td>
+    <td>&lt;n/a&gt;</td>
+    <td></td>
+    <td>
+          </td>
+  </tr>
+  <tr>
+    <td><a href='/cs/administrace/obsah/sablona/1000/1'>cs</a></td>
+    <td>&lt;n/a&gt;</td>
+    <td></td>
+    <td>
+          </td>
+  </tr>
+  <tr>
+    <td><a href='/cs/administrace/obsah/sablona/1000/2'>en</a></td>
+    <td>&lt;n/a&gt;</td>
+    <td></td>
+    <td>
+          </td>
+  </tr>
+</table>
+
+<table>
+  <caption>URIs</caption>
+  <tr>
+    <th width='10%'>Publikováno</th>
+    <th width='10%'>Jazyk</th>
+    <th width='30%'>URI</th>
+    <th width='10%'>Typ URI</th>
+    <th width='20%'>Kategorie</th>
+    <th width='20%'>Akce</th>
+  </tr>
+</table>
+
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='adduri' />
+
+  <label for='published'>Publikováno</label>
+  <input type='checkbox' id='published' name='published' checked />
+
+  <label for='category'>Kategorie:</label>
+  <select id='category' name='category'>
+    <option value='9 '>account</option>
+    <option value='7 '>accounting</option>
+    <option value='10 '>activities</option>
+    <option value='1 '>ActivityMon.com</option>
+    <option value='3 '>CMS administration</option>
+    <option value='2 '>Emulatorica.com</option>
+    <option value='4 '>hackers</option>
+    <option value='6 '>Networica.com</option>
+    <option value='5 '>online shop</option>
+    <option value='8 '>rodicovska-kontrola.cz</option>
   </select>
-  
-  <input type="submit" value="Importovat" />
+
+  <label for='uri'>URI:</label>
+  <input type='text' id='uri' name='uri' value='' /><br />
+
+  <label for='http'>HTTP</label>
+  <input type='checkbox' id='http' name='http' />
+
+  <label for='type'>Typ URI:</label>
+  <select id='type' name='type'>
+    <option value='1'>obsah</option>
+    <option value='2'>přesměrování</option>
+  </select>
+
+  <label for='lang'>Jazyk:</label>
+  <select id='lang' name='lang'>
+    <option value='0'>&lt;neutrální&gt;</option>
+    <option value='1'>cs</option>
+    <option value='2'>en</option>
+  </select>
+
+  <input type='submit' value='Přidat URI' />
+</form>
+
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='delete' />
+
+  <input type='submit' value='Odstranit' />
 </form>
                       </div>
                     </div>
@@ -133,6 +195,7 @@
 <div class='content'>
   <a href='/cs/administrace'>Souhrn</a><br />
   <a href='/cs/administrace/obsah'>Obsah</a><br />
+  &nbsp;&nbsp;<a href='/cs/administrace/obsah/weby'>Weby</a><br />
   &nbsp;&nbsp;<a href='/cs/administrace/obsah/kategorie'>Kategorie</a><br />
   &nbsp;&nbsp;<a href='/cs/administrace/novinky'>Novinky</a><br />
   <a href='/cs/administrace/e-maily'>E-maily</a><br />
@@ -178,13 +241,13 @@
   </div>
 </div>
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-10531605-4"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-10531605-1"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
-  gtag('config', 'UA-10531605-4');
+  gtag('config', 'UA-10531605-1');
 </script>
 
 </body>

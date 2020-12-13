@@ -39,13 +39,13 @@ class AdminTest(PhpTest):
         self.Home()
         self.DownloadActivationKeyPdf(
             activationKeyUuid='80a774326f8b46659f56f197b3d108a5',
-            subDirectory='actkey_parental'
+            subDirectory='actkey-parental'
         )
 
-        self.Page('cs/administrace', 'admin-summary')
+        self.Page('/cs/administrace', 'admin-summary')
 
         # content
-        self.Page('cs/administrace/obsah', 'content')
+        self.Page('/cs/administrace/obsah', 'content')
 
         # create new content
         post = [
@@ -54,7 +54,7 @@ class AdminTest(PhpTest):
             'parameters=0',
         ]
         self.Page(
-            resource='cs/administrace/obsah',
+            resource='/cs/administrace/obsah',
             subDirectory='content-new',
             action='create',
             post=post
@@ -63,7 +63,7 @@ class AdminTest(PhpTest):
 
         # create czech template
         self.Page(
-            resource='cs/administrace/obsah/sablona/{}/1'.format(contentId),
+            resource='/cs/administrace/obsah/sablona/{}/1'.format(contentId),
             subDirectory='content-template'
         )
 
@@ -72,9 +72,57 @@ class AdminTest(PhpTest):
             'template=famous template content'
         ]
         self.Page(
-            resource='cs/administrace/obsah/sablona/{}/1'.format(contentId),
+            resource='/cs/administrace/obsah/sablona/{}/1'.format(contentId),
             subDirectory='content-template-change',
             action='save',
+            post=post
+        )
+
+        # before add URI we should receive 404
+        self.Page(
+            resource='/cs/nova/cesta',
+            subDirectory='content-adduri-pre'
+        )
+
+        # add URI to the created content node
+        post = [
+            'uri=nova/cesta',
+            'type=1',
+            'lang=1',
+            'http=',
+            'category=1',
+        ]
+        self.Page(
+            resource='/cs/administrace/obsah/uzel/{}'.format(contentId),
+            subDirectory='content-adduri',
+            action='adduri',
+            post=post
+        )
+
+        self.Page(
+            resource='/cs/nova/cesta',
+            subDirectory='content-adduri-post'
+        )
+
+        # remove created URI
+        post = [
+            'path=1000',
+        ]
+        self.Page(
+            resource='/cs/administrace/obsah/uzel/{}'.format(contentId),
+            subDirectory='content-remuri',
+            action='delpath',
+            post=post
+        )
+
+        # remove created template
+        post = [
+            'template=1000',
+        ]
+        self.Page(
+            resource='/cs/administrace/obsah/uzel/{}'.format(contentId),
+            subDirectory='content-remtemplate',
+            action='deltemplate',
             post=post
         )
 
@@ -82,20 +130,23 @@ class AdminTest(PhpTest):
         post = [
         ]
         self.Page(
-            resource='cs/administrace/obsah/uzel/{}'.format(contentId),
+            resource='/cs/administrace/obsah/uzel/{}'.format(contentId),
             subDirectory='content-delete',
             action='delete',
             post=post
         )
 
         self.Page(
-            resource='cs/administrace/obsah/uzel/36',
+            resource='/cs/administrace/obsah/uzel/36',
             subDirectory='content-node-36'
         )
 
+        # web sites
+        self.Page('/cs/administrace/obsah/weby', 'content-sites')
+
         # content categories
         self.Page(
-            resource='cs/administrace/obsah/kategorie',
+            resource='/cs/administrace/obsah/kategorie',
             subDirectory='content-categories'
         )
 
@@ -104,7 +155,7 @@ class AdminTest(PhpTest):
             'name=new category'
         ]
         self.Page(
-            resource='cs/administrace/obsah/kategorie',
+            resource='/cs/administrace/obsah/kategorie',
             subDirectory='content-categories-create',
             action='create',
             post=post
@@ -115,7 +166,7 @@ class AdminTest(PhpTest):
             'category=11'
         ]
         self.Page(
-            resource='cs/administrace/obsah/kategorie',
+            resource='/cs/administrace/obsah/kategorie',
             subDirectory='content-categories-delete',
             action='delete',
             post=post
@@ -129,24 +180,24 @@ class AdminTest(PhpTest):
 
         # e-mails
         self.Page(
-            resource='cs/administrace/e-maily',
+            resource='/cs/administrace/e-maily',
             subDirectory='emails'
         )
 
         self.Page(
-            resource='cs/administrace/e-mail/priloha/10',
+            resource='/cs/administrace/e-mail/priloha/10',
             subDirectory='email-attachment-10',
             extension='pdf'
         )
 
         self.Page(
             resource='/cs/administrace/import-webu',
-            subDirectory='admin_import',
+            subDirectory='admin-import',
         )
 
         self.Page(
             resource='/cs/administrace/kategorizace-webu',
-            subDirectory='admin_sites_categories',
+            subDirectory='admin-sites-categories',
         )
 
         # account.microsoft.com
@@ -156,7 +207,7 @@ class AdminTest(PhpTest):
         ]
         self.Page(
             resource='/cs/administrace/kategorizace-webu',
-            subDirectory='sites_categories2',
+            subDirectory='sites-categories2',
             action='assign',
             post=post
         )
@@ -168,7 +219,7 @@ class AdminTest(PhpTest):
         ]
         self.Page(
             resource='/cs/administrace/import-webu',
-            subDirectory='admin_import_nocategory',
+            subDirectory='admin-import-nocategory',
             action='import',
             post=post
         )
@@ -181,7 +232,7 @@ class AdminTest(PhpTest):
         # logs
         self.Page(
             resource='cs/administrace/logy',
-            subDirectory='admin-logs'
+            subDirectory='logs'
         )
 
         post = [
@@ -190,7 +241,7 @@ class AdminTest(PhpTest):
         ]
         self.Page(
             resource='cs/administrace/logy',
-            subDirectory='admin-logs-filter',
+            subDirectory='logs-filter',
             action='filter'
         )
 
