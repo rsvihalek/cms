@@ -119,5 +119,26 @@ class PageAdmin extends Page
 
     return $hash;
   }
+
+  protected function getCategories(): array
+  {
+    $categories = [];
+    $select = "SELECT Id, Name FROM ContentCategory ORDER BY Name ASC";
+    $result = sqlSelect($select);
+    while ($row = sqlFetchRow($result))
+    {
+      $id =   $row['Id'];
+      $name = $row['Name'];
+
+      $category = [
+        'id' =>   $id,
+        'name' => $name
+      ];
+      array_push($categories, $category);
+    }
+    sqlFreeResult($result);
+
+    return $categories;
+  }
 }
 ?>

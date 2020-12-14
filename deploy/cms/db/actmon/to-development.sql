@@ -215,6 +215,12 @@ INSERT INTO `Language` (Id, Name, AliasId) VALUES (3, 'cz', 1);
 
 INSERT INTO Content (Name, Script, Parameters) VALUES ('AdminContentSites', 'admin/sites-frontend.php', 0);
 INSERT INTO ContentCategoryPath (LanguageId, CategoryId, `Path`, ContentId, Published, PathType, Http)
-        VALUES (1, 4, 'administrace/obsah/weby', (SELECT Id FROM Content WHERE Name='AdminContentSites'), 1, 1, 0);
+        VALUES (1, 3, 'administrace/obsah/weby', (SELECT Id FROM Content WHERE Name='AdminContentSites'), 1, 1, 0);
 INSERT INTO ContentCategoryPath (LanguageId, CategoryId, `Path`, ContentId, Published, PathType, Http)
-        VALUES (2, 4, 'administration/content/sites', (SELECT Id FROM Content WHERE Name='AdminContentSites'), 1, 1, 0);
+        VALUES (2, 3, 'administration/content/sites', (SELECT Id FROM Content WHERE Name='AdminContentSites'), 1, 1, 0);
+
+INSERT INTO Content (Name, Script, Parameters) VALUES ('AdminContentSite', 'admin/site-frontend.php', 1);
+INSERT INTO ContentCategoryPath (LanguageId, CategoryId, `Path`, ContentId, Published, PathType, Http)
+        VALUES (1, 3, 'administrace/obsah/web', (SELECT Id FROM Content WHERE Name='AdminContentSite'), 1, 1, 0);
+INSERT INTO ContentCategoryPath (LanguageId, CategoryId, `Path`, ContentId, Published, PathType, Http)
+        VALUES (2, 3, 'administration/content/site', (SELECT Id FROM Content WHERE Name='AdminContentSite'), 1, 1, 0);

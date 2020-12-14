@@ -47,6 +47,24 @@ class AdminTest(PhpTest):
         # content
         self.Page('/cs/administrace/obsah', 'content')
 
+        # logs
+        self.Page(
+            resource='cs/administrace/logy',
+            subDirectory='logs'
+        )
+
+        post = [
+            'debug=on',
+            'error=on',
+            'critical=on',
+        ]
+        self.Page(
+            resource='cs/administrace/logy',
+            subDirectory='logs-filter',
+            action='filter',
+            post=post
+        )
+
         # create new content
         post = [
             'name=TestNew',
@@ -144,6 +162,35 @@ class AdminTest(PhpTest):
         # web sites
         self.Page('/cs/administrace/obsah/weby', 'content-sites')
 
+        self.Page(
+            resource='/cs/administrace/obsah/web/activitymon.com',
+            subDirectory='content-site-activitymon-com'
+        )
+
+        # add category
+        post = [
+            'category=6',
+            'priority=80',
+        ]
+        self.Page(
+            resource='/cs/administrace/obsah/web/activitymon.com',
+            subDirectory='content-site-addcategory',
+            action='addcategory',
+            post=post
+        )
+
+        # remove category
+        post = [
+            'category=1000'
+        ]
+        self.Page(
+            resource='/cs/administrace/obsah/web/activitymon.com',
+            subDirectory='content-site-activitymon-com',
+            #subDirectory='content-site-remcategory',
+            action='delcategory',
+            post=post
+        )
+
         # content categories
         self.Page(
             resource='/cs/administrace/obsah/kategorie',
@@ -227,24 +274,6 @@ class AdminTest(PhpTest):
         self.Page(
             resource='/cs/administrace/coi',
             subDirectory='coi',
-        )
-
-        # logs
-        self.Page(
-            resource='cs/administrace/logy',
-            subDirectory='logs'
-        )
-
-        post = [
-            'debug=on',
-            'error=on',
-            'critical=on',
-        ]
-        self.Page(
-            resource='cs/administrace/logy',
-            subDirectory='logs-filter',
-            action='filter',
-            post=post
         )
 
         self.Logout()

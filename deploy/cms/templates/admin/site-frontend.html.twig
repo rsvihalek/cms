@@ -1,0 +1,50 @@
+{% if session.lang == 'en' %}
+{%   set PageTitle = 'Web Site' %}
+{%   set Priority = 'Priority' %}
+{%   set Categories = 'Categories' %}
+{%   set Category = 'Category' %}
+{%   set Actions = 'Actions' %}
+{%   set Remove = 'Remove' %}
+{%   set AddCategory = 'Add Category' %}
+{% else %}
+{%   set PageTitle = 'Web' %}
+{%   set Priority = 'Priorita' %}
+{%   set Categories = 'Kategorie' %}
+{%   set Category = 'Kategorie' %}
+{%   set Actions = 'Akce' %}
+{%   set Remove = 'Odstranit' %}
+{%   set AddCategory = 'Přidat kategorii' %}
+{% endif %}
+{{ page_title(PageTitle) }}
+<table>
+  <caption>{{ Categories }}</caption>
+  <tr>
+    <th width='10%'>{{ Priority }}</th>
+    <th width='70%'>{{ Category }}</th>
+    <th width='20%'>{{ Actions }}</th>
+  </tr>
+{% for category in website.categories %}
+  <tr>
+    <td>{{ category.priority }}</td>
+    <td>{{ category.name }}</td>
+    <td>
+      <form method='post'><input type='hidden' id='action' name='action' value='delcategory' /><input type='hidden' id='category' name='category' value='{{ category.id }}' /><input type='submit' value='{{ Remove }}' /></form>
+    </td>
+  </tr>
+{% endfor %}
+</table>
+
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='addcategory' />
+
+  <label for='priority'>{{ Priority }}:</label>
+  <input type='number' id='priority' name='priority' value='' />
+
+  <select id='category' name='category'>
+{% for category in categories %}
+    <option value='{{ category.id }}'>{{ category.name }}</option>
+{% endfor %}
+  </select>
+
+  <input type='submit' value='AddCategory' />
+</form>

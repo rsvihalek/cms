@@ -211,27 +211,11 @@ class PageAdminContentPage extends PageAdmin
     }
     sqlFreeResult($result);
 
-    $categories = [];
-    $select = "SELECT Id, Name FROM ContentCategory ORDER BY Name ASC";
-    $result = sqlSelect($select);
-    while ($row = sqlFetchRow($result))
-    {
-      $id =   $row['Id'];
-      $name = $row['Name'];
-
-      $category = [
-        'id' =>   $id,
-        'name' => $name
-      ];
-      array_push($categories, $category);
-    }
-    sqlFreeResult($result);
-
     $args = [
       'content' =>    $content,
       'templates' =>  $templates,
       'paths' =>      $paths,
-      'categories' => $categories,
+      'categories' => $this->getCategories(),
     ];
     $output .= $this->renderTemplate('admin/content-node.html.twig', $args);
     return $output;

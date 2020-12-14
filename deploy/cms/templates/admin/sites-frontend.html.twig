@@ -1,16 +1,23 @@
 {% if session.lang == 'en' %}
 {%   set PageTitle = 'Web Sites' %}
+{%   set Dns = 'DNS' %}
+{%   set Template = 'Template' %}
 {% else %}
 {%   set PageTitle = 'Weby' %}
+{%   set Dns = 'DNS' %}
+{%   set Template = 'Šablona' %}
 {% endif %}
-{{ page_title(PageTitle) }}{% for site in sites %}
-<table>
-  <caption>{{ site.dns|raw }}</caption>
-{% for category in site.categories %}
+{{ page_title(PageTitle) }}<table>
   <tr>
-    <td>{{ category.priority }}</td>
-    <td>{{ category.name }}</td>
+    <th width='10%'></th>
+    <th width='70%'>{{ Dns }}</th>
+    <th width='20%'>{{ Template }}</th>
+  </tr>
+{% for site in sites %}
+  <tr>
+    <td>{{ site.id }}</td>
+    <td><a href='{{ path('AdminContentSite') }}/{{ site.dns }}'>{{ site.dns }}</a></td>
+    <td>{{ site.template }}</td>
   </tr>
 {% endfor %}
 </table>
-{% endfor %}
