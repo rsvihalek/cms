@@ -1,4 +1,4 @@
 <?php
-$version['label'] =    'v7.1';
-$version['released'] = '2020-12-15';
+$version['label'] =    'v7.2';
+$version['released'] = '2021-01-01';
 ?>
