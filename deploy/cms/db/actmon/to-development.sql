@@ -32,3 +32,6 @@ ALTER TABLE SetupResult
 	DROP COLUMN `UninstallReason`,
 	DROP COLUMN `UninstallEmail`,
 	DROP COLUMN `UninstallComment`;
+
+INSERT INTO ContentCategoryPath (`CategoryId`, `Path`, `ContentId`, `LanguageId`, `Http`) VALUES (1, 'unknown-page', 1, '2', b'0');
+INSERT INTO ContentCategoryPath (`CategoryId`, `Path`, `ContentId`, `LanguageId`, `Http`) VALUES (1, 'neznama-stranka', 1, 1, b'0');

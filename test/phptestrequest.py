@@ -185,17 +185,25 @@ class PhpTestRequest(object):
                     xmlOutput = xmlOutput.replace('&iacute;', 'í')
                     xmlOutput = xmlOutput.replace('&scaron;', 'š')
 
-                    xml.dom.minidom.parseString(xmlOutput)
-                    #doc = xml.dom.minidom.parseString(xmlOutput)
+                    root = xml.dom.minidom.parseString(xmlOutput)
+                    self.ValidateTags(root, 'a', 'href')
+                    self.ValidateTags(root, 'img', 'src')
+                    self.ValidateTags(root, 'form', 'action')
 
-                    # TODO: retrieve and validate generated links
         except xml.parsers.expat.ExpatError as e:
             self.errorOutput.append('  !!! XML parsing failed:' + str(e))
             self.succeeded = False
 
-        except:
-            self.errorOutput.append('  !!! XML parsing failed')
-            self.succeeded = False
+    def ValidateTags(self, doc, tag, attribute):
+        nodes = doc.getElementsByTagName(tag)
+
+        for node in nodes:
+            if attribute in node.attributes:
+                link = node.attributes[attribute].nodeValue
+
+                if len(link) == 0:
+                    self.errorOutput.append('  !!! Empty link: {} tag, {} attribute'.format(tag, attribute))
+                    self.succeeded = False
 
     def Validate(self):
 

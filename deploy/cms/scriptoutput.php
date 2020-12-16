@@ -31,6 +31,11 @@ function path($content, $langid=null): string
 
   $sitemap = getSiteMap($site);
 
+  if (!array_key_exists($content, $sitemap))
+  {
+    return '';
+  }
+
   switch ($langid) {
   case 1: $language = 'cs'; break;
   case 2: $language = 'en'; break;

@@ -92,8 +92,6 @@ function pageCreate()
     $pathtype = $row['PathType'];
     $http =     $row['Http'];
 
-    $request['content'] = $pagename;
-
     // generate redirect if requested
     if ($pathtype == 2)
     {
@@ -159,9 +157,9 @@ function pageCreate()
   catch(PageNotFoundException $exception)
   {
     // load unknown page
-    $name = 'PageNotFound';
+    $pagename = 'PageNotFound';
     $select = "SELECT ct.Title, ct.Content FROM ContentTemplate ct LEFT OUTER JOIN Content c ON ct.ContentId=c.Id " .
-              "WHERE c.Name='" . $name . "' AND ct.LanguageId=" . sqlEscapeString($langid);
+              "WHERE c.Name='" . $pagename . "' AND ct.LanguageId=" . sqlEscapeString($langid);
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
     sqlFreeResult($result);
@@ -172,6 +170,8 @@ function pageCreate()
     $page = new Page($title, $template);
     $page->setHttpStatus(404);
   }
+
+  $request['content'] = $pagename;
 
   // update session language
   if ($langid != $session['langid'])
