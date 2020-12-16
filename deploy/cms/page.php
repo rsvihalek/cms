@@ -84,7 +84,7 @@ class Page extends ScriptOutput
     'OlderEvents' => '',
   ];
 
-  public function __construct(string $title='', string $template='')
+  public function __construct($title='', $template='')
   {
     sessionHandle();
 

@@ -389,8 +389,7 @@ class ApiScript extends Script
       // store setup information
       $insert = "INSERT INTO SetupResult (RemoteAddrId, Product, Operation, Result, Type, MachineFingerprint, InstallationGuid, " .
                 "AppVersionId, LanguageId, OSVersionId, Internal, " .
-                "nav, nis, n360, nss, ngc, avast, avg, eset, sedpc, avira, bitd, wdf, " .
-                "UninstallReason, UninstallEmail, UninstallComment) VALUES (" .
+                "nav, nis, n360, nss, ngc, avast, avg, eset, sedpc, avira, bitd, wdf) VALUES (" .
                 $request['remoteaddrid'] . ", " .
                 "'" . $product . "', " .
                 "'" . $operation . "', " .
@@ -413,27 +412,12 @@ class ApiScript extends Script
                 sqlNull($sedpc) . ", " .
                 sqlNull($avira) . ", " .
                 sqlNull($bitd) . ", " .
-                sqlNull($wdf) . ", " .
-                sqlNullString($ureason) . ", " .
-                sqlNullString($uemail) . ", " .
-                sqlNullString($ucomment) . ")";
+                sqlNull($wdf) . ")";
       sqlExecute($insert);
 
-      // send e-mail notification when e-mail provided during the uninstall
-      if (!empty($uemail))
+      if (($operation == 'uninstall') && !empty($ureason))
       {
-        $mail = "<!DOCTYPE html>\n" .
-                "<html>\n" .
-                "<head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /></head>\n" .
-                "<body>\n" .
-                "<p>" . $uemail . "</p>\n" .
-                "<p>" . $ureason . "</p>\n" .
-                "<p>" . $ucomment . "</p>\n" .
-                "</body>\n" .
-                "</html>\n";
-
-        // TODO: use some template mechanism for mailing
-        notificationMail('Uninstall comment', $mail);
+        actmonUninstallSurvey($product, $ureason, $uemail, $ucomment);
       }
 
       $this->unhandledAction = false;

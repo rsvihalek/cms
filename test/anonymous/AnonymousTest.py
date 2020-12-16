@@ -149,6 +149,42 @@ class AnonymousTest(PhpTest):
             subDirectory='account'
         )
 
+        # uninstall surveys
+        self.Page(
+            resource='/cs/formular/odinstalace',
+            subDirectory='cs-form-uninstall'
+        )
+
+        post = [
+            "product=commercial",
+            "reason=problem",
+            "email=adresa@domena.cz",
+            "additional=Jste naprosto uzasni.",
+        ]
+        self.Page(
+            resource='/cs/formular/odinstalace/odeslat',
+            subDirectory='cs-form-uninstall-send',
+            action='submit',
+            post=post
+        )
+
+        self.Page(
+            resource='/en/form/uninstall',
+            subDirectory='en-form-uninstall'
+        )
+        post = [
+            "product=parental",
+            "reason=other",
+            "email=",
+            "additional=Jste naprosto uzasni.",
+        ]
+        self.Page(
+            resource='/en/form/uninstall/submit',
+            subDirectory='en-form-uninstall-send',
+            action='submit',
+            post=post
+        )
+
         self.Host('rodicovska-kontrola.cz')
         self.Home('rkcz-home')
 

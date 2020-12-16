@@ -13,7 +13,7 @@ class ApiTest(PhpTest):
         emptyDefinition = {}
         self.ApiTest(
             action='',
-            subDirectory='hit_bot',
+            subDirectory='hit-bot',
             definition=emptyDefinition,
             userAgent='SEMrushBot'
         )
@@ -21,7 +21,7 @@ class ApiTest(PhpTest):
         emptyDefinition = {}
         self.ApiTest(
             action='',
-            subDirectory='hit_nonbot',
+            subDirectory='hit-nonbot',
             definition=emptyDefinition,
             userAgent='Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
         )
@@ -29,23 +29,23 @@ class ApiTest(PhpTest):
         self.PrepareUuids([
             'e8af243ef7c44fa9b19be7d3c58bf6b8', # activation
         ])
-        self.ActivateTrial('activation_trial_first', 2019, 11, 8)
+        self.ActivateTrial('activation-trial-first', 2019, 11, 8)
 
         # activations within the trial period are valid, original activation file has to be generated
-        self.ActivateTrial('activation_trial_second', 2019, 11, 11)
+        self.ActivateTrial('activation-trial-second', 2019, 11, 11)
 
         # activations after the trial period must be rejected
         self.SetRemoteAddr('0011:2233:4455:6677:8899:AABB:CCDD:EEFF')
-        self.ActivateTrial('activation_trial_expired', 2019, 11, 18)
+        self.ActivateTrial('activation-trial-expired', 2019, 11, 18)
 
         # trial activation after 6 months must pass again
         self.PrepareUuids([
             '1c40e82227d24f4890170e6086ec946c', # activation
         ])
-        self.ActivateTrial('activation_trial_6months', 2020, 5, 16)
+        self.ActivateTrial('activation-trial-6months', 2020, 5, 16)
 
         # activation of the unknown key has to be rejected
-        self.ActivateKey(1000, 45677, 'activation_key_unknown')
+        self.ActivateKey(1000, 45677, 'activation-key-unknown')
 
         # TODO: test activation of blacklisted activation key
 
@@ -55,12 +55,12 @@ class ApiTest(PhpTest):
         self.PrepareUuids([
             keyActivationUuid, # activation
         ])
-        self.ActivateKey(10000, 7143100723, 'activation_key')
+        self.ActivateKey(10000, 7143100723, 'activation-key')
 
-        self.Deactivate(keyActivationUuid, 'deactivate_key')
+        self.Deactivate(keyActivationUuid, 'deactivate-key')
 
-        self.SetupResult('install', 'success', 'setup_install')
-        self.SetupResult('uninstall', 'success', 'setup_uninstall',
+        self.SetupResult('install', 'success', 'setup-install')
+        self.SetupResult('uninstall', 'success', 'setup-uninstall',
             ureason='troubles', uemail='honza@troubles.cz', ucomment='je to parada!')
 
         # test no more activation key to update

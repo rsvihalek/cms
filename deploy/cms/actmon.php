@@ -1,6 +1,7 @@
 <?php
 
 include_once(__DIR__ . '/sql.php');
+include_once(__DIR__ . '/notification.php');
 
 // configuration properties - Config table
 define('propertyBackEndAddr', 'BackEndAddr');
@@ -502,5 +503,39 @@ function actmonCleanupCacheSites(): void
 function actmonIsEmail(string $email): bool
 {
   return filter_var($email, FILTER_VALIDATE_EMAIL);
+}
+
+function actmonUninstallSurvey($product, $reason, $email, $comment)
+{
+  global $environment;
+
+  $currentdatetime = $environment->getCurrentDateTime();
+
+  $insert = sprintf("INSERT INTO SurveyUninstall(Timestamp, Product, Reason, Email, Comment) " .
+                    "VALUES('%s', '%s', '%s', '%s', '%s')",
+                    $currentdatetime->format('Y-m-d H:i:s'),
+                    sqlEscapeString($product),
+                    sqlEscapeString($reason),
+                    sqlEscapeString($email),
+                    sqlEscapeString($comment));
+  sqlExecute($insert);
+
+  // send e-mail notification when e-mail provided during the uninstall
+  if (!empty($email))
+  {
+    $mail = "<!DOCTYPE html>\n" .
+            "<html>\n" .
+            "<head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /></head>\n" .
+            "<body>\n" .
+            "<p>$product</p>\n" .
+            "<p>$email</p>\n" .
+            "<p>$reason</p>\n" .
+            "<p>$comment</p>\n" .
+            "</body>\n" .
+            "</html>\n";
+
+    // TODO: use some template mechanism for mailing
+    notificationMail('Uninstall comment', $mail);
+  }
 }
 ?>
