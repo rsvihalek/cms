@@ -1,5 +1,14 @@
 <?php
-include_once 'mail.php';
+/*
+ *  Mail confirmations
+ *
+ *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
+include_once(__DIR__ . '/mail.php');
 
 function confirmAccount($user, $password, $type, $mailtemplate, $cartUuid=null)
 {

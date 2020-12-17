@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Annual report form implementation
+ *
+ *  (c) Copyright 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/FormIncomeReport.php');
 include_once(__DIR__ . '/FormSocialReport.php');
 include_once(__DIR__ . '/FormHealthReport.php');

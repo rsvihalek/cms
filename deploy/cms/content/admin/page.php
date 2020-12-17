@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Administration page base class
+ *
+ *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/../../page.php');
 include_once(__DIR__ . '/../../dbact.php');
 include_once(__DIR__ . '/../../File.php');

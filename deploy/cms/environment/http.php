@@ -1,4 +1,13 @@
 <?php
+/*
+ *  HTTP environment base class
+ *
+ *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/base.php');
 include_once(__DIR__ . '/../actmon.php');
 include_once(__DIR__ . '/../version.php');

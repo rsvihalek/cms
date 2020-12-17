@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Script base class
+ *
+ *  (c) Copyright 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/scriptoutput.php');
 
 $dbcredentials = $environment->createDatabaseCredentials($dbcredentials['database'], $dbcredentials['password']);

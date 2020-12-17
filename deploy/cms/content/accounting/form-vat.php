@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Quarterly VAT report form page
+ *
+ *  (c) Copyright 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/../../accounting/FormVatReport.php');
 include_once(__DIR__ . '/form.php');
 

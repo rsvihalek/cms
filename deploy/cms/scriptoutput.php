@@ -1,4 +1,13 @@
 <?php
+/*
+ *  TWIG based script base class
+ *
+ *  (c) Copyright 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/vendor/autoload.php');
 
 include_once(__DIR__ . '/environment/current.php');

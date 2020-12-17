@@ -1,4 +1,13 @@
 <?php
+/*
+ *  ActivityMon API implementation script
+ *
+ *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/../../../script.php');
 include_once(__DIR__ . '/../../../xml.php');
 include_once(__DIR__ . '/../../../notification.php');

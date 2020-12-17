@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Cloud script
+ *
+ *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 $loglevel = 0;
 
 include_once(__DIR__ . '/../../../../script.php');

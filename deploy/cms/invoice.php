@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Invoice encapsulation
+ *
+ *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/db.php');
 include_once(__DIR__ . '/File.php');
 include_once(__DIR__ . '/InvoicePdf.php');

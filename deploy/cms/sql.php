@@ -1,4 +1,12 @@
 <?php
+/*
+ *  SQL helper functions
+ *
+ *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
 
 include_once(__DIR__ . '/log.php');
 

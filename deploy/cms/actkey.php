@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Activation key PDF generation
+ *
+ *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once 'db.php';
 include_once 'frontend.php';
 include_once 'pdf.php';

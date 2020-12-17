@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Shopping list implementation
+ *
+ *  (c) Copyright 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 class ShopList
 {
   public $uuid = '';

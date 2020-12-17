@@ -1,6 +1,14 @@
 <?php
+/*
+ *  Frontend helper functions
+ *
+ *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
 
-include_once 'db.php';
+include_once(__DIR__ . '/db.php');
 
 function frontendRedirect($title, $redirecturl)
 {

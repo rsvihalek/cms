@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Google charts helper
+ *
+ *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 function chartPie($id, $caption, $result, $width, $height): string
 {
   $chart =  "data = new google.visualization.DataTable();\n";

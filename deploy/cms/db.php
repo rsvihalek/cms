@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Database connection encapsulation
+ *
+ *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/actmon.php');
 include_once(__DIR__ . '/constants.php');
 

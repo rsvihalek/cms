@@ -1,4 +1,15 @@
 <?php
+/*
+ *  ActivityMon constants
+ *
+ *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
+// TODO: this is subject to remove
+
 // ActivityMon Software invoice contact
 define('E_MAIL', 'info@activitymon.com');
 define('PHONE', '+420 725 365 757');

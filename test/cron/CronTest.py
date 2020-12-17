@@ -14,23 +14,23 @@ class CronTest(PhpTest):
         # test invalid key
         dateTime = datetime.datetime(2019, 8, 9, 2, 0, 5)
         self.SetCurrentTime(dateTime)
-        self.Daily('invalid_key', 'invalid')
+        self.Daily('invalid-key', 'invalid')
 
         # before the proforma invoices expire, no e-mail should be sent
         dateTime = datetime.datetime(2019, 8, 10, 16, 0, 25)
         self.SetCurrentTime(dateTime)
-        self.Daily('daily_pre')
+        self.Daily('daily-pre')
 
         # two orders should be canceled
         dateTime = datetime.datetime(2019, 8, 21, 4, 0, 0)
         self.SetCurrentTime(dateTime)
-        self.Daily('daily_cancel')
+        self.Daily('daily-cancel')
         # TODO: verify database
 
         # no e-mail should be sent
         dateTime = datetime.datetime(2019, 8, 22, 4, 0, 0)
         self.SetCurrentTime(dateTime)
-        self.Daily('daily_post')
+        self.Daily('daily-post')
         
         # summary report should be sent
         dateTime = datetime.datetime(2020, 6, 11, 2, 0, 0)
@@ -53,7 +53,7 @@ class CronTest(PhpTest):
             '542202e0d522432a81ef70ad8881aa31', # VAT report form
             '450f44d36d5044a385f2a622596528fd', # VAT report PDF file
         ])
-        self.Daily('daily_sumconvat')
+        self.Daily('daily-sumconvat')
         
         # annual reports should be sent
         dateTime = datetime.datetime(2021, 2, 11, 2, 0, 0)
@@ -79,7 +79,7 @@ class CronTest(PhpTest):
 
         dateTime = datetime.datetime(2020, 6, 5, 23, 0, 2)
         self.SetCurrentTime(dateTime)
-        self.Hourly('hourly_backupdb')
+        self.Hourly('hourly-backupdb')
 
         self.Weekly('weekly')
 

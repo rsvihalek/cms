@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Generic binary file encapsulation
+ *
+ *  (c) Copyright 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 define('FILE_TYPE_FROMEXTENSION',  0);
 
 define('FILE_TYPE_PDF',  1);

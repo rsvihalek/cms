@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Account logout page
+ *
+ *  (c) Copyright 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/login.php');
 
 class PageAccountLogout extends PageAccountLogin

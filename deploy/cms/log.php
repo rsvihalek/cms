@@ -1,4 +1,12 @@
 <?php
+/*
+ *  Logging implementation
+ *
+ *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
 
 function logEvent($severity, $text)
 {

@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Redirect script
+ *
+ *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include(__DIR__ . '/../../../script.php');
 
 class RedirectScript extends Script

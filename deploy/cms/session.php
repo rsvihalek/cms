@@ -1,4 +1,13 @@
 <?php
+/*
+ *  User session
+ *
+ *  (c) Copyright 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/db.php');
 include_once(__DIR__ . '/Cart.php');
 

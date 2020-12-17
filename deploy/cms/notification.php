@@ -1,6 +1,14 @@
 <?php
+/*
+ *  Mail notifications
+ *
+ *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
 
-include_once 'actmon.php';
+include_once(__DIR__ . '/actmon.php');
 
 function notificationMail($subject, $mail)
 {

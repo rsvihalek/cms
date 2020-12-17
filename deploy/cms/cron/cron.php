@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Cron script base class
+ *
+ *  (c) Copyright 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/../script.php');
 
 class ScriptCron extends Script

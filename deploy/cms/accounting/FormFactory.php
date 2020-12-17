@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Form factory
+ *
+ *  (c) Copyright 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/FormControlReport.php');
 include_once(__DIR__ . '/FormSummaryReport.php');
 include_once(__DIR__ . '/FormVatReport.php');

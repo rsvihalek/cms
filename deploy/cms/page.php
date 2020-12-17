@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Page base class
+ *
+ *  (c) Copyright 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/script.php');
 include_once(__DIR__ . '/frontend.php'); // TODO: remove when all content ported
 include_once(__DIR__ . '/session.php');

@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Cloud test script
+ *
+ *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once('../../../db.php');
 include_once('../../../actmon.php');
 

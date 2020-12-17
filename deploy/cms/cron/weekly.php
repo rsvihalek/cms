@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Weekly cron task
+ *
+ *  (c) Copyright 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/cron.php');
 
 class ScriptCronWeekly extends ScriptCron

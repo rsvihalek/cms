@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Raw independent functions
+ *
+ *  (c) Copyright 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/environment/current.php');
 
 function rawDumpDb($user, $password, $database, $dumpFile): void

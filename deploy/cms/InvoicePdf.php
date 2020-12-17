@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Invoice PDF generation
+ *
+ *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/frontend.php');
 include_once(__DIR__ . '/pdf.php');
 

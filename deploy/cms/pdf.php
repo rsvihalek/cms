@@ -1,4 +1,13 @@
 <?php
+/*
+ *  PDF base class
+ *
+ *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 define('FONT_NAME', 'freeserif');
 
 function pdf_string($str)

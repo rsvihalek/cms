@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Shopping cart implementation
+ *
+ *  (c) Copyright 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/ShopList.php');
 
 class Cart extends ShopList

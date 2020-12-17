@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Command line environment implementation
+ *
+ *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/base.php');
 
 // TODO: will be better to store this directly in the environment

@@ -1,4 +1,13 @@
 <?php
+/*
+ *  URL helper functions
+ *
+ *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once 'sql.php';
 
 /*function urlScheme($schema)

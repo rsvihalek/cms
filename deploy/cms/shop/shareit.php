@@ -1,4 +1,12 @@
 <?php
+/*
+ *  ShareIt purchase script
+ *
+ *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
 
 // testing card number:
 // test542679453766

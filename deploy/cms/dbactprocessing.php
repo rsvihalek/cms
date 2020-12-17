@@ -1,5 +1,14 @@
 <?php
-include_once 'dbact.php';
+/*
+ *  ActivityMon activities database connection
+ *
+ *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
+include_once(__DIR__ . '/dbact.php');
 
 class dbactprocessing extends dbact
 {

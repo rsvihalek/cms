@@ -1,4 +1,13 @@
 <?php
+/*
+ *  Purchase encapsulation
+ *
+ *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *      All Rights Reserved
+ *
+ *  author: Roman Svihalek
+ */
+
 include_once(__DIR__ . '/invoice.php');
 include_once(__DIR__ . '/mail.php');
 include_once(__DIR__ . '/actkey.php');
