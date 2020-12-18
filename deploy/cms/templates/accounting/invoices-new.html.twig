@@ -1,4 +1,5 @@
 {% if session.lang == 'en' %}
+{%   set PageTitle = 'New Invoice' %}
 {%   set Id = 'Invoice Number' %}
 {%   set VariableSymbol = 'Variable Symbol' %}
 {%   set Subject = 'Subject' %}
@@ -22,6 +23,7 @@
 {%   set Invoice = 'Invoice' %}
 {%   set Received = 'Received Invoice' %}
 {% else %}
+{%   set PageTitle = 'Nová faktura' %}
 {%   set Id = 'Číslo faktury' %}
 {%   set VariableSymbol = 'Variabilní symbol' %}
 {%   set Subject = 'Osoba' %}
@@ -45,7 +47,7 @@
 {%   set Invoice = 'Vydaná faktura' %}
 {%   set Received = 'Přijatá faktura' %}
 {% endif %}
-<form action='{{ links.AccountingInvoicesNew }}' enctype='multipart/form-data' method='post'>
+{{ page_title(PageTitle) }}<form action='{{ path('AccountingInvoicesNew') }}' enctype='multipart/form-data' method='post'>
   <input type='hidden' name='action' value='insert' />
 
   <label for='type'>{{ Type }}:</label>

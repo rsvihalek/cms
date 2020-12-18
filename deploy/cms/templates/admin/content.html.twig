@@ -1,21 +1,20 @@
 {% if session.lang == 'en' %}
-{%   set Caption = 'Content Nodes' %}
+{%   set PageTitle = 'Content Nodes' %}
 {%   set Create = 'Create' %}
 {%   set Name = 'Name' %}
 {%   set Script = 'Script' %}
 {%   set Parameters = 'Parameters' %}
 {% else %}
-{%   set Caption = 'Obsahové uzly' %}
+{%   set PageTitle = 'Obsahové uzly' %}
 {%   set Create = 'Vytvořit' %}
 {%   set Name = 'Jméno' %}
 {%   set Script = 'Script' %}
 {%   set Parameters = 'Parametry' %}
 {% endif %}
-<table>
-  <caption>{{ Caption }}</caption>
+{{ page_title(PageTitle) }}<table>
 {% for content in contents %}
   <tr>
-    <td><a href='{{ links.AdminContentNode}}/{{ content.id }}'>{{ content.name }}</a></td>
+    <td><a href='{{ path('AdminContentNode') }}/{{ content.id }}'>{{ content.name }}</a></td>
     <td>{{ content.script }}</td>
     <td>{{ content.parameters }}</td>
   </tr>

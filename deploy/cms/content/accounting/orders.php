@@ -29,7 +29,6 @@ class PageAccountingOrders extends PageAccounting
     $this->texts['OrderNotPayed'] = '';
     $this->texts['Proforma'] = '';
     $this->texts['Invoice'] = '';
-    $this->texts['DeleteTests'] = '';
     $this->texts['MarkTest'] = '';
     $this->texts['UpdatePdf'] = '';
     $this->texts['CreatePurchase'] = '';
@@ -213,11 +212,6 @@ class PageAccountingOrders extends PageAccounting
     return parent::handleAdminAction($action);
   }
   
-  protected function title(): string
-  {
-    return $this->texts['Orders'];
-  }
-
   protected function generateAdminBody(): string
   {
     // call parent implementation
@@ -326,7 +320,7 @@ class PageAccountingOrders extends PageAccounting
       'customers' => $this->subjectsList(1),
       'purchases' => $purchases
     ];
-    $output .= $this->renderTemplate('admin/orders.html.twig', $args);
+    $output .= $this->renderTemplate('accounting/orders.html.twig', $args);
     return $output;
   }
 

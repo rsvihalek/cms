@@ -16,27 +16,12 @@ class PageAccounting extends PageAdmin
   public function __construct ()
   {
     parent::__construct();
-
-    $this->texts['Accounting'] = '';
-    $this->texts['Orders'] = '';
-    $this->texts['BankAccounts'] = '';
-
-    $this->links['Accounting'] = '';
-    $this->links['AccountingOrders'] = '';
-    $this->links['AccountingBankAccounts'] = '';
   }
 
   protected function generateIndex(): string
   {
-    $index = '<h2>' . $this->texts['Accounting'] . '</h2>' . PHP_EOL;
-
-    $index .= "<div class='content'>" . PHP_EOL;
-    $index .= $this->generateALink('Accounting', $this->texts['Accounting']) . '<br />' . PHP_EOL;
-    $index .= $this->generateALink('AccountingOrders', $this->texts['Orders']) . '<br />' . PHP_EOL;
-    $index .= $this->generateALink('AccountingBankAccounts', $this->texts['BankAccounts']) . '<br />' . PHP_EOL;
-    $index .= "</div>" . PHP_EOL;
-
-    return $index;
+    $args = [];
+    return $this->renderTemplate('accounting/index.html.twig', $args);
   }
 
   protected function yearPortion(string $yearPortion)

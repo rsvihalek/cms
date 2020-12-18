@@ -1,14 +1,13 @@
 {% if session.lang == 'en' %}
-{%   set Caption = 'Content Categories' %}
+{%   set PageTitle = 'Content Categories' %}
 {%   set Create = 'Create' %}
 {%   set Delete = 'Delete' %}
 {% else %}
-{%   set Caption = 'Kategorie obsahu' %}
+{%   set PageTitle = 'Kategorie obsahu' %}
 {%   set Create = 'Vytvořit' %}
 {%   set Delete = 'Odstranit' %}
 {% endif %}
-<table>
-  <caption>{{ Caption }}</caption>
+{{ page_title(PageTitle) }}<table>
 {% for category in categories %}
   <tr>
     <td>{{ category.id }}</td>

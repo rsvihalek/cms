@@ -15,9 +15,15 @@
 {%   set IssuedInvoices = 'Vydané faktury' %}
 {%   set ReceivedInvoices = 'Přijaté faktury' %}
 {% endif %}
-<h4>{% if type == 1 %}{{ ProformaInvoices }}{% elseif type == 2 %}{{ IssuedInvoices }}{% elseif type == 3 %}{{ ReceivedInvoices }}{% endif %}</h4>
-
-<a href='{{ links.AccountingInvoicesNew }}'>{{ InsertNew }}</a>
+{% if type == 1 %}
+{%   set PageTitle = ProformaInvoices %}
+{% elseif type == 2 %}
+{%   set PageTitle = IssuedInvoices %}
+{% elseif type == 3 %}
+{%   set PageTitle = ReceivedInvoices %}
+{% endif %}
+{{ page_title(PageTitle) }}
+<a href='{{ path('AccountingInvoicesNew') }}'>{{ InsertNew }}</a>
 <table>
 {% for invoice in invoices %}
   <tr>
@@ -25,7 +31,7 @@
     <th width='120'>{{ invoice.total }}</th>
     <th width='300'>
 {% for file in invoice.files %}
-      <a href='{{ links.DownloadInvoice }}/{{ file.uuid|lower }}'>{{ file.name }}</a>
+      <a href='{{ path('DownloadInvoice') }}/{{ file.uuid|lower }}'>{{ file.name }}</a>
 {% endfor %}
     </th>
     <th width='600'>{{ invoice.counterparty }}<form method='post' style='display: inline-block;'>

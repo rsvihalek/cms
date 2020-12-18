@@ -1,4 +1,11 @@
-<form method='post'>
+{% if session.lang == 'en' %}
+{%   set PageTitle = 'Orders' %}
+{%   set DeleteTests = 'Delete test(s)' %}
+{% else %}
+{%   set PageTitle = 'Objednávky' %}
+{%   set DeleteTests = 'Smazat test(y)' %}
+{% endif %}
+{{ page_title(PageTitle) }}<form method='post'>
   <input type='hidden' id='action' name='action' value='purchase' />
   <input type='number' id='quantity' name='quantity' value='20' />
   <select id='customer' name='customer' >
@@ -53,5 +60,5 @@
 
 <form method='post'>
   <input type='hidden' id='action' name='action' value='deltests' />
-  <input type='submit' value='{{ texts.DeleteTests }}' />
+  <input type='submit' value='{{ DeleteTests }}' />
 </form>

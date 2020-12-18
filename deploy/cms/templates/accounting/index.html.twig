@@ -1,0 +1,15 @@
+{% if session.lang == 'en' %}
+{%   set Heading = 'Accounting' %}
+{%   set Orders = 'Orders' %}
+{%   set BankAccounts = 'Bank Accounts' %}
+{% else %}
+{%   set Heading = 'Účetnictví' %}
+{%   set Orders = 'Objednávky' %}
+{%   set BankAccounts = 'Bankovní účty' %}
+{% endif %}
+<h2>{{ Heading }}</h2>
+<div class='content'>
+  <a href='{{ path('Accounting') }}'>{{ Heading }}</a><br />
+  <a href='{{ path('AccountingOrders') }}'>{{ Orders }}</a><br />
+  <a href='{{ path('AccountingBankAccounts') }}'>{{ BankAccounts }}</a><br />
+</div>

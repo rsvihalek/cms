@@ -19,12 +19,6 @@ class PageAdminContentCategories extends PageAdmin
     //$this->texts['Content'] = '';
   }
   
-  function title(): string
-  {
-    // TODO: create some localizable page title
-    return 'Kategorie obsahu';//$this->texts['Content'];
-  }
-
   public function handleAdminAction(string $action): bool
   {
     global $environment;

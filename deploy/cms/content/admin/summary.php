@@ -21,6 +21,21 @@ class PageAdminSummary extends PageAdmin
     $this->texts['Statistics'] = '';
   }
 
+  public function handleAdminAction(string $action): bool
+  {
+    global $environment;
+
+    if ($action == 'cleancache')
+    {
+      actmonCleanupCacheTwig();
+      actmonCleanupCacheSites();
+  
+      return true;
+    }
+
+    return parent::handleAdminAction($action);
+  }
+    
   protected function generateArgs(array &$args): void
   {
     parent::generateArgs($args);

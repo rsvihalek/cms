@@ -15,7 +15,15 @@
 <h3>{{ errormsg|raw }}</h3>
 {% endif %}
 {% if email|length > 0 %}
-{{ texts.AccountMail|raw }}
+{% if session.lang == 'en' %}
+<p>Confirmation e-mail has been sent to the {{ email }} e-mail address. To create user account click on the link inside of it.</p>
+
+<p>Delivery of the e-mail sent can take several minutes. Also check your mailbox's spam folder to make sure it was not filtered out.</p>
+{% else %}
+<p>Na e-mailovou adresu {{ email }} byl zaslán potvrzovací e-mail. Po klepnutí na odkaz v něm obsažený Vám bude vytvořen uživatelský účet se zadaným heslem.</p>
+
+<p>Doručení potvrzovacího mailu může trvat několik minut. Pokud potvrzovací e-mail nedostanete po delší dobu zkuste si také zkontrolovat složku nevyžádané pošty.</p>
+{% endif %}
 {% else %}
 <form action='{{ path('AccountRegistration') }}' method='post'>
   <input type="hidden" name="action" id="action" value="register" />

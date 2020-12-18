@@ -87,7 +87,6 @@ class Page extends ScriptOutput
   protected $texts = array(
     'OlderEventsLink' => '',
     'News' => '',
-    'Accounting' => '',
   );
   protected $links = [ // TODO: subject to remove, link should be generated inside of template
     'OlderEvents' => '',

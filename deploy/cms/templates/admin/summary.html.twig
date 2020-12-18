@@ -5,6 +5,7 @@
 {%   set PhpVersion = 'PHP version' %}
 {%   set DbVersion = 'Database version' %}
 {%   set CmsVersion = 'CMS version' %}
+{%   set CleanCache = 'Clean Cache' %}
 {% else %}
 {%   set PageTitle = 'Souhrn' %}
 {%   set Database = 'Databáze' %}
@@ -12,6 +13,7 @@
 {%   set PhpVersion = 'Verze PHP' %}
 {%   set DbVersion = 'Verze databáze' %}
 {%   set CmsVersion = 'Verze CMS' %}
+{%   set CleanCache = 'Vyčistit cache' %}
 {% endif %}
 {{ page_title(PageTitle) }}<p>{{ Database }}: {{ info.database }}<br />
 {{ ServerPath }}: {{ info.serverpath }}<br />
@@ -52,3 +54,5 @@ function selectHandler() {
 <td><?php /*echo(chartPlace($chartproduct, $width, $height));*/ ?></td>
 <td><?php /*echo(chartPlace($chartlang, $width, $height));*/ ?></td>
 </tr> --></table>
+
+<form method='post'><input type='hidden' id='action' name='action' value='cleancache' /><input type='submit' value='{{ CleanCache }}' /></form>

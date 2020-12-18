@@ -135,7 +135,7 @@ class HttpEnvironment extends Environment
 
   public function getSession($key): string
   {
-    return $_SESSION[$key];
+    return isset($_SESSION[$key]) ? $_SESSION[$key] : '';
   }
 
   public function setSession($key, $value): void

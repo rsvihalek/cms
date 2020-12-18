@@ -1,2 +1,3 @@
-200
+303
+Location: /cs/administrace/obsah/uzel/1000
 Set-Cookie: session=bbb30104c51b4d08a8904a1edb460dc6

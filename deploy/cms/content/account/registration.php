@@ -25,7 +25,6 @@ class PageAccountRegistration extends PageAccount
     $this->texts['DiffPasswords'] = '';
     $this->texts['EmailRegistered'] = '';
     $this->texts['EmailInvalid'] = '';
-    $this->texts['AccountMail'] = '';
   }
 
   public function handleAction($action)
@@ -81,12 +80,6 @@ class PageAccountRegistration extends PageAccount
       'errormsg' => $this->errormsg,
       'email' => $this->email
     ];
-
-    if (!empty($this->email))
-    {
-      $params['%EMAIL%'] = $this->email;
-      actmonReplace($this->texts['AccountMail'], $params);
-    }
 
     return $this->renderTemplate('account/registration.html.twig', $args);
   }

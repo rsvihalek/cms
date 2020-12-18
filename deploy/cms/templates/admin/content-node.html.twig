@@ -83,7 +83,7 @@
     <td>{% if template.title == '' %}{{ NotAvailable }}{% else %}{{ template.title }}{% endif %}</td>
     <td>{{ template.changed }}</td>
     <td>
-      {% if template.changed|length > 0 %}<form><input type='hidden' id='action' name='action' value='deltemplate' /><input type='hidden' id='template' name='template' value='{{ template.id }}' /><input type='submit' value='{{ Delete }}' /></form>{% endif %}
+      {% if template.changed|length > 0 %}<form method='post'><input type='hidden' id='action' name='action' value='deltemplate' /><input type='hidden' id='template' name='template' value='{{ template.id }}' /><input type='submit' value='{{ Delete }}' /></form>{% endif %}
     </td>
   </tr>
 {% endfor %}
@@ -114,7 +114,7 @@
     <td>{{ Type }}</td>
     <td>{{ path.category }}</td>
     <td>
-      <form><input type='hidden' id='action' name='action' value='delpath' /><input type='hidden' id='path' name='path' value='{{ path.id }}' /><input type='submit' value='{{ Delete }}' /></form>
+      <form method='post'><input type='hidden' id='action' name='action' value='delpath' /><input type='hidden' id='path' name='path' value='{{ path.id }}' /><input type='submit' value='{{ Delete }}' /></form>
     </td>
   </tr>
 {% endfor %}

@@ -35,3 +35,5 @@ ALTER TABLE SetupResult
 
 INSERT INTO ContentCategoryPath (`CategoryId`, `Path`, `ContentId`, `LanguageId`, `Http`) VALUES (1, 'unknown-page', 1, '2', b'0');
 INSERT INTO ContentCategoryPath (`CategoryId`, `Path`, `ContentId`, `LanguageId`, `Http`) VALUES (1, 'neznama-stranka', 1, 1, b'0');
+
+DELETE FROM Html WHERE Name IN ('AccountMail', 'Accounting', 'DeleteTests');

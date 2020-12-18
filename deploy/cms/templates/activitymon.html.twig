@@ -13,6 +13,7 @@
 {%   set DownloadDesc = 'Allows to download installation packages of our products...' %}
 {%   set Support = 'Support' %}
 {%   set SupportDesc = 'Shows support contact information...' %}
+{%   set Accounting = 'Accounting' %}
 {%   set AccountingDesc = 'Shows the home page of www.ActivityMon.com...' %}
 {%   set FooterRights = 'All Rights Reserved' %}
 {%   set FooterCookies = 'This web site uses cookies - by browsing this website you acknowledge cookies using and confirming it' %}
@@ -31,6 +32,7 @@
 {%   set DownloadDesc = 'Umožní stáhnout instalační balíky našich produktů...' %}
 {%   set Support = 'Podpora' %}
 {%   set SupportDesc = 'Zobrazí informace o kontaktování naší podpory...' %}
+{%   set Accounting = 'Účetnictví' %}
 {%   set AccountingDesc = 'Personální i firemní účetnictví...' %}
 {%   set FooterRights = 'veškerá práva vyhrazena' %}
 {%   set FooterCookies = 'Tento webový server používá cookies a další nástroje pro sledování pohybu uživatele - používáním těchto stránek berete uvedené na vědomí a s použitím těchto nástrojů a cookies souhlasíte' %}
@@ -100,7 +102,7 @@
             <li class="leaf"><a href="{{ path('Download') }}" title="{{ DownloadDesc }}">{{ Download }}</a></li>
             <li class="leaf"><a href="{{ path('Support') }}" title="{{ SupportDesc }}">{{ Support }}</a></li>
 {% if feature.accounting %}
-            <li class="leaf"><a href="{{ path('Accounting') }}" title="{{ AccountingDesc }}">{{ texts.Accounting }}</a></li>
+            <li class="leaf"><a href="{{ path('Accounting') }}" title="{{ AccountingDesc }}">{{ Accounting }}</a></li>
 {% endif %}
 {% if session.administrator %}
             <li class="leaf"><a href="{{ path('AdminSummary') }}" title="{{ texts.AdministrationDesc }}">{{ texts.Administration }}</a></li>

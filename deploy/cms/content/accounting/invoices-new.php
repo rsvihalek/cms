@@ -30,11 +30,6 @@ class PageAccountingReceivedInsert extends PageAccounting
   public function __construct ()
   {
     parent::__construct();
-
-    $this->texts['AdminReceived'] = '';
-
-    $this->links['Accounting'] = '';
-    $this->links['AccountingInvoicesNew'] = '';
   }
 
   protected function handleAdminAction(string $action): bool
@@ -188,17 +183,12 @@ class PageAccountingReceivedInsert extends PageAccounting
       sqlCommitTransaction();
 
       // generate redirect
-      throw new RedirectException($this->links['Accounting']);
+      throw new RedirectException(path('Accounting'));
     }
 
     return parent::handleAdminAction($action);
   }
   
-  protected function title(): string
-  {
-    return $this->texts['AdminReceived'];
-  }
-
   private function getCurrencies()
   {
     $currencies = [];

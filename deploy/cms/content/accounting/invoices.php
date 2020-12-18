@@ -45,19 +45,6 @@ class PageAccountingInvoices extends PageAccounting
       $this->maxDate = clone $this->minDate;
       $this->maxDate->add(DateInterval::createFromDateString('1 month'));
     }
-
-    $this->links['AccountingInvoicesNew'] = '';
-    $this->links['DownloadInvoice'] = '';
-  }
-
-/*  protected function handleAdminAction(string $action): bool
-  {
-    return parent::handleAdminAction($action);
-  }*/
-  
-  protected function title(): string
-  {
-    return $this->texts['AdminReceived'];
   }
 
   protected function generateAdminBody(): string

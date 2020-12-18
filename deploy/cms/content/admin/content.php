@@ -15,15 +15,6 @@ class PageAdminContent extends PageAdmin
   public function __construct ()
   {
     parent::__construct();
-
-    $this->links['AdminContentNode'] = '';
-
-    $this->texts['Content'] = '';
-  }
-
-  function title(): string
-  {
-    return $this->texts['Content'];
   }
 
   public function handleAdminAction(string $action): bool
@@ -44,7 +35,8 @@ class PageAdminContent extends PageAdmin
                         $parameters);
       sqlExecute($insert);
 
-      return true;
+      $contentid = sqlInsertId();
+      throw new RedirectException(path('AdminContentNode') . '/' . $contentid);
     }
 
     return parent::handleAdminAction($action);

@@ -57,7 +57,7 @@ class AccountingTest(PhpTest):
         ])
         self.Page(
             resource='/cs/ucetnictvi/objednavky',
-            subDirectory='orders_regeneratepdf',
+            subDirectory='orders-regeneratepdf',
             action='updatepdf',
             post=post
         )
@@ -282,7 +282,7 @@ class AccountingTest(PhpTest):
         # new invoice
         self.Page(
             resource='/cs/ucetnictvi/faktury/nova',
-            subDirectory='new_form'
+            subDirectory='invoice-new-form'
         )
 
         invoice = {}
@@ -291,16 +291,10 @@ class AccountingTest(PhpTest):
         invoice['type'] = '3'
         invoice['currency'] = '1'
 
-        # test invalid id of new received invoice
-        #self.NewInvoice(
-        #    invoice=invoice,
-        #    subDirectory='received_invalidid'
-        #)
-
         # test invalid accounted date of new received invoice        
         self.NewInvoice(
             invoice=invoice,
-            subDirectory='new_invalidaccounted'
+            subDirectory='invoice-new-invalidaccounted'
         )
         # TODO: test more invalid items
         # TODO: test no items
@@ -339,7 +333,7 @@ class AccountingTest(PhpTest):
         ]
         self.NewInvoice(
             invoice=invoice,
-            subDirectory='new',
+            subDirectory='invoice-new',
             files=files
         )
 
@@ -369,7 +363,7 @@ class AccountingTest(PhpTest):
         ]
         self.NewInvoice(
             invoice=invoice,
-            subDirectory='new2',
+            subDirectory='invoice-new2',
             files=files
         )
 
