@@ -115,6 +115,9 @@ class CmdLineEnvironment extends Environment
   {
     parent::__construct();
 
+    $this->setLogLevel(0);
+    $this->setLogLevelRequest(0);
+
     $this->httpReferer =   $args['referer'];
     $this->httpHost =      $args['host'];
     $this->remoteAddr =    $args['remoteaddr'];

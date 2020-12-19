@@ -1,4 +1,9 @@
-{{ texts.DownloadTrial|raw }}
+{% if request.lang == 'en' %}
+{%   set PageTitle = 'Download' %}
+{% else %}
+{%   set PageTitle = 'Ke stažení' %}
+{% endif %}
+{{ page_title(PageTitle) }}{{ texts.DownloadTrial|raw }}
 {% for product in products %}
 <h2>{{ product.label }}</h2>
   <center><a href='{{ product.url }}'>

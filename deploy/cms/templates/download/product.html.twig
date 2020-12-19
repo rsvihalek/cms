@@ -1,4 +1,9 @@
-{{ texts.DownloadTrial|raw }}
+{% if request.lang == 'en' %}
+{%   set PageTitle = 'Download' %}
+{% else %}
+{%   set PageTitle = 'Ke stažení' %}
+{% endif %}
+{{ page_title(PageTitle) }}{{ texts.DownloadTrial|raw }}
 <center><a href='{{ product.setupurl }}'>
 {% for box in product.boxes %}
 <img src='{{ box.url }}' width='150' />

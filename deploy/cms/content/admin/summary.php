@@ -18,7 +18,6 @@ class PageAdminSummary extends PageAdmin
     parent::__construct();
 
     $this->texts['OperatingSystems'] = '';
-    $this->texts['Statistics'] = '';
   }
 
   public function handleAdminAction(string $action): bool

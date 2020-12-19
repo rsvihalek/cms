@@ -36,4 +36,8 @@ ALTER TABLE SetupResult
 INSERT INTO ContentCategoryPath (`CategoryId`, `Path`, `ContentId`, `LanguageId`, `Http`) VALUES (1, 'unknown-page', 1, '2', b'0');
 INSERT INTO ContentCategoryPath (`CategoryId`, `Path`, `ContentId`, `LanguageId`, `Http`) VALUES (1, 'neznama-stranka', 1, 1, b'0');
 
-DELETE FROM Html WHERE Name IN ('AccountMail', 'Accounting', 'DeleteTests');
+DELETE FROM ScriptText WHERE Variable IN ('Activities', 'Download', 'Support', 'SupportDesc', 'Administration');
+DELETE FROM Html WHERE Name IN ('Statistics', 'AccountMail', 'Accounting', 'DeleteTests', 'SettingsTitle', 'ResetPwd');
+
+UPDATE ContentTemplate SET LanguageId=0 WHERE LanguageId IS NULL;
+ALTER TABLE ContentTemplate MODIFY COLUMN LanguageId tinyint(4) NOT NULL;

@@ -18,7 +18,6 @@ class PageAccountSettings extends PageAccount
   {
     parent::__construct();
 
-    $this->texts['SettingsTitle'] = '';
     $this->texts['DifferentPswd'] = '';
     $this->texts['DifferentOldPswd'] = '';
   }
@@ -83,11 +82,6 @@ class PageAccountSettings extends PageAccount
 
     // call parent implementation
     parent::handleAction($action);
-  }
-
-  protected function title(): string
-  {
-    return $this->texts['SettingsTitle'];
   }
 
   protected function generateAccountBody(): string

@@ -137,6 +137,15 @@ class AnonymousTest(PhpTest):
         self.Page('/cs/podpora', 'cs-support')
         self.Page('/en/support', 'en-support')
 
+        self.Page(
+            resource='/en/history/version20',
+            subDirectory='en-history'
+        )
+        self.Page(
+            resource='/cs/history/version20',
+            subDirectory='cs-history'
+        )
+
         self.Settings()
 
         self.Page(

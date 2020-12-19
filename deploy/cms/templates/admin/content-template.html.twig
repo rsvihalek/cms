@@ -1,13 +1,20 @@
 {% if session.lang == 'en' %}
 {%   set Title = 'Title' %}
 {%   set TemplatePlaceholder = 'enter page content template' %}
+{%   set Neutral = '<neutral>' %}
 {%   set Save = 'Save' %}
 {% else %}
 {%   set Title = 'Titulek' %}
 {%   set TemplatePlaceholder = 'vložte šablonu stránky' %}
+{%   set Neutral = '<neutrální>' %}
 {%   set Save = 'Uložit' %}
 {% endif %}
-<form method='post'>
+{% if template.lang|length == 0%}
+{%   set Language = Neutral %}
+{% else %}
+{%   set Language = template.lang %}
+{% endif %}
+{{ page_title(template.content ~ ' - ' ~ Language) }}<form method='post'>
   <input type='hidden' id='action' name='action' value='save' />
 
   <label for="title">{{ Title }}</label>
@@ -16,4 +23,6 @@
   <textarea id="template" name="template" rows="30" cols="100" placeholder="{{ TemplatePlaceholder }}">{{ template.template }}</textarea><br />
   <input type='submit' value='{{ Save }}' />
 </form>
-{{ page.template|raw }}
+
+<h1 class='page-title'>{{ template.title }}</h1>
+{{ template.template|raw }}

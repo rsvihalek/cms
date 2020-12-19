@@ -18,6 +18,14 @@ include_once(__DIR__ . '/http.php');
 
 class ProductionEnvironment extends HttpEnvironment
 {
+  public function __construct()
+  {
+    parent::__construct();
+
+    $this->setLogLevel(2);
+    $this->setLogLevelRequest(0);
+  }
+
   public function hasActivity()
   {
     return sessionIsAdministrator();

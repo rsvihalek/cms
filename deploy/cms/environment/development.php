@@ -17,5 +17,15 @@ $dbcredentials = array (
 
 include_once(__DIR__ . '/http.php');
 
-$environment = new HttpEnvironment;
+class DevelopmentEnvironment extends HttpEnvironment
+{
+  public function __construct()
+  {
+    parent::__construct();
+
+    $this->setLogLevel(0);
+    $this->setLogLevelRequest(0);
+  }
+}
+$environment = new DevelopmentEnvironment;
 ?>

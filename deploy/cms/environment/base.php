@@ -31,6 +31,9 @@ class Environment
   protected $pathBackup     = __DIR__ . '/../../backup/';
   protected $pathDump       = __DIR__ . '/../../dump/';
 
+  protected $logLevel        = 2;
+  protected $logLevelRequest = 2;
+
   public function __construct()
   {
   }
@@ -167,6 +170,24 @@ class Environment
     return [
       'actmon' => $this->createDatabaseCredentials($dbcredentials['database'], $dbcredentials['password'])
     ];
+  }
+
+  public function getLogLevel(): int
+  {
+    return $this->logLevel;
+  }
+  public function setLogLevel($level): void
+  {
+    $this->logLevel = $level;
+  }
+
+  public function getLogLevelRequest(): int
+  {
+    return $this->logLevelRequest;
+  }
+  public function setLogLevelRequest($level): void
+  {
+    $this->logLevelRequest = $level;
   }
 }
 ?>

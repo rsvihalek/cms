@@ -11,7 +11,22 @@
 {%   set Script = 'Script' %}
 {%   set Parameters = 'Parametry' %}
 {% endif %}
-{{ page_title(PageTitle) }}<table>
+{{ page_title(PageTitle) }}<form method='post'>
+  <input type='hidden' id='action' name='action' value='create' />
+
+  <label>{{ Name }}</label>
+  <input type='text' id='name' name='name' />
+
+  <label>{{ Script }}</label>
+  <input type='text' id='script' name='script' /><br />
+
+  <label>{{ Parameters }}</label>
+  <input type='number' id='parameters' name='parameters' value='0' />
+
+  <input type='submit' value='{{ Create }}' />
+</form>
+
+<table>
 {% for content in contents %}
   <tr>
     <td><a href='{{ path('AdminContentNode') }}/{{ content.id }}'>{{ content.name }}</a></td>
@@ -20,18 +35,3 @@
   </tr>
 {% endfor %}
 </table>
-
-<form method='post'>
-  <input type='hidden' id='action' name='action' value='create' />
-
-  <label>{{ Name }}</label>
-  <input type='text' id='name' name='name' /><br />
-
-  <label>{{ Script }}</label>
-  <input type='text' id='script' name='script' /><br />
-
-  <label>{{ Parameters }}</label>
-  <input type='number' id='parameters' name='parameters' value='0' /><br />
-
-  <input type='submit' value='{{ Create }}' />
-</form>

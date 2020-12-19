@@ -83,10 +83,11 @@ function pageCreate()
     $select = sprintf("SELECT c.Id, c.Name, ccp.PathType, ccp.Http " .
                       "FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id " .
                       "LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId " .
-                      "WHERE (sfc.SiteId=%d) AND (ccp.LanguageId=%d OR ccp.LanguageId IS NULL) AND ((%s)) " .
+                      "WHERE (sfc.SiteId=%d) AND ((%s)) " .
+                      #"AND (ccp.LanguageId=%d OR ccp.LanguageId IS NULL) " .
                       "ORDER BY sfc.Priority ASC LIMIT 1",
                       $site['id'],
-                      $langid,
+                      #$langid,
                       implode(') OR (', $conditions));
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
@@ -131,9 +132,10 @@ function pageCreate()
 
     // obtain page definition
     // TODO: use content id
-    $select = "SELECT c.Script, c.Parameters, ct.Title, ct.Content FROM " .
-              "Content c LEFT OUTER JOIN ContentTemplate ct ON (c.Id=ct.ContentId AND (ct.LanguageId IS NULL OR ct.LanguageId=" . $langid . ")) " .
-              "WHERE c.Name='" . $pagename . "'";
+    $select = "SELECT c.Script, c.Parameters, ct.Title, ct.Content, ABS(ct.LanguageId-$langid) AS LangDiff FROM " .
+              "Content c LEFT OUTER JOIN ContentTemplate ct ON c.Id=ct.ContentId " .
+              "WHERE c.Name='$pagename' " .
+              "ORDER BY LangDiff ASC LIMIT 1";
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
     sqlFreeResult($result);

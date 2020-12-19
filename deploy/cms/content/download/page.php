@@ -20,11 +20,6 @@ class PageDownloadBase extends Page
     $this->texts['BuildReleased'] = '';
   }
 
-  protected function title(): string
-  {
-    return $this->texts['Download'];
-  }
-
   protected function generateIndex(): string
   {
     $args = [];

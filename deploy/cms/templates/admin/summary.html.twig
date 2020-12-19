@@ -5,6 +5,7 @@
 {%   set PhpVersion = 'PHP version' %}
 {%   set DbVersion = 'Database version' %}
 {%   set CmsVersion = 'CMS version' %}
+{%   set Statistics = 'Basic Statistics' %}
 {%   set CleanCache = 'Clean Cache' %}
 {% else %}
 {%   set PageTitle = 'Souhrn' %}
@@ -13,6 +14,7 @@
 {%   set PhpVersion = 'Verze PHP' %}
 {%   set DbVersion = 'Verze databáze' %}
 {%   set CmsVersion = 'Verze CMS' %}
+{%   set Statistics = 'Základní statistiky' %}
 {%   set CleanCache = 'Vyčistit cache' %}
 {% endif %}
 {{ page_title(PageTitle) }}<p>{{ Database }}: {{ info.database }}<br />
@@ -47,7 +49,7 @@ function selectHandler() {
 </script>
 
 <!--Div that will hold the pie chart-->
-<table><caption>{{ texts.Statistics }}</caption><tr>
+<table><caption>{{ Statistics }}</caption><tr>
 <td>{{ chartos.place|raw }}</td>
 <td>{{ chartver.place|raw }}</td>
 </tr> <!-- <tr>

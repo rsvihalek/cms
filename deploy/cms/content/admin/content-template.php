@@ -12,22 +12,12 @@ include_once(__DIR__ . '/page.php');
 
 class PageAdminContentPage extends PageAdmin
 {
-  private $id = 0;
-
   public function __construct($parameters)
   {
     parent::__construct();
 
-    $this->contentid = $parameters[0];
-    $this->languageid = $parameters[1];
-
-    //$this->texts['Content'] = '';
-  }
-
-  function title(): string
-  {
-    // TODO: create some localizable page title
-    return '';//$this->texts['Content'];
+    $this->contentid = intval($parameters[0]);
+    $this->languageid = intval($parameters[1]);
   }
 
   public function handleAdminAction(string $action): bool
@@ -42,11 +32,11 @@ class PageAdminContentPage extends PageAdmin
       $currentdatetime = $environment->getCurrentDateTime();
       $timestamp = $currentdatetime->format('Y-m-d H:i:s');
 
-      $escapedTitle = sqlEscapeString($title);
+      $escapedTitle = sqlNullString(sqlEscapeString($title));
       $escapedContent = sqlEscapeString($template);
       $insert = sprintf("INSERT INTO ContentTemplate(ContentId, LanguageId, Title, Content, Created, Changed) " .
-                        "VALUES (%d, %d, '%s', '%s', '%s', '%s') " .
-                        "ON DUPLICATE KEY UPDATE Title='%s', Content='%s', Changed='%s'",
+                        "VALUES (%d, %d, %s, '%s', '%s', '%s') " .
+                        "ON DUPLICATE KEY UPDATE Title=%s, Content='%s', Changed='%s'",
                         $this->contentid,
                         $this->languageid,
                         $escapedTitle,
@@ -69,23 +59,28 @@ class PageAdminContentPage extends PageAdmin
   
   protected function generateAdminBody(): string
   {
-    // call parent implementation
-    $output = parent::generateAdminBody();
-
-    $select = sprintf("SELECT ct.Title, ct.Content AS Template " .
-                      "FROM ContentTemplate ct " .
-                      "WHERE ct.ContentId=%d AND ct.LanguageId%s",
+    $select = sprintf("SELECT ct.Title, ct.Content AS Template, c.Name AS Content, l.Name AS Language " .
+                      "FROM ContentTemplate ct LEFT OUTER JOIN Content c ON ct.ContentId=c.Id " .
+                      "LEFT OUTER JOIN Language l ON ct.LanguageId=l.Id " .
+                      "WHERE ct.ContentId=%d AND ct.LanguageId=%d",
                       $this->contentid,
-                      empty($this->languageid) ? ' IS NULL' : "=$this->languageid");
+                      $this->languageid);
     $result = sqlSelect($select);
-    if ($row = sqlFetchRow($result))
+    $row = sqlFetchRow($result);
+    sqlFreeResult($result);
+
+    if ($row)
     {
-      $title =    $row['Title'];
-      $template = $row['Template'];
+      $title =       $row['Title'];
+      $template =    $row['Template'];
+      $contentname = $row['Content'];
+      $language =    $row['Language'];
 
       $template = [
-        'content' =>  $this->contentid,
-        'language' => $this->languageid,
+        'id' =>       $this->contentid,
+        'langid' =>   $this->languageid,
+        'lang' =>     $language,
+        'content' =>  $contentname,
         'title' =>    $title,
         'template' => $template,
       ];
@@ -93,8 +88,30 @@ class PageAdminContentPage extends PageAdmin
     else
     {
       $template = [];
+
+      $select = sprintf("SELECT Name FROM Content c WHERE c.Id=%d",
+                        $this->contentid);
+      $result = sqlSelect($select);
+      $row = sqlFetchRow($result);
+      sqlFreeResult($result);
+
+      if ($row)
+      {
+        $template['content'] = $row['Name'];
+      }
+
+      $select = sprintf("SELECT Name FROM Language l WHERE l.Id=%d",
+                        $this->languageid);
+      $result = sqlSelect($select);
+      $row = sqlFetchRow($result);
+      sqlFreeResult($result);
+
+      if ($row)
+      {
+        $template['lang'] =   $row['Name'];
+        $template['langid'] = $this->languageid;
+      }
     }
-    sqlFreeResult($result);
 
 /*    $contents = [];
     $select = "SELECT Id, Name FROM Content ORDER BY Name ASC";
@@ -147,8 +164,7 @@ class PageAdminContentPage extends PageAdmin
     $args = [
       'template' => $template
     ];
-    $output .= $this->renderTemplate('admin/content-template.html.twig', $args);
-    return $output;
+    return $this->renderTemplate('admin/content-template.html.twig', $args);
   }
 }
 $page = new PageAdminContentPage($parameters);

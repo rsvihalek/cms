@@ -22,7 +22,6 @@ class PageAccountPasswordReset extends PageAccount
     parent::__construct();
   
     $this->texts['AccountPasswordReset'] = '';
-    $this->texts['ResetPwd'] = '';
     $this->texts['DifferentPswd'] = '';
     $this->texts['EmailInvalid'] = '';
     $this->texts['InvalidUser'] = '';

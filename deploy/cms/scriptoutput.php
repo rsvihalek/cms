@@ -89,9 +89,10 @@ function getSiteMap($site)
                       "FROM ContentCategoryPath ccp LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId " .
                       "LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id " .
                       "LEFT OUTER JOIN Language l ON ccp.LanguageId=l.Id " .
-                      "WHERE sfc.SiteId=%d " .
+                      "WHERE sfc.SiteId=%d AND ccp.PathType=%d " .
                       "ORDER BY sfc.Priority ASC, Language ASC, Path ASC",
-                      $site['id']);
+                      $site['id'],
+                      1); # content
     $result = sqlSelect($select);
 
     // build dictionary from the database query

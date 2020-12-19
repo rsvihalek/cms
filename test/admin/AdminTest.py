@@ -144,6 +144,28 @@ class AdminTest(PhpTest):
             post=post
         )
 
+        # create langauge neutral template
+        post = [
+            'title=neutral title',
+            'template=language neutral'
+        ]
+        self.Page(
+            resource='/cs/administrace/obsah/sablona/{}/0'.format(contentId),
+            subDirectory='content-template-change2',
+            action='save',
+            post=post
+        )
+
+        post = [
+            'template=1001',
+        ]
+        self.Page(
+            resource='/cs/administrace/obsah/uzel/{}'.format(contentId),
+            subDirectory='content-remtemplate',
+            action='deltemplate',
+            post=post
+        )
+
         # delete created content
         post = [
         ]
@@ -210,7 +232,7 @@ class AdminTest(PhpTest):
 
         # delete content category
         post = [
-            'category=11'
+            'category=1000'
         ]
         self.Page(
             resource='/cs/administrace/obsah/kategorie',

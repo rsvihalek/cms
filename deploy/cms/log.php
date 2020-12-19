@@ -12,14 +12,9 @@ function logEvent($severity, $text)
 {
   global $db;
   global $environment;
-  global $loglevel;
   global $request;
 
-  if (empty($loglevel))
-  {
-    $loglevel = 0;
-  }
-
+  $loglevel = empty($request) ? $environment->getLogLevel() : $environment->getLogLevelRequest();
   if ($severity >= $loglevel)
   {
     $currentDateTime = $environment->getCurrentDateTime();
