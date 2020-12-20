@@ -20,12 +20,6 @@ class PageDownloadBase extends Page
     $this->texts['BuildReleased'] = '';
   }
 
-  protected function generateIndex(): string
-  {
-    $args = [];
-    return $this->renderTemplate('download/index.html.twig', $args);
-  }
-
   protected function generateProductBoxes($setupproductid)
   {
     $boxes = [];

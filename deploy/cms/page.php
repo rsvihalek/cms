@@ -257,8 +257,68 @@ class Page extends ScriptOutput
 
   protected function generateIndex(): string
   {
-    $index = '';
-    return $index;
+    global $request;
+    global $session;
+    global $site;
+    global $twig;
+
+    $items = $request['items'];
+    $topindex = min(1, count($items));
+
+    $conditions = [];
+    $uri = '';
+    for ($index = 0;;)
+    {
+      array_push($conditions, "ccp.Path='$uri'");
+
+      if ($index >= $topindex)
+      {
+        break;
+      }
+
+      if (!empty($uri))
+      {
+        $uri .= "/";
+      }
+      $uri .= $items[$index++];
+    }
+
+    $select = sprintf("SELECT c.Id, c.Name, ccp.PathType, ccp.Http " .
+                      "FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id " .
+                      "LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId " .
+                      "WHERE sfc.SiteId=%d AND c.Type=%d AND ((%s)) " .
+                      "ORDER BY sfc.Priority ASC LIMIT 1",
+                      $site['id'],
+                      2, # block
+                      implode(') OR (', $conditions));
+    $result = sqlSelect($select);
+    $row = sqlFetchRow($result);
+    sqlFreeResult($result);
+
+    if (empty($row))
+    {
+      return '';
+    }
+
+    $blockid = $row['Id'];
+
+    $select = sprintf("SELECT c.Script, c.Parameters, ct.Title, ct.Content, ABS(ct.LanguageId-%d) AS LangDiff FROM " .
+                      "Content c LEFT OUTER JOIN ContentTemplate ct ON c.Id=ct.ContentId " .
+                      "WHERE c.Id=%d " .
+                      "ORDER BY LangDiff ASC LIMIT 1",
+                      $session['langid'],
+                      $blockid);
+    $result = sqlSelect($select);
+    $row = sqlFetchRow($result);
+    sqlFreeResult($result);
+    
+    if (empty($row))
+    {
+      return '';
+    }
+
+    $twigTemplate = $twig->createTemplate($row['Content']);
+    return $twigTemplate->render($this->args);
   }
 
   protected function loginForm(): string

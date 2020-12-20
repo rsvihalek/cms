@@ -41,3 +41,78 @@ DELETE FROM Html WHERE Name IN ('Statistics', 'AccountMail', 'Accounting', 'Dele
 
 UPDATE ContentTemplate SET LanguageId=0 WHERE LanguageId IS NULL;
 ALTER TABLE ContentTemplate MODIFY COLUMN LanguageId tinyint(4) NOT NULL;
+DELETE FROM Html WHERE Name IN ('AccountMail', 'Accounting', 'DeleteTests');
+
+CREATE TABLE ContentType (
+	Id TINYINT auto_increment NOT NULL,
+	Name varchar(20) NOT NULL,
+	CONSTRAINT ContentType_PK PRIMARY KEY (Id)
+)
+ENGINE=InnoDB
+DEFAULT CHARSET=utf8
+COLLATE=utf8_general_ci;
+INSERT INTO ContentType (Id, Name) VALUES (1, 'content template');
+INSERT INTO ContentType (Id, Name) VALUES (2, 'block template');
+
+ALTER TABLE Content ADD `Type` TINYINT DEFAULT 1 NOT NULL AFTER Script;
+
+UPDATE Content SET Type=2 WHERE Id IN (110, 111, 112, 113, 114);
+
+INSERT INTO ContentTemplate (ContentId, LanguageId, Created, Changed, Content)
+	VALUES (112, 0, '2020-12-20 00:03:04.986','2020-12-20 00:03:12.227','{% if session.lang == ''en'' %}
+{%   set Support = ''Support'' %}
+{% else %}
+{%   set Support = ''Podpora'' %}
+{% endif %}
+{% set Heading = Support %}
+<h2>{{ Heading }}</h2>
+<div class=''content''>
+  <a href=''{{ path(''Support'') }}''>{{ Support }}</a><br />
+</div>');
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http)
+	VALUES (1, 'support', 112, 2, 1, 1, 0);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http)
+	VALUES (1, 'podpora', 112, 1, 1, 1, 0);
+
+INSERT INTO ContentTemplate (ContentId, LanguageId, Created, Changed, Content)
+	VALUES (113, 0, '2020-12-20 00:03:04.986','2020-12-20 00:03:12.227','{% if session.lang == ''en'' %}
+{%   set Heading = ''Online Shop'' %}
+{%   set Products = ''Products'' %}
+{%   set Billing = ''Billing Information'' %}
+{%   set TermsConditions = ''Terms and Conditions'' %}
+{% else %}
+{%   set Heading = ''Online Obchod'' %}
+{%   set Products = ''Produkty'' %}
+{%   set Billing = ''Fakturační údaje'' %}
+{%   set TermsConditions = ''Obchodní podmínky'' %}
+{% endif %}
+<h2>{{ Heading }}</h2>
+<div class=''content''>
+  <a href=''{{ path(''Shop'') }}''>{{ Products }}</a><br />
+  <a href=''{{ path(''ShopBilling'') }}''>{{ Billing }}</a><br />
+  <a href=''{{ path(''TermsConditions'') }}''>{{ TermsConditions }}</a><br />
+</div>');
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http)
+	VALUES (1, 'shop', 113, 2, 1, 1, 0);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http)
+	VALUES (1, 'obchod', 113, 1, 1, 1, 0);
+
+INSERT INTO ContentTemplate (ContentId, LanguageId, Created, Changed, Content)
+	VALUES (111, 0, '2020-12-20 00:03:04.986','2020-12-20 00:03:12.227','{% if session.lang == ''en'' %}
+{%   set Heading = ''Download'' %}
+{%   set Products = ''Products'' %}
+{%   set Boxes = ''Boxes of Products'' %}
+{% else %}
+{%   set Heading = ''Ke stažení'' %}
+{%   set Products = ''Produkty'' %}
+{%   set Boxes = ''Krabice produktů'' %}
+{% endif %}
+<h2>{{ Heading }}</h2>
+<div class=''content''>
+  <a href=''{{ path(''Download'') }}''>{{ Products }}</a><br />
+  <a href=''{{ path(''DownloadBoxes'') }}''>{{ Boxes }}</a><br />
+</div>');
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http)
+	VALUES (1, 'download', 111, 2, 1, 1, 0);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http)
+	VALUES (1, 'ke-stazeni', 111, 1, 1, 1, 0);

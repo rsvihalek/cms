@@ -83,10 +83,11 @@ function pageCreate()
     $select = sprintf("SELECT c.Id, c.Name, ccp.PathType, ccp.Http " .
                       "FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id " .
                       "LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId " .
-                      "WHERE (sfc.SiteId=%d) AND ((%s)) " .
+                      "WHERE (sfc.SiteId=%d) AND c.Type=%d AND ((%s)) " .
                       #"AND (ccp.LanguageId=%d OR ccp.LanguageId IS NULL) " .
                       "ORDER BY sfc.Priority ASC LIMIT 1",
                       $site['id'],
+                      1, # content
                       #$langid,
                       implode(') OR (', $conditions));
     $result = sqlSelect($select);
@@ -183,6 +184,7 @@ function pageCreate()
   }
 
   $request['content'] = $pagename;
+  $request['items'] =   $items;
 
   // update session language
   if ($langid != $session['langid'])
