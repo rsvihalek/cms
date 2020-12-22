@@ -40,8 +40,7 @@ class PageDownload extends PageDownloadBase
     $result = sqlSelect($select);
 
     $products = [];
-    $row = sqlFetchRow($result);
-    while (!empty($row))
+    while ($row = sqlFetchRow($result))
     {
       // obtain product downloads information
       $setupproductid = $row['SetupProductId'];
@@ -60,8 +59,6 @@ class PageDownload extends PageDownloadBase
         'build' => $build
       ];
       array_push($products, $product);
-
-      $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
 

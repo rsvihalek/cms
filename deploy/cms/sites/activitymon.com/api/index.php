@@ -448,16 +448,20 @@ class ApiScript extends Script
       $action = $environment->getParam('action');
       $useragent = $environment->getHttpUserAgent();
 
-      // TODO: send warning e-mail
-      $log = "Unknown API action '" . $action . "', user agent '" . $useragent . "'";
-      if ($request['bot'])
+      if (!empty($action))
       {
-        logInformation($log);
+        // TODO: send warning e-mail
+        $log = "Unknown API action '$action', user agent '$useragent'";
+        if ($request['bot'])
+        {
+          logInformation($log);
+        }
+        else
+        {
+          logError($log);
+        }
       }
-      else
-      {
-        logError($log);
-      }
+
       $this->setHttpStatus(400);
       // TODO: throw exception
     }

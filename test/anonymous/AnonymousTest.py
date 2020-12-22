@@ -146,7 +146,15 @@ class AnonymousTest(PhpTest):
             subDirectory='cs-history'
         )
 
-        self.Settings()
+        # settings page
+        self.Page(
+            resource='/cs/ucet/nastaveni',
+            subDirectory='cs-settings',
+        )
+        self.Page(
+            resource='/en/account/settings',
+            subDirectory='en-settings',
+        )
 
         self.Page(
             resource='/cs/ucet/prihlaseni',
@@ -193,10 +201,4 @@ class AnonymousTest(PhpTest):
             action='submit',
             post=post
         )
-
-        self.Host('rodicovska-kontrola.cz')
-        self.Home('rkcz-home')
-
-        self.Host('www.rodicovska-kontrola.cz')
-        self.Home('wwwrkcz-home')
         self.SessionUuid(None)

@@ -516,12 +516,14 @@ function actmonIsEmail(string $email): bool
 function actmonUninstallSurvey($product, $reason, $email, $comment)
 {
   global $environment;
+  global $request;
 
   $currentdatetime = $environment->getCurrentDateTime();
 
-  $insert = sprintf("INSERT INTO SurveyUninstall(Timestamp, Product, Reason, Email, Comment) " .
-                    "VALUES('%s', '%s', '%s', '%s', '%s')",
+  $insert = sprintf("INSERT INTO SurveyUninstall(Timestamp, RemoteAddrId, Product, Reason, Email, Comment) " .
+                    "VALUES('%s', %d, '%s', '%s', '%s', '%s')",
                     $currentdatetime->format('Y-m-d H:i:s'),
+                    $request['remoteaddrid'],
                     sqlEscapeString($product),
                     sqlEscapeString($reason),
                     sqlEscapeString($email),

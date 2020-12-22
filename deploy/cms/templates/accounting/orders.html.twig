@@ -1,8 +1,20 @@
 {% if session.lang == 'en' %}
 {%   set PageTitle = 'Orders' %}
+{%   set CreatePurchase = 'Create Purchase' %}
+{%   set OrderOperations = 'Operations' %}
+{%   set OrderCreated = 'Created' %}
+{%   set OrderCanceled = 'Canceled' %}
+{%   set OrderPayed = 'Payed' %}
+{%   set OrderNotPayed = 'payment not yet received' %}
 {%   set DeleteTests = 'Delete test(s)' %}
 {% else %}
 {%   set PageTitle = 'Objednávky' %}
+{%   set CreatePurchase = 'Vytvořit objednávku' %}
+{%   set OrderOperations = 'Operace' %}
+{%   set OrderCreated = 'Vytvořeno' %}
+{%   set OrderCanceled = 'Zrušeno' %}
+{%   set OrderPayed = 'Zaplaceno' %}
+{%   set OrderNotPayed = 'platba dosud nepřipsána' %}
 {%   set DeleteTests = 'Smazat test(y)' %}
 {% endif %}
 {{ page_title(PageTitle) }}<form method='post'>
@@ -13,14 +25,14 @@
     <option value='{{ customer.uuid }}'>{{ customer.label }}</option>
 {% endfor %}
   </select>
-  <input type='submit' value='{{ texts.CreatePurchase }}' />
+  <input type='submit' value='{{ CreatePurchase }}' />
 </form>
 
 <table>
   <tr>
     <th width='300'>{{ texts.Timestamp }}</th>
     <th width='300'>{{ texts.OrderInvoices }}</th>
-    <th width='400'>{{ texts.OrderOperations }}</th>
+    <th width='400'>{{ OrderOperations }}</th>
   </tr>
 {% for purchase in purchases %}
   <tr>
@@ -30,20 +42,20 @@
 {% elseif purchase.payed %}
       <img src='https://static.activitymon.com/img/check/32.png' align='left' />
 {% endif %}
-      {{ texts.OrderCreated }}: {{ purchase.created }}<br />
+      {{ OrderCreated }}: {{ purchase.created }}<br />
 {% if purchase.canceled %}
-      {{ texts.OrderCanceled }}: {{ purchase.canceled }}
+      {{ OrderCanceled }}: {{ purchase.canceled }}
 {% elseif purchase.payed %}
-      {{ texts.OrderPayed }}: {{ purchase.payed }}
+      {{ OrderPayed }}: {{ purchase.payed }}
 {% else %}
-      {{ texts.OrderNotPayed }}
+      {{ OrderNotPayed }}
 {% endif %}
     </td><td>
 {% if purchase.files|length == 0 %}
       {{ purchase.source }}
 {% else %}
 {% for file in purchase.files %}
-      <a href='/cs/ke-stazeni/faktura/{{ file.uuid|lower }}'>{{ file.label }}</a>{% if not loop.last %}<br />{% endif %} 
+      <a href='{{ path('DownloadInvoice') }}/{{ file.uuid|lower }}'>{{ file.label }}</a>{% if not loop.last %}<br />{% endif %} 
 {% endfor %}
 {% endif %}
     </td><td><form method='post' style='display: inline-block;'>

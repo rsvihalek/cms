@@ -26,8 +26,9 @@ ALTER TABLE SurveyUninstall
 	ADD COLUMN `Product` VARCHAR(10) NOT NULL COLLATE 'ascii_general_ci' AFTER `SetupResultId`,
 	CHANGE COLUMN `Reason` `Reason` VARCHAR(10) NOT NULL COLLATE 'ascii_general_ci' AFTER `Product`,
 	CHANGE COLUMN `Email` `Email` VARCHAR(50) NULL DEFAULT NULL COLLATE 'ascii_general_ci' AFTER `Reason`;
-INSERT INTO SurveyUninstall(Timestamp, Product, SetupResultId, Reason, Email, Comment)
-  SELECT Timestamp, Product, Id, UninstallReason, UninstallEmail, UninstallComment FROM SetupResult WHERE NOT UninstallReason IS NULL;
+ALTER TABLE SurveyUninstall ADD RemoteAddrId INT NOT NULL AFTER Timestamp;
+INSERT INTO SurveyUninstall(Timestamp, RemoteAddrId, Product, SetupResultId, Reason, Email, Comment)
+  SELECT Timestamp, RemoteAddrId, Product, Id, UninstallReason, UninstallEmail, UninstallComment FROM SetupResult WHERE NOT UninstallReason IS NULL;
 ALTER TABLE SetupResult
 	DROP COLUMN `UninstallReason`,
 	DROP COLUMN `UninstallEmail`,
@@ -37,7 +38,7 @@ INSERT INTO ContentCategoryPath (`CategoryId`, `Path`, `ContentId`, `LanguageId`
 INSERT INTO ContentCategoryPath (`CategoryId`, `Path`, `ContentId`, `LanguageId`, `Http`) VALUES (1, 'neznama-stranka', 1, 1, b'0');
 
 DELETE FROM ScriptText WHERE Variable IN ('Activities', 'Download', 'Support', 'SupportDesc', 'Administration');
-DELETE FROM Html WHERE Name IN ('Statistics', 'AccountMail', 'Accounting', 'DeleteTests', 'SettingsTitle', 'ResetPwd');
+DELETE FROM Html WHERE Name IN ('OrderOperations', 'CreatePurchase', 'OrderCreated', 'OrderCanceled', 'OrderNotPayed', 'Statistics', 'AccountMail', 'Accounting', 'DeleteTests', 'SettingsTitle', 'ResetPwd');
 
 UPDATE ContentTemplate SET LanguageId=0 WHERE LanguageId IS NULL;
 ALTER TABLE ContentTemplate MODIFY COLUMN LanguageId tinyint(4) NOT NULL;
@@ -116,3 +117,7 @@ INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Publ
 	VALUES (1, 'download', 111, 2, 1, 1, 0);
 INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http)
 	VALUES (1, 'ke-stazeni', 111, 1, 1, 1, 0);
+
+ALTER TABLE SiteFrontend MODIFY COLUMN PageTemplate varchar(50) CHARACTER SET ascii COLLATE ascii_general_ci DEFAULT NULL NULL;
+UPDATE SiteFrontend SET PageTemplate='sites/activitymon-com/page.html.twig' WHERE SiteId IN (42, 45, 157, 1109);
+UPDATE SiteFrontend SET PageTemplate='rodicovska-kontrola-cz.html.twig' WHERE SiteId IN (406);

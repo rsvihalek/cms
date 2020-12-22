@@ -20,18 +20,13 @@ class PageAccountingOrders extends PageAccounting
     parent::__construct();
 
     $this->texts['Timestamp'] = '';
-    $this->texts['OrderCreated'] = '';
-    $this->texts['OrderPayed'] = '';
-    $this->texts['OrderCanceled'] = '';
     $this->texts['OrderCancel'] = '';
     $this->texts['OrderInvoices'] = '';
-    $this->texts['OrderOperations'] = '';
-    $this->texts['OrderNotPayed'] = '';
+    $this->texts['OrderPayed'] = '';
     $this->texts['Proforma'] = '';
     $this->texts['Invoice'] = '';
     $this->texts['MarkTest'] = '';
     $this->texts['UpdatePdf'] = '';
-    $this->texts['CreatePurchase'] = '';
   }
 
   protected function handleAdminAction(string $action): bool
