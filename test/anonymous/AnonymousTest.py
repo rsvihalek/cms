@@ -126,7 +126,7 @@ class AnonymousTest(PhpTest):
 
         self.Page('/cs/ke-stazeni', 'cs-download')
         self.Page('/cs/ke-stazeni/rodicovska-kontrola', 'cs-download-parental')
-        self.Page('/cs/ke-stazeni/sledovani-zamestnancu', 'cs-download-commercial')
+        self.Page('/cs/ke-stazeni/dohled-na-zamestnance', 'cs-download-commercial')
         self.Page('/cs/ke-stazeni/sledovani-site', 'cs-download-network')
 
         #self.Page('/en/download', 'en-download')
@@ -135,6 +135,7 @@ class AnonymousTest(PhpTest):
         #self.Page('/en/download/network-monitoring', 'en-download-network')
 
         self.Page('/cs/podpora', 'cs-support')
+        self.Page('/podpora', 'cs-support')
         self.Page('/en/support', 'en-support')
 
         self.Page(

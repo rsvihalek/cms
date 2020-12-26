@@ -33,13 +33,13 @@ class ScriptPage extends Script
 
   public function handleAction($action)
   {
-    $page = $this->page;
+    $page = $this->getPage();
     $page->handleAction($action);
   }
 
-  public function invoke()
+  public function invoke(): void
   {
-    $page = $this->page;
+    $page = $this->getPage();
     $page->loadLocalizedTexts();
 
     // call parent implementation
@@ -50,19 +50,19 @@ class ScriptPage extends Script
 
   public function getOutput()
   {
-    $page = $this->page;
+    $page = $this->getPage();
     return $page->getOutput();
   }
 
   public function getHttpStatus()
   {
-    $page = $this->page;
+    $page = $this->getPage();
     return $page->getHttpStatus();
   }
 
   public function getHttpHeaders()
   {
-    $page = $this->page;
+    $page = $this->getPage();
     return $page->getHttpHeaders();
   }
 
@@ -135,7 +135,7 @@ class Page extends ScriptOutput
     $this->renderTemplateToOutput($site['pagetemplate'], $args);
   }
 
-  public function loadLocalizedTexts()
+  public function loadLocalizedTexts(): void
   {
     global $environment;
     global $session;
@@ -174,7 +174,7 @@ class Page extends ScriptOutput
     $this->title = $title;
   }
 
-  // TODO: remove this method when accounting and activities indexes will use TWIG templates
+  // TODO: remove this method when accounting and activities news will use TWIG templates
   protected function generateALink($name, $label): string
   {
     $atag = '<a href="' . $this->links[$name] . '">' . $label . '</a>';
@@ -184,6 +184,7 @@ class Page extends ScriptOutput
   protected function generateLeftPane()
   {
     global $session;
+
     $news = "<h2>" . $this->texts['News'] . "</h2>\n" .
             "<div class='content'>\n" .
             frontendNews(1, $session['langid']) . "\n" .

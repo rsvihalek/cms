@@ -54,6 +54,7 @@ DEFAULT CHARSET=utf8
 COLLATE=utf8_general_ci;
 INSERT INTO ContentType (Id, Name) VALUES (1, 'content template');
 INSERT INTO ContentType (Id, Name) VALUES (2, 'block template');
+INSERT INTO ContentType (Id, Name) VALUES (3, 'redirect');
 
 ALTER TABLE Content ADD `Type` TINYINT DEFAULT 1 NOT NULL AFTER Script;
 
@@ -121,3 +122,86 @@ INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Publ
 ALTER TABLE SiteFrontend MODIFY COLUMN PageTemplate varchar(50) CHARACTER SET ascii COLLATE ascii_general_ci DEFAULT NULL NULL;
 UPDATE SiteFrontend SET PageTemplate='sites/activitymon-com/page.html.twig' WHERE SiteId IN (42, 45, 157, 1109);
 UPDATE SiteFrontend SET PageTemplate='rodicovska-kontrola-cz.html.twig' WHERE SiteId IN (406);
+	
+CREATE TABLE ContentRedirect (
+	Id INT auto_increment NOT NULL,
+	ContentId INT NOT NULL,
+	LanguageId INT NOT NULL,
+	Site varchar(50) NOT NULL,
+	Resource varchar(100) NOT NULL,
+	CONSTRAINT ContentRedirect_PK PRIMARY KEY (Id)
+)
+ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+ALTER TABLE ContentRedirect ADD ContentName BIT DEFAULT 1 NOT NULL AFTER Site;
+
+INSERT INTO ContentRedirect (ContentId, LanguageId, Site, ContentName, Resource) VALUES
+
+	-- redirectIssueAvast
+	(102, 0, 'www.activitymon.com', 1, 'GuideAvast'),
+
+	-- redirectIssueAvg
+	(103, 0, 'www.activitymon.com', 1, 'GuideAvg'),
+
+	-- redirectIssueNav
+	(104, 0, 'www.activitymon.com', 1, 'GuideNav'),
+
+	-- redirectIssueN360
+	(124, 1, 'www.activitymon.com', 1, 'GuideN360'),
+	(124, 2, 'www.activitymon.com', 1, 'GuideNav'),
+
+	-- redirectIssueCis
+	(105, 0, 'www.activitymon.com', 1, 'GuideCis'),
+
+	-- redirectDownload
+	(91, 0, 'www.activitymon.com', 1, 'Download'),
+
+	-- redirectDownloadParental
+	(93, 0, 'www.activitymon.com', 1, 'DownloadCategory1'),
+
+	-- redirectDownloadCommercial
+	(92, 0, 'www.activitymon.com', 1, 'DownloadCategory2'),
+
+	-- redirectActivation
+	(94, 0, 'www.activitymon.com', 1, 'actActivation'),
+
+	-- redirectComparison
+	(97, 0, 'www.activitymon.com', 1, 'actProductComparison'),
+
+	-- redirectSupport
+	(98, 0, 'www.activitymon.com', 1, 'Support'),
+
+	-- redirectInstallParental
+	(100, 0, 'www.activitymon.com', 1, 'actInstallParental'),
+
+	-- redirectInstallCommercial
+	(99, 0, 'www.activitymon.com', 1, 'actInstallCommercial'),
+
+	-- redirectUninstallCommercial
+	(106, 0, 'www.activitymon.com', 1, 'SurveyUninstallCommercial'),
+
+	-- redirectUninstallParental
+	(107, 0, 'www.activitymon.com', 1, 'SurveyUninstallParental'),
+
+	-- redirectUninstallNetwork
+	(108, 0, 'www.activitymon.com', 1, 'SurveyUninstallNetwork'),
+
+	-- redirectShop
+	(95, 1, 'www.activitymon.com', 1, 'Shop'),
+	(95, 2, 'www.shareit.com', 0, 'product.html?cart=1&productid=300337380'),
+
+	-- redirectShopCloud
+	(109, 0, 'www.rodicovska-kontrola.cz', 1, 'Shop'),
+
+	-- redirectShopParental
+	(126, 1, 'www.activitymon.com', 1, 'Shop'),
+	(126, 2, 'www.shareit.com', 0, 'product.html?productid=300323950');
+
+UPDATE ContentCategoryPath SET LanguageId=NULL WHERE LanguageId=0;
+
+UPDATE SiteFrontend SET DefaultLanguageId=2 WHERE SiteId=1107;
+UPDATE SiteFrontend SET DefaultLanguageId=2 WHERE SiteId=1108;
+
+UPDATE Content SET Type=3 WHERE Id IN (91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 104, 105, 106, 107, 108, 109, 123, 124, 125, 126);
+
+DROP TABLE Redirect;
+DROP TABLE RedirectDestination;

@@ -10,7 +10,7 @@ class PhpTest(object):
     def __init__(self, subDirectory):
 
         self.groupDefinition = {
-            'name': subDirectory,
+            'name':       subDirectory,
             'hostpath':   'deploy/cms/sites/activitymon.com/www/',
             'datetime':   '2019-10-17 22:45:00',
             'host':       'www.activitymon.com',
@@ -87,7 +87,13 @@ class PhpTest(object):
         validateRequest = definition['reqvalidation']
 
         self.context.testCount += 1
-        print('{}. {}: '.format(self.context.testCount, directory), end='')
+
+        if 'additional' in definition:
+            testName = '{}. {} ({})'.format(self.context.testCount, directory, definition['additional'])
+        else:
+            testName = '{}. {}'.format(self.context.testCount, directory)
+
+        print('{}: '.format(testName), end='')
         #print(colored(self.name, 'yellow'))
 
         # create test object
@@ -122,7 +128,7 @@ class PhpTest(object):
             print('success')
         else:
             self.context.failureCount += 1
-            self.context.failedTests.append(directory)
+            self.context.failedTests.append(testName)
             print('failure')
             print('\n'.join(test.errorOutput))
 

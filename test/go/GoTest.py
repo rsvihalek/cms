@@ -4,64 +4,194 @@ class GoTest(PhpTest):
     def __init__(self):
         super(GoTest, self).__init__('go')
 
-        self.groupDefinition['host'] = 'go.activitymon.com'
+        self.sites = [
+            'go.activitymon.com',
+            'redirect.activitymon.com',
+        ]
+        self.groupDefinition['host'] = self.sites[0]
+
+        self.languages = [
+            ['cz', 'cs'],
+            ['cs'],
+            ['en'],
+        ]
 
     def _Invoke(self, context):
 
-        destinations = [
-            'buynow',
-            'activation',
-            'news',
-            'contact',
+        redirects = {
+            'activation':
+            {
+                'both': ['activation']
+            },
 
-            'download-parental',
-            'install-parental',
-            'install-home', # alias for obsolete versions
+            'buynow':
+            {
+                'both': ['buynow']
+            },
 
-            'download-commercial',
-            'install-commercial',
-        ]
+            'buyparental':
+            {
+                'both': ['buy-parental']
+            },
 
-        languages = [
-            ['cz', 'cs'],
-            ['cs', 'cs'],
-            ['en', 'en'],
-        ]
+            'buycloud':
+            {
+                'actual': ['buy-cloud']
+            },
 
-        for destination in destinations:
+            'company':
+            {
+                'both': ['company']
+            },
 
-            for spec in languages:
-                language = spec[0]
-                prefix = spec[1]
+            'comparison':
+            {
+                'both': ['comparison']
+            },
 
-                self.Go(destination, language, prefix, site='go.activitymon.com')
+            'download':
+            {
+                'both': ['download'],
+            },
 
-        for destination in destinations:
+            'download-parental':
+            {
+                'both':     ['download-parental'],
+                'obsolete': ['download-home'],
+            },
 
-            for spec in languages:
-                language = spec[0]
-                prefix = spec[1]
+            'install-parental':
+            {
+                'both':     ['install-parental'],
+                'obsolete': ['install-home'],
+            },
 
-                self.Go(destination, language, prefix, site='redirect.activitymon.com')
+            'download-commercial':
+            {
+                'both': ['download-commercial']
+            },
+
+            'install-commercial':
+            {
+                'actual':   ['install-commercial'],
+                'obsolete': ['install'],
+            },
+
+            'support':
+            {
+                'both': ['support', 'contact', 'news'],
+            },
+
+            'issue-avast':
+            {
+                'both':     ['issue-avast'],
+                'obsolete': ['issue_avast'],
+            },
+
+            'issue-avg':
+            {
+                'both': ['issue-avg'],
+            },
+
+            'issue-cis':
+            {
+                'both': ['issue-cis'],
+            },
+
+            'issue-n360':
+            {
+                'actual':   ['issue-n360'],
+                'obsolete': ['issue_n360'],
+            },
+
+            'issue-nav':
+            {
+                'actual':   ['issue-nav'],
+                'obsolete': ['issue_nav', 'issue_nis'],
+            },
+
+            # obsolete uninstall surveys
+            'uninstall-commercial':
+            {
+                'obsolete': ['uninstall']
+            },
+
+            'uninstall-home':
+            {
+                'obsolete': ['uninstall-home']
+            },
+
+            'uninstall-network':
+            {
+                'obsolete': ['uninstall-network']
+            },
+        }
+        self.Go(redirects, 'actual')
+        self.Go(redirects, 'both')
+
+        self.GoObsolete(redirects, 'both')
+        self.GoObsolete(redirects, 'obsolete')
 
         # try SQL injection
         for injection in context.sqlInjection:
-            self.GoRaw('unknown', injection, injection)
+            self.GoObsoleteRaw('unknown', injection, injection, self.sites[1])
 
-    def Go(self, destination, language, dirPrefix, site):
-        subDirectory = '{}-{}'.format(dirPrefix, destination)
-        self.GoRaw(subDirectory, destination, language, site)
+    def Go(self, redirects, key):
 
-    def GoRaw(self, subDirectory, destination, language, site='go.activitymon.com'):
+        for testDirectory, definition in redirects.items():
+            if key in definition:
+                for redirect in definition[key]:
+                    for spec in self.languages:
+
+                        if len(spec) == 1:
+                            language = spec[0]
+
+                            uri = '/{}/to/{}'.format(language, redirect)
+
+                            subDirectory = '{}-{}'.format(language, testDirectory)
+
+                            definition = {
+                                'additional': uri,
+                                'directory':  subDirectory,
+                                'hostpath':   'deploy/cms/sites/activitymon.com/go/',
+                                'uri':        uri,
+                                'script':     'index.php',
+                            }
+                            self.InvokePhpTest(definition)
+
+    def GoObsolete(self, redirects, key):
+
+        for testDirectory, definition in redirects.items():
+            if key in definition:
+                for redirect in definition[key]:
+                    for site in self.sites:
+                        for spec in self.languages:
+                            language = spec[0]
+                            if len(spec) >= 2:
+                                prefix = spec[1]
+                            else:
+                                prefix = language
+
+                            subDirectory = '{}-{}'.format(prefix, testDirectory)
+
+                            name = '/?to={}&lang={}'.format(redirect, language)
+
+                            self.GoObsoleteRaw(subDirectory, redirect, language, site, name)
+
+    def GoObsoleteRaw(self, subDirectory, redirect, language, site, additional=None):
 
         definition = {
-            'directory': subDirectory,
-            'hostpath':  'deploy/cms/sites/activitymon.com/go/',
-            'host':      site,
-            'uri':       'index.php',
-            'get':       [
-                'to=' + destination,
+            'directory':  subDirectory,
+            'hostpath':   'deploy/cms/sites/activitymon.com/go/',
+            'host':       site,
+            'uri':        '/',
+            'script':     'index.php',
+            'get':        [
+                'to=' + redirect,
                 'lang=' + language,
             ],
         }
+        if additional is not None:
+            definition['additional'] = additional
+
         self.InvokePhpTest(definition)

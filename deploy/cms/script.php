@@ -96,7 +96,7 @@ class Script extends ScriptOutput
   
       if (empty($row))
       {
-        logCritical("Unknown site: " . $host);
+        logCritical("Unknown site: $host");
         $environment->exitScript(500);
       }
       else
@@ -139,7 +139,7 @@ class Script extends ScriptOutput
         if (empty($row))
         {
           // TODO: send e-mail for new user agent?
-          logInformation('New UserAgent found: ' . $useragent);
+          logInformation("New UserAgent found: $useragent");
   
           $useragentesc = sqlEscapeString($useragent);
           $insert = sprintf("INSERT INTO UserAgent (HashSha1, Name) " .

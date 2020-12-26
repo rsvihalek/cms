@@ -121,7 +121,7 @@ class PhpTestRequest(object):
 
         # obtain all error records
         recordsFile = os.path.join(self.directory, 'db-errors.generated.txt')
-        sql = 'SELECT Severity, Text FROM SiteRequestLog WHERE (RequestId={}) AND (Severity>={})'.format(
+        sql = 'SELECT Severity, Text FROM SiteRequestLog WHERE (RequestId={}) AND (Severity>={}) ORDER BY Id ASC'.format(
             self.requestId, 3
         )
         cursor = self.context.dbConnection.cursor()
@@ -147,7 +147,7 @@ class PhpTestRequest(object):
                     severityName[severity], severity, text
                 ))
 
-            open(recordsFile, 'w').writelines(records)
+            open(recordsFile, 'wt').writelines(records)
         else:
             if os.path.exists(recordsFile):
                 os.unlink(recordsFile)
