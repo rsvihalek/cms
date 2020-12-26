@@ -29,10 +29,10 @@ ALTER TABLE SiteRequestLog
 DELETE FROM Announcement;
 ALTER TABLE Announcement
 	AUTO_INCREMENT=1;
-INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 1, '2019-10-01', 2, 'Pane english announcement');
-INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 1, '2019-10-01', 1, 'Česká událost ve sloupci');
-INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 2, '2019-01-01', 2, 'Older english announcement');
-INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 2, '2019-01-01', 1, 'Starší česká událost');
+INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 1, '2020-12-26', 2, 'Pane english announcement: <a href=''{{ path(''PageHome'') }}''>home</a>');
+INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 1, '2020-12-26', 1, 'Česká událost ve sloupci: <a href=''{{ path(''PageHome'') }}''>domů</a>');
+INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 2, '2020-12-26', 2, 'Older english announcement: <a href=''{{ path(''Support'') }}''>support</a>');
+INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 2, '2020-12-26', 1, 'Starší česká událost: <a href=''{{ path(''Support'') }}''>podpora</a>');
 INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 0, '2019-10-20', 2, 'Unpublished english announcement');
 INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (1, 0, '2019-10-20', 1, 'Nepublikovaná česká událost');
 INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (2, 1, '2019-10-01', 2, 'Emulatorica english announcement');

@@ -27,13 +27,13 @@ class PageOlderEvents extends Page
   protected function generateBody(): string
   {
     global $session;
+    global $twig;
 
-    // TODO: generate page header
+    $news = "<img src='https://static.activitymon.com/img/event.png' width='64' height='64' align='right' />\n";
+    $news .= frontendNews(2, $session['langid']);
 
-    $output = "<img src='https://static.activitymon.com/img/event.png' width='64' height='64' align='right' />\n";
-    $output .= frontendNews(2, $session['langid']);
-
-    return $output;
+    $twigTemplate = $twig->createTemplate($news);
+    return $twigTemplate->render($this->args);
   }
 }
 $page = new PageOlderEvents();

@@ -46,7 +46,7 @@ function frontendNews($visibility, $langid)
 
     $created = frontendDate($date, $langid);
 
-    $block .= "<p>" . $created .  " " . $text . "</p>\n";
+    $block .= "<p>$created $text</p>" . PHP_EOL;
 
     $row = sqlFetchRow($result);
   }

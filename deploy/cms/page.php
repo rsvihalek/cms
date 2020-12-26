@@ -88,9 +88,7 @@ class Page extends ScriptOutput
     'OlderEventsLink' => '',
     'News' => '',
   );
-  protected $links = [ // TODO: subject to remove, link should be generated inside of template
-    'OlderEvents' => '',
-  ];
+  protected $links = [];
 
   public function __construct($title='', $template='')
   {
@@ -177,20 +175,24 @@ class Page extends ScriptOutput
   // TODO: remove this method when accounting and activities news will use TWIG templates
   protected function generateALink($name, $label): string
   {
-    $atag = '<a href="' . $this->links[$name] . '">' . $label . '</a>';
+    $path = path($name);
+    $atag = "<a href='$path'>$label</a>";
     return $atag;
   }
 
   protected function generateLeftPane()
   {
     global $session;
-
-    $news = "<h2>" . $this->texts['News'] . "</h2>\n" .
-            "<div class='content'>\n" .
-            frontendNews(1, $session['langid']) . "\n" .
-            $this->generateALink('OlderEvents', $this->texts['OlderEventsLink']) . "\n" .
+    global $twig;
+      
+    $news = "<h2>" . $this->texts['News'] . "</h2>" . PHP_EOL .
+            "<div class='content'>" . PHP_EOL .
+            frontendNews(1, $session['langid']) . PHP_EOL .
+            $this->generateALink('OlderEvents', $this->texts['OlderEventsLink']) . PHP_EOL .
             "</div>";
-    return $news;
+
+    $twigTemplate = $twig->createTemplate($news);
+    return $twigTemplate->render($this->args);
   }
 
   protected function generateArgs(array &$args): void
