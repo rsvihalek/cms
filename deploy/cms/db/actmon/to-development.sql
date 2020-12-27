@@ -227,3 +227,8 @@ INSERT INTO Html (Name, Content)
 	VALUES ('ErrorUnknownCoupon','{% if request.lang == ''en'' %}
 The coupon passed is unknown and cannot be applied{% else %}
 Zadaný kupón je neznámý a nemůže být aplikován{% endif %}');
+
+INSERT INTO Html (Name, Content)
+	VALUES ('ErrorContentAlreadyExists','{% if request.lang == ''en'' %}
+Content node ''{{ content }}'' already exists and cannot be created again{% else %}
+Obsahový uzel ''{{ content }}'' již existuje a nemůže být znovu vytvořen{% endif %}');

@@ -79,6 +79,19 @@ class AdminTest(PhpTest):
         )
         contentId = 1000
 
+        # do not allow to create content node with same name
+        post = [
+            'name=TestNew',
+            'script=',
+            'parameters=0',
+        ]
+        self.Page(
+            resource='/cs/administrace/obsah',
+            subDirectory='content-alreadyexists',
+            action='create',
+            post=post
+        )
+
         # create czech template
         self.Page(
             resource='/cs/administrace/obsah/sablona/{}/1'.format(contentId),

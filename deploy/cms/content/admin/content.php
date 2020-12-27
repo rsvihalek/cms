@@ -27,11 +27,30 @@ class PageAdminContent extends PageAdmin
       $script =     $environment->getParam('script');
       $parameters = $environment->getParam('parameters');
 
+      $escapedName = sqlEscapeString($name);
       $escapedScript = sqlEscapeString($script);
+
+      $select = sprintf("SELECT Id FROM Content " .
+                        "WHERE Name='%s'",
+                        $escapedName);
+      $result = sqlSelect($select);
+      $row = sqlFetchRow($result);
+      sqlFreeResult($result);
+
+      // check for already existing content
+      if ($row)
+      {
+        $args = [
+          'content' => $name
+        ];
+        $this->notify(Verbosity::Error, 'ErrorContentAlreadyExists', $args);
+        return true;
+      }
+
       $insert = sprintf("INSERT INTO Content(Name, Script, Parameters) " .
                         "VALUES ('%s', %s, %d)",
-                        sqlEscapeString($name),
-                        empty($script) ? 'NULL' : "'$escapedScript'",
+                        $escapedName,
+                        sqlNullString($script),
                         $parameters);
       sqlExecute($insert);
 
