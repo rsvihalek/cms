@@ -8,6 +8,6 @@
  *  author: Roman Svihalek
  */
 
-$version['label'] =    'v7.2';
-$version['released'] = '2020-12-27';
+$version['label'] =    'v7.3';
+$version['released'] = '2021-01-09';
 ?>
