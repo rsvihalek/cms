@@ -9,5 +9,5 @@
  */
 
 $version['label'] =    'v7.2';
-$version['released'] = '2021-01-01';
+$version['released'] = '2020-12-27';
 ?>

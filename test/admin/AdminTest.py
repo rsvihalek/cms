@@ -68,6 +68,7 @@ class AdminTest(PhpTest):
         # create new content
         post = [
             'name=TestNew',
+            'type=1',
             'script=',
             'parameters=0',
         ]
@@ -82,6 +83,7 @@ class AdminTest(PhpTest):
         # do not allow to create content node with same name
         post = [
             'name=TestNew',
+            'type=1',
             'script=',
             'parameters=0',
         ]
@@ -143,6 +145,20 @@ class AdminTest(PhpTest):
             resource='/cs/administrace/obsah/uzel/{}'.format(contentId),
             subDirectory='content-remuri',
             action='delpath',
+            post=post
+        )
+
+        # save content node changes
+        post = [
+            'name=TestNew',
+            'type=2',
+            'script=new-script.php',
+            'parameters=0',
+        ]
+        self.Page(
+            resource='/cs/administrace/obsah/uzel/{}'.format(contentId),
+            subDirectory='content-save',
+            action='save',
             post=post
         )
 

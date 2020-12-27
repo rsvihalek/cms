@@ -28,13 +28,15 @@ class PageAdminContentPage extends PageAdmin
     if ($action == 'save')
     {
       $name =       $environment->getParam('name');
+      $type =       $environment->getParam('type');
       $script =     $environment->getParam('script');
       $parameters = $environment->getParam('parameters');
 
       $escapedScript = sqlEscapeString($script);
-      $update = sprintf("UPDATE Content SET Name='%s', Script=%s, Parameters=%d " .
+      $update = sprintf("UPDATE Content SET Name='%s', Type=%d, Script=%s, Parameters=%d " .
                         "WHERE Id=%d",
                         sqlEscapeString($name),
+                        $type,
                         empty($script) ? 'NULL' : "'$escapedScript'",
                         $parameters,
                         $this->id);
@@ -134,7 +136,7 @@ class PageAdminContentPage extends PageAdmin
     // call parent implementation
     $output = parent::generateAdminBody();
 
-    $select = sprintf("SELECT c.Name, c.Script, c.Parameters " .
+    $select = sprintf("SELECT c.Name, c.Type, c.Script, c.Parameters " .
                       "FROM Content c " .
                       "WHERE c.Id=%d",
                       $this->id);
@@ -142,12 +144,14 @@ class PageAdminContentPage extends PageAdmin
     if ($row = sqlFetchRow($result))
     {
       $name =       $row['Name'];
+      $type =       $row['Type'];
       $script =     $row['Script'];
       $parameters = $row['Parameters'];
 
       $content = [
         'id' =>         $this->id,
         'name' =>       $name,
+        'type' =>       $type,
         'script' =>     $script,
         'parameters' => $parameters,
       ];

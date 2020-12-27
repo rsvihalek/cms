@@ -24,6 +24,7 @@ class PageAdminContent extends PageAdmin
     if ($action == 'create')
     {
       $name =       $environment->getParam('name');
+      $type =       $environment->getParam('type');
       $script =     $environment->getParam('script');
       $parameters = $environment->getParam('parameters');
 
@@ -47,9 +48,10 @@ class PageAdminContent extends PageAdmin
         return true;
       }
 
-      $insert = sprintf("INSERT INTO Content(Name, Script, Parameters) " .
-                        "VALUES ('%s', %s, %d)",
+      $insert = sprintf("INSERT INTO Content(Name, Type, Script, Parameters) " .
+                        "VALUES ('%s', %d, %s, %d)",
                         $escapedName,
+                        $type,
                         sqlNullString($script),
                         $parameters);
       sqlExecute($insert);
@@ -67,7 +69,7 @@ class PageAdminContent extends PageAdmin
     $output = parent::generateAdminBody();
 
     $contents = [];
-    $select = sprintf("SELECT c.Id, c.Name, c.Script, c.Parameters " .
+    $select = sprintf("SELECT c.Id, c.Name, c.Type, c.Script, c.Parameters " .
                       "FROM Content c " .
                       "ORDER BY c.Name ASC");
     $result = sqlSelect($select);
@@ -76,12 +78,14 @@ class PageAdminContent extends PageAdmin
     {
       $id =         $row['Id'];
       $name =       $row['Name'];
+      $type =       $row['Type'];
       $script =     $row['Script'];
       $parameters = $row['Parameters'];
 
       $content = [
         'id' =>         $id,
         'name' =>       $name,
+        'type' =>       $type,
         'script' =>     $script,
         'parameters' => $parameters,
       ];

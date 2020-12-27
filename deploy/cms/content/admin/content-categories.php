@@ -15,8 +15,6 @@ class PageAdminContentCategories extends PageAdmin
   public function __construct()
   {
     parent::__construct();
-  
-    //$this->texts['Content'] = '';
   }
   
   public function handleAdminAction(string $action): bool
@@ -39,9 +37,24 @@ class PageAdminContentCategories extends PageAdmin
     {
       $category = $environment->getParam('category');
 
+      sqlBeginTransaction();
+
+      // delete category paths
+      $delete = sprintf("DELETE FROM ContentCategoryPath WHERE CategoryId=%d",
+                        $category);
+      sqlExecute($delete);
+
+      // delete category announcements
+      $delete = sprintf("DELETE FROM Announcement WHERE CategoryId=%d",
+                        $category);
+      sqlExecute($delete);
+
+      // delete main category record
       $delete = sprintf("DELETE FROM ContentCategory WHERE Id=%d",
                         $category);
       sqlExecute($delete);
+
+      sqlCommitTransaction();
 
       return true;
     }
@@ -72,7 +85,7 @@ class PageAdminContentCategories extends PageAdmin
     sqlFreeResult($result);
 
     $args = [
-        'categories' => $categories
+      'categories' => $categories
     ];
     $output .= $this->renderTemplate('admin/content-categories.html.twig', $args);
     return $output;
