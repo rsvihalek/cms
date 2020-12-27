@@ -205,3 +205,25 @@ UPDATE Content SET Type=3 WHERE Id IN (91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 
 
 DROP TABLE Redirect;
 DROP TABLE RedirectDestination;
+
+INSERT INTO Html (Name, Content)
+	VALUES ('ErrorLoginFailed','{% if request.lang == ''en'' %}
+Unable to login, specified e-mail address is unknown or the password is wrong
+{% else %}
+Přihlášení selhalo, uvedená e-mailová adresa je neznámá nebo zadané heslo je neplatné
+{% endif %}');
+
+INSERT INTO Html (Name, Content)
+	VALUES ('InfoPasswordChanged','{% if request.lang == ''en'' %}
+Password has been successsfully changed{% else %}
+Heslo bylo úspěšně změněno{% endif %}');
+
+INSERT INTO Html (Name, Content)
+	VALUES ('InfoContactChanged','{% if request.lang == ''en'' %}
+Billing information has been successsfully changed{% else %}
+Kontaktní informace byly úspěšně změněny{% endif %}');
+
+INSERT INTO Html (Name, Content)
+	VALUES ('ErrorUnknownCoupon','{% if request.lang == ''en'' %}
+The coupon passed is unknown and cannot be applied{% else %}
+Zadaný kupón je neznámý a nemůže být aplikován{% endif %}');

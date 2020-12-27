@@ -102,6 +102,7 @@ class AccountTest(PhpTest):
             newPassword2='third'
         )
         self.Logout()
+        self.Login(userEmail, 'second', 'login-wrongpswd')
         self.Login(userEmail, 'third')
 
         # change account's contact information

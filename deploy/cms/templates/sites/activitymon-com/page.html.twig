@@ -145,6 +145,9 @@
                     <div class="field-items">
                       <div class="field-item even" property="content:encoded">
                         <h1 class='page-title'>{{ title }}</h1>
+{% for notification in notifications %}
+                        <p>{{ notification.text }}</p>
+{% endfor %}
 {{ body|raw }}
                       </div>
                     </div>

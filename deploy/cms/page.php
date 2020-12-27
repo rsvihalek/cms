@@ -19,6 +19,13 @@ $function = new \Twig\TwigFunction('page_title', function ($title) {
 });
 $twig->addFunction($function);
 
+abstract class Verbosity
+{
+    const Information = 2;
+    const Warning =     3;
+    const Error =       4;
+}
+
 class ScriptPage extends Script
 {
   private $page = null;
@@ -82,6 +89,7 @@ class Page extends ScriptOutput
   protected $template = '';
   protected $templateName = '';  
   protected $downloadurl = '';
+  protected $notifications = [];
   protected $args = [];
 
   protected $texts = array(
@@ -127,6 +135,7 @@ class Page extends ScriptOutput
       'advertisement' => $advertisement,
       'index' =>         $index,
       'leftpane' =>      $leftpane,
+      'notifications' => $this->notifications,
       'version' =>       $label,
       'downloadurl' =>   $this->downloadurl,
     ];
@@ -327,6 +336,26 @@ class Page extends ScriptOutput
   protected function loginForm(): string
   {
     return $this->renderTemplate('account/login.html.twig');
+  }
+
+  protected function notify(int $verbosity, $templatename, $args=[])
+  {
+    global $twig;
+
+    // load template
+    $texts = [
+      $templatename => ''
+    ];
+    frontendLoadHtml($texts);
+
+    $twigTemplate = $twig->createTemplate($texts[$templatename]);
+    $text = $twigTemplate->render($args);
+
+    $notification = [
+      'verbosity' => $verbosity,
+      'text' =>      $text,
+    ];
+    array_push($this->notifications, $notification);
   }
 }
 

@@ -33,14 +33,18 @@ class PageAccountLogin extends PageAccount
 
       if (sessionLogin($user, $password))
       {
-          $sessionid = $session['id'];
-          $userid =    $session['userid'];
+        $sessionid = $session['id'];
+        $userid =    $session['userid'];
 
-          // redirect to the account summary
-          $url = path('Account');
-          $this->setHttpHeader("Location: $url", TRUE, 303);
+        // redirect to the account summary
+        $url = path('Account');
+        $this->setHttpHeader("Location: $url", TRUE, 303);
 
-          logInformation("Session $sessionid created for $user user ($userid)");
+        logInformation("Session $sessionid created for $user user ($userid)");
+      }
+      else
+      {
+        $this->notify(Verbosity::Error, 'ErrorLoginFailed');
       }
       return;
     }

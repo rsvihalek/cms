@@ -12,14 +12,9 @@ include_once(__DIR__ . '/page.php');
 
 class PageAccountSettings extends PageAccount
 {
-  private $errormsg = '';
-
   public function __construct()
   {
     parent::__construct();
-
-    $this->texts['DifferentPswd'] = '';
-    $this->texts['DifferentOldPswd'] = '';
   }
 
   public function handleAction($action)
@@ -40,7 +35,7 @@ class PageAccountSettings extends PageAccount
       if ($newpassword1 != $newpassword2)
       {
         logInformation("Rejecting password change request, different new passwords");
-        $this->errormsg = $this->texts['DifferentPswd'];
+        $this->notify(Verbosity::Error, 'DifferentPswd');
         return;
       }
 
@@ -55,7 +50,7 @@ class PageAccountSettings extends PageAccount
       if (strtolower($pswdmd5) != strtolower($row['PasswordMd5']))
       {
         logInformation("Rejecting password change request, invalid password specified");
-        $this->errormsg = $this->texts['DifferentOldPswd'];
+        $this->notify(Verbosity::Error, 'DifferentOldPswd');
         return;
       }
 
@@ -63,6 +58,8 @@ class PageAccountSettings extends PageAccount
 
       $update = "UPDATE AccountUser SET PasswordMd5=UNHEX('" . $pswdmd5 . "') WHERE Id=" . $session['userid'];
       sqlExecute($update);
+
+      $this->notify(Verbosity::Information, 'InfoPasswordChanged');
       return;
     }
 
@@ -77,6 +74,8 @@ class PageAccountSettings extends PageAccount
 
       // update account invoice information
       $this->updateAccountBilling($accountBilling);
+
+      $this->notify(Verbosity::Information, 'InfoContactChanged');
       return;
     }
 
@@ -87,7 +86,6 @@ class PageAccountSettings extends PageAccount
   protected function generateAccountBody(): string
   {
     $args = [
-      'errormsg' => $this->errormsg,
       'contact' =>  $this->invoiceContact()
     ];
 

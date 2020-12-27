@@ -13,10 +13,7 @@
 {%   set ChangePassword = 'Změnit heslo' %}
 {%   set UpdateContact = 'Aktualizovat kontaktní údaje' %}
 {% endif %}
-{{ page_title(PageTitle) }}{% if errormsg|length > 0 %}
-<p>{{ errormsg|raw }}</p>
-{% endif %}
-<form id="password" name="password" action="{{ path('AccountSettings') }}" method="post">
+{{ page_title(PageTitle) }}<form id="password" name="password" action="{{ path('AccountSettings') }}" method="post">
   <input type="hidden" id="action" name="action" value="changepwd" />
 
   <table>

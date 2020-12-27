@@ -52,7 +52,9 @@ class PageShopCart extends PageShopBase
 
       if (empty($row))
       {
-        logWarning('Unknown coupon applied: ' . $coupon);
+        logWarning("Unknown coupon specified: $coupon");
+
+        $this->notify(Verbosity::Error, 'ErrorUnknownCoupon');
       }
       else
       {

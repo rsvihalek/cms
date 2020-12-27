@@ -11,10 +11,7 @@
 {%   set Password2 = 'Heslo znovu' %}
 {%   set Register = 'Vytvořit účet' %}
 {% endif %}
-{{ page_title(PageTitle) }}{% if errormsg|length > 0 %}
-<h3>{{ errormsg|raw }}</h3>
-{% endif %}
-{% if email|length > 0 %}
+{{ page_title(PageTitle) }}{% if email|length > 0 %}
 {% if session.lang == 'en' %}
 <p>Confirmation e-mail has been sent to the {{ email }} e-mail address. To create user account click on the link inside of it.</p>
 

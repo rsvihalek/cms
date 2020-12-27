@@ -16,15 +16,10 @@ include_once(__DIR__ . '/../../confirmation.php');
 class PageAccountRegistration extends PageAccount
 {
   private $email = '';
-  private $errormsg = '';
 
   public function __construct()
   {
     parent::__construct();
-
-    $this->texts['DiffPasswords'] = '';
-    $this->texts['EmailRegistered'] = '';
-    $this->texts['EmailInvalid'] = '';
   }
 
   public function handleAction($action)
@@ -40,14 +35,14 @@ class PageAccountRegistration extends PageAccount
       // check for valid e-mail address
       if (!actmonIsEmail($user))
       {
-        $this->errormsg = $this->texts['EmailInvalid'];
+        $this->notify(Verbosity::Error, 'EmailInvalid');
         return;
       }
 
       // check for different passwords
       if ($password != $password2)
       {
-        $this->errormsg = $this->texts['DiffPasswords'];
+        $this->notify(Verbosity::Error, 'DiffPasswords');
         return;
       }
 
@@ -64,7 +59,7 @@ class PageAccountRegistration extends PageAccount
       }
       else
       {
-        $this->errormsg = $this->texts['EmailRegistered'];
+        $this->notify(Verbosity::Error, 'EmailRegistered');
       }
       
       return;
@@ -77,10 +72,8 @@ class PageAccountRegistration extends PageAccount
   protected function generateBody(): string
   {
     $args = [
-      'errormsg' => $this->errormsg,
       'email' => $this->email
     ];
-
     return $this->renderTemplate('account/registration.html.twig', $args);
   }
 }
