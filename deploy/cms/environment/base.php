@@ -18,7 +18,7 @@ class Environment
 {
   protected $httpHost       = 'undefined.cz';
   protected $remoteAddr     = '0.0.0.0';
-  protected $https          = 1;
+  protected $https          = true;
   protected $requestMethod  = '';
   protected $requestUri     = '';
   protected $httpReferer    = '';

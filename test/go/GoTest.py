@@ -19,6 +19,11 @@ class GoTest(PhpTest):
     def _Invoke(self, context):
 
         redirects = {
+            'facebook':
+            {
+                'actual': ['facebook']
+            },
+
             'activation':
             {
                 'both': ['activation']
@@ -79,7 +84,8 @@ class GoTest(PhpTest):
 
             'support':
             {
-                'both': ['support', 'contact', 'news'],
+                'both':     ['support', 'contact', 'news'],
+                'obsolete': ['help'],
             },
 
             'issue-avast':
@@ -182,6 +188,7 @@ class GoTest(PhpTest):
 
         definition = {
             'directory':  subDirectory,
+            'scheme':     'http',
             'hostpath':   'deploy/cms/sites/activitymon.com/go/',
             'host':       site,
             'uri':        '/',

@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8" />
-  <title>Uninstall Survey Sent | www.ActivityMon.com</title>
+  <title>ActivityMon Workstation/Server/Terminal Server Uninstall Survey | www.ActivityMon.com</title>
   <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/account/v1/styles.css" />
   <link rel="icon" type="image/png" href="https://static.activitymon.com/account/favicon.ico" />
   <meta name="copyright" content="(c) Copyright 2008 - 2021 Roman Svihalek, ActivityMon Software" />
@@ -23,7 +23,7 @@
         <div id="site-description">The Ultimate Monitoring Solution</div>
       </h1>
       </td><td class="headeraccount">
-        <a href="/cs/formular/odinstalace/odeslat"><img width='12' src='https://static.activitymon.com/flags48/czech_republic.png' />&nbsp;Česky</a>&nbsp;&nbsp;
+        <a href="/cs/dotaznik/odinstalace"><img width='12' src='https://static.activitymon.com/flags48/czech_republic.png' />&nbsp;Česky</a>&nbsp;&nbsp;
         <a href="/en/account/login">Login</a>&nbsp;&nbsp;
         <a href="/en/account/registration">Create Account</a>
     <br /><br />
@@ -69,8 +69,31 @@
                   <div class="field field-name-body field-type-text-with-summary field-label-hidden">
                     <div class="field-items">
                       <div class="field-item even" property="content:encoded">
-                        <h1 class='page-title'>Uninstall Survey Sent</h1>
-<p>Thank you for submitting the uninstall, if the e-mail was provided we will contact you as soon as possible.</p>
+                        <h1 class='page-title'>ActivityMon Workstation/Server/Terminal Server Uninstall Survey</h1>
+<form action='/en/survey/uninstall/submit' method='post'>
+  <input type='hidden' id='action' name='action' value='submit' />
+  <input type='hidden' id='product' name='product' value='commercial' />
+
+  <input type='radio' id='reason1' name='reason' value='expired' />
+  <label for='reason1'>Trial period has expired</label><br />
+
+  <input type='radio' id='reason2' name='reason' value='features' />
+  <label for='reason1'>I need features I have not found in the product (please, specify which one)</label><br />
+
+  <input type='radio' id='reason3' name='reason' value='problem' />
+  <label for='reason1'>I have got troubles with the product (please, specify the problem)</label><br />
+
+  <input type='radio' id='reason4' name='reason' value='other' />
+  <label for='reason1'>Other (please, specify the reason)</label><br />
+
+  <label for='email'>E-mail address:</label><br />
+  <input type='text' id='email' name='email' /><br />
+
+  <label for='additional'>Additional information:</label><br />
+  <textarea id='additional' name='additional' cols='60' rows='5'></textarea><br />
+
+  <input type='submit' value='Submit' />
+</form>
                       </div>
                     </div>
                   </div>

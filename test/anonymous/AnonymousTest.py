@@ -52,7 +52,8 @@ class AnonymousTest(PhpTest):
         sessionUuid = '473ffa69badb4980987a904c3da021a0'
         self.PrepareSessionUuid(sessionUuid)
         self.Page(
-            resource='/cs/neznama/stranka',
+            resource='/cs/oceneni',
+            #resource='/cs/neznama/stranka',
             subDirectory='cs-page-not-found'
         )
         self.Page(
@@ -139,11 +140,15 @@ class AnonymousTest(PhpTest):
         self.Page('/en/support', 'en-support')
 
         self.Page(
-            resource='/en/history/version20',
+            resource='/en/history/version-2-0',
             subDirectory='en-history'
         )
         self.Page(
-            resource='/cs/history/version20',
+            resource='/en/history/version-2-0/',
+            subDirectory='en-history'
+        )
+        self.Page(
+            resource='/cs/history/version-2-0',
             subDirectory='cs-history'
         )
 
@@ -169,8 +174,8 @@ class AnonymousTest(PhpTest):
 
         # uninstall surveys
         self.Page(
-            resource='/cs/formular/odinstalace',
-            subDirectory='cs-form-uninstall'
+            resource='/cs/dotaznik/odinstalace',
+            subDirectory='cs-survey-uninstall'
         )
 
         post = [
@@ -180,15 +185,15 @@ class AnonymousTest(PhpTest):
             "additional=Jste naprosto uzasni.",
         ]
         self.Page(
-            resource='/cs/formular/odinstalace/odeslat',
-            subDirectory='cs-form-uninstall-send',
+            resource='/cs/dotaznik/odinstalace/odeslat',
+            subDirectory='cs-survey-uninstall-send',
             action='submit',
             post=post
         )
 
         self.Page(
-            resource='/en/form/uninstall',
-            subDirectory='en-form-uninstall'
+            resource='/en/survey/uninstall',
+            subDirectory='en-survey-uninstall'
         )
         post = [
             "product=parental",
@@ -197,8 +202,8 @@ class AnonymousTest(PhpTest):
             "additional=Jste naprosto uzasni.",
         ]
         self.Page(
-            resource='/en/form/uninstall/submit',
-            subDirectory='en-form-uninstall-send',
+            resource='/en/survey/uninstall/submit',
+            subDirectory='en-survey-uninstall-send',
             action='submit',
             post=post
         )

@@ -79,7 +79,7 @@ function scriptByUri($uri, $https=true)
 
   // TODO: check path for invalid characters
 
-  $path = ltrim($originalpath, '/');
+  $path = ltrim(rtrim($originalpath, '/'), '/');
 
   // obtain language
   $langid = $site['deflangid'];
@@ -129,7 +129,7 @@ function scriptByUri($uri, $https=true)
   $select = sprintf("SELECT c.Id, c.Name, c.Script, c.Parameters, c.Type, ccp.PathType, ccp.Http " .
                     "FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id " .
                     "LEFT OUTER JOIN SiteFrontendCategory sfc ON ccp.CategoryId=sfc.CategoryId " .
-                    "WHERE (sfc.SiteId=%d) AND (c.Type IN (1, 3)) AND ((%s)) " .
+                    "WHERE (sfc.SiteId=%d) AND (c.Type IN (1, 3)) AND Published AND ((%s)) " .
                     #"AND (ccp.LanguageId=%d OR ccp.LanguageId IS NULL) " .
                     "ORDER BY sfc.Priority ASC LIMIT 1",
                     $site['id'],
