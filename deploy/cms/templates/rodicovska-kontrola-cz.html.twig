@@ -19,6 +19,8 @@
 {%   set AdministrationDesc = 'CMS administration pages...' %}
 {%   set FooterRights = 'All Rights Reserved' %}
 {%   set FooterCookies = 'This web site uses cookies - by browsing this website you acknowledge cookies using and confirming it' %}
+{%   set WithVat = 'including VAT' %}
+{%   set WithoutVat = 'without VAT' %}
 {% else %}
 {%   set Registration = 'Vytvořit účet' %}
 {%   set Login = 'Přihlásit se' %}
@@ -40,6 +42,8 @@
 {%   set AdministrationDesc = 'Stránky administrace CMS...' %}
 {%   set FooterRights = 'veškerá práva vyhrazena' %}
 {%   set FooterCookies = 'Tento webový server používá cookies a další nástroje pro sledování pohybu uživatele - používáním těchto stránek berete uvedené na vědomí a s použitím těchto nástrojů a cookies souhlasíte' %}
+{%   set WithVat = 'včetně DPH' %}
+{%   set WithoutVat = 'bez DPH' %}
 {% endif %}
 <!doctype html>
 <html>
@@ -87,8 +91,8 @@
 {% endif %}
     <br /><br />
       <a href='{{ path('ShopCart') }}'><img src='https://static.activitymon.com/img/cart/48.png' align='right' width='40' />
-      {{ session.carttotalvat }} {{ texts.WithVat }}<br />
-      {{ session.carttotal }} {{ texts.WithoutVat }}</a>
+      {{ session.carttotalvat }} {{ WithVat }}<br />
+      {{ session.carttotal }} {{ WithoutVat }}</a>
       </td></tr></table>
 <!--      <div class="clear"></div> -->
     </header>

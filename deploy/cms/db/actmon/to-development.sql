@@ -6,3 +6,7 @@
 UPDATE ContentCategoryPath SET LanguageId=0 WHERE LanguageId IS NULL;
 UPDATE ContentCategoryPath SET Http=1 WHERE Id IN(265);
 UPDATE ContentCategoryPath SET Http=1 WHERE Id IN(226, 250, 267, 227, 228, 229, 230, 223, 224, 249, 225, 303, 264, 233, 234, 236, 235, 237, 239, 245, 277, 244, 238, 278, 241, 242, 266, 243, 231, 232, 246, 247, 248);
+
+DELETE FROM Html WHERE Name IN ('OlderEventsLink', 'Validity', 'Updates', 'Months');
+DROP TABLE ScriptText;
+--DELETE FROM ScriptText WHERE Variable IN ('Computer1', 'Computer2', 'Computer5', 'User1', 'User2', 'User5', 'NeverExpires', 'WithoutVat', 'WithVat');

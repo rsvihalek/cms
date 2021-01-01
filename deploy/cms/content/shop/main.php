@@ -2,7 +2,7 @@
 /*
  *  Shop main page
  *
- *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *  (c) Copyright 2019 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -48,13 +48,6 @@ class PageShop extends PageShopBase
     return $this->renderTemplate('shop/main.html.twig', $args);
   }
 
-  private function generatePrice($price, $langid): string
-  {
-    $pricevat = round($price * (1 + VAT), 2, PHP_ROUND_HALF_UP);
-    return frontendMoney($pricevat, $langid) . " " . $this->texts['WithVat'] . "<br />" .
-           frontendMoney($price, $langid) . " " . $this->texts['WithoutVat'];
-  }
-  
   private function productCategory(int $categoryid)
   {
     global $session;
@@ -69,44 +62,34 @@ class PageShop extends PageShopBase
               "ORDER BY Subscription DESC, Months DESC, ProductId ASC";
     $result = sqlSelect($select);
 
-    $row = sqlFetchRow($result);
-    if (!empty($row))
+    if ($row = sqlFetchRow($result))
     {
       $categoryrow = [];
       do {
 
         // obtain product data
-        $guid = $row['Guid'];
-        $name = $row['Name'];
+        $guid =         $row['Guid'];
+        $name =         $row['Name'];
         $subscription = $row['Subscription'];
-        $months = $row['Months'];
-        $unitid = $row['ProductUnitId'];
-        $boxurl = $row['BoxUrl'];
+        $months =       $row['Months'];
+        $unitid =       $row['ProductUnitId'];
+        $boxurl =       $row['BoxUrl'];
 
         // obtain name of the product
         $label = $this->productLabel($name, $subscription, $months);
 
         // obtain product updates
-        $params['%MONTHS%'] = $months;
-        $months = $this->texts['Months'];
-        actmonReplace($months, $params);
-        $params['%UPDATES%'] = $months;
+        $updates = $months;
 
         // obtain product validity
         if ($subscription)
         {
-          $params['%VALIDITY%'] = $params['%UPDATES%'];
+          $validity = $updates;
         }
         else
         {
-          $params['%VALIDITY%'] = $this->texts['NeverExpires'];
+          $validity = null;
         }
-
-        $validity = $this->texts['Validity'];
-        actmonReplace($validity, $params);
-
-        $updates = $this->texts['Updates'];
-        actmonReplace($updates, $params);
 
         // generate product prices table
         $select = "SELECT Price, MinLicenses, MaxLicenses FROM ProductPrice " .
@@ -118,8 +101,7 @@ class PageShop extends PageShopBase
         $min = null;
         $max = null;
 
-        $pricerow = sqlFetchRow($priceresult);
-        while (!empty($pricerow))
+        while ($pricerow = sqlFetchRow($priceresult))
         {
           // obtain price details
           $price =       $pricerow['Price'];
@@ -135,15 +117,15 @@ class PageShop extends PageShopBase
             $max = $maxlicenses;
           }
 
+          $pricevat = round($price * (1 + VAT), 2, PHP_ROUND_HALF_UP);
           $pricelistrow = [
-            'min' => $minlicenses,
-            'max' => $maxlicenses,
-            'units' => $this->texts[frontendUnits($maxlicenses, $unitid)],
-            'amount' => $this->generatePrice($price, $session['langid'])
+            'min' =>     $minlicenses,
+            'max' =>     $maxlicenses,
+            'units' =>   frontendUnits($maxlicenses, $unitid),
+            'base' =>    frontendMoney($price),
+            'withvat' => frontendMoney($pricevat)
           ];
           array_push($pricelist, $pricelistrow);
-
-          $pricerow = sqlFetchRow($priceresult);
         }
 
         // just 3 products on the line
@@ -165,8 +147,7 @@ class PageShop extends PageShopBase
         ];
         array_push($categoryrow, $product);
 
-        $row = sqlFetchRow($result);
-      } while (!empty($row));
+      } while ($row = sqlFetchRow($result));
 
       array_push($categoryrows, $categoryrow);
     }

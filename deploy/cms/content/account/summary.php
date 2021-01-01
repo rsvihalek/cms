@@ -150,15 +150,6 @@ class PageAccountSummary extends PageAccount
       $boxurl =         $row['BoxUrl'];
       $setupproductid = $row['SetupProductId'];
 
-      if (empty($validuntil))
-      {
-        $validuntil = $this->texts['NeverExpires'];
-      }
-      else
-      {
-        $validuntil = frontendDate($validuntil);
-      }
-
       // generate table of downloads for the activation key
       $setups = [];
       $select = sprintf("SELECT sv.Label AS Build, DATE(sr.Released) AS Released, srf.SetupUrl " .
@@ -192,7 +183,7 @@ class PageAccountSummary extends PageAccount
         'producttype' => $producttype,
         'licenses' =>    $licenses,
         'updateuntil' => frontendDate($updateuntil),
-        'validuntil' =>  $validuntil,
+        'validuntil' =>  empty($validuntil) ? null : frontendDate($validuntil),
         'setups' =>      $setups
       ];
       array_push($actkeys, $actkey);

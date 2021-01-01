@@ -2,7 +2,7 @@
 /*
  *  Shop page base class
  *
- *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *  (c) Copyright 2019 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -32,9 +32,6 @@ class PageShopBase extends PageContact
     $this->texts['Subscription3'] = '';
     $this->texts['Subscription6'] = '';
     $this->texts['Subscription12'] = '';
-    $this->texts['Validity'] = '';
-    $this->texts['Updates'] = '';
-    $this->texts['Months'] = '';
   }
 
   protected function licenseType($subscription, $months): string

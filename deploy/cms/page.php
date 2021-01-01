@@ -2,7 +2,7 @@
 /*
  *  Page base class
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -92,10 +92,7 @@ class Page extends ScriptOutput
   protected $notifications = [];
   protected $args = [];
 
-  protected $texts = array(
-    'OlderEventsLink' => '',
-    'News' => '',
-  );
+  protected $texts = [];
   protected $links = [];
 
   public function __construct($title='', $template='')
@@ -144,25 +141,9 @@ class Page extends ScriptOutput
 
   public function loadLocalizedTexts(): void
   {
-    global $environment;
     global $session;
 
     frontendLoadHtml($this->texts);
-
-    $select = "SELECT Variable, Text FROM " .
-              "ScriptText st " .
-              "WHERE LanguageId IS NULL OR LanguageId=" . $session['langid'];
-    $result = sqlSelect($select);
-
-    while ($row = sqlFetchRow($result))
-    {
-        $variable = $row['Variable'];
-        $text =     $row['Text'];
-
-        $this->texts[$variable] = $text;
-    }
-    sqlFreeResult($result);
-    frontendWarnEmpty($this->texts);
 
     if (sizeof($this->links) > 0)
     {
@@ -194,10 +175,17 @@ class Page extends ScriptOutput
     global $session;
     global $twig;
       
-    $news = "<h2>" . $this->texts['News'] . "</h2>" . PHP_EOL .
+    $news = "{% if session.lang == 'en' %}" . PHP_EOL .
+            "{% set News = 'News' %}" . PHP_EOL .
+            "{% set OlderEvents = 'Older events...' %}" . PHP_EOL .
+            "{% else %}" . PHP_EOL .
+            "{% set News = 'Novinky' %}" . PHP_EOL .
+            "{% set OlderEvents = 'Starší události...' %}" . PHP_EOL .
+            "{% endif %}" . PHP_EOL .
+            "<h2>{{ News }}</h2>" . PHP_EOL .
             "<div class='content'>" . PHP_EOL .
             frontendNews(1, $session['langid']) . PHP_EOL .
-            $this->generateALink('OlderEvents', $this->texts['OlderEventsLink']) . PHP_EOL .
+            $this->generateALink('OlderEvents', '{{ OlderEvents }}') . PHP_EOL .
             "</div>";
 
     $twigTemplate = $twig->createTemplate($news);

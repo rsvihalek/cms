@@ -17,6 +17,8 @@
 {%   set Licenses = 'Number of licenses' %}
 {%   set Updates = 'Updates until' %}
 {%   set Validity = 'Valid until' %}
+{%   set Forever = 'forever' %}
+{%   set ConfirmCancelOrder = 'Do you really want to cancel the order?' %}
 {% else %}
 {%   set PageTitle = 'Souhrn' %}
 {%   set AvailableActKeys = 'Vlastněné aktivační klíče' %}
@@ -36,6 +38,8 @@
 {%   set Licenses = 'Počet licencí' %}
 {%   set Updates = 'Aktualizace do' %}
 {%   set Validity = 'Platnost do' %}
+{%   set Forever = 'navždy' %}
+{%   set ConfirmCancelOrder = 'Opravdu chcete zrušit objednávku?' %}
 {% endif %}
 {{ page_title(PageTitle) }}{% if orders|length == 0 and subscriptions|length == 0 and actkeys|length == 0 %}
 <p>Zatím tu nemáte aktivní žádné naše produkty, ale stačí navštívit náš <a href='{{ path('Shop') }}'>online obchod</a>
@@ -45,7 +49,7 @@ nebo si zdarma nějaký náš produkt vyzkoušet.</p>
 <script>
 function cancelOrder(orderguid)
 {
-  if (confirm("Opravdu chcete zrušit objednávku?"))
+  if (confirm("{{ ConfirmCancelOrder }}"))
   {
     //window.location.pathname = '/summary.php';
     window.location.search = 'action=cancelorder&amp;purchase=' + orderguid;
@@ -96,7 +100,12 @@ function cancelOrder(orderguid)
     <td>
       {{ Licenses }}: {{ actkey.licenses }}<br />
       {{ Updates }}: {{ actkey.updateuntil }}<br />
-      {{ Validity }}: {{ actkey.validuntil }}</td>
+{% if actkey.validuntil %}
+{%   set ActKeyValidity = actkey.validuntil %}
+{% else %}
+{%   set ActKeyValidity = Forever %}
+{% endif %}
+      {{ Validity }}: {{ ActKeyValidity }}</td>
     <td><a href='{{ path('DownloadActKey') }}/{{ actkey.uuid|lower }}'>{{ actkey.full }}</a></td>
     <td>{% for setup in actkey.setups %}<a href='{{ setup.url }}'>{{ setup.build }} ({{ setup.released }})</a><br />{% endfor %}</td>
     </tr>

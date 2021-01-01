@@ -1,11 +1,25 @@
 {% if session.lang == 'en' %}
 {%   set PageTitle = 'Online Shop' %}
+{%   set Validity = 'License validity' %}
+{%   set Forever = 'forever' %}
+{%   set Updates = 'Updates' %}
+{%   set Months = 'months' %}
 {%   set ToCart = 'Add To Cart' %}
 {%   set PricePerLicense = 'Price Per License' %}
+{%   set WithVat = 'including VAT' %}
+{%   set WithoutVat = 'without VAT' %}
+{%   set Units = {'Computer1': 'computer', 'Computer2': 'computers', 'Computer5': 'computers', 'User1': 'user', 'User2': 'users', 'User5': 'users' } %}
 {% else %}
 {%   set PageTitle = 'Online Obchod' %}
+{%   set Validity = 'Platnost licence' %}
+{%   set Forever = 'navždy' %}
+{%   set Updates = 'Aktualizace' %}
+{%   set Months = 'měsíců' %}
 {%   set ToCart = 'Přidat do košíku' %}
 {%   set PricePerLicense = 'Cena za licenci' %}
+{%   set WithVat = 'včetně DPH' %}
+{%   set WithoutVat = 'bez DPH' %}
+{%   set Units = {'Computer1': 'počítač', 'Computer2': 'počítače', 'Computer5': 'počítačů', 'User1': 'uživatel', 'User2': 'uživatelé', 'User5': 'uživatelů' } %}
 {% endif %}
 {{ texts.ShareIt|raw }}
 {{ page_title(PageTitle) }}
@@ -17,8 +31,13 @@
     <td class="invisible"><table class="product">
     <tr><th>{{ product.label }}</th></tr>
     <tr><td><img src="{{ product.boxurl }}" /></td></tr>
-    <tr><td>{{ product.validity }}</td></tr>
-    <tr><td>{{ product.updates }}</td></tr>
+{% if product.validity %}
+{%   set ProductValidity = product.validity ~ ' ' ~ Months %}
+{% else %}
+{%   set ProductValidity = Forever %}
+{% endif %}
+    <tr><td>{{ Validity }}: {{ ProductValidity }}</td></tr>
+    <tr><td>{{ Updates }}: {{ product.updates }} {{ Months }}</td></tr>
     <tr><td>
     <form action="{{ path('ShopCart') }}" method="post">
       <input type="hidden" id="action" name="action" value="tocart" />
@@ -29,7 +48,13 @@
     </td></tr>
     <tr><td><table><caption>{{ PricePerLicense }}</caption>
 {% for price in product.pricelist %}
-      <tr><td>{{ price.min }}{% if price.min < price.max%} - {{price.max }}{% endif %} {{ price.units }}</td><td>{{ price.amount|raw }}</td></tr>
+      <tr>
+        <td>{{ price.min }}{% if price.min < price.max%} - {{price.max }}{% endif %} {{ Units[price.units] }}</td>
+        <td>
+          {{ price.withvat|raw }} {{ WithVat }}<br />
+          {{ price.base|raw }} {{ WithoutVat }}
+        </td>
+      </tr>
 {% endfor %}
     </table></td></tr>
     </table></td>

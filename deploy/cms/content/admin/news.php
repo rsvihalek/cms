@@ -23,17 +23,9 @@ class PageAdminNews extends PageAdmin
     parent::__construct();
   }
 
-  public function title(): string
-  {
-    return $this->texts['News'];
-  }
-
   protected function generateAdminBody(): string
   {
-    // call parent implementation
-    $output = parent::generateAdminBody();
-  
-    $output .= "<table>\n";
+    $output = "<table>\n";
     $output .= "<tr><th></th><th></th></tr>\n";
     $output .= "<tr><td>" . newsBlock(1, 2) . "</td>\n";
     $output .= "<td>" . newsBlock(1, 1) . "</td></tr>\n";

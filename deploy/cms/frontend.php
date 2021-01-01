@@ -261,6 +261,8 @@ function frontendLoadHtml(&$html, $langid = null): void
     $html[$name] = $content;
   }
   sqlFreeResult($result);
+
+  frontendWarnEmpty($html);
 }
 
 function frontendAntivirGuides()

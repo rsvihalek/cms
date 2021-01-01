@@ -4,12 +4,16 @@
 {%   set InvoiceContacts = 'Enter Invoicing Information >' %}
 {%   set ApplyCoupon = 'Apply Coupon' %}
 {%   set EmptyCart = 'Your cart is empty.' %}
+{%   set WithVat = 'including VAT' %}
+{%   set WithoutVat = 'without VAT' %}
 {% else %}
 {%   set PageTitle = 'Krok 1 ze 3 - nákupní košík' %}
 {%   set BackToShop = '< Zpět do obchodu' %}
 {%   set InvoiceContacts = 'Zadat fakturační údaje >' %}
 {%   set ApplyCoupon = 'Aplikovat kupón' %}
 {%   set EmptyCart = 'Váš nákupní košík je prázdný.' %}
+{%   set WithVat = 'včetně DPH' %}
+{%   set WithoutVat = 'bez DPH' %}
 {% endif %}
 {{ texts.ShareIt|raw }}
 {{ page_title(PageTitle) }}
@@ -17,8 +21,8 @@
 {% if cart.items|length == 0 %}
 <h3>{{ EmptyCart }}</h3>
 {% else %}
-<h3>{{ cart.totalvat }} {{ texts.WithVat }}<br />
-{{ cart.total }} {{ texts.WithoutVat }}</h3><br />
+<h3>{{ cart.totalvat }} {{ WithVat }}<br />
+{{ cart.total }} {{ WithoutVat }}</h3><br />
 
 <div class='cart'><table class='cart'>
 {% for item in cart.items %}
