@@ -2,7 +2,7 @@
 /*
  *  Raw independent functions
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -21,6 +21,7 @@ function rawDumpDb($user, $password, $database, $dumpFile): void
 function rawBackupDatabases(): string
 {
   global $environment;
+  global $request;
 
   $currentDateTime = $environment->getCurrentDateTime();
   $dateString = $currentDateTime->format('Y-m-d');
@@ -67,6 +68,30 @@ function rawBackupDatabases(): string
 
     $itemPath = $environment->getPathBlobs() . $item;
     $zip->addFile($itemPath, 'blobs/' . $item);
+  }
+
+  // add responses to the ZIP archive
+  if (!empty($request))
+  {
+    $items = scandir($environment->getPathOutput());
+    foreach ($items as $item)
+    {
+      if (($item == '.') || ($item == '..') || ($item == '.gitignore'))
+      {
+        continue;
+      }
+
+      $requestid = intval(pathinfo($item, PATHINFO_FILENAME));
+      if ($requestid >= $request['id'])
+      {
+        continue;
+      }
+
+      $itemPath = $environment->getPathOutput() . $item;
+      $zip->addFile($itemPath, 'responses/' . $item);
+  
+      array_push($filesToDelete, $itemPath);
+    }
   }
 
   $zip->close();
