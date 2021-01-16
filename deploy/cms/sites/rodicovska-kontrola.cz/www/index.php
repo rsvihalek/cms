@@ -8,5 +8,9 @@
  *  author: Roman Svihalek
  */
 
+$site = [
+  'dns' => 'rodicovska-kontrola.cz'
+];
+
 include_once('../../uri.php');
 ?>

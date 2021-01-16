@@ -193,7 +193,7 @@ class frontendActivitiesPage extends Page
         // show account users
         foreach ($this->users as $user)
         {
-          $pane .= "<option value='" . $userid . "'";
+          $pane .= "<option value='" . $user['id'] . "'";
           if ($this->userid == $user['id'])
           {
             $pane .= " selected";

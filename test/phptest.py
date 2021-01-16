@@ -188,7 +188,7 @@ class PhpTest(object):
 
         definition = {
             'directory': subDirectory,
-            'hostpath':  'deploy/cms/sites/activitymon.com/www/',
+            #'hostpath':  'deploy/cms/sites/activitymon.com/www/',
             'method':    method,
             'scheme':    scheme,
             'uri':       resource,

@@ -11,9 +11,16 @@ class AnonymousTest(PhpTest):
         self.SetCurrentTime(dateTime)
         self.SetRemoteAddr('10.11.12.13')
 
-        # test IP address ban
+        # test unknown site handling
         sessionUuid = '683346acd83b4369872511f3a1997065'
         self.PrepareSessionUuid(sessionUuid)
+        self.Host('advsoft.activitymon.com')
+        self.Home(
+            subDirectory='advsoft'
+        )
+
+        # test IP address ban
+        self.Host('www.activitymon.com')
         self.Page(
             resource='/wp-login.php',
             subDirectory='ban-ip'

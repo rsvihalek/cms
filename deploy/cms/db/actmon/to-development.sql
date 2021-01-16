@@ -10,3 +10,15 @@ UPDATE ContentCategoryPath SET Http=1 WHERE Id IN(226, 250, 267, 227, 228, 229, 
 DELETE FROM Html WHERE Name IN ('OlderEventsLink', 'Validity', 'Updates', 'Months');
 DROP TABLE ScriptText;
 --DELETE FROM ScriptText WHERE Variable IN ('Computer1', 'Computer2', 'Computer5', 'User1', 'User2', 'User5', 'NeverExpires', 'WithoutVat', 'WithVat');
+
+DELETE FROM SiteFrontend WHERE SiteId IN (1163, 157);
+
+UPDATE SiteFrontendCategory SET Priority=100 WHERE Id=28;
+UPDATE SiteFrontendCategory SET Priority=90 WHERE Id=27;
+UPDATE SiteFrontendCategory SET Priority=80 WHERE Id=26;
+--DELETE FROM SiteFrontendCategory WHERE Id=22;
+
+INSERT INTO Announcement(CategoryId, Visible, Created, LanguageId, Text)
+VALUES(8, 1, '2021-02-01', 1, 'Stránky Rodicovska-kontrola.cz byly zprovozněny');
+INSERT INTO test.Announcement(CategoryId, Visible, Created, LanguageId, Text)
+VALUES(8, 1, '2021-02-01', 2, 'Site Rodicovska-kontrola.cz has been created');

@@ -2,7 +2,7 @@
 /*
  *  Script base class
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -81,28 +81,40 @@ class Script extends ScriptOutput
   
     if (empty($site))
     {
+      $site = [];
+    }
+
+    // obtain site DNS from the request host
+    if (!array_key_exists('dns', $site))
+    {
       $host = strtolower($environment->getHttpHost());
       if (substr($host, 0, 4) == 'www.')
       {
         $host = substr($host, 4);
       }
+      $site['dns'] = $host;
+    }
   
+    // obtain frontend site details
+    if (!array_key_exists('id', $site))
+    {
       $select = "SELECT s.Id, HEX(s.Hash) AS Hash, sf.Label, sf.DefaultLanguageId, sf.PageTemplate, sf.GoogleAnalyticsId " .
                 "FROM SiteFrontend sf LEFT OUTER JOIN Site s ON sf.SiteId=s.Id " .
-                "WHERE s.Dns='" . sqlEscapeString($host) . "'";
+                "WHERE s.Dns='" . sqlEscapeString($site['dns']) . "'";
       $result = sqlSelect($select);
       $row = sqlFetchRow($result);
       sqlFreeResult($result);
   
       if (empty($row))
       {
+        $host = $site['dns'];
         logCritical("Unknown site: $host");
         $environment->exitScript(500);
       }
       else
       {
         $site['id'] =           $row['Id'];
-        $site['dns'] =          $host;
+        //$site['dns'] =          $host;
         $site['hash'] =         $row['Hash'];
         $site['label'] =        $row['Label'];
         $site['deflangid'] =    $row['DefaultLanguageId'];

@@ -5,6 +5,9 @@ class ActivitiesTest(PhpTest):
     def __init__(self):
         super(ActivitiesTest, self).__init__('activities')
 
+        self.groupDefinition['hostpath'] = 'deploy/cms/sites/rodicovska-kontrola.cz/www/'
+        self.groupDefinition['host'] = 'www.rodicovska-kontrola.cz'
+
     def _Invoke(self, context):
 
         dateTime = datetime.datetime(2020, 10, 8, 23, 58, 37)
