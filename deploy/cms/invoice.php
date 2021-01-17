@@ -2,7 +2,7 @@
 /*
  *  Invoice encapsulation
  *
- *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *  (c) Copyright 2018 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -32,7 +32,7 @@ class invoice
   public $items = [];
   public $vatsummary = [];
 
-  public function __construct ($invoiceUuid)
+  public function __construct($invoiceUuid)
   {
     //parent::__construct();
 
@@ -47,11 +47,7 @@ class invoice
     $row = sqlFetchRow($result);
     sqlFreeResult($result);
 
-    if (empty($row))
-    {
-      $this->initObsolete();
-    }
-    else
+    if ($row)
     {
       // obtain invoice details
       $this->id =             $row['Id'];
@@ -88,8 +84,7 @@ class invoice
 
       //$pricetotalvat = 0;
       $index = 0;
-      $row = sqlFetchRow($result);
-      while (!empty($row))
+      while ($row = sqlFetchRow($result))
       {
         array_push($this->items, $row);
         //$this->items[$index++] = $row;
@@ -112,8 +107,6 @@ class invoice
           $this->vatsummary[$vat] = 0;
         }
         $this->vatsummary[$vat] += $rowprice;
-
-        $row = sqlFetchRow($result);
       }
       sqlFreeResult($result);
     }
@@ -135,112 +128,15 @@ class invoice
     return $row;
   }
 
-  private function initObsolete()
-  {
-    $select = "SELECT Id, Type, LanguageId, IssueDate, VatDate, ExpireDate, Payed, Email, Phone, FirstName, LastName, Company, " .
-              "Street, City, Zip, State, Country, RegistrationId, VatId, VariableSymbol " .
-              "FROM Invoice WHERE Guid=UNHEX('" . $this->uuid . "')";
-    $result = sqlSelect($select);
-
-    $row = sqlFetchRow($result);
-    if (!empty($row))
-    {
-      // obtain invoice details
-      $this->id =             $row['Id'];
-      $this->variablesymbol = $row['VariableSymbol'];
-      $this->type =           $row['Type'];
-      $this->langid =         $row['LanguageId'];
-      $this->issuedate =      $row['IssueDate'];
-      $this->vatdate =        $row['VatDate'];
-      $this->duedate =        $row['ExpireDate'];
-      $this->payed =          $row['Payed'];
-
-      $this->receiver = [
-        'FirstName' => $row['FirstName'],
-        'LastName' =>  $row['LastName'],
-        'Name' =>      $row['FirstName'] . " " . $row['LastName'],
-        'Company' =>   $row['Company'],
-        'Street' =>    $row['Street'],
-        'Zip' =>       $row['Zip'],
-        'City' =>      $row['City'],
-        'State' =>     $row['State'],
-        'Country' =>   $row['Country'],
-        'TaxId' =>     $row['RegistrationId'],
-        'VatId' =>     $row['VatId'],
-        'Email' =>     $row['Email'],
-        'Phone' =>     $row['Phone']
-      ];
-    }
-    sqlFreeResult($result);
-
-    $select = "SELECT Label, Quantity, Price, Vat FROM InvoiceItem " .
-              "WHERE InvoiceGuid=UNHEX('" . $this->uuid . "') " .
-              "ORDER BY Id ASC";
-    $result = sqlSelect($select);
-
-    //$pricetotalvat = 0;
-    $index = 0;
-    $row = sqlFetchRow($result);
-    while (!empty($row))
-    {
-      $this->items[$index++] = $row;
-
-      // obtain invoice item information
-      //$label =    $row['Label'];
-      $quantity = $row['Quantity'];
-      $price =    $row['Price'];
-      $vat =      $row['Vat'];
-
-      $rowprice = $quantity * $price;
-      $rowvat = $rowprice * $vat;
-      $rowpricevat = $rowprice + $rowvat;
-
-      $this->pricetotal += $rowprice;
-      $this->pricetotalvat += $rowpricevat;
-
-      if (!array_key_exists($vat, $this->vatsummary))
-      {
-        $this->vatsummary[$vat] = 0;
-      }
-      $this->vatsummary[$vat] += $rowprice;
-
-      $row = sqlFetchRow($result);
-    }
-    sqlFreeResult($result);
-
-    // fill issuer
-    $this->issuer = [
-      'FirstName' => FIRST_NAME,
-      'LastName' =>  LAST_NAME,
-      'Name' =>      FIRST_NAME . " " . LAST_NAME . ", " . COMPANY,
-      'Company' =>   '',
-      'Street' =>    STREET,
-      'Zip' =>       ZIP,
-      'City' =>      CITY,
-      'State' =>     STATE,
-      'Country' =>   COUNTRY,
-      'TaxId' =>     REGISTRATION_ID,
-      'VatId' =>     VAT_ID,
-      'Email' =>     E_MAIL,
-      'Phone' =>     PHONE
-    ];
-  }
-
-  public function generatePdf(): string
-  {
-    $pdf = new InvoicePdf($this);
-    return $pdf->generate();
-  }
-
-  public function updatePdf(): string
+  private function generatePdf(): array
   {
     global $environment;
 
-    // delete previous invoice files
-    $delete = sprintf("DELETE FROM InvoiceFile " .
-                      "WHERE InvoiceUuid=0x%s AND Generated",
-                      $this->uuid);
-    sqlExecute($delete);
+    // generate PDF
+    $invoicepdf = new InvoicePdf($this);
+    $pdf = [
+        'content' => $invoicepdf->generate()
+    ];
 
     // TODO: make the strings localizable
     if ($this->type == 1)
@@ -251,12 +147,15 @@ class invoice
     {
       $name = "faktura";
     }
-    $name .= "-$this->id.pdf"; 
+    $name .= "-$this->id.pdf";
+    $pdf['name'] = $name;
 
-    // generate new PDF for invoice
-    $pdf = $this->generatePdf();
-    $file = new FileContent($name, $pdf, 1);
+    // generate invoicee file UUID
     $invoiceFileUuid = $environment->generateUuid();
+    $pdf['fileuuid'] = $invoiceFileUuid;
+
+    // store generated PDF
+    $file = new FileContent($name, $pdf['content'], 1);
     $insert = sprintf("INSERT INTO InvoiceFile(Uuid, InvoiceUuid, FileNamedId, `Order`, Generated) " .
                       "VALUES(0x%s, 0x%s, %d, %d, %d)",
                       $invoiceFileUuid,
@@ -269,11 +168,52 @@ class invoice
     return $pdf;
   }
 
-  public function getFilesContent()
+  // not used, updatePdf() is called to generate PDF
+/*  public function getPdf(): string
+  {
+    $select = sprintf("SELECT HEX(f.HashSha1) AS HashSha1 " .
+                      "FROM InvoiceFile invf LEFT OUTER JOIN FileNamed fn ON invf.FileNamedId=fn.Id " .
+                      "LEFT OUTER JOIN File f ON fn.FileId=f.Id " .
+                      "WHERE invf.Generated AND invf.InvoiceUuid=0x%s",
+                      $this->uuid);
+    $result = sqlSelect($select);
+    $row = sqlFetchRow($result);
+    sqlFreeResult($result);
+
+    if ($row)
+    {
+      $hash = $row['HashSha1'];
+      // TODO: load file content
+    }
+    else
+    {
+      $pdf = $this->generatePdf();
+    }
+
+    return $pdf;
+  }*/
+
+  public function updatePdf(): array
+  {
+    // delete previous invoice files
+    $delete = sprintf("DELETE FROM InvoiceFile " .
+                      "WHERE InvoiceUuid=0x%s AND Generated",
+                      $this->uuid);
+    sqlExecute($delete);
+
+    return $this->generatePdf();
+  }
+
+  public function filesAsAttachments()
+  {
+    $attachments = [];
+    $this->filesToAttachmentsArray($attachments);
+    return $attachments;
+  }
+
+  public function filesToAttachmentsArray(&$attachments)
   {
     global $environment;
-
-    $files = [];
 
     $select = sprintf("SELECT fn.Name, f.Size, HEX(f.HashSha1) AS HashSha1 " .
                       "FROM InvoiceFile invf LEFT OUTER JOIN FileNamed fn ON invf.FileNamedId=fn.Id " .
@@ -283,8 +223,7 @@ class invoice
                       $this->uuid);
     $result = sqlSelect($select);
 
-    $row = sqlFetchRow($result);
-    while (!empty($row))
+    while ($row = sqlFetchRow($result))
     {
       $name = $row['Name'];
       $size = $row['Size'];
@@ -296,13 +235,11 @@ class invoice
       $content = fread($file, $size);
       fclose($file);
 
-      $files[$name] = $content;
-
-      $row = sqlFetchRow($result);
+      $attachments[$name] = $content;
     }
     sqlFreeResult($result);
 
-    return $files;
+    return $attachments;
   }
 }
 ?>

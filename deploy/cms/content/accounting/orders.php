@@ -2,7 +2,7 @@
 /*
  *  Orders page
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -131,7 +131,7 @@ class PageAccountingOrders extends PageAccounting
       $to[$email] = (empty($firstname) && empty($lastname)) ? '' : $firstname . ' ' . $lastname;
       $params['%SYMBOL%'] = $invoiceId;
       $params['%PRICE%'] = frontendMoney($pricetotalvat);
-      $attachments[$invoiceId . '-faktura.pdf'] = $pdf;
+      $attachments[$pdf['name']] = $pdf['content'];
       mailSendTemplate($to, 'MailCustomInvoice', $session['langid'], $params, $attachments);
   
       //sqlCommitTransaction();
@@ -189,15 +189,12 @@ class PageAccountingOrders extends PageAccounting
                         $orderUuid);
       $result = sqlSelect($select);
 
-      $row = sqlFetchRow($result);
-      while (!empty($row))
+      while ($row = sqlFetchRow($result))
       {
         $invoiceUuid = $row['Uuid'];
 
         $invoicepdf = new invoice($invoiceUuid);
         $invoicepdf->updatePdf();
-
-        $row = sqlFetchRow($result);
       }
       sqlFreeResult($result);
 

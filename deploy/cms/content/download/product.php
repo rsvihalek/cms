@@ -2,7 +2,7 @@
 /*
  *  Product setup download page base class
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -96,7 +96,10 @@ class PageDownloadProduct extends PageDownloadBase
     }
     sqlFreeResult($result);
 
-    $this->downloadurl = $row['SetupUrl'];
+    $this->download = [
+      'name' => 'Setup.exe', // TODO: replace wwith real file name
+      'url' =>  $row['SetupUrl']
+    ];
 
     // generate antivir guides
     $antiviruses = [];

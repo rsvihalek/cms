@@ -164,16 +164,24 @@ class ShopTest(PhpTest):
             subDirectory='contact'
         )
 
+        proformaPdfUuid = '3bb0fefdde92498a83cdb75e7f36a23d'
         self.Order(
             purchaseUuid='c61a2cb47b0348b89f639441df4d7a62',
             proformaUuid='add7bf73fc46499899a63b4368eef000',
-            proformaPdfUuid='3bb0fefdde92498a83cdb75e7f36a23d',
+            proformaPdfUuid=proformaPdfUuid,
             subDirectory='order'
         )
 
-        # cancel the order from the home page
         self.AccountSummary()
 
+        # download proforma invoice
+        self.Page(
+            resource='/cs/ke-stazeni/faktura/' + proformaPdfUuid,
+            subDirectory='proforma-download',
+            extension='pdf'
+        )
+
+        # cancel the order from the home page
         post = [
             'action=cancelorder',
             'purchase=c61a2cb47b0348b89f639441df4d7a62'

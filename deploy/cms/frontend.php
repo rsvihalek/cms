@@ -10,19 +10,6 @@
 
 include_once(__DIR__ . '/db.php');
 
-function frontendRedirect($title, $redirecturl)
-{
-  global $environment;
-  
-  $head = '<meta http-equiv="Refresh" content="0; url=' . $redirecturl . '" />\n';
-  frontendHeader($title);
-
-  echo('<p>Please follow <a href="' . $redirecturl . '">this link</a>.</p>');
-
-  frontendFooter();
-  $environment->exitScript(307);
-}
-
 function frontendNews($visibility, $langid)
 {
   global $site;

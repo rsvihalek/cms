@@ -64,7 +64,7 @@ function cancelOrder(orderguid)
   <th width="5">{# frontendEchoText('Ordered'); #}</th></tr>
 {% for order in orders %}
   <tr>
-    <td><a href='{{ path('DownloadInvoice') }}/{{ order.proforma.uuid|lower }}'><img src='https://static.activitymon.com/img/pdf/64.png' width='32' />{{ order.proforma.id }}</a></td>
+    <td><a href='{{ path('DownloadInvoice') }}/{{ order.proforma.pdfuuid|lower }}'><img src='https://static.activitymon.com/img/pdf/64.png' width='32' />{{ order.proforma.id }}</a></td>
     <td>{{ order.created }}</td>
     <td>{% for product in order.products %}{{ product.label }}{% if not loop.last %}<br />{% endif %}{% endfor %}</td>
     <td>{{ order.totalvat }}</td>

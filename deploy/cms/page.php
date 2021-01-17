@@ -88,7 +88,7 @@ class Page extends ScriptOutput
   protected $title = '';
   protected $template = '';
   protected $templateName = '';  
-  protected $downloadurl = '';
+  protected $download = null;
   protected $notifications = [];
   protected $args = [];
 
@@ -134,8 +134,11 @@ class Page extends ScriptOutput
       'leftpane' =>      $leftpane,
       'notifications' => $this->notifications,
       'version' =>       $label,
-      'downloadurl' =>   $this->downloadurl,
     ];
+    if ($this->download)
+    {
+      $args['download'] = $this->download;
+    }
     $this->renderTemplateToOutput($site['pagetemplate'], $args);
   }
 

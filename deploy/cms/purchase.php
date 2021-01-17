@@ -93,7 +93,8 @@ function purchasePayed($purchaseguid)
     $params['%PRICE%'] = frontendMoney($invoicepdf->pricetotalvat);
 
     // generate invoice PDF
-    $attachments['faktura-' . $invoicepdf->id . '.pdf'] = $invoicepdf->updatePdf();
+    $pdf = $invoicepdf->updatePdf();
+    $attachments[$pdf['name']] = $pdf['content'];
   }
 
   // process purchase items
@@ -243,7 +244,7 @@ function purchaseCancel($purchaseguid, $sendmail)
       $invoiceguid = $row['Uuid'];
       $invoice = new invoice($invoiceguid);
 
-      $attachments = $invoice->getFilesContent();
+      $attachments = $invoice->filesAsAttachments();
 
       $email = $invoice->receiver['Email'];
       $to[$email] = $invoice->receiver['FirstName'] . " " . $invoice->receiver['LastName'];

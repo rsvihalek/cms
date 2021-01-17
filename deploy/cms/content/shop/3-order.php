@@ -2,7 +2,7 @@
 /*
  *  Order page
  *
- *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *  (c) Copyright 2019 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -149,7 +149,7 @@ class PageShopOrder extends PageShopBase
     $to[$email] = $firstname . " " . $lastname;
     $params['%SYMBOL%'] = $orderId;
     $params['%PRICE%'] = frontendMoney($pricetotalvat);
-    $attachments['proforma-' . $orderId . '.pdf'] = $pdf;
+    $attachments[$pdf['name']] = $pdf['content'];
     mailSendTemplate($to, 'MailOrder', $session['langid'], $params, $attachments);
 
     $issuer = $invoice->issuer;
@@ -157,8 +157,11 @@ class PageShopOrder extends PageShopBase
     $issuer['IBAN'] = IBAN;
     $issuer['BIC'] = BIC;
     
-    $url = path('DownloadInvoice') . '/' . strtolower($this->invoiceUuid);
-    $this->downloadurl = $url;
+    $url = path('DownloadInvoice') . '/' . strtolower($pdf['fileuuid']);
+    $this->download = [
+      'name' => $pdf['name'],
+      'url' =>  $url
+    ];
 
     $items = [];
     foreach($invoice->items as $invoiceItem)

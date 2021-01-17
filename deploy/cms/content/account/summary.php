@@ -2,7 +2,7 @@
 /*
  *  Account summary page
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -41,8 +41,10 @@ class PageAccountSummary extends PageAccount
     global $session;
 
     // generate list of orders with no payment
-    $select = "SELECT HEX(p.Guid) AS PurchaseGuid, DATE(Timestamp) AS Ordered, HEX(i.Uuid) AS InvoiceUuid, i.Id AS InvoiceId " .
+    $select = "SELECT HEX(p.Guid) AS PurchaseGuid, DATE(Timestamp) AS Ordered, HEX(i.Uuid) AS InvoiceUuid, i.Id AS InvoiceId, " .
+              "HEX(ifl.Uuid) AS InvoicePdfUuid " .
               "FROM Purchase p INNER JOIN Invoice i ON (i.OrderUuid=p.Guid AND i.Type=1) " .
+              "LEFT OUTER JOIN InvoiceFile ifl ON (i.Uuid=ifl.InvoiceUuid AND ifl.Generated) " .
               "WHERE (AccountId=" . $account['id'] . ") AND (p.Payed IS NULL) AND (p.Canceled IS NULL) " .
               "ORDER BY Timestamp DESC";
     $result = sqlSelect($select);
@@ -53,10 +55,11 @@ class PageAccountSummary extends PageAccount
     {
       do {
         // obtain orders information
-        $purchaseguid = $row['PurchaseGuid'];
-        $ordered =      $row['Ordered'];
-        $invoiceUuid =  $row['InvoiceUuid'];
-        $invoiceid =    $row['InvoiceId'];
+        $purchaseguid =   $row['PurchaseGuid'];
+        $ordered =        $row['Ordered'];
+        $invoiceUuid =    $row['InvoiceUuid'];
+        $invoiceid =      $row['InvoiceId'];
+        $invoicePdfUuid = $row['InvoicePdfUuid'];
 
         $select = "SELECT Label, Quantity, Price, Vat FROM InvoiceItem " .
                   "WHERE InvoiceUuid=UNHEX('" . $invoiceUuid . "')";
@@ -64,8 +67,7 @@ class PageAccountSummary extends PageAccount
 
         $products = [];
         $pricetotalvat = 0;
-        $itemrow = sqlFetchRow($itemresult);
-        while (!empty($itemrow))
+        while ($itemrow = sqlFetchRow($itemresult))
         {
           $label =    $itemrow['Label'];
           $quantity = $itemrow['Quantity'];
@@ -78,14 +80,13 @@ class PageAccountSummary extends PageAccount
           array_push($products, $product);
 
           $pricetotalvat += $quantity * $price * (1 + $vat);
-
-          $itemrow = sqlFetchRow($itemresult);
         }
         sqlFreeResult($itemresult);
 
         $proforma = [
-          'uuid' => $invoiceUuid,
-          'id' => $invoiceid
+          'uuid' =>    $invoiceUuid,
+          'pdfuuid' => $invoicePdfUuid,
+          'id' =>      $invoiceid
         ];
 
         $order = [
@@ -98,8 +99,7 @@ class PageAccountSummary extends PageAccount
 
         array_push($orders, $order);
 
-        $row = sqlFetchRow($result);
-      } while (!empty($row));
+      } while ($row = sqlFetchRow($result));
     }
     sqlFreeResult($result);
 

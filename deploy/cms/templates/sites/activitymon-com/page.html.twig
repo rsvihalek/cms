@@ -217,7 +217,7 @@
   gtag('config', '{{ site.gaid }}');
 </script>
 
-{% if downloadurl %}
+{% if download is defined %}
 <script type="text/javascript">
 function download(filename, text) {
   var element = document.createElement('a');
@@ -233,7 +233,7 @@ function download(filename, text) {
 }
 
 // Start file download
-download("Setup.exe","{{ downloadurl|raw }}");
+download("{{ download.name }}","{{ download.url|raw }}");
 </script>
 
 {% endif %}
