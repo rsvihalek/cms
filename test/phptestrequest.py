@@ -113,6 +113,8 @@ class PhpTestRequest(object):
         cursor.execute(sql)
         request = cursor.fetchone()
         if request is None:
+            self.context.dbConnection.commit()
+            
             self.errorOutput.append('  !!! No request record found')
             self.succeeded = False
             return

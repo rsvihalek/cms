@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Pisemnost nazevSW="EPO MF ČR" verzeSW="41.20.2">
+<DPHDP3 verzePis="01.02">
+<VetaD c_okec="620100" ctvrt="4" d_poddp="13.01.2021" dapdph_forma="B" dokument="DP3" k_uladis="DPH" rok="2020" trans="A" typ_platce="P" />
+<VetaP c_orient="8" c_pop="831" c_telef="602686074" c_ufo="451" c_pracufo="2004" dic="7610184538" email="roman.svihalek@gmail.com" jmeno="Roman" naz_obce="PRAHA 4" prijmeni="Švihálek" psc="14000" sest_jmeno="Roman" sest_prijmeni="Švihálek" sest_telef="602686074" stat="ČESKÁ REPUBLIKA" typ_ds="F" ulice="Táborská" />
+<Veta1 dan23="81830" obrat23="389665" />
+<Veta4 odp_sum_nar="1684" odp_tuz23_nar="1684" pln23="8019" />
+<Veta6 dan_zocelk="81830" dano="0" dano_da="80146" dano_no="0" odp_zocelk="1684" />
+</DPHDP3>
+<Kontrola><Uzivatel jmeno="null" prijmeni="null" /><Soubor Delka="688" KC="3b2cabad5a15203090c319f23a706e88" Nazev="DPHDP3-7610184538-20210113-043211" c_ufo="451" /></Kontrola></Pisemnost>
