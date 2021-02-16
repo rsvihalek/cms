@@ -91,6 +91,28 @@ class ApiTest(PhpTest):
         }
         self.InvokePhpTest(testBackend)
 
+        # test resources queries
+        resources = [
+            'mssql32',
+            'mssql64',
+            'MsSql2012x86',
+            'MsSql2012x64',
+            'MsSql2014x86',
+            'MsSql2014x64',
+            'MsSql2019x64',
+        ]
+        for  resource in resources:
+            testResource = {
+                'directory':     'resource-{}'.format(resource),
+                'uri':           'resource.php',
+                'get':           [
+                    'res={}'.format(resource),
+                ],
+                'extension':     'xml',
+                'reqvalidation': False
+            }
+            self.InvokePhpTest(testResource)
+
     def ActivateTrial(self, subDirectory, year=2019, month=11, day=8, hour=16, minute=0, second=25):
         dateTime = datetime.datetime(year, month, day, hour, minute, second)
         self.SetCurrentTime(dateTime)

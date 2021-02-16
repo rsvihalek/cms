@@ -74,8 +74,8 @@ class actkey extends pdf
       $firstChapter = "děkujeme Vám, že jste si vybrali náš produkt " . $productName . " jako Vaše řešení pro sledování " .
                       "činností na domácích počítačích a věříme, že s ním budete spokojeni. Nebude-li Vám " .
                       "dostačovat počet zakoupených licencí, neváhejte nás kontaktovat na e-mailové adrese obchod@activitymon.com";
-      $downloadUrl =  "https://go.activitymon.com/?to=download-parental&lang=cs";
-      $installUrl =   "https://go.activitymon.com/?to=install-parental&lang=cs";
+      $downloadUrl =  "https://go.activitymon.com/cs/to/download-parental";
+      $installUrl =   "https://go.activitymon.com/cs/to/install-parental";
       break;
 
     case 'C':
@@ -83,8 +83,8 @@ class actkey extends pdf
       $firstChapter = "děkujeme Vám, že jste si vybrali náš produkt " . $productName . " jako řešení pro sledování " .
                       "činností na počítačích Vaší společnosti a věříme, že s ním budete spokojeni. Nebude-li Vám " .
                       "dostačovat počet zakoupených licencí, neváhejte nás kontaktovat na e-mailové adrese obchod@activitymon.com";
-      $downloadUrl =  "https://go.activitymon.com/?to=download-commercial&lang=cs";
-      $installUrl =   "https://go.activitymon.com/?to=install-commercial&lang=cs";
+      $downloadUrl =  "https://go.activitymon.com/cs/to/download-commercial";
+      $installUrl =   "https://go.activitymon.com/cs/to/install-commercial";
       break;
 
     case 'S':
@@ -92,8 +92,8 @@ class actkey extends pdf
       $firstChapter = "děkujeme Vám, že jste si vybrali náš produkt " . $productName . " jako řešení pro sledování " .
                       "činností na serverech Vaší společnosti a věříme, že s ním budete spokojeni. Nebude-li Vám " .
                       "dostačovat počet zakoupených licencí, neváhejte nás kontaktovat na e-mailové adrese obchod@activitymon.com";
-      $downloadUrl =  "https://go.activitymon.com/?to=download-commercial&lang=cs";
-      $installUrl =   "https://go.activitymon.com/?to=install-commercial&lang=cs";
+      $downloadUrl =  "https://go.activitymon.com/cs/to/download-commercial";
+      $installUrl =   "https://go.activitymon.com/cs/to/install-commercial";
       break;
 
     case 'T':
@@ -101,8 +101,8 @@ class actkey extends pdf
       $firstChapter = "děkujeme Vám, že jste si vybrali náš produkt " . $productName . " jako řešení pro sledování " .
                       "činností na serverech Vaší společnosti a věříme, že s ním budete spokojeni. Nebude-li Vám " .
                       "dostačovat počet zakoupených licencí, neváhejte nás kontaktovat na e-mailové adrese obchod@activitymon.com";
-      $downloadUrl =  "https://go.activitymon.com/?to=download-commercial&lang=cs";
-      $installUrl =   "https://go.activitymon.com/?to=install-commercial&lang=cs";
+      $downloadUrl =  "https://go.activitymon.com/cs/to/download-commercial";
+      $installUrl =   "https://go.activitymon.com/cs/to/install-commercial";
       break;
 
     }
@@ -183,13 +183,13 @@ class actkey extends pdf
                         $installUrl);
     
     $this->urlMultiCell("Podrobný návod jak program aktivovat naleznete zde:",
-                        "https://go.activitymon.com/?to=activation&lang=cs");
+                        "https://go.activitymon.com/cs/to/activation");
     
     $this->urlMultiCell("Zajistěte si odběr informací o novinkách produktů ActivityMon a využijte naplno možnosti, které Vám dávají aktualizace produktu, jenž jsou součástí zakoupené licence:",
-                        "https://go.activitymon.com/?to=news&lang=cs");
+                        "https://go.activitymon.com/cs/to/news");
     
     $this->urlMultiCell("V případě jakýchkoli dotazů, námětů nebo problémů, nás kontaktujte na e-mailové adrese podpora@activitymon.com nebo použijte formulář",
-                        "https://go.activitymon.com/?to=contact&lang=cs");
+                        "https://go.activitymon.com/cs/to/contact");
     $this->Ln();
 
     $text = "S pozdravem tým ActivityMon Software";

@@ -294,14 +294,12 @@ function scriptProcess(): void
   {
     logWarning($exception->getMessage());
   }
-
-  $environment->setHttpStatus($status);
-
   // send script headers to the client
   foreach($headers as $index => $header)
   {
     $environment->setHttpHeader($header);
   }
+  $environment->setHttpStatus($status);
 
   // send script's output to the client
   echo($output);
