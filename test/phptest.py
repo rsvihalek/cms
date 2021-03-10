@@ -85,6 +85,7 @@ class PhpTest(object):
         referer = definition['referer'] if 'referer' in definition else None
         remoteAddr = definition['remoteaddr']
         validateRequest = definition['reqvalidation']
+        validateResponseXml = definition['xmlvalidation']
 
         self.context.testCount += 1
 
@@ -116,7 +117,8 @@ class PhpTest(object):
             host=host,
             referer=referer,
             remoteAddr=remoteAddr,
-            validateRequest=validateRequest
+            validateRequest=validateRequest,
+            validateResponseXml=validateResponseXml
         )
         # TODO: the rest of method should be probably on the context
         test.Run()
@@ -162,8 +164,15 @@ class PhpTest(object):
     def SetRemoteAddr(self, remoteAddr):
         self.groupDefinition['remoteaddr'] = remoteAddr
 
-    def Page(self, resource, subDirectory, action=None, get=None, post=None, files=None, method=None, scheme='https',
-        referer=None, extension='htm'):
+    def Page(self, resource, subDirectory, action=None, get=None, post=None, files=None, method=None,
+        scheme='https', referer=None, extension='htm'):
+
+        definition = self.CreatePageDefinition(resource, subDirectory, action, get, post, files, method,
+            scheme, referer, extension)
+        self.InvokePhpTest(definition)
+
+    def CreatePageDefinition(self, resource, subDirectory, action=None, get=None, post=None, files=None,
+        method=None, scheme='https', referer=None, extension='htm'):
 
         testGet = []
         if get is not None:
@@ -204,7 +213,7 @@ class PhpTest(object):
         if referer is not None:
             definition['referer'] = referer
 
-        self.InvokePhpTest(definition)
+        return definition
 
     def Home(self, subDirectory='home', post=None):
         self.Page(
@@ -214,11 +223,15 @@ class PhpTest(object):
         )
 
     def AccountSummary(self, subDirectory='account-summary', post=None):
-        self.Page(
+
+        definition =  self.CreatePageDefinition(
             resource='/cs/ucet',
             subDirectory=subDirectory,
             post=post
         )
+        definition['xmlvalidation'] = False
+
+        self.InvokePhpTest(definition)
 
     def Login(self, user, password, subDirectory='login'):
         post = [

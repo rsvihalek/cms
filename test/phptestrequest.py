@@ -9,7 +9,8 @@ import test.utils
 class PhpTestRequest(object):
 
     def __init__(self, context, directory, basePath, method, scheme, requestUri, scriptPath, queryString, postData,
-        files, cookies, uuids, outputExtension, dateTime, authUser, userAgent, host, referer, remoteAddr, validateRequest):
+        files, cookies, uuids, outputExtension, dateTime, authUser, userAgent, host, referer, remoteAddr, validateRequest,
+        validateResponseXml):
 
         self.requestId = None
         self.context = context
@@ -32,6 +33,7 @@ class PhpTestRequest(object):
         self.remoteAddr = remoteAddr
         self.outputExtension = outputExtension
         self.validateRequest = validateRequest
+        self.validateResponseXml = validateResponseXml
 
         self.succeeded = True
         self.errorOutput = []
@@ -171,30 +173,31 @@ class PhpTestRequest(object):
                 self.errorOutput.append('  !!! There is no stored output')
                 self.succeeded = False
 
-        try:
-            if self.outputExtension == 'htm' or self.outputExtension == 'xml':
-                lines = open(self.outputGenerated, 'r', encoding='utf-8').readlines()[1:]
+        if self.validateResponseXml:
+            try:
+                if self.outputExtension == 'htm' or self.outputExtension == 'xml':
+                    lines = open(self.outputGenerated, 'r', encoding='utf-8').readlines()[1:]
 
-                xmlOutput = "".join(lines)
-                if len(xmlOutput) > 0:
-                    xmlOutput = xmlOutput.replace('&nbsp;', '')
-                    xmlOutput = xmlOutput.replace('&copy;', '(c)')
-                    xmlOutput = xmlOutput.replace('&reg;', '(r)')
-                    xmlOutput = xmlOutput.replace('script async', 'script')
-                    xmlOutput = xmlOutput.replace(' checked />', '/>')
-                    xmlOutput = xmlOutput.replace(' selected>', '>')
-                    xmlOutput = xmlOutput.replace('&aacute;', 'á')
-                    xmlOutput = xmlOutput.replace('&iacute;', 'í')
-                    xmlOutput = xmlOutput.replace('&scaron;', 'š')
+                    xmlOutput = "".join(lines)
+                    if len(xmlOutput) > 0:
+                        xmlOutput = xmlOutput.replace('&nbsp;', '')
+                        xmlOutput = xmlOutput.replace('&copy;', '(c)')
+                        xmlOutput = xmlOutput.replace('&reg;', '(r)')
+                        xmlOutput = xmlOutput.replace('script async', 'script')
+                        xmlOutput = xmlOutput.replace(' checked />', '/>')
+                        xmlOutput = xmlOutput.replace(' selected>', '>')
+                        xmlOutput = xmlOutput.replace('&aacute;', 'á')
+                        xmlOutput = xmlOutput.replace('&iacute;', 'í')
+                        xmlOutput = xmlOutput.replace('&scaron;', 'š')
 
-                    root = xml.dom.minidom.parseString(xmlOutput)
-                    self.ValidateTags(root, 'a', 'href')
-                    self.ValidateTags(root, 'img', 'src')
-                    self.ValidateTags(root, 'form', 'action')
+                        root = xml.dom.minidom.parseString(xmlOutput)
+                        self.ValidateTags(root, 'a', 'href')
+                        self.ValidateTags(root, 'img', 'src')
+                        self.ValidateTags(root, 'form', 'action')
 
-        except xml.parsers.expat.ExpatError as e:
-            self.errorOutput.append('  !!! XML parsing failed:' + str(e))
-            self.succeeded = False
+            except xml.parsers.expat.ExpatError as e:
+                self.errorOutput.append('  !!! XML parsing failed:' + str(e))
+                self.succeeded = False
 
     def ValidateTags(self, doc, tag, attribute):
         nodes = doc.getElementsByTagName(tag)

@@ -28,7 +28,8 @@ class Context(object):
             'scheme':        'https',
             'hostpath':      'php/sites/activitymon.com/www',
             'datetime':      '2019-10-17 22:45:00',
-            'reqvalidation': True
+            'reqvalidation': True,
+            'xmlvalidation': True
         }
 
         self.testCount = 0

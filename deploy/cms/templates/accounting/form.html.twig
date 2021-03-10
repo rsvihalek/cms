@@ -28,7 +28,7 @@
 </form>
 {% endif %}
 {% for file in files %}
-<form action='{{ links.AccountingForm }}/{{ uuid|lower }}' method='post'>
+<form method='post'>
   <a href='{{ links.AccountingFormFile }}/{{ file.uuid|lower }}'>{{ file.name }} ({{ file.size }}, {{ file.created }})</a>
   <input type='hidden' id='action' name='action' value='remfile' />
   <input type='hidden' id='uuid' name='uuid' value='{{ file.uuid|lower }}' />

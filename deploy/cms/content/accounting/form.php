@@ -115,12 +115,13 @@ class PageAccountingForm extends PageAccounting
       }
     }
 
+    $saved = $form->isSaved();
     $args = [
       'content' =>  $form->generateHtml(),
       'uuid' =>     $form->getUuid(),
-      'is_saved' => $form->isSaved(),
-      'saved' =>    $form->getSavedTimestamp(),
-      'name' =>     $form->getSavedName(),
+      'is_saved' => $saved,
+      'saved' =>    $saved ? $form->getSavedTimestamp() : null,
+      'name' =>     $saved ? $form->getSavedName() : null,
       'files' =>    $files
     ];
     $output .= $this->renderTemplate('accounting/form.html.twig', $args);

@@ -2,7 +2,7 @@
 /*
  *  Frontend web site page
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -40,6 +40,9 @@ class PageAdminContentSite extends PageAdmin
                         $categoryid);
       sqlExecute($insert);
 
+      // make sure the cache will be rebuilt
+      actmonCleanupCacheSites();
+
       return true;
     }
 
@@ -51,6 +54,9 @@ class PageAdminContentSite extends PageAdmin
                         "WHERE Id=%d",
                         $categoryid);
       sqlExecute($delete);
+
+      // make sure the cache will be rebuilt
+      actmonCleanupCacheSites();
 
       return true;
     }

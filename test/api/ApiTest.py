@@ -93,12 +93,15 @@ class ApiTest(PhpTest):
 
         # test resources queries
         resources = [
+            'cloud-parental',
+            'cloud-parental-moncore',
+
             'mssql32',
             'mssql64',
             'MsSql2012x86',
             'MsSql2012x64',
-            'MsSql2014x86',
-            'MsSql2014x64',
+            #'MsSql2014x86',
+            #'MsSql2014x64',
             'MsSql2019x64',
         ]
         for  resource in resources:

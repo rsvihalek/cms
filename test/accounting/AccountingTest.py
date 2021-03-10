@@ -188,6 +188,31 @@ class AccountingTest(PhpTest):
             subDirectory='form-vatreport'
         )
 
+        # add file to kontrolni hlaseni 2020-I
+        self.PrepareUuids([
+            '71d38d5b3dc340dd996a40536314d118', # form file
+        ])
+        files = [
+            'file1=prihlaseni.txt'
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/kontrolni-hlaseni/2020-i',
+            subDirectory='form-addfile',
+            action='addfile',
+            files=files
+        )
+
+        # remove added file
+        post = [
+            'uuid=71d38d5b3dc340dd996a40536314d118'
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/formular/d1aee4b248e64a4f82f5012c504fc420',
+            subDirectory='form_remfile',
+            action='remfile',
+            post=post
+        )
+
         # save the form
         post = [
             'name=zpackane priznani',
@@ -238,7 +263,7 @@ class AccountingTest(PhpTest):
         ]
         self.Page(
             resource='/cs/ucetnictvi/formular/672619df754a42858dd0537df6139e3b',
-            subDirectory='form-addfile',
+            subDirectory='form-addfilesaved',
             action='addfile',
             files=files
         )
@@ -256,7 +281,7 @@ class AccountingTest(PhpTest):
         ]
         self.Page(
             resource='/cs/ucetnictvi/formular/672619df754a42858dd0537df6139e3b',
-            subDirectory='form_remfile',
+            subDirectory='form_remfilesaved',
             action='remfile',
             post=post
         )

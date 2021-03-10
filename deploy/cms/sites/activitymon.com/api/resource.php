@@ -15,6 +15,18 @@ $resource = $environment->getParam('res');
 
 switch($resource)
 {
+    case 'cloud-parental':
+        $url = 'http://downloads.activitymon.com/2-2/RodicovskaKontrolaCz-2-2-0-177.exe';
+        $size = 12483872;
+        $version = '2.2.0.177';
+        break;
+
+    case 'cloud-parental-moncore':
+        $url = 'http://downloads.activitymon.com/2-2/MonCoreSetup-2-2-0-177.exe';
+        $size = 7094216;
+        $version = '2.2.0.177';
+        break;
+
     case 'mssql32':
         $url = 'http://downloads.activitymon.com/mssql/SQLEXPR2008_x86_ENU.exe';
         $size = 115763632;
@@ -39,7 +51,7 @@ switch($resource)
         $version = '0.0.0.0';
         break;
 
-    case 'MsSql2014x86':
+/*    case 'MsSql2014x86':
         $url = 'http://downloads.activitymon.com/mssql/SQLEXPR2014_x86_ENU.exe';
         $size = 168 * 1024 * 1024;
         $version = '0.0.0.0';
@@ -49,7 +61,7 @@ switch($resource)
         $url = 'http://downloads.activitymon.com/mssql/SQLEXPR2014_x64_ENU.exe';
         $size = 197 * 1024 * 1024;
         $version = '0.0.0.0';
-        break;
+        break;*/
 
     case 'MsSql2019x64':
         $url = 'http://downloads.activitymon.com/mssql/SQL2019-SSEI-Expr.exe';
