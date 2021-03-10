@@ -26,26 +26,26 @@
   <Description>WinRAR archiver</Description>
  </Module>
  <Process guid="7d87e28af44a4af9a2a0e6a7c0e3e6e1" id="4716" module="00000000000000005d00000000000000" service="7738ffd2aeaa46d09429eb4f8174e222" session="6c16e5ade4144021ac1c20139e549300" started="2019-05-25 13:03:03.909" startevnt="1" stopevnt="2" stopped="2019-05-25 13:05:04.576" />
- <Window guid="8d44fd9a8c65445c990cd65d7b509b83" hwnd="132544" process="7d87e28af44a4af9a2a0e6a7c0e3e6e1" started="2019-05-25 13:04:16.198" startevnt="0" stopevnt="2" stopped="2019-05-25 13:04:19.485" />
+ <Window guid="8d44fd9a8c65445c990cd65d7b509b83" process="7d87e28af44a4af9a2a0e6a7c0e3e6e1" started="2019-05-25 13:04:16.198" startevnt="0" stopevnt="2" stopped="2019-05-25 13:04:19.485" />
  <Caption timestamp="2019-05-25 13:04:16.198" window="8d44fd9a8c65445c990cd65d7b509b83">Enter password</Caption>
- <Window guid="0f0b867d323d4809b8700d0ffb35aa25" hwnd="918868" process="7d87e28af44a4af9a2a0e6a7c0e3e6e1" started="2019-05-25 13:04:32.142" startevnt="0" stopevnt="2" stopped="2019-05-25 13:04:39.902" />
+ <Window guid="0f0b867d323d4809b8700d0ffb35aa25" process="7d87e28af44a4af9a2a0e6a7c0e3e6e1" started="2019-05-25 13:04:32.142" startevnt="0" stopevnt="2" stopped="2019-05-25 13:04:39.902" />
  <Caption timestamp="2019-05-25 13:04:32.142" window="0f0b867d323d4809b8700d0ffb35aa25">WinRAR: Diagnostic messages</Caption>
- <Window guid="55437e3d3e7841dba25e95090f56cb5d" hwnd="198034" process="7d87e28af44a4af9a2a0e6a7c0e3e6e1" started="2019-05-25 13:04:47.296" startevnt="0" stopevnt="2" stopped="2019-05-25 13:04:52.693" />
+ <Window guid="55437e3d3e7841dba25e95090f56cb5d" process="7d87e28af44a4af9a2a0e6a7c0e3e6e1" started="2019-05-25 13:04:47.296" startevnt="0" stopevnt="2" stopped="2019-05-25 13:04:52.693" />
  <Caption timestamp="2019-05-25 13:04:47.296" window="55437e3d3e7841dba25e95090f56cb5d">Enter password</Caption>
- <Window guid="4a91c9e2ace947c1aeb268e5de977795" hwnd="1508584" process="7d87e28af44a4af9a2a0e6a7c0e3e6e1" started="2019-05-25 13:04:59.093" startevnt="0" stopevnt="2" stopped="2019-05-25 13:05:00.723" />
+ <Window guid="4a91c9e2ace947c1aeb268e5de977795" process="7d87e28af44a4af9a2a0e6a7c0e3e6e1" started="2019-05-25 13:04:59.093" startevnt="0" stopevnt="2" stopped="2019-05-25 13:05:00.723" />
  <Caption timestamp="2019-05-25 13:04:59.093" window="4a91c9e2ace947c1aeb268e5de977795">WinRAR: Diagnostic messages</Caption>
  <Process guid="0f0fb197ced946d5903b574199abbaee" id="4460" module="00000000000000003400000000000000" service="7738ffd2aeaa46d09429eb4f8174e222" session="6c16e5ade4144021ac1c20139e549300" started="2019-05-25 12:58:16.244" startevnt="0" stopevnt="2" stopped="2019-05-25 13:06:48.003" />
- <Window guid="f6057d0e305a415d834d870436f384f0" hwnd="263536" process="0f0fb197ced946d5903b574199abbaee" started="2019-05-25 13:05:19.896" startevnt="0" stopevnt="2" stopped="2019-05-25 13:05:22.472" />
+ <Window guid="f6057d0e305a415d834d870436f384f0" process="0f0fb197ced946d5903b574199abbaee" started="2019-05-25 13:05:19.896" startevnt="0" stopevnt="2" stopped="2019-05-25 13:05:22.472" />
  <Caption timestamp="2019-05-25 13:05:19.896" window="f6057d0e305a415d834d870436f384f0">Notepad</Caption>
- <Window guid="1da5329617194f8189dc333add47441a" hwnd="329072" process="0f0fb197ced946d5903b574199abbaee" started="2019-05-25 13:05:22.673" startevnt="0" stopevnt="2" stopped="2019-05-25 13:06:13.084" />
+ <Window guid="1da5329617194f8189dc333add47441a" process="0f0fb197ced946d5903b574199abbaee" started="2019-05-25 13:05:22.673" startevnt="0" stopevnt="2" stopped="2019-05-25 13:06:13.084" />
  <Caption timestamp="2019-05-25 13:05:22.673" window="1da5329617194f8189dc333add47441a">Save As</Caption>
- <Window guid="f8791b7dbae5453195459b3cd5bc997d" hwnd="656802" process="0f0fb197ced946d5903b574199abbaee" started="2019-05-25 13:06:14.824" startevnt="0" stopevnt="2" stopped="2019-05-25 13:06:16.143" />
+ <Window guid="f8791b7dbae5453195459b3cd5bc997d" process="0f0fb197ced946d5903b574199abbaee" started="2019-05-25 13:06:14.824" startevnt="0" stopevnt="2" stopped="2019-05-25 13:06:16.143" />
  <Caption timestamp="2019-05-25 13:06:14.824" window="f8791b7dbae5453195459b3cd5bc997d">Notepad</Caption>
- <Window guid="3d102bf727624a1cb70b166c13660c53" hwnd="722338" process="0f0fb197ced946d5903b574199abbaee" started="2019-05-25 13:06:16.243" startevnt="0" stopevnt="2" stopped="2019-05-25 13:06:39.250" />
+ <Window guid="3d102bf727624a1cb70b166c13660c53" process="0f0fb197ced946d5903b574199abbaee" started="2019-05-25 13:06:16.243" startevnt="0" stopevnt="2" stopped="2019-05-25 13:06:39.250" />
  <Caption timestamp="2019-05-25 13:06:16.243" window="3d102bf727624a1cb70b166c13660c53">Save As</Caption>
- <Window guid="d7ee0dd51a244a15b85e95ba7a43b594" hwnd="525702" process="0f0fb197ced946d5903b574199abbaee" started="2019-05-25 13:06:40.832" startevnt="0" stopevnt="2" stopped="2019-05-25 13:06:42.302" />
+ <Window guid="d7ee0dd51a244a15b85e95ba7a43b594" process="0f0fb197ced946d5903b574199abbaee" started="2019-05-25 13:06:40.832" startevnt="0" stopevnt="2" stopped="2019-05-25 13:06:42.302" />
  <Caption timestamp="2019-05-25 13:06:40.832" window="d7ee0dd51a244a15b85e95ba7a43b594">Notepad</Caption>
- <Window guid="4d458dc09e1a47f8b9e144de8dd03b02" hwnd="591238" process="0f0fb197ced946d5903b574199abbaee" started="2019-05-25 13:06:42.378" startevnt="0" stopevnt="2" stopped="2019-05-25 13:06:47.502" />
+ <Window guid="4d458dc09e1a47f8b9e144de8dd03b02" process="0f0fb197ced946d5903b574199abbaee" started="2019-05-25 13:06:42.378" startevnt="0" stopevnt="2" stopped="2019-05-25 13:06:47.502" />
  <Caption timestamp="2019-05-25 13:06:42.378" window="4d458dc09e1a47f8b9e144de8dd03b02">Save As</Caption>
  <Module filever="6.1.6.1" guid="00000000000000005000000000000000" prodver="6.1.7601.23755" size="45056">
   <Path>C:\Windows\System32\rundll32.exe</Path>

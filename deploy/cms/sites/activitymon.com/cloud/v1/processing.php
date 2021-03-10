@@ -2,7 +2,7 @@
 /*
  *  Cloud processing script
  *
- *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *  (c) Copyright 2019 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -605,15 +605,13 @@ class xmlDatabase extends dbactprocessing
 
       $processguid = actmonGuid2Bin($wndtag->attributes['process']);
 
-      $hwnd =       $wndtag->attributes['hwnd'];
       $startevent = $wndtag->attributes['startevnt'];
       $started =    $wndtag->attributes['started'];
       $stopevent =  $wndtag->attributes['stopevnt'];
       $stopped =    $wndtag->attributes['stopped'];
 
-      $insert = "INSERT INTO Window (Guid, HWND, ProcessGuid, StartEventId, Started, StopEventId, Stopped) VALUES (" .
+      $insert = "INSERT INTO Window (Guid, ProcessGuid, StartEventId, Started, StopEventId, Stopped) VALUES (" .
                 "UNHEX('" . $guid . "'), " .
-                $hwnd . ", " .
                 "UNHEX('" . $processguid . "'), " .
                 $startevent . ", " .
                 "'" . $started . "', " .
