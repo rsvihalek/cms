@@ -62,8 +62,8 @@ class PageShopOrder extends PageShopBase
     $duedate = clone $issuedate;
     $duedate->add(DateInterval::createFromDateString('14 day'));
     
-    $subjectAccountUuid = $this->subjectBilling(1);
-    $counterpartyUuid = $this->subjectBilling($account['id']);
+    $subjectAccount = $this->subjectBilling(1);
+    $counterparty = $this->subjectBilling($account['id']);
 
     // create proforma invoice record
     $this->invoiceUuid = $environment->generateUuid();
@@ -79,15 +79,19 @@ class PageShopOrder extends PageShopBase
                       $issuedate->format('Y-m-d'),
                       $issuedate->format('Y-m-d'),
                       $duedate->format('Y-m-d'),
-                      $subjectAccountUuid,
-                      $counterpartyUuid);
+                      $subjectAccount['Uuid'],
+                      $counterparty['Uuid']);
     sqlExecute($insert);
 
     // obtain VAT to be used
-    $vat = VAT;
+    $vatid = $counterparty['VatId'];
     if (!empty($vatid) && (strtoupper(substr($vatid, 0, 2)) != 'CZ'))
     {
       $vat = 0.0;
+    }
+    else
+    {
+      $vat = VAT;
     }
 
     // obtain cart items and their price
@@ -194,9 +198,9 @@ class PageShopOrder extends PageShopBase
     return $this->renderTemplate('shop/3-order.html.twig', $args);
   }
 
-  private function subjectBilling($accountId): string
+  private function subjectBilling(int $accountId): array
   {
-    $select = sprintf("SELECT HEX(sb.Uuid) AS Uuid " .
+    $select = sprintf("SELECT HEX(sb.Uuid) AS Uuid, sb.VatId " .
                       "FROM SubjectBilling sb LEFT OUTER JOIN Subject s ON sb.SubjectUuid=s.Uuid " .
                       "WHERE s.AccountId=%d AND s.Type=0 AND sb.Invalidated IS NULL",
                       $accountId);
@@ -204,7 +208,7 @@ class PageShopOrder extends PageShopBase
     $row = sqlFetchRow($result);
     sqlFreeResult($result);
 
-    return $row['Uuid'];
+    return $row;
   }
 }
 $page = new PageShopOrder();

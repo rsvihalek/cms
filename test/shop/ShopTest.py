@@ -273,6 +273,7 @@ class ShopTest(PhpTest):
         )
 
         # test successfull ActivityMon Server activation key purchase
+        self._contact['VatId'] = 'SK2020171967'
         serverKeyPurchaseUuid='3f5ebd226efa40edbe3d6d0098c236b0'
         dateTime = datetime.datetime(2020, 4, 11, 17, 28, 43)
         self.LoginAndPurchaseActivationKey(
@@ -290,7 +291,9 @@ class ShopTest(PhpTest):
             invoicePdfUuid='00e06d01365c4472994d79a306d2a0aa',
             activationKeyUuid='b0a29b1cb38e45cdbfb27b6a9ee39f64', # generated
             activationUuid='024b90e5deda4d488e764dff977f2a13', # generated
+            subjectUuid='9972483edd6a428ea2b5af3673451345' # generated
         )
+        self._contact['VatId'] = ''
 
         self._user =     'obchod@sofe.cz'
         self._password = 'info@activitymon.com'

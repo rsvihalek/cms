@@ -116,6 +116,12 @@ class GoTest(PhpTest):
                 'obsolete': ['issue_nav', 'issue_nis'],
             },
 
+            # TODO: allow this test when production db will be updated
+            #'issue-wdf':
+            #{
+            #    'actual':   ['issue-wdf'],
+            #},
+
             # obsolete uninstall surveys
             'uninstall-commercial':
             {
