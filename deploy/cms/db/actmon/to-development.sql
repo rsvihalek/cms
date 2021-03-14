@@ -18,10 +18,10 @@ UPDATE SiteFrontendCategory SET Priority=90 WHERE Id=27;
 UPDATE SiteFrontendCategory SET Priority=80 WHERE Id=26;
 --DELETE FROM SiteFrontendCategory WHERE Id=22;
 
-INSERT INTO Announcement(CategoryId, Visible, Created, LanguageId, Text)
-VALUES(8, 1, '2021-02-01', 1, 'Stránky Rodicovska-kontrola.cz byly zprovozněny');
-INSERT INTO test.Announcement(CategoryId, Visible, Created, LanguageId, Text)
-VALUES(8, 1, '2021-02-01', 2, 'Site Rodicovska-kontrola.cz has been created');
+--INSERT INTO Announcement(CategoryId, Visible, Created, LanguageId, Text)
+--VALUES(8, 1, '2021-02-01', 1, 'Stránky Rodicovska-kontrola.cz byly zprovozněny');
+--INSERT INTO test.Announcement(CategoryId, Visible, Created, LanguageId, Text)
+--VALUES(8, 1, '2021-02-01', 2, 'Site Rodicovska-kontrola.cz has been created');
 
 --INSERT INTO SiteFrontend (SiteId, Label, DefaultLanguageId, PageTemplate, GoogleAnalyticsId)
 --VALUES(157, 'dev.ActivityMon.com', 1, 'sites/activitymon-com/page.html.twig', 'UA-10531605-1');

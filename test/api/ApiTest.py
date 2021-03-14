@@ -78,7 +78,7 @@ class ApiTest(PhpTest):
         self.InvokePhpTest(testBackend)
 
         # test of activation keys update
-        dateTime = datetime.datetime(2021, 3, 1)
+        dateTime = datetime.datetime(2021, 4, 1)
         self.SetCurrentTime(dateTime)
         testBackend = {
             'directory':  'backend-updatekeys',

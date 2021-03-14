@@ -108,7 +108,7 @@ function cancelOrder(orderguid)
       {{ Validity }}: {{ ActKeyValidity }}</td>
     <td><a href='{{ path('DownloadActKey') }}/{{ actkey.uuid|lower }}'>{{ actkey.full }}</a></td>
     <td>{% for setup in actkey.setups %}<a href='{{ setup.url }}'>{{ setup.build }} ({{ setup.released }})</a><br />{% endfor %}</td>
-    </tr>
+  </tr>
 {% endfor %}
 </table>
 {% endif %}

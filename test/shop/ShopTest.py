@@ -26,7 +26,7 @@ class ShopTest(PhpTest):
         self._user =     'parental@shop.act'
         self._password = 'kukurice'
 
-        dateTime = datetime.datetime(2020, 4, 11, 16, 6, 51)
+        dateTime = datetime.datetime(2021, 2, 11, 16, 6, 51)
         self.SetCurrentTime(dateTime)
 
         sessionUuid = '32fcb30f78df4241b768f6507cd2db82'
@@ -190,14 +190,14 @@ class ShopTest(PhpTest):
 
         # test successfull ActivityMon Parental Control activation key purchase
         parentalKeyPurchaseUuid='ce1a12bfc5d1493eba29ebf5c6102024'
-        dateTime = datetime.datetime(2020, 4, 11, 16, 9, 51)
+        dateTime = datetime.datetime(2021, 2, 11, 16, 9, 51)
         self.PurchaseActivationKey(
             subDirectoryPrefix='parentalkey',
             dateTime=dateTime,
             productUuid=self.productUuid['parentalkey'], # ActivityMon Parental Control
             quantity=1,
             customerNumber=10130,
-            activationKeyHash=19339081462,
+            activationKeyHash=26099757451,
             cartItemUuid='8dd4531b98334a8ebe3b09b1db30de21', # generated
             purchaseUuid=parentalKeyPurchaseUuid,
             proformaUuid='847b6bdb402448929180e24ed4da99af', # generated
@@ -209,7 +209,7 @@ class ShopTest(PhpTest):
         )
 
         # test successfull ActivityMon Parental Control 1 month subscription purchase
-        dateTime = datetime.datetime(2020, 4, 11, 16, 26, 14)
+        dateTime = datetime.datetime(2021, 2, 11, 16, 26, 14)
         self.SetCurrentTime(dateTime)
         self.Login(self._user, self._password, 'parental1month_login')
         parentalControl1MonthPurchaseUuid='52f9aa66e339461e8aafb7dd4be8c281'
@@ -247,20 +247,20 @@ class ShopTest(PhpTest):
 
         # test subscription activation after its expiration
         # script should return 404 status code
-        dateTime = datetime.datetime(2020, 6, 11, 16, 6, 52)
+        dateTime = datetime.datetime(2021, 4, 11, 16, 6, 52)
         self.SetCurrentTime(dateTime)
         self.ActivateSubscription(self._user, self._password, 'parental1month-expired')
 
         # test successfull ActivityMon Workstation activation key purchase
         workstationKeyPurchaseUuid='ba1f73f0c10d4cfca0dd40cf5a312c4c'
-        dateTime = datetime.datetime(2020, 4, 11, 17, 1, 3)
+        dateTime = datetime.datetime(2021, 2, 11, 17, 1, 3)
         self.LoginAndPurchaseActivationKey(
             subDirectoryPrefix='workstationkey',
             dateTime=dateTime,
             productUuid=self.productUuid['workstationkey'], # ActivityMon Workstation
             quantity=6,
             customerNumber=10055,
-            activationKeyHash=14951804548,
+            activationKeyHash=14065794803,
             cartItemUuid='93aa9e24539343fd9746cccdff278809', # generated
             purchaseUuid=workstationKeyPurchaseUuid,
             proformaUuid='a35e19c15b3341bca60b530cd3e321bc', # generated
@@ -275,14 +275,14 @@ class ShopTest(PhpTest):
         # test successfull ActivityMon Server activation key purchase
         self._contact['VatId'] = 'SK2020171967'
         serverKeyPurchaseUuid='3f5ebd226efa40edbe3d6d0098c236b0'
-        dateTime = datetime.datetime(2020, 4, 11, 17, 28, 43)
+        dateTime = datetime.datetime(2021, 2, 11, 17, 28, 43)
         self.LoginAndPurchaseActivationKey(
             subDirectoryPrefix='serverkey',
             dateTime=dateTime,
             productUuid='78a96eb6b1f14ef89fdf309b1c120011', # ActivityMon Server
             quantity=1,
             customerNumber=10134,
-            activationKeyHash=821689740,
+            activationKeyHash=1928059812,
             cartItemUuid='ef00b94a4d2c42aeb0872e99beb32922', # generated
             purchaseUuid=serverKeyPurchaseUuid,
             proformaUuid='0f0effc0d40d46cdb20369486f068620', # generated
@@ -300,14 +300,14 @@ class ShopTest(PhpTest):
 
         # test successfull ActivityMon Terminal Server activation key purchase
         terminalKeyPurchaseUuid='a6fe7511c74f4c7f9fca732ff8c06b06'
-        dateTime = datetime.datetime(2020, 4, 11, 17, 47, 27)
+        dateTime = datetime.datetime(2021, 2, 11, 17, 47, 27)
         self.LoginAndPurchaseActivationKey(
             subDirectoryPrefix='terminalkey',
             dateTime=dateTime,
             productUuid='e94f75db85d6482cb40e12a2c32e606f', # ActivityMon Terminal Server
             quantity=4,
             customerNumber=10136,
-            activationKeyHash=25688839691,
+            activationKeyHash=29306042451,
             cartItemUuid='db28caec5a78475a97de0ae7c95ffc38', # generated
             purchaseUuid=terminalKeyPurchaseUuid,
             proformaUuid='d678825957bd413084741f0c21a9146e', # generated
@@ -337,6 +337,8 @@ class ShopTest(PhpTest):
         cartItemUuid, purchaseUuid,
         proformaUuid, proformaPdfUuid, invoiceUuid, invoicePdfUuid,
         activationKeyUuid, activationUuid, discountCoupon=None, subjectUuid=None):
+
+        self.SetCurrentTime(dateTime)
 
         self.Login(self._user, self._password, subDirectoryPrefix + '_login')
 

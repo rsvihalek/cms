@@ -8,7 +8,7 @@
 		<CompanyWebSite>http://go.activitymon.com?to=company&amp;lang=en</CompanyWebSite>
 		<RegistryRoot>Software\ActivityMon Software\ActivityMon Network</RegistryRoot>
 		<UpdateUrl>http://update.ActivityMon.com/?version=1&amp;lang=cz&amp;product=network</UpdateUrl>
-		<Build day="17" month="7" year="2020" version="2.0.3.156">v2.0</Build>
+		<Build day="15" month="2" year="2021" version="2.0.3.157">v2.0</Build>
 		<Execute>ViewerNet.exe</Execute>
 	</Application>
 	<Uninstall>
@@ -32,7 +32,7 @@
 			<ShortcutName>Poslat hlášení</ShortcutName>
 			<Description>Připraví report o aplikaci a vyvolá Vašeho oblíbeného e-mailového klienta</Description>
 		</Shortcut>
-		<Package name="net_setup" version="2.0.3.156" size="2004767" base="Setup" >
+		<Package name="net_setup" version="2.0.3.156" size="2004760" base="Setup" >
 			<UpdateUrl>http://update.activitymon.com/2_0_3_156/net_setup.cab</UpdateUrl>
 		</Package>
 		<Package name="runtime" version="2.0.2.148" size="536952" >
@@ -44,32 +44,32 @@
 		<Package name="boost" version="2.0.2.148" size="82652" >
 			<UpdateUrl>http://update.activitymon.com/2_0_2_148/boost.cab</UpdateUrl>
 		</Package>
-		<Package name="thirdparties" version="2.0.2.148" size="1105130" >
+		<Package name="thirdparties" version="2.0.2.148" size="1105131" >
 			<UpdateUrl>http://update.activitymon.com/2_0_2_148/thirdparties.cab</UpdateUrl>
 		</Package>
-		<Package name="xtreme" version="2.0.2.148" size="4963729" >
+		<Package name="xtreme" version="2.0.2.148" size="4963728" >
 			<UpdateUrl>http://update.activitymon.com/2_0_2_148/xtreme.cab</UpdateUrl>
 		</Package>
-		<Package name="net_core" version="2.0.3.156" size="485740" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_156/net_core.cab</UpdateUrl>
+		<Package name="net_core" version="2.0.3.157" size="485709" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_157/net_core.cab</UpdateUrl>
 		</Package>
-		<Package name="net_realtime" version="2.0.3.156" size="183298" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_156/net_realtime.cab</UpdateUrl>
+		<Package name="net_realtime" version="2.0.3.157" size="183328" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_157/net_realtime.cab</UpdateUrl>
 		</Package>
-		<Package name="net_ui" version="2.0.3.156" size="1484118" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_156/net_ui.cab</UpdateUrl>
+		<Package name="net_ui" version="2.0.3.157" size="1485613" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_157/net_ui.cab</UpdateUrl>
 		</Package>
-		<Package name="net_config_cz" version="2.0.3.156" size="983" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_156/net_config_cz.cab</UpdateUrl>
+		<Package name="net_config_cz" version="2.0.3.157" size="983" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_157/net_config_cz.cab</UpdateUrl>
 		</Package>
-		<Package name="net_english" version="2.0.3.156" size="795437" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_156/net_english.cab</UpdateUrl>
+		<Package name="net_english" version="2.0.3.157" size="795440" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_157/net_english.cab</UpdateUrl>
 		</Package>
-		<Package name="net_czech" version="2.0.3.156" size="910844" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_156/net_czech.cab</UpdateUrl>
+		<Package name="net_czech" version="2.0.3.157" size="910843" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_157/net_czech.cab</UpdateUrl>
 		</Package>
-		<Package name="net_client_cz" version="2.0.3.156" size="15565825" base="Client" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_156/net_client_cz.cab</UpdateUrl>
+		<Package name="net_client_cz" version="2.0.3.157" size="15566114" base="Client" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_157/net_client_cz.cab</UpdateUrl>
 		</Package>
 		<Feature name="runtime" optional="0" visible="0">
 			<Use>runtime</Use>
