@@ -2,7 +2,7 @@
 /*
  *  Health insurance report form
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -36,7 +36,8 @@ class FormHealthReport extends Form
       [
         'name' =>  '4',
         'label' => 'Počet měsíců trvání samostatné výdělečné činnosti',
-        'type' =>  'money'
+        'type' =>  'money',
+        'user' =>  12.0
       ],
       [
         'name' =>  '5',
@@ -46,7 +47,8 @@ class FormHealthReport extends Form
       [
         'name' =>  '6',
         'label' => 'Počet měsíců, ve kterých platil pro OSVČ minimální vyměřovací základ',
-        'type' =>  'money'
+        'type' =>  'money',
+        'user' =>  0.0
       ],
       [
         'name' =>  '9',
@@ -76,7 +78,8 @@ class FormHealthReport extends Form
       [
         'name' =>  '41',
         'label' => 'Úhrn zaplacených záloh na pojistné',
-        'type' =>  'money'
+        'type' =>  'money',
+        'user' =>  0.0
       ],
       [
         'name' =>  '43',
@@ -98,6 +101,9 @@ class FormHealthReport extends Form
 
   public function calculate(): void
   {
+    // call parent implementation
+    parent::calculate();
+
     $incomeReport = formIncomeReport($this->accountId, $this->year);
 
     $sales = $incomeReport->getIncome();
@@ -106,13 +112,11 @@ class FormHealthReport extends Form
     $spent = $incomeReport->getSpent();
     $this->storeResultFloat('2', $spent);
 
-    $months = 12.0;
-    $this->storeResultFloat('4', $months);
+    $months = $this->getResultFloat('4');
     $this->storeResultFloat('5', $months);
 
-    $minmonths = 0.0;
-    $this->storeResultFloat('6', $minmonths);
-    $minimum = $minmonths * 16349.50;
+    $minmonths = $this->getResultFloat('6');
+    $minimum = $minmonths * 17417.50;
     $this->storeResultFloat('9', $minimum);
 
     $income = $sales - $spent;
@@ -128,8 +132,7 @@ class FormHealthReport extends Form
     $insurance = $this->roundUp(0.135 * ($base * $months) / $months);
     $this->storeResultFloat('16', $insurance);
 
-    $payed = 0.0;
-    $this->storeResultFloat('41', $insurance);
+    $payed = $this->getResultFloat('41');
 
     $return = $payed - $insurance;
     $this->storeResultFloat('43', $return);
@@ -141,13 +144,19 @@ class FormHealthReport extends Form
   public function getInsurance(): float
   {
     $this->ensureGenerated();
-    return $this->results['16'];
+    return $this->getResultFloat('16');
+  }
+
+  public function getInsuranceToPay(): float
+  {
+    $this->ensureGenerated();
+    return -$this->getResultFloat('43');
   }
 
   public function getNextDeposit(): float
   {
     $this->ensureGenerated();
-    return $this->results['51'];
+    return $this->getResultFloat('51');
   }
 }
 

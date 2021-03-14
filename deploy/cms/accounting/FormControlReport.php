@@ -2,7 +2,7 @@
 /*
  *  Control report form implementation
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -132,6 +132,9 @@ class FormControlReport extends Form
 
   public function calculate(): void
   {
+    // call parent implementation
+    parent::calculate();
+
     // A.4 get list of issued invoices with amount > 10.000CZK including VAT
     $issuedInvoicesListId = $this->invoiceList(2, 'A.4');
 
@@ -144,9 +147,9 @@ class FormControlReport extends Form
     // A.5 calculate the rest of invoices
     $this->sumRestOfInvoices(3, 'B.3.', $receivedInvoicesListId);
 
-    $totalNormal = $this->results['A.5.1'];
-    $totalLowered = $this->results['A.5.3'] + $this->results['A.5.5'];
-    foreach($this->results['A.4'] as $invoice)
+    $totalNormal = $this->getResultFloat('A.5.1');
+    $totalLowered = $this->getResultFloat('A.5.3') + $this->getResultFloat('A.5.5');
+    foreach($this->results[$this->internalRowName('A.4')] as $invoice)
     {
       $totalNormal += $invoice['rawprice1'];
       $totalLowered += $invoice['rawprice2'] + $invoice['rawprice3'];
@@ -154,9 +157,9 @@ class FormControlReport extends Form
     $this->storeResultFloat("C.1", $totalNormal);
     $this->storeResultFloat("C.2", $totalLowered);
 
-    $totalNormal = $this->results['B.3.1'];
-    $totalLowered = $this->results['B.3.3'] + $this->results['B.3.5'];
-    foreach($this->results['B.2'] as $invoice)
+    $totalNormal = $this->getResultFloat('B.3.1');
+    $totalLowered = $this->getResultFloat('B.3.3') + $this->getResultFloat('B.3.5');
+    foreach($this->results[$this->internalRowName('B.2')] as $invoice)
     {
       $totalNormal += $invoice['rawprice1'];
       $totalLowered += $invoice['rawprice2'] + $invoice['rawprice3'];
@@ -213,8 +216,7 @@ class FormControlReport extends Form
                       $this->maxDateString);
     $result = sqlSelect($select);
    
-    $row = sqlFetchRow($result);
-    while (!empty($row))
+    while ($row = sqlFetchRow($result))
     {
       $uuid =     $row['Uuid'];
       $pricevat = $row['PriceVat'];
@@ -227,8 +229,6 @@ class FormControlReport extends Form
                           $uuid);
         sqlExecute($insert);
       }
-
-      $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
 
@@ -260,8 +260,7 @@ class FormControlReport extends Form
                       $listId);
     $result = sqlSelect($select);
 
-    $row = sqlFetchRow($result);
-    while (!empty($row))
+    while ($row = sqlFetchRow($result))
     {
       $vat =       floatval($row['Vat']);
       $amount =    floatval($row['Amount']);
@@ -289,8 +288,6 @@ class FormControlReport extends Form
         break;
 
       }
-
-      $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
 
@@ -313,15 +310,12 @@ class FormControlReport extends Form
                       $this->uuid);
     $result = sqlSelect($select);
 
-    $row = sqlFetchRow($result);
-    while (!empty($row))
+    while ($row = sqlFetchRow($result))
     {
       $listId = $row['Id'];
       $name =   $row['Name'];
 
       $this->loadInvoiceList($listId, $name);
-
-      $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
   }
@@ -341,8 +335,7 @@ class FormControlReport extends Form
     $result = sqlSelect($select);
 
     $invoices = [];
-    $row = sqlFetchRow($result);
-    while (!empty($row))
+    while ($row = sqlFetchRow($result))
     {
       $uuid =       $row['Uuid'];
       $vatid =      $row['VatId'];
@@ -377,11 +370,11 @@ class FormControlReport extends Form
         'vat3' =>      frontendMoney($rawvat10, $this->langId),
       ];
       array_push($invoices, $invoice);
-
-      $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
-    $this->results[$name] = $invoices;
+
+    $index = $this->internalRowName($name);
+    $this->results[$index] = $invoices;
   }
 }
 

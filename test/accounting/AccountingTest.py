@@ -29,7 +29,7 @@ class AccountingTest(PhpTest):
 
     def _Invoke(self, context):
 
-        dateTime = datetime.datetime(2020, 4, 8, 16, 6, 51)
+        dateTime = datetime.datetime(2021, 2, 1, 16, 6, 51)
         self.SetCurrentTime(dateTime)
 
         sessionUuid = '5e0499094a4944cc8573effc5a16d145'
@@ -286,6 +286,28 @@ class AccountingTest(PhpTest):
             post=post
         )
 
+        # test form's user provided values
+        post = [
+            '47=1',
+            '48=2.2',
+            '59=3.33',
+            '84=4.444',
+            '85=6.6',
+            '86=7.77',
+            '87=8.888',
+            '87a=9',
+            '87b=10.1',
+            '88=11.11',
+            '89=12.122',
+            '90=13',
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/priznani-k-prijmu-fyzickych-osob/2020',
+            subDirectory='form-incomeuser',
+            action='newvalues',
+            post=post
+        )
+
         # received invoices
         self.Page(
             resource='/cs/ucetnictvi/faktury/prijate/2020-i',
@@ -326,7 +348,7 @@ class AccountingTest(PhpTest):
         self.Logout()
         self.SessionUuid(None)
 
-        dateTime = datetime.datetime(2020, 4, 9, 18, 45, 4)
+        dateTime = datetime.datetime(2021, 2, 1, 18, 45, 4)
         self.SetCurrentTime(dateTime)
         sessionUuid = '30d67e1f68a64db1b60e4d58a3fc49b6'
         self.PrepareSessionUuid(sessionUuid)

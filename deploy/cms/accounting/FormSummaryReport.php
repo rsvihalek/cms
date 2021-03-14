@@ -2,7 +2,7 @@
 /*
  *  Summary report form
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -33,6 +33,9 @@ class FormSummaryReport extends Form
 
   public function calculate(): void
   {
+    // call parent implementation
+    parent::calculate();
+
     $select = sprintf("SELECT cpb.VatId AS CounterpartyVatId, COUNT(*) AS Count, " .
                       "SUM(ii.Price * ii.Quantity * IFNULL((SELECT Rate FROM CurrencyRate WHERE CurrencyId=i.CurrencyId AND Date<=i.VatDate AND BaseCurrencyId=%d ORDER BY Date DESC LIMIT 1), 1.0)) AS Amount " .
                       "FROM InvoiceItem ii LEFT OUTER JOIN Invoice i ON ii.InvoiceUuid=i.Uuid " .
@@ -52,8 +55,7 @@ class FormSummaryReport extends Form
 
     $total = 0.0;
     $subjects = [];
-    $row = sqlFetchRow($result);
-    while (!empty($row))
+    while ($row = sqlFetchRow($result))
     {
       $counterPartyVatId = $row['CounterpartyVatId'];
       $amount =            $this->roundUp(floatval($row['Amount']));
@@ -77,11 +79,9 @@ class FormSummaryReport extends Form
         'amount' =>    frontendMoney($amount, $this->langId)
       ];
       array_push($subjects, $subject);
-
-      $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
-    $this->results['B'] = $subjects;
+    $this->results[$this->internalRowName('B')] = $subjects;
 
     $this->storeResultFloat('Btotal', $total);
   }
@@ -118,13 +118,13 @@ class FormSummaryReport extends Form
     }
     sqlFreeResult($result);
 
-    $this->results['B'] = $subjects;
+    $this->results[$this->internalRowName('B')] = $subjects;
   }
 
   public function getTotal(): float
   {
     $this->ensureGenerated();
-    return $this->results['Btotal'];
+    return $this->getResultFloat('Btotal');
   }
 }
 

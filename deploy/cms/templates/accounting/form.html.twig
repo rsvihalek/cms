@@ -4,12 +4,14 @@
 {%   set AddFile = 'Add File(s)' %}
 {%   set Delete = 'Delete' %}
 {%   set Save = 'Save' %}
+{%   set NewValues = 'New Values' %}
 {% else %}
 {%   set DownloadPdf = 'Stáhnout PDF' %}
 {%   set RemoveFile = 'Odstranit' %}
 {%   set AddFile = 'Přidat soubor(y)' %}
 {%   set Delete = 'Odstranit' %}
 {%   set Save = 'Uložit' %}
+{%   set NewValues = 'Nové hodnoty' %}
 {% endif %}
 {% if is_saved %}
 <form method='post'>
@@ -19,6 +21,16 @@
 {% endif %}
 {{ content|raw }}
 <a href='{{ links.AccountingFormPdf }}/{{ uuid|lower }}'>{{ DownloadPdf }}</a>
+{% if user_rows|length > 0 %}
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='newvalues' />
+{% for userRow in user_rows %}
+  <label for='{{ userRow.name }}'>{{ userRow.name }} {{ userRow.label }}</label>
+  <input type='text' id='{{ userRow.name }}' name='{{ userRow.name }}' value='{{ userRow.amount }}' /><br />
+{% endfor %}
+  <input type='submit' value='{{ NewValues }}' />
+</form>
+{% endif %}
 {% if not is_saved %}
 <form method='post'>
   <input type='hidden' id='uuid' name='uuid' value='{{ file.uuid|lower }}' />

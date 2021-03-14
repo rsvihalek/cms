@@ -2,7 +2,7 @@
 /*
  *  Annual report form implementation
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -125,11 +125,39 @@ class FormAnnualReport extends Form
         'label' => 'Záloha na daň z příjmu',
         'type' =>  'money'
       ],
+      [
+        'name' =>  '4.',
+        'label' => 'Co je potřeba doplatit',
+        'type' =>  'label'
+      ],
+      [
+        'name' =>  '4.1',
+        'label' => 'Zdravotní pojištění',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  '4.2',
+        'label' => 'Sociální pojištění',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  '4.3',
+        'label' => 'Daň z příjmu',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  '4.4',
+        'label' => 'Celkem',
+        'type' =>  'money'
+      ],
     ];
   }
 
   public function calculate(): void
   {
+    // call parent implementation
+    parent::calculate();
+
     $healthReport = formHealthReport($this->accountId, $this->year);
     $healthInsurance = $healthReport->getInsurance();
     $this->storeResultFloat('1.1', $healthInsurance);
@@ -156,7 +184,7 @@ class FormAnnualReport extends Form
     $totalTaxesVat = $totalTaxes + $vatPayed;
     $this->storeResultFloat('1.7', $totalTaxesVat);
 
-    $monthlyTaxes = $totalTaxes / 12.0;
+    $monthlyTaxes = $totalTaxesVat / 12.0;
     $this->storeResultFloat('1.8', $monthlyTaxes);
 
     $income = $incomeReport->getIncome();
@@ -187,6 +215,20 @@ class FormAnnualReport extends Form
 
     $incomeTax = $incomeReport->getNextDeposit();
     $this->storeResultFloat('3.4', $incomeTax);
+
+    $healthInsurance = $healthReport->getInsuranceToPay();
+    $this->storeResultFloat('4.1', $healthInsurance);
+
+    $socialReport = formSocialReport($this->accountId, $this->year);
+    $socialInsurance = $socialReport->getInsuranceToPay();
+    $this->storeResultFloat('4.2', $socialInsurance);
+
+    $incomeReport = formIncomeReport($this->accountId, $this->year);
+    $incomeTax = $incomeReport->getTaxToPay();
+    $this->storeResultFloat('4.3', $incomeTax);
+
+    $totalTaxes = $healthInsurance + $socialInsurance + $incomeTax;
+    $this->storeResultFloat('4.4', $totalTaxes);
   }
 
   private function sumInvoicesVat(int $type)

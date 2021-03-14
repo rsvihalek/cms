@@ -2,7 +2,7 @@
 /*
  *  Quarterly VAT report form
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -111,6 +111,9 @@ class FormVatReport extends Form
 
   public function calculate(): void
   {
+    // call parent implementation
+    parent::calculate();
+
     $receivedVat = $this->sumInvoices(2, 1);
 
     $spentVat = $this->sumInvoices(3, 40);

@@ -23,3 +23,5 @@ VALUES(8, 1, '2021-02-01', 2, 'Site Rodicovska-kontrola.cz has been created');
 
 --INSERT INTO SiteFrontend (SiteId, Label, DefaultLanguageId, PageTemplate, GoogleAnalyticsId)
 --VALUES(157, 'dev.ActivityMon.com', 1, 'sites/activitymon-com/page.html.twig', 'UA-10531605-1');
+
+CREATE UNIQUE INDEX FormRow_FormUuid_IDX USING BTREE ON FormRow (FormUuid,Name);

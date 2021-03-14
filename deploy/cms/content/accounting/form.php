@@ -2,7 +2,7 @@
 /*
  *  Form page base class
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -38,6 +38,27 @@ class PageAccountingForm extends PageAccounting
 
     $form = $this->ensureForm();
 
+    if ($action == 'newvalues')
+    {
+      foreach($form->getRowsDefinition() as $rowDefinition)
+      {
+        if (array_key_exists('user', $rowDefinition))
+        {
+          $name =   $rowDefinition['name'];
+          $amount = $environment->getParam($name);
+
+          if (isset($amount))
+          {
+            $amount = floatval($amount);
+            $form->storeResultUserFloat($name, $amount);
+          }
+        }
+      }
+  
+      $form->invalidate();
+      return true;
+    }
+    
     if ($action == 'addfile')
     {
       // process uploaded files
@@ -115,14 +136,35 @@ class PageAccountingForm extends PageAccounting
       }
     }
 
+    $formContent = $form->generateHtml();
+
+    // obtain user specified rows
+    $user = [];
+    foreach($form->getRowsDefinition() as $rowDefinition)
+    {
+      if (array_key_exists('user', $rowDefinition))
+      {
+        $name =  $rowDefinition['name'];
+        $label = $rowDefinition['label'];
+
+        $row = [
+          'name' =>   $name,
+          'label' =>   $label,
+          'amount' => $form->getResultFloat($name)
+        ];
+        array_push($user, $row);
+      }
+    }
+
     $saved = $form->isSaved();
     $args = [
-      'content' =>  $form->generateHtml(),
-      'uuid' =>     $form->getUuid(),
-      'is_saved' => $saved,
-      'saved' =>    $saved ? $form->getSavedTimestamp() : null,
-      'name' =>     $saved ? $form->getSavedName() : null,
-      'files' =>    $files
+      'content' =>   $formContent,
+      'uuid' =>      $form->getUuid(),
+      'is_saved' =>  $saved,
+      'saved' =>     $saved ? $form->getSavedTimestamp() : null,
+      'name' =>      $saved ? $form->getSavedName() : null,
+      'files' =>     $files,
+      'user_rows' => $user
     ];
     $output .= $this->renderTemplate('accounting/form.html.twig', $args);
 

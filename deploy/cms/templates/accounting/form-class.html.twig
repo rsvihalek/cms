@@ -30,7 +30,7 @@
 {%   set Amount = 'Celková hodnota plnění v Kč' %}
 {% endif %}
 
-<h3>{{ title }}</h3>
+{% if title|length > 0 %}<h3>{{ title }}</h3>{% endif %}
 <table>
 {% for row in rows %}
 {% if row.type == 'label' %}

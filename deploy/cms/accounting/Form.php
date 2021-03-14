@@ -2,7 +2,7 @@
 /*
  *  Form base class
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -217,7 +217,7 @@ class Form
     if ($this->dirty)
     {
       // remove previous results
-      $delete = sprintf("DELETE FROM FormRow WHERE FormUuid=0x%s",
+      $delete = sprintf("DELETE FROM FormRow WHERE FormUuid=0x%s AND Generated",
                         $this->uuid);
       sqlExecute($delete);
 
@@ -251,21 +251,21 @@ class Form
 
   protected function loadResults(): void
   {
+    // obtain predefined results
+    $this->fillResultsDefault();
+
     // load float results
     $select = sprintf("SELECT Name, Value " .
                       "FROM FormRow WHERE FormUuid=0x%s",
                       $this->uuid);
     $result = sqlSelect($select);
-    $row = sqlFetchRow($result);
-    while (!empty($row))
+    while ($row = sqlFetchRow($result))
     {
       $name =  $row['Name'];
       $value = floatval($row['Value']);
 
-      //logDebug("$name: $value");
-      $this->results[$name] = $value;
-
-      $row = sqlFetchRow($result);
+      $index = $this->internalRowName($name);
+      $this->results[$index] = $value;
     }
     sqlFreeResult($result);
 
@@ -273,7 +273,27 @@ class Form
     $this->loadFiles();
   }
 
-  protected function storeResultFloat($name, $amount, $generated=true): void
+  public function storeResultUserFloat(string $name, float $amount): void
+  {
+    // obtain row label
+    $label = $this->getRowLabel($name);
+
+    $generated = 0;
+    $amount = round($amount, 3);
+    $insert = sprintf("INSERT INTO FormRow(FormUuid, Name, Label, Value, Generated) " .
+                      "VALUES(0x%s, '%s', '%s', %f, %d) " .
+                      "ON DUPLICATE KEY UPDATE Value=%f, Generated=%d",
+                      $this->uuid,
+                      $name,
+                      sqlEscapeString($label),
+                      $amount,
+                      $generated,
+                      $amount,
+                      $generated);
+    sqlExecute($insert);
+  }
+
+  protected function storeResultFloat(string $name, float $amount, $generated=true): void
   {
     // obtain row label
     $label = $this->getRowLabel($name);
@@ -287,7 +307,13 @@ class Form
                       $generated ? 1 : 0);
     sqlExecute($insert);
 
-    $this->results[$name] = $amount;
+    $index = $this->internalRowName($name);
+    $this->results[$index] = $amount;
+  }
+
+  public function getRowsDefinition(): array
+  {
+    return $this->rows;
   }
 
   protected function getRowLabel($name): string
@@ -308,7 +334,7 @@ class Form
     return $this->title;
   }
 
-  private function dirty($value): void
+  private function dirty(bool $value): void
   {
     $update = sprintf("UPDATE Form SET Dirty=%d WHERE Uuid=0x%s",
                       $value ? 1 : 0,
@@ -338,9 +364,10 @@ class Form
         'label' =>  $rowDefinition['label']
       ];
 
-      if (array_key_exists($name, $this->results))
+      $index = $this->internalRowName($name);
+      if (array_key_exists($index, $this->results))
       {
-        $result = $this->results[$name];
+        $result = $this->getResult($name);
         if (is_float($result))
         {
           $row['result'] = frontendMoney($result, $this->langId);
@@ -389,7 +416,7 @@ class Form
     }
   }
 
-  public function generateHtml(): string
+  public function generateHtmlWithTitle(): string
   {
     global $twig;
 
@@ -402,9 +429,22 @@ class Form
     return $twig->render('accounting/form-class.html.twig', $args);
   }
 
+  public function generateHtml(): string
+  {
+    global $twig;
+
+    $this->ensureGenerated();
+
+    $args = [
+      'title' => '',
+      'rows' =>  $this->resultRows()
+    ];
+    return $twig->render('accounting/form-class.html.twig', $args);
+  }
+
   private function generatePdf(): string
   {
-    $html = $this->generateHtml();
+    $html = $this->generateHtmlWithTitle();
 
     $pdf = new pdf();
     $pdf->SetMargins(10, PDF_MARGIN_TOP + 5, 10);
@@ -600,5 +640,58 @@ class Form
                       $this->uuid);
     sqlExecute($delete);
   }
+
+  protected function internalRowName(string $row): string
+  {
+    return "row$row";
+  }
+
+  public function getResult($row)
+  {
+    $index = $this->internalRowName($row);
+    return $this->results[$index];
+  }
+
+  public function getResultFloat($row): float
+  {
+    $index = $this->internalRowName($row);
+    return $this->results[$index];
+  }
+
+  private function fillResultsDefault(): void
+  {
+    foreach($this->rows as $rowDefinition)
+    {
+      if (array_key_exists('user', $rowDefinition))
+      {
+        $name =    $rowDefinition['name'];
+        $default = $rowDefinition['user'];
+
+        $index = $this->internalRowName($name);
+        $this->results[$index] = $default;
+      }
+    }
+  }
+
+  public function calculate(): void
+  {
+    // obtain predefined results
+    $this->fillResultsDefault();
+
+    // obtain not generated results from the database
+    $select = sprintf("SELECT Name, Value " .
+                      "FROM FormRow WHERE FormUuid=0x%s AND NOT Generated",
+                      $this->uuid);
+    $result = sqlSelect($select);
+    while ($row = sqlFetchRow($result))
+    {
+      $name =  $row['Name'];
+      $value = floatval($row['Value']);
+
+      $index = $this->internalRowName($name);
+      $this->results[$index] = $value;
+    }
+    sqlFreeResult($result);
+ }
 }
 ?>

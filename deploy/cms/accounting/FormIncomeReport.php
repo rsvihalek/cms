@@ -2,7 +2,7 @@
 /*
  *  Income report form
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -61,12 +61,14 @@ class FormIncomeReport extends Form
       [
         'name' =>  '47',
         'label' => 'Odst. 3 a 4 zákona (odečet úroků)',
-        'type' =>  'money'
+        'type' =>  'money',
+        'user' =>  0.0
       ],
       [
         'name' =>  '48',
         'label' => 'Odst. 5 zákona (penzijní připojištění, penzijní pojištění a doplňkové penzijní spoření)',
-        'type' =>  'money'
+        'type' =>  'money',
+        'user' =>  24000.0
       ],
       [
         'name' =>  '54',
@@ -86,6 +88,106 @@ class FormIncomeReport extends Form
       [
         'name' =>  '57',
         'label' => 'Daň podle § 16 zákona',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  '4.',
+        'label' => 'ODDÍL – Daň celkem, ztráta',
+        'type' =>  'label'
+      ],
+      [
+        'name' =>  '58',
+        'label' => 'Daň podle § 16 zákona (ř. 57) nebo částka z ř. 330 přílohy č. 3 DAP',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  '59',
+        'label' => 'Solidární zvýšení daně podle § 16a zákona',
+        'type' =>  'money',
+        'user' =>  0.0
+      ],
+      [
+        'name' =>  '60',
+        'label' => 'Daň celkem zaokrouhlená na celé Kč nahoru (ř. 58 + ř. 59)',
+        'type' =>  'money'
+      ],
+/*      [
+        'name' =>  '61',
+        'label' => 'Daňová ztráta – zaokrouhlená na celé Kč nahoru bez znaménka minus',
+        'type' =>  'money'
+      ],*/
+      [
+        'name' =>  '5.',
+        'label' => 'ODDÍL – Uplatnění slev na dani a daňového zvýhodnění',
+        'type' =>  'label'
+      ],
+      [
+        'name' =>  '71',
+        'label' => 'Daň po uplatnění slev podle § 35, § 35a, § 35b a § 35ba zákona (ř. 60 – ř. 70)',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  '7.',
+        'label' => 'ODDÍL – Placení daně',
+        'type' =>  'label'
+      ],
+      [
+        'name' =>  '84',
+        'label' => 'Úhrn sražených záloh na daň z příjmů ze závislé činnosti (po slevách na dani)',
+        'type' =>  'money',
+        'user' =>  0.0
+      ],
+      [
+        'name' =>  '85',
+        'label' => 'Na zbývajících zálohách zaplaceno poplatníkem celkem',
+        'type' =>  'money',
+        'user' =>  0.0
+      ],
+      [
+        'name' =>  '86',
+        'label' => 'Zaplacená daň stanovená paušální částkou podle § 7a zákona',
+        'type' =>  'money',
+        'user' =>  0.0
+      ],
+      [
+        'name' =>  '87',
+        'label' => 'Sražená daň podle § 36 odst. 6 zákona (státní dluhopisy)',
+        'type' =>  'money',
+        'user' =>  0.0
+      ],
+      [
+        'name' =>  '87a',
+        'label' => 'Sražená daň podle § 36 odst. 7 zákona',
+        'type' =>  'money',
+        'user' =>  0.0
+      ],
+      [
+        'name' =>  '87b',
+        'label' => 'Sražená daň podle § 36 odst. 8 zákona',
+        'type' =>  'money',
+        'user' =>  0.0
+      ],
+      [
+        'name' =>  '88',
+        'label' => 'Zajištěná daň plátcem podle § 38e zákona',
+        'type' =>  'money',
+        'user' =>  0.0
+      ],
+      [
+        'name' =>  '89',
+        'label' => 'Sražená daň podle § 38f odst. 12 zákona',
+        'type' =>  'money',
+        'user' =>  0.0
+      ],
+      [
+        'name' =>  '90',
+        'label' => 'Zaplacená daňová povinnost (záloha) podle § 38gb odst. 2 zákona',
+        'type' =>  'money',
+        'user' =>  0.0
+      ],
+      [
+        'name' =>  '91',
+        'label' => 'Zbývá doplatit (ř. 74 – ř. 77 – ř. 84 – ř. 85 – ř. 86 – ř. 87 – ř. 87a – ř. 87b – ř. 88 – ř. 89 – ř. 90) : (+) zbývá doplatit, (–) zaplaceno více',
         'type' =>  'money'
       ],
       [
@@ -123,6 +225,9 @@ class FormIncomeReport extends Form
 
   public function calculate(): void
   {
+    // call parent implementation
+    parent::calculate();
+
     // priloha c. 1
     $sales = $this->sumInvoices();
     $this->storeResultFloat('101', $sales);
@@ -151,12 +256,10 @@ class FormIncomeReport extends Form
     $this->storeResultFloat('46', 0.0); // hodnota daru
 
     // uroky
-    $row47 = 0.0;
-    $this->storeResultFloat('47', $row47);
+    $row47 = $this->getResultFloat('47');
 
     // penzijni
-    $row48 = 24000.0;
-    $this->storeResultFloat('48', $row48);
+    $row48 = $this->getResultFloat('48');
 
     $summary = $row47 + $row48;
     $this->storeResultFloat('54', $summary);
@@ -169,6 +272,27 @@ class FormIncomeReport extends Form
 
     $tax = $taxBase * 0.15;
     $this->storeResultFloat('57', $tax);
+
+    $this->storeResultFloat('58', $tax);
+
+    $taxInc = $this->getResultFloat('59');
+
+    $tax += $taxInc;
+    $this->storeResultFloat('60', $tax);
+
+    $this->storeResultFloat('71', $tax);
+
+    $row84 = $this->getResultFloat('84');
+    $row85 = $this->getResultFloat('85');
+    $row86 = $this->getResultFloat('86');
+    $row87 = $this->getResultFloat('87');
+    $row87a = $this->getResultFloat('87a');
+    $row87b = $this->getResultFloat('87b');
+    $row88 = $this->getResultFloat('88');
+    $row89 = $this->getResultFloat('89');
+    $row90 = $this->getResultFloat('90');
+    $topay = $tax - $row84 - $row85 - $row86 - $row87 - $row87a - $row87b - $row88 - $row89 - $row90;
+    $this->storeResultFloat('91', $topay);
   }
 
   private function sumInvoices()
@@ -194,25 +318,31 @@ class FormIncomeReport extends Form
   public function getIncome(): float
   {
     $this->ensureGenerated();
-    return $this->results['101'];
+    return $this->getResultFloat('101');
   }
 
   public function getSpent(): float
   {
     $this->ensureGenerated();
-    return $this->results['102'];
+    return $this->getResultFloat('102');
   }
 
   public function getTaxBase(): float
   {
     $this->ensureGenerated();
-    return $this->results['37'];
+    return $this->getResultFloat('37');
   }
 
   public function getTax(): float
   {
     $this->ensureGenerated();
-    return $this->results['57'];
+    return $this->getResultFloat('57');
+  }
+
+  public function getTaxToPay(): float
+  {
+    $this->ensureGenerated();
+    return $this->getResultFloat('91');
   }
 
   public function getNextDeposit(): float
