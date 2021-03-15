@@ -2,7 +2,7 @@
 /*
  *  Administration summary page
  *
- *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *  (c) Copyright 2019 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -101,6 +101,8 @@ class PageAdminSummary extends PageAdmin
       'phpversion' => phpversion(),
       'dbversion' =>  $environment->getDbInfo(),
       'cmsversion' => $version['label'] . ', ' . frontendDate($version['released']),
+      'intmax' =>     PHP_INT_MAX,
+      'intmin' =>     PHP_INT_MIN,
     ];
 
     $args = [

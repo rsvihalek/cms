@@ -45,17 +45,14 @@ class ApiTest(PhpTest):
         self.ActivateTrial('activation-trial-6months', 2020, 5, 16)
 
         # activation of the unknown key has to be rejected
-        self.ActivateKey(1000, 45677, 'activation-key-unknown')
+        self.ActivateKey(None, 1000, 45677, 'activation-key-unknown')
 
         # TODO: test activation of blacklisted activation key
 
         # TODO: test multiple activations scenarios
 
         keyActivationUuid = '835360a417324b2f9be40a77b304f36a'
-        self.PrepareUuids([
-            keyActivationUuid, # activation
-        ])
-        self.ActivateKey(10000, 7143100723, 'activation-key')
+        self.ActivateKey(keyActivationUuid, 10000, 7143100723, 'activation-key')
 
         self.Deactivate(keyActivationUuid, 'deactivate-key')
 

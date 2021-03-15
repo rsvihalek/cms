@@ -2,7 +2,7 @@
 /*
  *  ShareIt purchase script
  *
- *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *  (c) Copyright 2018 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -148,14 +148,16 @@ class ShareItScript extends Script
       {
         $licenses = $QUANTITY;
       }
-      $select = "SELECT Id, Full, Type, CustomerNo, " .
-                "Hash, ValidUntil, UpdateUntil FROM ShopActivationKey " .
+      // hash is handled as VARCHAR because of PHP integer limits
+      $select = "SELECT Id, Full, Type, CustomerNo, CAST(Hash AS VARCHAR(50)) AS Hash, ValidUntil, UpdateUntil " .
+                "FROM ShopActivationKey " .
                 "WHERE Type='" . $type . "' AND Licenses=" . $licenses . " " .
                 "ORDER BY CustomerNo ASC " .
                 "LIMIT 1";
       $result = sqlSelect($select);
 
       $row = sqlFetchRow($result);
+      sqlFreeResult($result);
       if (empty($row))
       {
         logError('No activation key is available for purchase for product '. $name . ' (' . $PRODUCT_ID . ')');
@@ -163,15 +165,14 @@ class ShareItScript extends Script
       }
 
       // obtain activation key
-      $keyid = $row['Id'];
-      $key = $row['Full'];
-      $type = $row['Type'];
-      $customerno = $row['CustomerNo'];
-      $hash = $row['Hash'];
-      $validuntil = $row['ValidUntil'];
+      $keyid =       $row['Id'];
+      $key =         $row['Full'];
+      $type =        $row['Type'];
+      $customerno =  $row['CustomerNo'];
+      $hash =        $row['Hash'];
+      $validuntil =  $row['ValidUntil'];
       $updateuntil = $row['UpdateUntil'];
-      logDebug('Suitable activation key for ' . $name . ' (' . $PRODUCT_ID . ') product found: ' . $keyid . ', ' . $key);
-      sqlFreeResult($result);
+      logDebug("Suitable activation key for $name ($PRODUCT_ID) product found: $keyid, $key, $customerno, $hash");
 
       // try to find existing account with the same e-mail address
       $select = sprintf("SELECT Id FROM Account " .
@@ -223,7 +224,7 @@ class ShareItScript extends Script
       $actkeyguid = $environment->generateUuid();
       $insert = sprintf("INSERT INTO ActivationKey (Guid, Full, Type, CustomerNo, Licenses, Hash, ValidUntil, " .
                         "UpdateUntil, PurchaseGuid, AccountId) " .
-                        "VALUES(0x%s, '%s', '%s', %d, %d, %d, %s, %s, 0x%s, %s)",
+                        "VALUES(0x%s, '%s', '%s', %d, %d, %s, %s, %s, 0x%s, %s)",
                         $actkeyguid,
                         $key,
                         $type,

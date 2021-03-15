@@ -273,7 +273,7 @@ class PhpTest(object):
 
         self.InvokePhpTest(definition)
 
-    def ActivateKey(self, customerNumber, activationKeyHash, subDirectory):
+    def ActivateKey(self, activationUuid, customerNumber, activationKeyHash, subDirectory):
 
         definition = {
             'get':      [
@@ -288,6 +288,11 @@ class PhpTest(object):
                 'akh=' + str(activationKeyHash),
             ],
         }
+
+        if not activationUuid is None:
+            self.PrepareUuids([
+                activationUuid, # activation
+            ])
         self.ApiTest('activate', subDirectory, definition)
 
     def ActivateSubscription(self, user, password, subDirectory):

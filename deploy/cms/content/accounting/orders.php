@@ -350,6 +350,10 @@ class PageAccountingOrders extends PageAccounting
     $delete = 'DELETE FROM ActivationKey WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
     sqlExecute($delete);
 
+    // delete activations
+    $delete = 'DELETE FROM Activation WHERE NOT ActivationKeyGuid IN (SELECT Guid FROM ActivationKey)';
+    sqlExecute($delete);
+
     // delete ShareIt test purchases
     $delete = 'DELETE FROM PurchaseShareIt WHERE PurchaseGuid IN (SELECT Guid FROM Purchase WHERE NOT Test=0)';
     sqlExecute($delete);

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Mar 14, 2021 at 09:24 PM
+-- Generation Time: Mar 15, 2021 at 09:12 PM
 -- Server version: 5.5.57-MariaDB
 -- PHP Version: 7.3.7
 
@@ -69,7 +69,8 @@ INSERT INTO `Account` (`Id`, `Created`, `Status`, `Administrator`, `DatabaseId`,
 (25, '2021-02-08 16:21:35', 1, 0, 1, 'mg1122@seznam.cz'),
 (26, '2021-02-11 11:13:50', 1, 0, 1, 'jirijelinek@email.cz'),
 (27, '2021-03-11 14:28:43', 1, 0, 1, 'sulgan@fin-consult.sk'),
-(28, '2021-03-13 09:03:22', 1, 0, 1, 'mr.slim11@gmail.com');
+(28, '2021-03-13 09:03:22', 1, 0, 1, 'mr.slim11@gmail.com'),
+(29, '2021-03-14 19:45:22', 1, 0, 1, 'safr.jan@centrum.cz');
 
 -- --------------------------------------------------------
 
@@ -139,7 +140,8 @@ INSERT INTO `AccountUser` (`Id`, `Created`, `Login`, `PasswordMd5`, `FirstName`,
 (25, '2021-02-08 16:21:35', 'mg1122@seznam.cz', 0xb33fdd34f0ad450f048aaa43312a4580, NULL, NULL, 25, 1),
 (26, '2021-02-11 11:13:50', 'jirijelinek@email.cz', 0x4a0d52dd9b8ae49143c5f052446e77c6, NULL, NULL, 26, 1),
 (27, '2021-03-11 14:28:43', 'sulgan@fin-consult.sk', 0x6abf8c1f13331491c78ad366e319bbac, NULL, NULL, 27, 1),
-(28, '2021-03-13 09:03:22', 'mr.slim11@gmail.com', 0xa7c7a7810ec5f6cd75e3d616404be33d, NULL, NULL, 28, 1);
+(28, '2021-03-13 09:03:22', 'mr.slim11@gmail.com', 0xa7c7a7810ec5f6cd75e3d616404be33d, NULL, NULL, 28, 1),
+(29, '2021-03-14 19:45:22', 'safr.jan@centrum.cz', 0xf8eed621c55f7781771048b6af361d6d, NULL, NULL, 29, 1);
 
 -- --------------------------------------------------------
 
@@ -162,133 +164,37 @@ CREATE TABLE `AccountUserSession` (
 --
 
 INSERT INTO `AccountUserSession` (`Guid`, `AccountUserId`, `SiteFrontendId`, `LastAccess`, `RemoteAddrId`, `LanguageId`, `CartUuid`) VALUES
-(0x30fc43b74edf4228b03b4007e3425e9a, NULL, 45, '2021-03-14 11:40:25', 12845, 1, NULL),
-(0x75043a55be974390bbc83a9bae8fc6f7, NULL, 45, '2021-03-14 11:40:25', 12845, 1, NULL),
-(0xf70a1c442fd84b0399f4562c440363d7, NULL, 45, '2021-03-14 11:40:24', 12845, 1, NULL),
-(0xcf4fee1e92164badb2a004192009bc31, NULL, 45, '2021-03-14 12:45:28', 8253, 2, NULL),
-(0x6488282f1ab14c4ab0bfe26aa88217a4, NULL, 45, '2021-03-14 11:58:37', 8665, 1, NULL),
-(0x7b320eaf74c44b97929c214e7b6957cc, NULL, 1109, '2021-03-14 11:52:14', 5437, 1, NULL),
-(0x83371d524c884b2c9dcdbf8a0a631837, NULL, 1109, '2021-03-14 11:52:14', 5437, 1, NULL),
-(0x062b865e18674a57919c4221dbb779d5, NULL, 42, '2021-03-14 11:51:04', 1410, 2, NULL),
-(0x06c1213ed4e94eddb2eefcc9ea071692, NULL, 42, '2021-03-14 11:51:01', 1981, 1, NULL),
-(0x0aed3d0fb8b34dc19fc4d60ba0fe28ec, NULL, 45, '2021-03-14 11:50:59', 1981, 1, NULL),
-(0x9da5fca0df2e4d9b8be9a9a891341f31, NULL, 45, '2021-03-14 11:44:37', 8665, 1, NULL),
-(0xbb467a44bac34e3ead2b6ff5119a0512, NULL, 45, '2021-03-14 11:44:33', 12276, 2, NULL),
-(0xcf7bc4150e98407a8021307506ddc4f2, NULL, 1109, '2021-03-14 11:43:43', 7229, 2, NULL),
-(0x8d6eb09d044e470cb7ef12a914622522, NULL, 1109, '2021-03-14 11:43:42', 7239, 1, NULL),
-(0x9e818c9c6f39476c9b8ca26263f52058, NULL, 45, '2021-03-14 11:41:31', 9313, 1, NULL),
-(0x19a83b9a6b2942bc90a2f3c6affe2408, NULL, 45, '2021-03-14 11:40:39', 12845, 1, NULL),
-(0xd0cef2f737404e9e86cf42ba533ec509, NULL, 45, '2021-03-14 11:40:39', 12845, 1, NULL),
-(0xdb26c275358a4412bc168fd61d3057b7, NULL, 45, '2021-03-14 11:40:38', 12845, 1, NULL),
-(0xd9420717854b41549276a72febca6673, NULL, 45, '2021-03-14 11:40:38', 12845, 1, NULL),
-(0xa8a095fc4d254551b2d9a5bed2e79048, NULL, 45, '2021-03-14 11:40:37', 12845, 1, NULL),
-(0x89f5602674d74559ab5059d849814c89, NULL, 45, '2021-03-14 11:40:37', 12845, 1, NULL),
-(0x00d9cd4a1d6548e7875d3772833cfa31, NULL, 45, '2021-03-14 11:40:36', 12845, 1, NULL),
-(0xde8644a107014be2ba95d8befb1d82c9, NULL, 45, '2021-03-14 11:40:35', 12845, 1, NULL),
-(0x6241b63766e147c38b99fc5d888b98f4, NULL, 45, '2021-03-14 11:40:35', 12845, 1, NULL),
-(0x23fc9b0068194163ae615c1b3ecfbbde, NULL, 45, '2021-03-14 11:40:35', 12845, 1, NULL),
-(0xb69314c726e742d0a0a28d26add0b4f8, NULL, 45, '2021-03-14 11:40:34', 12845, 1, NULL),
-(0x5f00b93eb2c84037a0f644599b59532f, NULL, 45, '2021-03-14 11:40:34', 12845, 1, NULL),
-(0xb313447dc73344f580cbbcbf61d1330f, NULL, 45, '2021-03-14 11:40:34', 12845, 1, NULL),
-(0x010b2a692dd54b20b0a265c97c883d53, NULL, 45, '2021-03-14 11:40:33', 12845, 1, NULL),
-(0x6c15464285e747ca9437721f7889e3f7, NULL, 45, '2021-03-14 11:40:33', 12845, 1, NULL),
-(0x5a69a6e7ae5a4d4b94709c793f21e777, NULL, 45, '2021-03-14 11:40:33', 12845, 1, NULL),
-(0x9cf5abcd3c524b0d9c92391615d091b6, NULL, 45, '2021-03-14 11:40:08', 12845, 1, NULL),
-(0xa1ff1bb427b8443292f154e878b4ea63, NULL, 45, '2021-03-14 11:40:24', 12845, 1, NULL),
-(0x4147490f9dfc4c38b1dd53c8c08cecb0, NULL, 45, '2021-03-14 11:40:24', 12845, 1, NULL),
-(0xf994aeb735804594b208891c79f92a80, NULL, 45, '2021-03-14 11:40:32', 12845, 1, NULL),
-(0x2dffb3c2240542af8a9e3f5f46039be3, NULL, 45, '2021-03-14 11:40:32', 12845, 1, NULL),
-(0xcad9a195c1904323ba65ccbec659d759, NULL, 45, '2021-03-14 11:40:30', 12845, 1, NULL),
-(0x7f1b4833d0c2450daacb52cbcb65a564, NULL, 45, '2021-03-14 11:40:30', 12845, 1, NULL),
-(0xf9d1a6f6da6e46b38078282a7be8e1b9, NULL, 45, '2021-03-14 11:40:30', 12845, 1, NULL),
-(0x261e84ade5a540b6b75073a4369d6e29, NULL, 45, '2021-03-14 11:40:29', 12845, 1, NULL),
-(0x825a5ce8e77f4250b13ab18ca37f33d6, NULL, 45, '2021-03-14 11:40:29', 12845, 1, NULL),
-(0x1d9d750f6fbc422095e5e0df09fdb82c, NULL, 45, '2021-03-14 11:40:29', 12845, 1, NULL),
-(0xb3e318434c8e415d8f360631ddc0006f, NULL, 45, '2021-03-14 11:40:28', 12845, 1, NULL),
-(0xb8924598e96e43babbafecf230bce8c7, NULL, 45, '2021-03-14 11:40:28', 12845, 1, NULL),
-(0xb7edcdcdba274d318ea688972ea39b13, NULL, 45, '2021-03-14 11:40:28', 12845, 1, NULL),
-(0x1eaa7e1b137447198fc22b29916d7273, NULL, 45, '2021-03-14 11:40:27', 12845, 1, NULL),
-(0xe67f167b903a4ad5977f0b47b7d7989e, NULL, 45, '2021-03-14 11:40:27', 12845, 1, NULL),
-(0x8dbb32bdb6a94697b95913006289dcb5, NULL, 45, '2021-03-14 11:40:27', 12845, 1, NULL),
-(0x30aee326248243f6bca3f0ea17478801, NULL, 45, '2021-03-14 11:40:27', 12845, 1, NULL),
-(0xb29e9c73f5964f79b172b400960ccb6c, NULL, 45, '2021-03-14 11:40:26', 12845, 1, NULL),
-(0xdaf42fdab0734127b65ef88fd45233a8, NULL, 45, '2021-03-14 11:40:26', 12845, 1, NULL),
-(0x0a1b3ed27ea0470a9088d40ba66f6db5, NULL, 45, '2021-03-14 11:40:25', 12845, 1, NULL),
-(0x6a4d4590d527414f98aba9d24c5af6a2, NULL, 45, '2021-03-14 11:40:22', 12845, 1, NULL),
-(0x9e1ec5a13e2c4f679eeba5ab7d12f628, NULL, 45, '2021-03-14 11:40:21', 12845, 1, NULL),
-(0x8c1d710e721d43bbaa37298cec6c656c, NULL, 45, '2021-03-14 11:40:20', 12845, 1, NULL),
-(0x4a93005778414afa8b805597cfadd4fd, NULL, 45, '2021-03-14 11:40:20', 12845, 1, NULL),
-(0xef7970e3bd974a4fa5f8a80c13e78a16, NULL, 45, '2021-03-14 11:40:19', 12845, 1, NULL),
-(0x2b74e33e0b1c4ac99e0e1aeff3844a23, NULL, 45, '2021-03-14 11:40:19', 12845, 1, NULL),
-(0x556f75390d32425daf55fa89ca3a73c6, NULL, 45, '2021-03-14 11:40:18', 12845, 1, NULL),
-(0x20fbe103dfcd4e44ae6dc42de7b156ea, NULL, 45, '2021-03-14 11:40:17', 12845, 1, NULL),
-(0x36b62a4bf8e74978b431386d44974671, NULL, 45, '2021-03-14 11:40:17', 12845, 1, NULL),
-(0x125f18b26ae449a09e73c5a8adcba40f, NULL, 45, '2021-03-14 11:40:07', 12845, 1, NULL),
-(0x6cd426aa77a644649d45a4453446f480, NULL, 45, '2021-03-14 11:40:10', 12845, 1, NULL),
-(0x9ed7346933cf413d9e1bece978e3da8b, NULL, 45, '2021-03-14 11:40:09', 12845, 1, NULL),
-(0xd939127504e34d79a86066aad1cd1d13, NULL, 45, '2021-03-14 11:40:09', 12845, 1, NULL),
-(0x7638e6b64c164853aed6921ea45aa53d, NULL, 45, '2021-03-14 11:40:08', 12845, 1, NULL),
-(0x69c624a29b71483bb998d4c3133c7325, NULL, 45, '2021-03-14 11:40:08', 12845, 1, NULL),
-(0x43590ab822f94763a41b3a1df1ceae3b, NULL, 45, '2021-03-14 11:40:23', 12845, 1, NULL),
-(0x3596fa255c39408b86fa5f98d63870df, NULL, 45, '2021-03-14 11:40:23', 12845, 1, NULL),
-(0xb6aa3a4f8dd04166b4c329766294d97c, NULL, 45, '2021-03-14 11:40:07', 12845, 1, NULL),
-(0x93e2a222fce34fc9b37db5b8bb8bfed2, NULL, 45, '2021-03-14 10:53:56', 8204, 2, NULL),
-(0xefaba29033a9430db5a74048b14c054f, NULL, 45, '2021-03-14 11:40:07', 12845, 1, NULL),
-(0x8e5c279bb80a4ae5bf1592573e3063a8, NULL, 45, '2021-03-14 11:40:06', 12845, 1, NULL),
-(0xf145e1a7bb474f1a81bb59c5c42a968d, NULL, 45, '2021-03-14 11:40:06', 12845, 1, NULL),
-(0x997ed3d891f947e1872d1f9f16da1550, NULL, 42, '2021-03-14 10:51:29', 1326, 1, NULL),
-(0xbe019fa8981b458c829f8860e4a3b943, NULL, 42, '2021-03-14 10:51:29', 2222, 1, NULL),
-(0x306ffe9e30ec460ba53958285c348af5, NULL, 45, '2021-03-14 11:40:16', 12845, 1, NULL),
-(0x4286919856354b1d92221954fdb9be84, NULL, 45, '2021-03-14 11:40:16', 12845, 1, NULL),
-(0x55fc55540e6742769a1f200d4e8c5549, NULL, 45, '2021-03-14 11:40:06', 12845, 1, NULL),
-(0x35817124dc3c4b9491c4ce04944b1ee1, NULL, 45, '2021-03-14 11:40:15', 12845, 1, NULL),
-(0x4e592eaec85943cf96e654637a6a87e4, NULL, 45, '2021-03-14 11:40:15', 12845, 1, NULL),
-(0xec8b42ecc1944e8c9492c55d776db2c3, NULL, 45, '2021-03-14 11:40:15', 12845, 1, NULL),
-(0xb35e744d130f49d4aa883866e588dd39, NULL, 45, '2021-03-14 11:40:14', 12845, 1, NULL),
-(0x5052bf70de094a26a42d6bd8938a8090, NULL, 45, '2021-03-14 11:40:14', 12845, 1, NULL),
-(0x6a62d3355ecf4ecf8998501620b3a146, NULL, 45, '2021-03-14 11:40:14', 12845, 1, NULL),
-(0x58b0f0fe8b9b4da58cb05b1f8e2baa36, NULL, 45, '2021-03-14 11:40:13', 12845, 1, NULL),
-(0x78b8fc6df45441039c11fe6c777abc85, NULL, 45, '2021-03-14 11:40:12', 12845, 1, NULL),
-(0x55448e0e99ed41999bfd332097bf7cc2, NULL, 45, '2021-03-14 11:40:11', 12845, 1, NULL),
-(0xa39777273b324d5aa7a677d1ad5e85ad, NULL, 45, '2021-03-14 11:40:11', 12845, 1, NULL),
-(0xffd5928209f34c66b205268fac11f55f, NULL, 45, '2021-03-14 11:40:11', 12845, 1, NULL),
-(0x201288bf9d6540128d6fe1e10ecaf4fe, NULL, 45, '2021-03-14 11:40:10', 12845, 1, NULL),
-(0xbdb829c4cd624cd88b12cfd2718bb638, NULL, 45, '2021-03-14 11:40:10', 12845, 1, NULL),
-(0xe43b39799f0041fca8331d5d42fb9922, NULL, 45, '2021-03-14 11:40:10', 12845, 1, NULL),
-(0x76b1ea4afb6a42a5906631e65fbd7865, NULL, 45, '2021-03-14 11:40:05', 12845, 1, NULL),
-(0x52e78cd46e7b4ea8ba36f9a18a06001d, NULL, 45, '2021-03-14 11:40:05', 12845, 1, NULL),
-(0xc7205c6df26b43099be9d915469d9578, NULL, 45, '2021-03-14 10:51:03', 8204, 2, NULL),
-(0x9213ee4a2fc842fa906ef6e1ebb0eea5, NULL, 45, '2021-03-14 11:40:04', 12845, 1, NULL),
-(0x1ae7bf3e9e6a4f569808a27b08172378, NULL, 45, '2021-03-14 11:40:03', 12845, 1, NULL),
-(0x1ac1e24d9438450f864fbc1f72e60bfb, NULL, 45, '2021-03-14 11:37:35', 8583, 2, NULL),
-(0xae7aeceee47e4a1e9608242cb7d01f8c, NULL, 45, '2021-03-14 11:37:09', 8583, 2, NULL),
-(0xee370b626c204974bbc8782978cf5e1d, NULL, 45, '2021-03-14 11:36:53', 8583, 2, NULL),
-(0x1f97eb7b27f442dd83beff80ad47e5d7, NULL, 45, '2021-03-14 11:36:39', 8583, 2, NULL),
-(0x086c10c5313c40039186e0b8d7a4bf52, NULL, 45, '2021-03-14 12:46:04', 8401, 1, NULL),
-(0x8ad37e0663ae437e8b0c8e8e60f24d34, NULL, 45, '2021-03-14 11:36:24', 8583, 2, NULL),
-(0x37370a5a8c3541f7a38b0559fda7bec3, NULL, 45, '2021-03-14 10:51:29', 1326, 1, NULL),
-(0x7019d97dbe714db8acb8a2900ee86e89, NULL, 45, '2021-03-14 10:51:28', 2222, 1, NULL),
-(0x5af1c9b9ca264b4ea8375086c9ca2322, NULL, 45, '2021-03-14 10:51:07', 10506, 1, NULL),
-(0x7b9f11c0370448eda74c1499e27527d2, NULL, 1109, '2021-03-14 10:46:22', 4621, 2, NULL),
-(0x3dbe1a03a45e418bbcf894a081e5cdc4, NULL, 45, '2021-03-14 12:33:07', 12540, 1, NULL),
-(0x02b32b04905b4b50ad7f5c68e74c4e07, NULL, 45, '2021-03-14 12:31:32', 12540, 1, NULL),
-(0xfefd4c95fb4d4b86bcfd517d15e3af89, NULL, 1109, '2021-03-14 10:46:22', 4596, 1, NULL),
-(0x6f0ec19ef11b4860b5cb64b800d656c1, NULL, 45, '2021-03-14 10:41:28', 10430, 1, NULL),
-(0x77fc94b266154a559ec1da3bc386ba2b, NULL, 45, '2021-03-14 12:27:03', 288, 1, NULL),
-(0xbde17bc7cfc04436bd93d14bff540bb4, NULL, 45, '2021-03-14 10:40:57', 4782, 1, NULL),
-(0x0e388f51e01d43df95e3e8e94a9f6e31, NULL, 45, '2021-03-14 10:35:49', 62, 1, NULL),
-(0x235d2eac361341fdb396d0b4a8d0d88c, NULL, 45, '2021-03-14 12:27:03', 288, 1, NULL),
-(0xbd395b30a76b4150bf23ae7ea5105f78, NULL, 45, '2021-03-14 12:15:12', 4813, 1, NULL),
-(0xc2ed430b45f141c5b2fe774adc06ac26, NULL, 1109, '2021-03-14 12:12:08', 7239, 1, NULL),
-(0x532a78b8a97f43cdbfddeb0e87736e3c, NULL, 45, '2021-03-14 12:10:50', 12846, 1, NULL),
-(0x20a7e5626ab94cd6a88d2a52c42d4a0f, NULL, 45, '2021-03-14 12:09:50', 4813, 1, NULL),
-(0xf15c88e4518a4ebbb3a84d741edd695f, NULL, 45, '2021-03-14 12:02:00', 9429, 2, NULL),
-(0x6d40ea2e2fdf49c99f1fab5090ce36c1, NULL, 45, '2021-03-14 11:36:10', 8583, 2, NULL),
-(0x7f2c592c5af442e9b882817ddafc534a, NULL, 45, '2021-03-14 11:35:43', 8583, 2, NULL),
-(0x0c386bea66834af684711ccbec136a66, NULL, 45, '2021-03-14 11:35:07', 8583, 2, NULL),
-(0x7a476422d9b2460f98526ff9699e0017, NULL, 45, '2021-03-14 11:33:45', 8583, 1, NULL),
-(0xada450f50f9c48ab9dd3ba131349aaad, NULL, 45, '2021-03-14 11:33:20', 8583, 1, NULL),
-(0xdec9a80c8e134683bc3e74fb5611984f, NULL, 45, '2021-03-14 11:21:14', 7137, 2, NULL);
+(0xfd0f7125c0644da1bf2594a3789efc61, NULL, 1109, '2021-03-15 13:04:12', 5437, 1, NULL),
+(0xd46fd7afca3c442cba3e0b472e80bbfe, NULL, 1109, '2021-03-15 13:04:37', 5437, 1, NULL),
+(0x4e7d3a85c1d64f559620b97c2c99fdbd, NULL, 45, '2021-03-15 12:02:05', 8202, 1, NULL),
+(0x3af0eada839548719f635a5e6da6757c, NULL, 1109, '2021-03-15 13:03:59', 5437, 1, NULL),
+(0x0998dd9937594be9a35da7758cc3b347, NULL, 1109, '2021-03-15 13:04:28', 5437, 1, NULL),
+(0xfcbb646c06d6460a9c81a1bcca4803ef, NULL, 45, '2021-03-15 12:54:14', 8204, 2, NULL),
+(0x1b8deedd601348b3b023ed91f42529ba, NULL, 45, '2021-03-15 12:51:47', 8204, 2, NULL),
+(0x1643da5925174582a112cd18e9bf3e3a, NULL, 45, '2021-03-15 12:48:37', 10286, 1, NULL),
+(0x4477bc1817aa430b88e3766d848fbb2c, NULL, 45, '2021-03-15 12:39:37', 12817, 1, NULL),
+(0x1ad74f2545e74de19c35eae4046a2bcd, NULL, 45, '2021-03-15 12:39:36', 12817, 1, NULL),
+(0x90336f1298284ff4908bfd4b94ce05e1, NULL, 45, '2021-03-15 12:39:10', 10506, 1, NULL),
+(0x91fe340b37b443838462c198667403cc, NULL, 45, '2021-03-15 12:35:36', 62, 1, NULL),
+(0x9d263fd51ab7454bbe9ff937237aef09, NULL, 1109, '2021-03-15 13:03:48', 5437, 1, NULL),
+(0xba76d556c2984406af0f339687516f85, NULL, 1109, '2021-03-15 13:03:41', 5437, 1, NULL),
+(0x1876dcaa1bd9437c958b5bb2969de660, NULL, 1109, '2021-03-15 12:33:28', 5437, 1, NULL),
+(0xb940bd46d0bb4e77aac372f6baf5a56a, NULL, 1109, '2021-03-15 12:33:20', 5437, 1, NULL),
+(0x61e76e0c25b84bd6b53fe93c533542ba, NULL, 1109, '2021-03-15 13:03:29', 5437, 1, NULL),
+(0xcd57178a7467449baccc02ec72ebebce, NULL, 1109, '2021-03-15 12:33:19', 5437, 1, NULL),
+(0x7db3d9f4a0fb45a9b1097d17b95d159d, NULL, 45, '2021-03-15 12:16:22', 8253, 1, NULL),
+(0xb8790558962746f697c4c7fc2b076740, NULL, 1109, '2021-03-15 13:03:24', 5437, 1, NULL),
+(0x0da8d9cb01ed4bf0842d5673abef6e54, NULL, 1109, '2021-03-15 13:03:14', 5437, 1, NULL),
+(0xdaf94b7bc5f94bd689a46c14f7058c81, NULL, 1109, '2021-03-15 13:03:09', 5437, 1, NULL),
+(0xa515d0093c254eabb77226c546905c38, NULL, 1109, '2021-03-15 13:02:59', 5437, 1, NULL),
+(0xefb4b41e96484b1d8c5e62d44cc6b758, NULL, 1109, '2021-03-15 13:02:34', 5437, 1, NULL),
+(0x0a42fe402c934dca93b5e3068db52eb4, NULL, 1109, '2021-03-15 13:02:18', 5437, 1, NULL),
+(0x9bc5caec79584c0a8f47392d55a941ff, NULL, 45, '2021-03-15 12:10:37', 12931, 1, NULL),
+(0xd7cbfd3054d24e38bb3b0afba74bde95, NULL, 45, '2021-03-15 11:47:28', 12930, 1, NULL),
+(0x28a599e9256b489eab7d6f594c1fbd02, NULL, 45, '2021-03-15 11:41:06', 179, 2, NULL),
+(0x2d4d224c670049cfac9ced465ce6c8ef, NULL, 45, '2021-03-15 11:41:06', 179, 1, NULL),
+(0x6b93d2c0ccba45658731edf8217dcabb, NULL, 45, '2021-03-15 11:14:55', 12929, 1, NULL),
+(0xd4fd5fa6bdda40258e9678c263b7ed8c, NULL, 1109, '2021-03-15 11:02:45', 4562, 2, NULL);
 
 -- --------------------------------------------------------
 
@@ -605,7 +511,9 @@ INSERT INTO `Activation` (`Guid`, `Activated`, `RemoteAddrId`, `ComputerFingerpr
 (0x84da4599b68a48c88640fe51889201f7, '2021-03-11 14:21:30', 12695, 0x6ba100773af7105a48adb18bb3ff8f249a268572, 'WORKGROUP\\DESKTOP-0VJVEFU', 'Petr', 'parental', 0xd416732293e949fbb89d2fe22a565647, '2021-03-19', NULL, NULL, NULL, '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Activation><Fingerprint>6BA100773AF7105A48ADB18BB3FF8F249A268572</Fingerprint><Guid>84da4599-b68a-48c8-8640-fe51889201f7</Guid><ValidUntil>2021-03-19</ValidUntil><Type>trial</Type><ProductType>parental</ProductType><Licenses>1</Licenses><Signature>c1cb47f49c7d723db044e70e511bc719ba5b69d0747313663de44a1b02cac54b2b5b6fb29b7cfc09f24cc7476b7a5f5e5a3ddb42b41a548e4422e646f466859c749b30e07ad1796a10fd1165839ed3147a7f4a6235db9efabcc2f71ad951a0ce</Signature></Activation>\n'),
 (0x0b6babd285af402fb9218f14670ad8cb, '2021-03-13 13:43:31', 12803, 0x6b5ade529c2fcb06cbbc252923c323bee08f0a5f, 'WORKGROUP\\DESKTOP-N1NDSRG', 'Uzivatel', 'parental', 0xa306b232d6a045d7825786774807eda8, '2021-03-21', NULL, NULL, NULL, '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Activation><Fingerprint>6B5ADE529C2FCB06CBBC252923C323BEE08F0A5F</Fingerprint><Guid>0b6babd2-85af-402f-b921-8f14670ad8cb</Guid><ValidUntil>2021-03-21</ValidUntil><Type>trial</Type><ProductType>parental</ProductType><Licenses>1</Licenses><Signature>c290f90d5e9afbb32c01979195380dcaf1016939fe9136fd1ec775f39f46b5d7df43cdb1721aa3ad2321d2f8cb9b300fde42dc2e2956de72c3b06edc2ff7235b779d927c371bd90346e836975b2bce2a6fd5f03a2d3481d044c5e93e21fe3fdf</Signature></Activation>\n'),
 (0x1ad150dabbda4cc29ad0a9b58183d8b7, '2021-03-13 15:05:21', 12807, 0xf987a39c37b27836c7231e742e17932439d584f8, 'VITACOM\\ILIEV-TP', 'iliev', 'parental', 0xa8a49b9f2e96449390fc25773a940397, '2021-03-21', NULL, NULL, NULL, '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Activation><Fingerprint>F987A39C37B27836C7231E742E17932439D584F8</Fingerprint><Guid>1ad150da-bbda-4cc2-9ad0-a9b58183d8b7</Guid><ValidUntil>2021-03-21</ValidUntil><Type>trial</Type><ProductType>parental</ProductType><Licenses>1</Licenses><Signature>ce8e63df471239ed978f6c29e2949fd09a3c37cd43e69629a17032d1f67f916e408e21ce2e3d5314a0a75e491597be13002573e091c79d7463cefbac166048c2e054fe527ce143c2b41e64c283e97e1e07d754072b52df450a9c8f1ad802af07</Signature></Activation>\n'),
-(0x6d223156395b4b71ba58ab9d7e899644, '2021-03-13 15:25:36', 12807, 0x54034a53db7064fde98b235dc003a3bf9e4b0291, 'WORKGROUP\\TINKOVA-DELL', 'tinkova', 'parental', 0x42f13c599cfe4014b49338cc7936b248, '2021-03-21', NULL, NULL, NULL, '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Activation><Fingerprint>54034A53DB7064FDE98B235DC003A3BF9E4B0291</Fingerprint><Guid>6d223156-395b-4b71-ba58-ab9d7e899644</Guid><ValidUntil>2021-03-21</ValidUntil><Type>trial</Type><ProductType>parental</ProductType><Licenses>1</Licenses><Signature>c70bbfd9689a60c6d44a2bf19f77e205c69aa41d7afb67844b6bf6777af31e565602ce4f519b274aaf48b5938065aa338a0f43a378e337e994d30e4741b6bd364690b853e15962261e2e594e2f59f256a440e6f9403aac911c42ae478834d35a</Signature></Activation>\n');
+(0x6d223156395b4b71ba58ab9d7e899644, '2021-03-13 15:25:36', 12807, 0x54034a53db7064fde98b235dc003a3bf9e4b0291, 'WORKGROUP\\TINKOVA-DELL', 'tinkova', 'parental', 0x42f13c599cfe4014b49338cc7936b248, '2021-03-21', NULL, NULL, NULL, '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Activation><Fingerprint>54034A53DB7064FDE98B235DC003A3BF9E4B0291</Fingerprint><Guid>6d223156-395b-4b71-ba58-ab9d7e899644</Guid><ValidUntil>2021-03-21</ValidUntil><Type>trial</Type><ProductType>parental</ProductType><Licenses>1</Licenses><Signature>c70bbfd9689a60c6d44a2bf19f77e205c69aa41d7afb67844b6bf6777af31e565602ce4f519b274aaf48b5938065aa338a0f43a378e337e994d30e4741b6bd364690b853e15962261e2e594e2f59f256a440e6f9403aac911c42ae478834d35a</Signature></Activation>\n'),
+(0x04ac70e3e12247e9bd8293878c781b4a, '2021-03-14 18:15:15', 12884, 0x8e00696171f12e2482079f72fcaab9e44766afbd, 'WORKGROUP\\DESKTOP-F2KMQAH', 'Jiri Caba', 'parental', 0x5c4e519bc3cf427295bb6958ca7a20cb, '2021-03-22', NULL, NULL, NULL, '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Activation><Fingerprint>8E00696171F12E2482079F72FCAAB9E44766AFBD</Fingerprint><Guid>04ac70e3-e122-47e9-bd82-93878c781b4a</Guid><ValidUntil>2021-03-22</ValidUntil><Type>trial</Type><ProductType>parental</ProductType><Licenses>1</Licenses><Signature>051c9b640ebd0a8daa479128155e555aa1f7a9310abdb22bfac1c4692b958225ad4d08510bd7263e6b0ba9eb419993341ae8dca1240ff839c60569548269a099c4356b8a2b77499422cf4df1f043c9f1f0152c22fd2d2f07aa358bba903ebf23</Signature></Activation>\n'),
+(0x016cad421e454801aca8b1252ccea447, '2021-03-14 19:16:46', 12885, 0x04f3f282f75cf8e271589c244541a19bcac8858a, 'WORKGROUP\\NTB-SADEL', 'hraju', 'parental', 0x3e340d7a40364176ae68ab578c4ce00e, '2021-03-22', NULL, NULL, NULL, '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Activation><Fingerprint>04F3F282F75CF8E271589C244541A19BCAC8858A</Fingerprint><Guid>016cad42-1e45-4801-aca8-b1252ccea447</Guid><ValidUntil>2021-03-22</ValidUntil><Type>trial</Type><ProductType>parental</ProductType><Licenses>1</Licenses><Signature>a0fe5822728dac61d0487ee5290fac992c6deb0edf88269f8401530d24fbe6544d4fcfed68c018f04ce0900105560cf66f9cbcc9453b7f9ba2061566063230dc70b0b0304d8ae0fb5ef8a4e34e421ed8c741d5a1477c84fdb3eefbdd73cbe7e2</Signature></Activation>\n');
 
 -- --------------------------------------------------------
 
@@ -674,8 +582,9 @@ INSERT INTO `ActivationKey` (`Guid`, `Full`, `Type`, `CustomerNo`, `Licenses`, `
 (0x4e4694e4a3a84fcaaba2d11c8949d1d3, 'ACSZE-3L5TP-GXXEY-YDYLK-TBDSG', 'C', 21, 10, '2020-11-26', '2020-11-26', 13935712901, 21, NULL, 0, NULL),
 (0x504ace0a4be7430f93552aed8cdd4544, 'ACSFU-EL3MD-5SXWY-YDY4J-51NFE', 'C', 10051, 2, NULL, '2022-03-01', 24632605442, 24, 0xff9cd4012b074a8a96c262febe1d5473, 0, NULL),
 (0xc0df68c34c20457bb90f41247aca1a8c, 'WHSZE-AL38D-5SXZY-YDYZK-P55K4', 'H', 0, 1, NULL, '2022-02-19', 20372711629, 1, NULL, 0, NULL),
-(0xf666484d69a14becb2624f5e57cdf894, 'ACSFK-NLY1D-5SXZY-YDYC2-32KCZ', 'C', 10127, 1, NULL, '2022-04-01', 2147483647, 27, 0x36b0c04853d94ddf93c1cde2e57f6317, 0, NULL),
-(0xc1429a9399244487aa86adeaec41d980, 'WHSFU-8LY1D-5SXWY-YDYMX-L98EV', 'H', 10064, 2, NULL, '2022-04-01', 2147483647, 28, 0x586488b299764b43a17050ce6cb62ac2, 0, NULL);
+(0xf666484d69a14becb2624f5e57cdf894, 'ACSFK-NLY1D-5SXZY-YDYC2-32KCZ', 'C', 10127, 1, NULL, '2022-04-01', 30850743273, 27, 0x36b0c04853d94ddf93c1cde2e57f6317, 0, NULL),
+(0xc1429a9399244487aa86adeaec41d980, 'WHSFU-8LY1D-5SXWY-YDYMX-L98EV', 'H', 10064, 2, NULL, '2022-04-01', 22362703691, 28, 0x586488b299764b43a17050ce6cb62ac2, 0, NULL),
+(0xdf008807b1404f5fb63ea5a72be28bee, 'WHSFK-TLY1D-5SXZY-YDYB1-B7S3V', 'H', 10130, 1, NULL, '2022-04-01', 26099757451, 29, 0x043da6694928401e97a788fe1a472dd0, 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -934,7 +843,8 @@ INSERT INTO `Confirmation` (`Guid`, `Type`, `RemoteAddrId`, `MailSentId`, `Confi
 (0x14072b46650442e8ab996f20649c7772, 3, 10746, 89, '2021-02-08 16:36:02'),
 (0x1ccad50da8e84337bc97b160c86b3171, 1, 10951, 93, '2021-02-11 11:13:50'),
 (0x02a9c0b8da714597988154e9402addde, 2, 12697, 99, '2021-03-11 14:28:43'),
-(0x854532e36b554c57a0b90fe6921478a1, 2, 12687, 102, '2021-03-13 09:03:22');
+(0x854532e36b554c57a0b90fe6921478a1, 2, 12687, 102, '2021-03-13 09:03:22'),
+(0x2e4c659a0db34dadb858a8478c476ace, 1, 178, 103, '2021-03-14 19:45:22');
 
 -- --------------------------------------------------------
 
@@ -989,7 +899,8 @@ INSERT INTO `ConfirmationAccount` (`ConfirmationGuid`, `Email`, `PasswordMd5`, `
 (0x14072b46650442e8ab996f20649c7772, 'mg1122@seznam.cz', 0xb33fdd34f0ad450f048aaa43312a4580, NULL),
 (0x1ccad50da8e84337bc97b160c86b3171, 'jirijelinek@email.cz', 0x4a0d52dd9b8ae49143c5f052446e77c6, NULL),
 (0x02a9c0b8da714597988154e9402addde, 'sulgan@fin-consult.sk', 0x6abf8c1f13331491c78ad366e319bbac, 0x00d24124789c4472a68011191ee01067),
-(0x854532e36b554c57a0b90fe6921478a1, 'mr.slim11@gmail.com', 0xa7c7a7810ec5f6cd75e3d616404be33d, 0x17eeda7e238a4feca6986f775ffdcbec);
+(0x854532e36b554c57a0b90fe6921478a1, 'mr.slim11@gmail.com', 0xa7c7a7810ec5f6cd75e3d616404be33d, 0x17eeda7e238a4feca6986f775ffdcbec),
+(0x2e4c659a0db34dadb858a8478c476ace, 'safr.jan@centrum.cz', 0xf8eed621c55f7781771048b6af361d6d, NULL);
 
 -- --------------------------------------------------------
 
@@ -1182,7 +1093,8 @@ INSERT INTO `Content` (`Id`, `Name`, `Script`, `Type`, `Parameters`) VALUES
 (150, 'actBlockParental', NULL, 2, 0),
 (151, 'actShopFindObsolete', NULL, 1, 0),
 (152, 'GuideDefender', NULL, 1, 0),
-(153, 'redirectIssueDefender', NULL, 3, 0);
+(153, 'redirectIssueDefender', NULL, 3, 0),
+(154, 'actSupportUninstall', NULL, 1, 0);
 
 -- --------------------------------------------------------
 
@@ -1211,7 +1123,8 @@ INSERT INTO `ContentCategory` (`Id`, `Name`) VALUES
 (9, 'account'),
 (10, 'activities'),
 (11, 'redirects'),
-(12, 'guides');
+(12, 'guides'),
+(13, 'api');
 
 -- --------------------------------------------------------
 
@@ -1327,8 +1240,8 @@ INSERT INTO `ContentCategoryPath` (`Id`, `CategoryId`, `Path`, `ContentId`, `Lan
 (90, 7, 'ucetnictvi/formular/soubor', 46, 1, 1, 1, b'0'),
 (91, 7, 'accounting/income-tax-report', 47, 2, 1, 1, b'0'),
 (92, 7, 'ucetnictvi/priznani-k-prijmu-fyzickych-osob', 47, 1, 1, 1, b'0'),
-(93, 1, '', 16, NULL, 1, 2, b'0'),
-(94, 2, '', 35, NULL, 1, 2, b'0'),
+(93, 1, '', 16, 0, 1, 2, b'0'),
+(94, 2, '', 35, 0, 1, 2, b'0'),
 (95, 7, 'accounting/bank-accounts', 48, 2, 1, 1, b'0'),
 (96, 7, 'ucetnictvi/bankovni-ucty', 48, 1, 1, 1, b'0'),
 (97, 3, 'administration/content', 49, 2, 1, 1, b'0'),
@@ -1349,80 +1262,80 @@ INSERT INTO `ContentCategoryPath` (`Id`, `CategoryId`, `Path`, `ContentId`, `Lan
 (112, 3, 'administrace/e-maily', 56, 1, 1, 1, b'0'),
 (113, 3, 'administration/e-mail/attachment', 57, 2, 1, 1, b'0'),
 (114, 3, 'administrace/e-mail/priloha', 57, 1, 1, 1, b'0'),
-(115, 4, 'wp-login.php', 58, NULL, 1, 1, b'1'),
-(116, 4, 'wp-back.php', 58, NULL, 1, 1, b'1'),
-(117, 4, 'wp_wrong_datlib.php', 58, NULL, 1, 1, b'1'),
-(118, 4, 'wp-xmlrpc.php', 58, NULL, 1, 1, b'1'),
-(119, 4, 'wp-admin/admin-ajax.php', 58, NULL, 1, 1, b'1'),
-(120, 4, 'wp-admin/adminer.php', 58, NULL, 1, 1, b'1'),
-(121, 4, 'wp-content/plugins/admin.php', 58, NULL, 1, 1, b'1'),
-(122, 4, 'wp-content/mysql-adminer.php', 58, NULL, 1, 1, b'1'),
-(123, 4, 'wp-content/plugins/superstorefinder-wp/js/docs.js', 58, NULL, 1, 1, b'1'),
-(124, 4, 'wp-content/plugins/superlogoshowcase-wp/js/docs.js', 58, NULL, 1, 1, b'1'),
-(125, 4, 'wp-content/plugins/super-interactive-maps/js/docs.', 58, NULL, 1, 1, b'1'),
-(126, 4, 'wp2/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(127, 4, '1/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(128, 4, 'v1/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(129, 4, 'v2/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(130, 4, '2019/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(131, 4, 'portal/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(132, 4, 'website/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(133, 4, 'newsite/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(134, 4, 'shop/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(135, 4, 'www/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(136, 4, 'beta/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(137, 4, 'staging/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(138, 4, 'dev/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(139, 4, 'demo/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(140, 4, 'new/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(141, 4, 'backup/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(142, 4, 'blog/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(143, 4, 'wp/wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(144, 4, 'wp-includes/wlwmanifest.xml', 58, NULL, 1, 1, b'1'),
-(145, 4, 'adminer.php', 58, NULL, 1, 1, b'1'),
-(146, 4, 'mysql-adminer.php', 58, NULL, 1, 1, b'1'),
-(147, 4, 'phpMyAdmin/scripts/setup.php', 58, NULL, 1, 1, b'1'),
-(148, 4, 'phpmyadmin/scripts/setup.php', 58, NULL, 1, 1, b'1'),
-(149, 4, 'phpmyadmin/url.php', 58, NULL, 1, 1, b'1'),
-(150, 4, 'horde/imp/test.php', 58, NULL, 1, 1, b'1'),
-(151, 4, 'cgi-bin/test-cgi.php', 58, NULL, 1, 1, b'1'),
-(152, 4, 'shop/.env', 58, NULL, 1, 1, b'1'),
-(153, 4, 'public/.env', 58, NULL, 1, 1, b'1'),
-(154, 4, 'system/.env', 58, NULL, 1, 1, b'1'),
-(155, 4, 'blog/.env', 58, NULL, 1, 1, b'1'),
-(156, 4, 'sites/.env', 58, NULL, 1, 1, b'1'),
-(157, 4, 'vendor/.env', 58, NULL, 1, 1, b'1'),
-(158, 4, 'admin/.env', 58, NULL, 1, 1, b'1'),
-(159, 4, 'test/.env', 58, NULL, 1, 1, b'1'),
-(160, 4, 'laravel/.env', 58, NULL, 1, 1, b'1'),
-(161, 4, 'api/.env', 58, NULL, 1, 1, b'1'),
-(162, 4, '.env', 58, NULL, 1, 1, b'1'),
-(163, 4, 'root.php', 58, NULL, 1, 1, b'1'),
-(164, 4, 'ClientPage.php', 58, NULL, 1, 1, b'1'),
-(165, 4, 'media-admin.php', 58, NULL, 1, 1, b'1'),
-(166, 4, 'assets/images/accesson.php', 58, NULL, 1, 1, b'1'),
-(167, 4, 'accesson.php', 58, NULL, 1, 1, b'1'),
-(168, 4, '.git/HEAD', 58, NULL, 1, 1, b'1'),
-(169, 4, 'wp-json/wp/v2/users', 58, NULL, 1, 1, b'1'),
-(170, 4, '.listing', 58, NULL, 1, 1, b'1'),
-(171, 4, 'misc/drupal.js', 58, NULL, 1, 1, b'1'),
-(172, 4, 'core/misc/drupal.js', 58, NULL, 1, 1, b'1'),
-(182, 1, 'summary.php', 16, NULL, 1, 2, b'0'),
-(185, 9, 'registration.php', 22, NULL, 1, 2, b'0'),
-(183, 1, 'support.php', 18, NULL, 1, 2, b'0'),
+(115, 4, 'wp-login.php', 58, 0, 1, 1, b'1'),
+(116, 4, 'wp-back.php', 58, 0, 1, 1, b'1'),
+(117, 4, 'wp_wrong_datlib.php', 58, 0, 1, 1, b'1'),
+(118, 4, 'wp-xmlrpc.php', 58, 0, 1, 1, b'1'),
+(119, 4, 'wp-admin/admin-ajax.php', 58, 0, 1, 1, b'1'),
+(120, 4, 'wp-admin/adminer.php', 58, 0, 1, 1, b'1'),
+(121, 4, 'wp-content/plugins/admin.php', 58, 0, 1, 1, b'1'),
+(122, 4, 'wp-content/mysql-adminer.php', 58, 0, 1, 1, b'1'),
+(123, 4, 'wp-content/plugins/superstorefinder-wp/js/docs.js', 58, 0, 1, 1, b'1'),
+(124, 4, 'wp-content/plugins/superlogoshowcase-wp/js/docs.js', 58, 0, 1, 1, b'1'),
+(125, 4, 'wp-content/plugins/super-interactive-maps/js/docs.', 58, 0, 1, 1, b'1'),
+(126, 4, 'wp2/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(127, 4, '1/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(128, 4, 'v1/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(129, 4, 'v2/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(130, 4, '2019/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(131, 4, 'portal/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(132, 4, 'website/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(133, 4, 'newsite/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(134, 4, 'shop/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(135, 4, 'www/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(136, 4, 'beta/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(137, 4, 'staging/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(138, 4, 'dev/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(139, 4, 'demo/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(140, 4, 'new/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(141, 4, 'backup/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(142, 4, 'blog/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(143, 4, 'wp/wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(144, 4, 'wp-includes/wlwmanifest.xml', 58, 0, 1, 1, b'1'),
+(145, 4, 'adminer.php', 58, 0, 1, 1, b'1'),
+(146, 4, 'mysql-adminer.php', 58, 0, 1, 1, b'1'),
+(147, 4, 'phpMyAdmin/scripts/setup.php', 58, 0, 1, 1, b'1'),
+(148, 4, 'phpmyadmin/scripts/setup.php', 58, 0, 1, 1, b'1'),
+(149, 4, 'phpmyadmin/url.php', 58, 0, 1, 1, b'1'),
+(150, 4, 'horde/imp/test.php', 58, 0, 1, 1, b'1'),
+(151, 4, 'cgi-bin/test-cgi.php', 58, 0, 1, 1, b'1'),
+(152, 4, 'shop/.env', 58, 0, 1, 1, b'1'),
+(153, 4, 'public/.env', 58, 0, 1, 1, b'1'),
+(154, 4, 'system/.env', 58, 0, 1, 1, b'1'),
+(155, 4, 'blog/.env', 58, 0, 1, 1, b'1'),
+(156, 4, 'sites/.env', 58, 0, 1, 1, b'1'),
+(157, 4, 'vendor/.env', 58, 0, 1, 1, b'1'),
+(158, 4, 'admin/.env', 58, 0, 1, 1, b'1'),
+(159, 4, 'test/.env', 58, 0, 1, 1, b'1'),
+(160, 4, 'laravel/.env', 58, 0, 1, 1, b'1'),
+(161, 4, 'api/.env', 58, 0, 1, 1, b'1'),
+(162, 4, '.env', 58, 0, 1, 1, b'1'),
+(163, 4, 'root.php', 58, 0, 1, 1, b'1'),
+(164, 4, 'ClientPage.php', 58, 0, 1, 1, b'1'),
+(165, 4, 'media-admin.php', 58, 0, 1, 1, b'1'),
+(166, 4, 'assets/images/accesson.php', 58, 0, 1, 1, b'1'),
+(167, 4, 'accesson.php', 58, 0, 1, 1, b'1'),
+(168, 4, '.git/HEAD', 58, 0, 1, 1, b'1'),
+(169, 4, 'wp-json/wp/v2/users', 58, 0, 1, 1, b'1'),
+(170, 4, '.listing', 58, 0, 1, 1, b'1'),
+(171, 4, 'misc/drupal.js', 58, 0, 1, 1, b'1'),
+(172, 4, 'core/misc/drupal.js', 58, 0, 1, 1, b'1'),
+(182, 1, 'summary.php', 16, 0, 1, 2, b'0'),
+(185, 9, 'registration.php', 22, 0, 1, 2, b'0'),
+(183, 1, 'support.php', 18, 0, 1, 2, b'0'),
 (176, 7, 'account/login', 59, 2, 1, 1, b'0'),
 (177, 7, 'ucet/prihlaseni', 59, 1, 1, 1, b'0'),
-(184, 1, 'shop.php', 30, NULL, 1, 2, b'0'),
+(184, 1, 'shop.php', 30, 0, 1, 2, b'0'),
 (179, 1, 'ke-stazeni/krabice', 78, 1, 1, 1, b'0'),
 (180, 1, 'download/boxes', 78, 2, 1, 1, b'0'),
-(181, 1, 'download.php', 17, NULL, 1, 2, b'0'),
-(186, 7, 'user.php', 59, NULL, 1, 2, b'0'),
-(187, 9, 'password-reset.php', 24, NULL, 1, 2, b'0'),
-(188, 4, 'wp-info.php', 58, NULL, 1, 1, b'1'),
-(189, 4, 'wp-admin/links.php', 58, NULL, 1, 1, b'1'),
-(190, 4, 'wp-admin/user/user-profile.php', 58, NULL, 1, 1, b'1'),
-(191, 4, 'xmlrpc.php', 58, NULL, 1, 1, b'1'),
-(192, 4, 'blog/xmlrpc.php', 58, NULL, 1, 1, b'1'),
+(181, 1, 'download.php', 17, 0, 1, 2, b'0'),
+(186, 7, 'user.php', 59, 0, 1, 2, b'0'),
+(187, 9, 'password-reset.php', 24, 0, 1, 2, b'0'),
+(188, 4, 'wp-info.php', 58, 0, 1, 1, b'1'),
+(189, 4, 'wp-admin/links.php', 58, 0, 1, 1, b'1'),
+(190, 4, 'wp-admin/user/user-profile.php', 58, 0, 1, 1, b'1'),
+(191, 4, 'xmlrpc.php', 58, 0, 1, 1, b'1'),
+(192, 4, 'blog/xmlrpc.php', 58, 0, 1, 1, b'1'),
 (193, 3, 'administrace/obsah/weby', 83, 1, 1, 1, b'0'),
 (194, 3, 'administration/content/sites', 83, 2, 1, 1, b'0'),
 (195, 3, 'administrace/obsah/web', 84, 1, 1, 1, b'0'),
@@ -1452,48 +1365,48 @@ INSERT INTO `ContentCategoryPath` (`Id`, `CategoryId`, `Path`, `ContentId`, `Lan
 (220, 5, 'shop/pricelist', 88, 2, 1, 1, b'0'),
 (221, 1, 'news/parental-control-2-1-released', 89, 2, 1, 1, b'0'),
 (222, 1, 'novinky/rodicovska-kontrola-2-1-uvolnena', 89, 1, 1, 1, b'0'),
-(223, 11, 'to/download', 91, NULL, 1, 1, b'1'),
-(224, 11, 'to/download-commercial', 92, NULL, 1, 1, b'1'),
-(225, 11, 'to/download-parental', 93, NULL, 1, 1, b'1'),
-(226, 11, 'to/activation', 94, NULL, 1, 1, b'1'),
-(227, 11, 'to/buynow', 95, NULL, 1, 1, b'1'),
-(228, 11, 'to/company', 96, NULL, 1, 1, b'1'),
-(229, 11, 'to/comparison', 97, NULL, 1, 1, b'1'),
-(232, 11, 'to/support', 98, NULL, 1, 1, b'1'),
-(231, 11, 'to/news', 98, NULL, 1, 1, b'1'),
-(230, 11, 'to/contact', 98, NULL, 1, 1, b'1'),
-(233, 11, 'to/install', 99, NULL, 1, 1, b'1'),
-(234, 11, 'to/install-commercial', 99, NULL, 1, 1, b'1'),
-(235, 11, 'to/install-parental', 100, NULL, 1, 1, b'1'),
-(236, 11, 'to/install-home', 100, NULL, 1, 1, b'1'),
-(237, 11, 'to/issue-avast', 102, NULL, 1, 1, b'1'),
-(238, 11, 'to/issue_avast', 102, NULL, 1, 1, b'1'),
-(239, 11, 'to/issue-avg', 103, NULL, 1, 1, b'1'),
+(223, 11, 'to/download', 91, 0, 1, 1, b'1'),
+(224, 11, 'to/download-commercial', 92, 0, 1, 1, b'1'),
+(225, 11, 'to/download-parental', 93, 0, 1, 1, b'1'),
+(226, 11, 'to/activation', 94, 0, 1, 1, b'1'),
+(227, 11, 'to/buynow', 95, 0, 1, 1, b'1'),
+(228, 11, 'to/company', 96, 0, 1, 1, b'1'),
+(229, 11, 'to/comparison', 97, 0, 1, 1, b'1'),
+(232, 11, 'to/support', 98, 0, 1, 1, b'1'),
+(231, 11, 'to/news', 98, 0, 1, 1, b'1'),
+(230, 11, 'to/contact', 98, 0, 1, 1, b'1'),
+(233, 11, 'to/install', 99, 0, 1, 1, b'1'),
+(234, 11, 'to/install-commercial', 99, 0, 1, 1, b'1'),
+(235, 11, 'to/install-parental', 100, 0, 1, 1, b'1'),
+(236, 11, 'to/install-home', 100, 0, 1, 1, b'1'),
+(237, 11, 'to/issue-avast', 102, 0, 1, 1, b'1'),
+(238, 11, 'to/issue_avast', 102, 0, 1, 1, b'1'),
+(239, 11, 'to/issue-avg', 103, 0, 1, 1, b'1'),
 (284, 1, 'survey/uninstall/submit', 86, 2, 1, 1, b'0'),
-(241, 11, 'to/issue_nav', 104, NULL, 1, 1, b'1'),
-(242, 11, 'to/issue_nis', 104, NULL, 1, 1, b'1'),
-(243, 11, 'to/issue_nss', 104, NULL, 1, 1, b'1'),
-(244, 11, 'to/issue-nav', 104, NULL, 1, 1, b'1'),
-(245, 11, 'to/issue-cis', 105, NULL, 1, 1, b'1'),
-(246, 11, 'to/uninstall', 106, NULL, 1, 1, b'1'),
-(247, 11, 'to/uninstall-home', 107, NULL, 1, 1, b'1'),
-(248, 11, 'to/uninstall-network', 108, NULL, 1, 1, b'1'),
-(249, 11, 'to/download-home', 93, NULL, 1, 1, b'1'),
-(250, 11, 'to/buy-cloud', 109, NULL, 1, 1, b'1'),
+(241, 11, 'to/issue_nav', 104, 0, 1, 1, b'1'),
+(242, 11, 'to/issue_nis', 104, 0, 1, 1, b'1'),
+(243, 11, 'to/issue_nss', 104, 0, 1, 1, b'1'),
+(244, 11, 'to/issue-nav', 104, 0, 1, 1, b'1'),
+(245, 11, 'to/issue-cis', 105, 0, 1, 1, b'1'),
+(246, 11, 'to/uninstall', 106, 0, 1, 1, b'1'),
+(247, 11, 'to/uninstall-home', 107, 0, 1, 1, b'1'),
+(248, 11, 'to/uninstall-network', 108, 0, 1, 1, b'1'),
+(249, 11, 'to/download-home', 93, 0, 1, 1, b'1'),
+(250, 11, 'to/buy-cloud', 109, 0, 1, 1, b'1'),
 (251, 1, 'podpora/kontakt', 18, 1, 1, 2, b'0'),
 (252, 1, 'support/contact', 18, 2, 1, 2, b'0'),
-(253, 4, 'wp-admin/includes/images.php', 58, NULL, 1, 1, b'0'),
-(254, 4, 'ups.php', 58, NULL, 1, 1, b'1'),
+(253, 4, 'wp-admin/includes/images.php', 58, 0, 1, 1, b'0'),
+(254, 4, 'ups.php', 58, 0, 1, 1, b'1'),
 (255, 1, 'employee-surveillance', 115, 2, 1, 1, b'0'),
 (256, 1, 'dohled-na-zamestnance', 115, 1, 1, 1, b'0'),
 (257, 1, 'rodicovska-kontrola', 116, 1, 1, 1, b'0'),
 (258, 1, 'parental-control', 116, 2, 1, 1, b'0'),
 (259, 1, 'download/employee-monitoring', 20, 2, 1, 2, b'0'),
 (260, 1, 'ke-stazeni/sledovani-zamestnancu', 20, 1, 1, 2, b'0'),
-(264, 11, 'to/help', 98, NULL, 1, 1, b'1'),
-(265, 11, '', 123, NULL, 1, 1, b'1'),
-(266, 11, 'to/issue_nss', 125, NULL, 1, 1, b'1'),
-(267, 11, 'to/buy-parental', 126, NULL, 1, 1, b'1'),
+(264, 11, 'to/help', 98, 0, 1, 1, b'1'),
+(265, 11, '', 123, 0, 1, 1, b'1'),
+(266, 11, 'to/issue_nss', 125, 0, 1, 1, b'1'),
+(267, 11, 'to/buy-parental', 126, 0, 1, 1, b'1'),
 (268, 1, 'uvod/porovnani', 127, 1, 1, 1, b'0'),
 (269, 1, 'home/comparison', 127, 2, 1, 1, b'0'),
 (270, 1, 'parental-control/installation', 128, 2, 1, 1, b'0'),
@@ -1503,8 +1416,8 @@ INSERT INTO `ContentCategoryPath` (`Id`, `CategoryId`, `Path`, `ContentId`, `Lan
 (362, 1, 'support/how-to/activate', 130, 2, 1, 1, b'0'),
 (360, 1, 'podpora/jak/aktivovat', 130, 1, 1, 1, b'0'),
 (276, 12, 'jak/nastavit-norton-360', 131, 1, 1, 2, b'0'),
-(277, 11, 'to/issue-n360', 124, NULL, 1, 1, b'1'),
-(278, 11, 'to/issue_n360', 124, NULL, 1, 1, b'1'),
+(277, 11, 'to/issue-n360', 124, 0, 1, 1, b'1'),
+(278, 11, 'to/issue_n360', 124, 0, 1, 1, b'1'),
 (279, 1, 'dotaznik/odinstalace/rodicovska-kontrola', 90, 1, 1, 1, b'0'),
 (280, 1, 'survey/uninstall/parental-control', 90, 2, 1, 1, b'0'),
 (282, 1, 'dotaznik/odinstalace/sledovani-site', 101, 1, 1, 1, b'0'),
@@ -1603,7 +1516,9 @@ INSERT INTO `ContentCategoryPath` (`Id`, `CategoryId`, `Path`, `ContentId`, `Lan
 (381, 12, 'podpora/jak/nastavit-norton-360', 131, 1, 1, 1, b'0'),
 (382, 12, 'podpora/jak/nastavit-windows-defender', 152, 1, 1, 1, b'0'),
 (383, 11, 'to/issue-wdf', 153, 0, 1, 1, b'1'),
-(384, 12, 'support/how-to/setup-windows-defender', 152, 2, 1, 1, b'0');
+(384, 12, 'support/how-to/setup-windows-defender', 152, 2, 1, 1, b'0'),
+(385, 1, 'podpora/jak/odinstalovat', 154, 1, 1, 1, b'0'),
+(386, 1, 'support/how-to/uninstall', 154, 2, 1, 1, b'0');
 
 -- --------------------------------------------------------
 
@@ -1770,7 +1685,7 @@ INSERT INTO `ContentTemplate` (`Id`, `ContentId`, `LanguageId`, `Created`, `Chan
 (69, 130, 1, '2020-12-26 01:25:37', '2021-02-09 17:16:04', 'Jak aktivovat ActivityMon', '<p>K aktivaci programu ActivityMon budete potřebovat aktivační klíč. Pokud žádný zatím nevlastníte stačí navštívit náš <a href=\"/cs/obchod\">online obchod</a>, kde můžete aktivační klíč zakoupit během několika minut. Informace o dostupných produktech and jejich funkcích naleznete v <a href=\"/cs/porovnani\">porovnání jednotlivých produktů</a>.</p>\r\n\r\n<p>Ve chvíli kdy vlastníte aktivační klíč budete potřebovat spustit <i> Prohlížeč aktivit</i>: běžte do <i>Start</i> menu a vyberte položku <i>Všechny programy</i>. Ze zobrazeného seznamu složek aplikací vyberte <i>ActivityMon</i> a potom klepněte na položku <i>Prohlížeč aktivit<i>.</p>\r\n\r\n<center><img src=\"https://static.activitymon.com/img/cz/feature_aes.png\" /></center>\r\n\r\n<p>Po spuštění <i>Prohlížeče aktivit</i> budete dotázáni na přístupové heslo k datovému souboru aktivit. Vložte jej nebo jednoduše klepněte na tlačítko <i>Storno</i> (v takovém případě žádné aktivity nebudou načteny ale pro potřeby aktivace produktu nejsou potřeba).</p>\r\n\r\n<center><img src=\"https://static.activitymon.com/cz/act_tab.png\" /></center>\r\n\r\n<p>Nyní se přepněte na poslední záložku <i>Nástroje</i> (ve starších verzích se záložka jmenuje <i>ActivityMon</i>)a klepněte na tlačítko <i>Aktivace...</i> - zobrazí se aktivační dialog.</i>\r\n\r\n<center><img src=\"https://static.activitymon.com/cz/act_dialog.png\" /></center>\r\n\r\n<p>Do textového pole aktivačního dialogu vložte aktivační klíč přesně tak jak jste jej obdrželi od prodejce. Doporučujeme použít funkce <i>Kopírovat</i> a <i>Vložit</i> pro práci se schránkou - budete tak mít jistotu, že jste nezaměnili nějaké znaky aktivačního klíče. Potom klepněte na tlačítko <i>Aktivovat</i>.</p>\r\n\r\n<center><img src=\"https://static.activitymon.com/cz/act_success.png\" /></center>\r\n\r\n<p>Pokud jste aktivační klíč vložili správně, a tento může být použit s nainstalovanou verzí, bude zobrazena uvítací zpráva s informací o úspěšné aktivaci.</p>\r\n\r\n<p>V případě, že aktivační nebyl vložen správně, nebo jej nelze například použít s danou verzí, bude zobrazeno chybové hlášení. Zkontrolujte vložený aktivační klíč zda naprosto přesně souhlasí s dodaným aktivačním klíčem.</p>'),
 (70, 130, 2, '2020-12-26 01:26:50', '2021-02-09 17:17:16', 'How To Activate ActivityMon', '<p>To activate ActivityMon you will need to have activation key. If you do not have one visit our <a href=\"/en/shop\">online shop</a> where you can purchase activation key for the product you need. For more information about available products and their features see <a href=\"/en/comparison\">their comparison</a>.</p>\r\n\r\n<center><img src=\"https://static.activitymon.com/img/en/viewer_start.png\" /></center>\r\n\r\n<p>When you have your activation key you will need to start <i>Activities Viewer</i>: go to the <i>Start</i> menu, select <i>All programs</i> item in it. From the shown list of programs folders select <i>ActivityMon</i> and then click <i>Activities Viewer<i>.</p>\r\n\r\n<center><img src=\"https://static.activitymon.com/img/en/feature_aes.png\" /></center>\r\n\r\n<p>Activities viewer prompts you for the activities data file access password on its startup. Enter it or you can simply click the <i>Cancel</i> button (in such a case no activities will be read but we do not need them for activation purposes).</p>\r\n\r\n<center><img src=\"https://static.activitymon.com/en/act_tab.png\" /></center>\r\n\r\n<p>Now switch to the <i>ActivityMon</i> tab and click the <i>Activate...</i> button. Activation dialog will appear.</i>\r\n\r\n<center><img src=\"https://static.activitymon.com/en/act_dialog.png\" /></center>\r\n\r\n<p>To the dialog text box carefully enter your activation key or use <i>Copy</i>&amp;<i>Paste</i> clipboard functions to be sure the entered activation key is correct. Then click <i>Activate</i> button.</p>\r\n\r\n<center><img src=\"https://static.activitymon.com/en/act_success.png\" /></center>\r\n\r\n<p>If you entered activation key properly and it is correct dialog with congratulations will be shown to you.</p>\r\n\r\n<p>In the other case you will be informed about invalid activation key has been entered and you will have to try it again. Check the entered text and make sure you have not misspelled some character.</p>'),
 (71, 131, 1, '2020-12-26 01:30:01', '2021-02-10 11:49:39', 'Jak nastavit Norton 360', '<p>Aplikace <i>Norton 360</i> hlásí produkty ActivityMon pokud je nalezne v počítači a brání v jejich činnosti. K tomu abyste mohli používat ActivityMon a <i>Norton 360</i> souběžně, je potřeba provézt v aplikaci <i>Norton 360</i> změny nastavení.</p>\r\n\r\n<center><img src=\"https://static.activitymon.com/cz/n360/menu.png\" /></center>\r\n\r\n<p>Nejprve spusťte aplikaci <i>Norton 360</i>: klepněte pravým tlačítkem myši na ikoně umístěné na liště úloh a vyberte příkaz <i>Otevřít Norton 360</i>.</p>\r\n\r\n<center><img src=\"https://static.activitymon.com/cz/n360/app.png\" /></center>\r\n\r\n<p>V okně aplikace klepněte na odkaz <b>Nastavení</b>, viz obrázek.</p>\r\n\r\n<center><img width=\"550\" src=\"https://static.activitymon.com/cz/n360/settings1.png\" /></center>\r\n\r\n<p>V dialogu <i>Nastavení</i> v kategorii <i>Nastavení počítače</i> najděte položku <i>Vyloučení</i>/<i>Vyloučení z&nbsp;prověřování</i> a klepněte na odkaz <b>Konfigurovat</b> (vpravo od jména položky).</p>\r\n<p>Otevře se dialog <i>Vyloučení z prověřování</i>, v něm klepněte na obě tlačítka <b>Přidat</b>.</p>\r\n\r\n<center><img src=\"https://static.activitymon.com/cz/n360/add.png\" /></center>\r\n\r\n<p>Zadejte cestu, do které jste nainstalovali ActivityMon, implicitně je tato cesta <i>C:\\Program Files\\ActivityMon Software\\ActivityMon</i>. Pokud byl ActivityMon nainstalován jako skrytý, <a href=\"/cs/podpora/kontakt\">kontaktujte nás</a> - poradíme Vám jakou cestu zadat. Po zadání cesty klepněte na tlačítko <b>OK</b>.</p>\r\n\r\n<center><img width=\"550\" src=\"https://static.activitymon.com/cz/n360/paths.png\" /></center>\r\n\r\n<p>Po nastavení cest, které mají být vyloučeny z testování (viz obrázek), klepněte na tlačítko <b>OK</b>.</p>\r\n\r\n<center><img width=\"550\" src=\"https://static.activitymon.com/cz/n360/settings2.png\" /></center>\r\n\r\n<p>Dále je potřeba vyjmout signaturu aplikace ActivityMon z testování: v dialogu <i>Nastavení</i> nalezněte položku <i>Vyloučení</i>/<i>Vyloučení signatur</i> a klepněte na odkaz <b>Konfigurovat</b> (vpravo od jména položky).</p>\r\n\r\n<center><img src=\"https://static.activitymon.com/cz/n360/risk.png\" /></center>\r\n\r\n<p>V dialogu <i>Vyloučení signatur</i> nalezněte položku <i>Spyware.ActivityLog</i>, označte ji a klepněte na tlačítko <b>Přidat</b>.</p>\r\n\r\n<center><img width=\"550\" src=\"https://static.activitymon.com/cz/n360/signature.png\" /></center>\r\n\r\n<p>Po nastavení signatur na vyloučení z testování klepněte na tlačítko <b>OK</b> a dialog <i>Nastavení</i> ukončete také klepnutím na tlačítko <b>OK</b>.</p>'),
-(72, 112, 0, '2020-12-20 00:03:04', '2021-02-22 10:55:54', NULL, '{% if session.lang == \'en\' %}\r\n{%   set Support = \'Support\' %}\r\n{%   set HowTo = \'How To\' %}\r\n{%   set Activate = \'Activate\' %}\r\n{%   set HowToSetup = \'How To Setup\' %}\r\n{% else %}\r\n{%   set Support = \'Podpora\' %}\r\n{%   set HowTo = \'Jak\' %}\r\n{%   set Activate = \'Aktivovat\' %}\r\n{%   set HowToSetup = \'Jak nastavit\' %}\r\n{% endif %}\r\n{% set Heading = Support %}\r\n<h2>{{ Heading }}</h2>\r\n<div class=\'content\'>\r\n  <a href=\'{{ path(\'Support\') }}\'>{{ Support }}</a><br />\r\n  <ol>{{ HowTo }}</ol>\r\n  <li><a href=\'{{ path(\'actActivation\') }}\'>{{ Activate }}</a></li>\r\n\r\n  <ol>{{ HowToSetup }}</ol>\r\n  <li><a href=\'{{ path(\'GuideAvast\') }}\'>Avast Antivirus</a></li>\r\n  <li><a href=\'{{ path(\'GuideAvg\') }}\'>AVG Antivirus</a></li>\r\n  <li><a href=\'{{ path(\'GuideCis\') }}\'>Comodo Internet Security</a></li>\r\n  <li><a href=\'{{ path(\'GuideNav\') }}\'>Norton Antivirus</a></li>\r\n  <li><a href=\'{{ path(\'GuideDefender\') }}\'>Windows Defender</a></li>\r\n</div>'),
+(72, 112, 0, '2020-12-20 00:03:04', '2021-03-14 23:16:59', NULL, '{% if session.lang == \'en\' %}\r\n{%   set Support = \'Support\' %}\r\n{%   set HowTo = \'How To\' %}\r\n{%   set Activate = \'Activate\' %}\r\n{%   set Uninstall = \'Uninstall\' %}\r\n{%   set HowToSetup = \'How To Setup\' %}\r\n{% else %}\r\n{%   set Support = \'Podpora\' %}\r\n{%   set HowTo = \'Jak\' %}\r\n{%   set Activate = \'Aktivovat\' %}\r\n{%   set Uninstall = \'Odinstalovat\' %}\r\n{%   set HowToSetup = \'Jak nastavit\' %}\r\n{% endif %}\r\n{% set Heading = Support %}\r\n<h2>{{ Heading }}</h2>\r\n<div class=\'content\'>\r\n  <a href=\'{{ path(\'Support\') }}\'>{{ Support }}</a><br />\r\n  <ol>{{ HowTo }}</ol>\r\n  <li><a href=\'{{ path(\'actActivation\') }}\'>{{ Activate }}</a></li>\r\n  <li><a href=\'{{ path(\'actSupportUninstall\') }}\'>{{ Uninstall }}</a></li>\r\n\r\n  <ol>{{ HowToSetup }}</ol>\r\n  <li><a href=\'{{ path(\'GuideAvast\') }}\'>Avast Antivirus</a></li>\r\n  <li><a href=\'{{ path(\'GuideAvg\') }}\'>AVG Antivirus</a></li>\r\n  <li><a href=\'{{ path(\'GuideCis\') }}\'>Comodo Internet Security</a></li>\r\n  <li><a href=\'{{ path(\'GuideNav\') }}\'>Norton Antivirus</a></li>\r\n  <li><a href=\'{{ path(\'GuideDefender\') }}\'>Windows Defender</a></li>\r\n</div>'),
 (73, 113, 0, '2020-12-20 00:03:04', '2020-12-20 00:03:12', NULL, '{% if session.lang == \'en\' %}\n{%   set Heading = \'Online Shop\' %}\n{%   set Products = \'Products\' %}\n{%   set Billing = \'Billing Information\' %}\n{%   set TermsConditions = \'Terms and Conditions\' %}\n{% else %}\n{%   set Heading = \'Online Obchod\' %}\n{%   set Products = \'Produkty\' %}\n{%   set Billing = \'Fakturační údaje\' %}\n{%   set TermsConditions = \'Obchodní podmínky\' %}\n{% endif %}\n<h2>{{ Heading }}</h2>\n<div class=\'content\'>\n  <a href=\'{{ path(\'Shop\') }}\'>{{ Products }}</a><br />\n  <a href=\'{{ path(\'ShopBilling\') }}\'>{{ Billing }}</a><br />\n  <a href=\'{{ path(\'TermsConditions\') }}\'>{{ TermsConditions }}</a><br />\n</div>'),
 (74, 111, 0, '2020-12-20 00:03:04', '2020-12-20 00:03:12', NULL, '{% if session.lang == \'en\' %}\n{%   set Heading = \'Download\' %}\n{%   set Products = \'Products\' %}\n{%   set Boxes = \'Boxes of Products\' %}\n{% else %}\n{%   set Heading = \'Ke stažení\' %}\n{%   set Products = \'Produkty\' %}\n{%   set Boxes = \'Krabice produktů\' %}\n{% endif %}\n<h2>{{ Heading }}</h2>\n<div class=\'content\'>\n  <a href=\'{{ path(\'Download\') }}\'>{{ Products }}</a><br />\n  <a href=\'{{ path(\'DownloadBoxes\') }}\'>{{ Boxes }}</a><br />\n</div>'),
 (75, 132, 0, '2020-12-27 21:12:49', '2021-02-10 12:05:31', NULL, '{% if session.lang == \'en\' %}\r\n{%   set Heading = \'Employee Surveillance\' %}\r\n{%   set Overview = \'Overview\' %}\r\n{%   set Workstation= \'Workstations\' %}\r\n{%   set Server = \'Servers\' %}\r\n{%   set Terminal = \'Terminal Servers\' %}\r\n{%   set KnowledgeBase = \'Knowledge Base\' %}\r\n{%   set Settings = \'Settings\' %}\r\n{%   set Monitoring = \'Monitoring\' %}\r\n{%   set Distribution = \'Data Distribution\' %}\r\n{%   set Start = \'Secret Start\' %}\r\n{%   set UI = \'User Interface\' %}\r\n{%   set Screenshots = \'Screenshots\' %}\r\n{%   set Database = \'Activities Database\' %}\r\n{%   set Language = \'Language\' %}\r\n{%   set Logging = \'Logging\' %}\r\n{% else %}\r\n{%   set Heading = \'Dohled na zaměstnance\' %}\r\n{%   set Overview = \'Přehled\' %}\r\n{%   set Workstation= \'Pracovní stanice\' %}\r\n{%   set Server = \'Servery\' %}\r\n{%   set Terminal = \'Servery vzdálené plochy\' %}\r\n{%   set KnowledgeBase = \'Návody a řešení\' %}\r\n{%   set Settings = \'Nastavení\' %}\r\n{%   set Monitoring = \'Monitování\' %}\r\n{%   set Distribution = \'Distribuce aktivit\' %}\r\n{%   set Start = \'Tajné spuštění\' %}\r\n{%   set UI = \'Uživatelské rozhraní\' %}\r\n{%   set Screenshots = \'Snímky obrazovky\' %}\r\n{%   set Database = \'Databáze aktivit\' %}\r\n{%   set Language = \'Jazyk\' %}\r\n{%   set Logging = \'Logování\' %}\r\n{% endif %}\r\n<h2>{{ Heading }}</h2>\r\n<div class=\'content\'>\r\n  <ol><a href=\'{{ path(\'actEmployeeSurveillance\') }}\'>{{ Overview }}</a></ol>\r\n  <li><a href=\'{{ path(\'actProductWorkstation\') }}\'>{{ Workstation }}</a></li>\r\n  <li><a href=\'{{ path(\'actProductServer\') }}\'>{{ Server }}</a></li>\r\n  <li><a href=\'{{ path(\'actProductTerminal\') }}\'>{{ Terminal }}</a></li>\r\n\r\n  <ol><a href=\'{{ path(\'actKb\') }}\'>{{ KnowledgeBase }}</a></ol>\r\n\r\n  <ol><a href=\'{{ path(\'actSettings\') }}\'>{{ Settings }}</a></ol>\r\n  <li><a href=\'{{ path(\'actSettingsMonitoring\') }}\'>{{ Monitoring }}</a></li>\r\n  <li><a href=\'{{ path(\'actSettingsDistribution\') }}\'>{{ Distribution }}</a></li>\r\n  <li><a href=\'{{ path(\'actSettingsStart\') }}\'>{{ Start }}</a></li>\r\n  <li><a href=\'{{ path(\'actSettingsUI\') }}\'>{{ UI }}</a></li>\r\n  <li><a href=\'{{ path(\'actSettingsScreenshots\') }}\'>{{ Screenshots }}</a></li>\r\n<!--  <li><a href=\'{{ path(\'actSettingsDatabase\') }}\'>{{ Database }}</a></li> -->\r\n  <li><a href=\'{{ path(\'actSettingsLanguage\') }}\'>{{ Language }}</a></li>\r\n  <li><a href=\'{{ path(\'actSettingsLogging\') }}\'>{{ Logging }}</a></li>\r\n</div>'),
@@ -1814,7 +1729,9 @@ INSERT INTO `ContentTemplate` (`Id`, `ContentId`, `LanguageId`, `Created`, `Chan
 (110, 148, 1, '2021-02-10 12:10:44', '2021-02-10 12:14:24', 'Distribuce dat aktivit prostřednictvím SMTP', '<p>Komerční verze produktů ActivityMon umožňují distribuovat data do vzdálených míst, aby bylo možné si aktivity prohlédnout bez fyzického přístupu ke sledovanému počítači.</p>\r\n\r\n<p>Na sledovaných počítačích je zapotřebí vydefinovat tzv. <i>distribuční kanál aktivit</i>, aby byla data automaticky distribuována prostřednictvím SMTP. Definice distribučních kanálů je součástí <a href=\'{{ path(\'actSettings\') }}\'>nastavení programu</a>, konkrétně se pak jedná o stránku <a href=\'{{ path(\'actSettingsDistribution\') }}\'>Distribuce aktivit</a>.</p>\r\n\r\n<center><img src=\"https://static.activitymon.com/cz/corporate/set_copychanel_smtp.png\" /></center>\r\n\r\n<p>Aby bylo možné odesílat e-maily je nutné specifikovat SMTP server, který má být použit a přihlašovací údaje. Do textového pole <b>SMTP Server</b> zadejte adresu SMTP serveru, který chcete použít pro odeslání e-mailu.</p>\r\n\r\n<p>Do textových polí <b>Přihlášení</b> a <b>Heslo</b> zadejte prosím jméno účtu na SMTP serveru a jeho přístupové heslo. Některé SMTP servery vyžadují i uvedení celé adresy odesílatele, což je e-mailová adresa, ze které bude e-mail odeslán. Tuto adresu zadejte do textového pole <b>Odesílatel</b>.</p>\r\n\r\n<p>Adresu, na kterou chcete e-maily zasílat zadejte do textového pole <b>Cílový e-mail</b>.</p>\r\n\r\n<center><img src=\"https://static.activitymon.com/cz/scheduling.png\" /></center>\r\n\r\n<p>Poslední věc, kterou musíte rozhodnout, je kdy budou data prostřednictvím distribučního kanálu zasílána, patřičný dialog zobrazíte klepnutím na tlačítko <i>Rozvrh</i>. Zde je rozhodnutí zcela na Vás a je těžké určit nějaká pravidla. Při nastavování rozvrhu je zapotřebí si uvědomit jak rychle chcete mít data přístupná pro zobrazení, jak a kdy se počítače používají. Zde jsou některá doporučení:\r\n- pokud nenecháváte počítače běžet pravidelně přes noc nemá smysl nastavit distribuci aktivit např. na 3:00 ráno. K distribuci aktivit pak nebude docházet když počítač nebyl přes noc zapnutý.\r\n- jestliže používáte distribuci aktivit po časovém intervalu nedoporučujeme interval kratší než je 10 minut.</p>'),
 (113, 151, 1, '2021-02-10 18:43:08', '2021-02-10 18:54:13', 'Dohledání aktivačních klíčů a instalačních balíků', '<p>Pokud jste si zakoupili v minulosti produkty ActivityMon a neuschovali jste si zakoupený aktivační klíč a/nebo k němu instalační balíky, které je možné použít v rámci zakoupeného období aktualizací, je možné si objednat jejich dohledání.</p>\r\n\r\n<p>Cena této služby je 399Kč včetně DPH. Po odeslání tohoto formuláře obdržíte proforma fakturu. Po jejím uhrazení obdržíte finální fakturu a pokusíme se dohledat na základě dodaných informací zakoupené aktivační klíče a/nebo instalační balíky starších verzí produktů ActivityMon.</p>\r\n\r\n<p>Upozorňujeme, že aktivační klíče zasíláme pouze na e-mailovou adresu, která byla použita při jejich nákupu!</p>\r\n\r\n<form method=\'post\'>\r\n\r\n  <label for=\'email\'>E-mail*:</label><br />\r\n  <input type=\'text\' id=\'email\' name=\'email\' size=\'60\' />\r\n  <div class=\"description\">Zadejte e-mailovou adresu, na které chcete abychom vás kontaktovali. Na tuto e-mailovou adresu bude zaslána proforma faktura za službu \"Dohledání aktivačních klíčů a instalačních balíků\".</div><br />\r\n\r\n  <label for=\'name\'>Jméno a adresa*:</label><br />\r\n  <textarea type=\'text\' id=\'name\' name=\'name\' cols=\'60\' rows=\'5\' /></textarea><br />\r\n  <div class=\"description\">Zadejte fakturační jméno a adresu. Zadané údaje budou použity na proforma faktuře, i na faktuře finální.</div>\r\n\r\n  <input type=\'submit\' value=\'Odeslat objednávku\' />\r\n</form>'),
 (114, 152, 1, '2021-02-17 18:13:41', '2021-02-22 10:54:49', 'Jak nastavit Windows Defender ve Windows 10', '<p>Spusťte aplikaci Zabezpečení Windows, např. klepnutím na tlačítko Start nebo stisknutím klávesy se znakem Windows, a následným napsáním \"security\". Ze seznamu nabízených položek, které Windows pro vás našly, vyberte položku \"Zabezpečení Windows\".</p>\r\n<center><img src=\'https://static.activitymon.com/img/cz/defender/start.png\' /></center>\r\n\r\n<p>Po spuštění aplikace Zabezpečení Windows klepněte na položku \"Ochrana před viry a hrozbami\".</p>\r\n<center><img src=\'https://static.activitymon.com/img/cz/defender/security.png\' /></center>\r\n\r\n<p>Odrolujte dolů k položce \"Nastavení Ochrany před viry a hrozbami\" a klepněte na odkaz \"Spravovat nastavení\".</p>\r\n<center><img src=\'https://static.activitymon.com/img/cz/defender/protection.png\' /></center>\r\n\r\n<p>Následně odrolujte k položce \"Vyloučení\" a klepněte na odkaz \"Přidat a odebrat vyloučení\".</p>\r\n<center><img src=\'https://static.activitymon.com/img/cz/defender/settings.png\' /></center>\r\n\r\n<p>Na zobrazené stránce klepněte na tlačítko \"Přidat vyloučení\" a ze zobrazené nabídky vyberte položku \"Složka\". Bude vám zobrazen dialog pro výběr složky, zde vyberte složku s instalací aplikace ActivityMon. Tu vám zobrazí instalační program v souhrnu, těsně před započetím vlastní instalace.</p>\r\n<center><img src=\'https://static.activitymon.com/img/cz/defender/exclusions.png\' /></center>\r\n\r\n<p>Windows vás na závěr mohou vyzvat pro potvrzení přidání instalační složky do seznamu vyloučení.</p>\r\n<center><img src=\'https://static.activitymon.com/img/cz/defender/uac.png\' /></center>\r\n'),
-(115, 152, 2, '2021-02-19 13:26:28', '2021-02-22 13:06:31', 'How to setup Windows Defender in Windows 10', '<p>Start the Windows Security application, by the click on the Start button or by pressing the  Windows logo key for example. Then type \"security\" and from the list of items found choose the \"Windows Security one\".</p>\r\n<center><img src=\'https://static.activitymon.com/img/en/defender/start.png\' /></center>\r\n\r\n<p>When the Windows Security application is started click on the \"Virus & threat protection\".</p>\r\n<center><img src=\'https://static.activitymon.com/img/en/defender/security.png\' /></center>\r\n\r\n<p>Scroll down to the \"Virus & threat protection settings\" and click on the \"Manage settings\" link.</p>\r\n<center><img src=\'https://static.activitymon.com/img/en/defender/protection.png\' /></center>\r\n\r\n<p>Scroll down to the \"Exclusions\" and click the \"Add or remove exclusions\".</p>\r\n<center><img src=\'https://static.activitymon.com/img/en/defender/settings.png\' /></center>\r\n\r\n<p>On the shown page click the \"Add exclusion\" button and from the shown menu select the \"Folder\" item. Folder selection dialog will appear, select the ActivityMon application installation folder. Mentioned folder will be shown to you by the Installation Wizard on the summary page before the main product installation.</p>\r\n<center><img src=\'https://static.activitymon.com/img/en/defender/exclusions.png\' /></center>\r\n\r\n<p>At the end you may be asked by the Windows to confirm folder adding to the exclusions list.</p>\r\n<center><img src=\'https://static.activitymon.com/img/en/defender/uac.png\' /></center>\r\n');
+(115, 152, 2, '2021-02-19 13:26:28', '2021-02-22 13:06:31', 'How to setup Windows Defender in Windows 10', '<p>Start the Windows Security application, by the click on the Start button or by pressing the  Windows logo key for example. Then type \"security\" and from the list of items found choose the \"Windows Security one\".</p>\r\n<center><img src=\'https://static.activitymon.com/img/en/defender/start.png\' /></center>\r\n\r\n<p>When the Windows Security application is started click on the \"Virus & threat protection\".</p>\r\n<center><img src=\'https://static.activitymon.com/img/en/defender/security.png\' /></center>\r\n\r\n<p>Scroll down to the \"Virus & threat protection settings\" and click on the \"Manage settings\" link.</p>\r\n<center><img src=\'https://static.activitymon.com/img/en/defender/protection.png\' /></center>\r\n\r\n<p>Scroll down to the \"Exclusions\" and click the \"Add or remove exclusions\".</p>\r\n<center><img src=\'https://static.activitymon.com/img/en/defender/settings.png\' /></center>\r\n\r\n<p>On the shown page click the \"Add exclusion\" button and from the shown menu select the \"Folder\" item. Folder selection dialog will appear, select the ActivityMon application installation folder. Mentioned folder will be shown to you by the Installation Wizard on the summary page before the main product installation.</p>\r\n<center><img src=\'https://static.activitymon.com/img/en/defender/exclusions.png\' /></center>\r\n\r\n<p>At the end you may be asked by the Windows to confirm folder adding to the exclusions list.</p>\r\n<center><img src=\'https://static.activitymon.com/img/en/defender/uac.png\' /></center>\r\n'),
+(116, 154, 1, '2021-03-14 23:10:56', '2021-03-14 23:10:56', 'Jak odinstalovat ActivityMon', '<p>Máte-li ActivityMon nainstalován v jiném módu než skrytém, použijte položku <i>Programy a funkce</i> v&nbsp;rámci <i>Ovládacích panelů</i> operačního systému.</p>\r\n\r\n<p>Pro odinstalování produktů ActivityMon ve skrytém režimu použijte instalační balík, kterým jste program nainstalovali.</p>\r\n\r\n<p>Po jeho spuštění bude instalace produktu nalezena a bude Vám nabídnuta oprava produktu nebo jeho odinstalování. Vyberte odinstalaci produktu a klepněte na tlačítko <i>Další</i>.</p>\r\n\r\n<p>Poznámka: pro odinstalování programu ActivityMon je nutná znalost přístupového hesla.</p>'),
+(117, 154, 2, '2021-03-14 23:11:38', '2021-03-14 23:11:38', 'How to uninstall ActivityMon', '<p>If the ActivityMon is installed for current or all users use the <i>Programs and features</i> in the operating system <i>Control Panel</i>.</p>\r\n\r\n<p>To uninstall ActivityMon installed as hidden start the original installation package. You can use the one you used to install ActivityMon product or you can download installation package from the ActivityMon web site.</p>\r\n\r\n<p>After the <i>Setup Wizard</i> is started your current installation will be found. Select the uninstall option and click the <i>Next &gt;</i> button.</p>\r\n\r\n<p>Note: to uninstall ActivityMon monitoring service you will have to provide <i>Setup Wizard</i> with the activities database password.</p>');
 
 -- --------------------------------------------------------
 
@@ -2105,7 +2022,8 @@ INSERT INTO `File` (`Id`, `HashSha1`, `Size`, `Type`) VALUES
 (177, 0x2be1ddcdc007e0d3de0ed1b36954f9306cee003d, 123380, 1),
 (178, 0x1999dd037c4de6e6cc9207df749923605ac9cba4, 49593, 1),
 (179, 0xee116eec0fd35a59981a44d1e4e1029af10f2ebc, 373219, 1),
-(180, 0x5f546cf50b9c46705bc1d7f6aa0c985a5ed37bd7, 198448, 1);
+(180, 0x5f546cf50b9c46705bc1d7f6aa0c985a5ed37bd7, 198448, 1),
+(181, 0x9abe66b6892109bd676a7e06ac090f2e84deedcd, 198372, 1);
 
 -- --------------------------------------------------------
 
@@ -2319,7 +2237,8 @@ INSERT INTO `FileNamed` (`Id`, `Name`, `FileId`) VALUES
 (193, 'savana-cz 02-16.pdf', 177),
 (194, 'UPC 02-15.PDF', 178),
 (195, 'Vodafone 02-10.pdf', 179),
-(196, 'proforma-2000005.pdf', 180);
+(196, 'proforma-2000005.pdf', 180),
+(197, 'proforma-2000006.pdf', 181);
 
 -- --------------------------------------------------------
 
@@ -2456,10 +2375,7 @@ INSERT INTO `FormFile` (`Uuid`, `FormUuid`, `Generated`, `Created`, `FileNamedId
 (0xf750ab2ff5db4cc9a1b4743326bdb128, 0xcb091bbea8e34dc892caa9a6ca19f5c9, b'0', '2021-01-13 03:52:28', 171),
 (0xfd568345710842919b886b7255f16d38, 0xcb091bbea8e34dc892caa9a6ca19f5c9, b'0', '2021-01-13 03:52:48', 177),
 (0xb26bf157fdf74523a168ab25e22b4d0f, 0xcb091bbea8e34dc892caa9a6ca19f5c9, b'0', '2021-01-13 03:52:59', 172),
-(0x36d0d3d322864e2ea6e2be37ad8cc189, 0x2a892940a2f04f049987c0f3d5e6e3dc, b'1', '2021-02-11 01:00:06', 186),
-(0xb70bfc2632f947c4b4cb582897a3b8b8, 0x27a4377cafe44df182aeef818e388683, b'1', '2021-02-11 01:00:06', 187),
-(0xc5ecfe7ac731405c8ec1bb359d2041e7, 0xbecdf77a7eca42b680eccaf915bcb73c, b'1', '2021-02-11 01:00:06', 188),
-(0xe2bccd92755d4cae939cc8d3fe08dc72, 0xf4d76539d14c48729cecb2346ec110ea, b'1', '2021-02-11 01:00:06', 189);
+(0xb70bfc2632f947c4b4cb582897a3b8b8, 0x27a4377cafe44df182aeef818e388683, b'1', '2021-02-11 01:00:06', 187);
 
 -- --------------------------------------------------------
 
@@ -2679,15 +2595,13 @@ INSERT INTO `FormRow` (`Id`, `FormUuid`, `Name`, `Label`, `Value`, `Generated`) 
 (698, 0xec939ec792e44ee59e4cbe830176aff5, 'C.40', 'B.2. + B.3. celkem základy daně u základní sazby DPH', '127418.797', b'1'),
 (699, 0xec939ec792e44ee59e4cbe830176aff5, 'C.41', 'B.2. + B.3. celkem základy daně u první snížené a druhé snížené sazby DPH', '3318.182', b'1'),
 (712, 0xfb1637b0a2bc408ab885e45870e380b0, '64', 'Vlastní daň (62 – 63)', '78732.000', b'1'),
-(1103, 0xbecdf77a7eca42b680eccaf915bcb73c, '54', 'Úhrn nezdanitelných částí základu daně a položek odčitatelných od základu daně (ř. 46 + ř. 47 + ř. 48 + ř. 49 + ř. 50 + ř. 51 + ř. 52 + ř. 52a + ř. 53)', '24000.000', b'1'),
-(1102, 0xbecdf77a7eca42b680eccaf915bcb73c, '48', 'Odst. 5 zákona (penzijní připojištění, penzijní pojištění a doplňkové penzijní spoření)', '24000.000', b'1'),
-(1101, 0xbecdf77a7eca42b680eccaf915bcb73c, '47', 'Odst. 3 a 4 zákona (odečet úroků)', '0.000', b'1'),
-(1100, 0xbecdf77a7eca42b680eccaf915bcb73c, '46', 'Odst. 1 zákona (hodnota bezúplatného plnění – daru/darů)', '0.000', b'1'),
-(1099, 0xbecdf77a7eca42b680eccaf915bcb73c, '45', 'Základ daně po odečtení ztráty (ř. 42 – ř. 44)', '795030.000', b'1'),
-(1098, 0xbecdf77a7eca42b680eccaf915bcb73c, '42', 'Základ daně (36a + kladná hodnota z ř. 41a)', '795030.000', b'1'),
-(1096, 0xbecdf77a7eca42b680eccaf915bcb73c, '41', 'Úhrn řádků (ř. 37 + ř. 38 + ř. 39 + ř. 40).', '795030.000', b'1'),
-(1097, 0xbecdf77a7eca42b680eccaf915bcb73c, '41a', 'Úhrn řádků (ř. 37 + ř. 38 + ř. 39 + ř. 40).', '795030.000', b'1'),
-(1095, 0xbecdf77a7eca42b680eccaf915bcb73c, '37', 'Dílčí základ daně nebo ztráta ze samostatné činnosti podle § 7 zákona (ř. 113 přílohy č. 1 DAP)', '795030.000', b'1'),
+(1322, 0xbecdf77a7eca42b680eccaf915bcb73c, '113', 'Dílčí základ daně (ztráta) z příjmů podle § 7 zákona (ř. 104 + ř. 105 – ř. 106 – ř. 107 + ř. 108 + ř. 109 – ř. 110 – ř. 111 + ř. 112)', '795030.000', b'1'),
+(1102, 0xbecdf77a7eca42b680eccaf915bcb73c, '48', 'Odst. 5 zákona (penzijní připojištění, penzijní pojištění a doplňkové penzijní spoření)', '24000.000', b'0'),
+(1101, 0xbecdf77a7eca42b680eccaf915bcb73c, '47', 'Odst. 3 a 4 zákona (odečet úroků)', '0.000', b'0'),
+(1323, 0xbecdf77a7eca42b680eccaf915bcb73c, '114', 'Dílčí základ daně z příjmů podle § 7 zákona po vynětí (ř. 113 – úhrn vyňatých příjmů ze zdrojů v zahraničí podle § 7 zákona)', '795030.000', b'1'),
+(1324, 0xbecdf77a7eca42b680eccaf915bcb73c, '37', 'Dílčí základ daně nebo ztráta ze samostatné činnosti podle § 7 zákona (ř. 113 přílohy č. 1 DAP)', '795030.000', b'1'),
+(1325, 0xbecdf77a7eca42b680eccaf915bcb73c, '41', 'Úhrn řádků (ř. 37 + ř. 38 + ř. 39 + ř. 40).', '795030.000', b'1'),
+(1326, 0xbecdf77a7eca42b680eccaf915bcb73c, '41a', 'Úhrn řádků (ř. 37 + ř. 38 + ř. 39 + ř. 40).', '795030.000', b'1'),
 (962, 0x49b24a4f70054c6ca330a4398ad84228, '63', 'Odpočet daně (46 V plné výši + 52 Odpočet + 53 Změna odpočtu + 60)', '1684.000', b'1'),
 (961, 0x49b24a4f70054c6ca330a4398ad84228, '62', 'Daň na výstupu (součet 1 až 13 – 61 + daň podle § 108 jinde neuvedená)', '81830.000', b'1'),
 (960, 0x49b24a4f70054c6ca330a4398ad84228, '20', 'Dodání zboží do jiného členského státu (§ 64)', '0.000', b'1'),
@@ -2701,7 +2615,8 @@ INSERT INTO `FormRow` (`Id`, `FormUuid`, `Name`, `Label`, `Value`, `Generated`) 
 (934, 0x89636a27b6c04bb2823f96f63f52774c, 'Btotal', 'Kontrolní součet řádků', '0.000', b'1'),
 (954, 0x49b24a4f70054c6ca330a4398ad84228, '2d', 'Dodání zboží nebo poskytnutí služby s místem plnění v tuzemsku, snížená: Daň na výstupu', '0.000', b'1'),
 (953, 0x49b24a4f70054c6ca330a4398ad84228, '2z', 'Dodání zboží nebo poskytnutí služby s místem plnění v tuzemsku, snížená: Základ daně', '0.000', b'1'),
-(1094, 0xbecdf77a7eca42b680eccaf915bcb73c, '114', 'Dílčí základ daně z příjmů podle § 7 zákona po vynětí (ř. 113 – úhrn vyňatých příjmů ze zdrojů v zahraničí podle § 7 zákona)', '795030.000', b'1'),
+(1327, 0xbecdf77a7eca42b680eccaf915bcb73c, '42', 'Základ daně (36a + kladná hodnota z ř. 41a)', '795030.000', b'1'),
+(1328, 0xbecdf77a7eca42b680eccaf915bcb73c, '45', 'Základ daně po odečtení ztráty (ř. 42 – ř. 44)', '795030.000', b'1'),
 (949, 0xcb091bbea8e34dc892caa9a6ca19f5c9, 'C.40', 'B.2. + B.3. celkem základy daně u základní sazby DPH', '8018.087', b'1'),
 (948, 0xcb091bbea8e34dc892caa9a6ca19f5c9, 'C.2', 'A.4. + A.5. celkem základy daně u první snížené a druhé snížené sazby DPH', '0.000', b'1'),
 (947, 0xcb091bbea8e34dc892caa9a6ca19f5c9, 'C.1', 'A.4. + A.5. celkem základy daně u základní sazby DPH', '389664.460', b'1'),
@@ -2713,15 +2628,14 @@ INSERT INTO `FormRow` (`Id`, `FormUuid`, `Name`, `Label`, `Value`, `Generated`) 
 (941, 0xcb091bbea8e34dc892caa9a6ca19f5c9, 'B.3.1', 'Základ daně 1', '8018.087', b'1'),
 (940, 0xcb091bbea8e34dc892caa9a6ca19f5c9, 'A.5.6', 'Daň 3', '0.000', b'1'),
 (939, 0xcb091bbea8e34dc892caa9a6ca19f5c9, 'A.5.5', 'Základ daně 3', '0.000', b'1'),
-(1093, 0xbecdf77a7eca42b680eccaf915bcb73c, '113', 'Dílčí základ daně (ztráta) z příjmů podle § 7 zákona (ř. 104 + ř. 105 – ř. 106 – ř. 107 + ř. 108 + ř. 109 – ř. 110 – ř. 111 + ř. 112)', '795030.000', b'1'),
+(1329, 0xbecdf77a7eca42b680eccaf915bcb73c, '46', 'Odst. 1 zákona (hodnota bezúplatného plnění – daru/darů)', '0.000', b'1'),
 (952, 0x49b24a4f70054c6ca330a4398ad84228, '1d', 'Dodání zboží nebo poskytnutí služby s místem plnění v tuzemsku, základní: Daň na výstupu', '81830.000', b'1'),
 (938, 0xcb091bbea8e34dc892caa9a6ca19f5c9, 'A.5.4', 'Daň 2', '0.000', b'1'),
 (937, 0xcb091bbea8e34dc892caa9a6ca19f5c9, 'A.5.3', 'Základ daně 2', '0.000', b'1'),
 (935, 0xcb091bbea8e34dc892caa9a6ca19f5c9, 'A.5.1', 'Základ daně 1', '164.460', b'1'),
 (936, 0xcb091bbea8e34dc892caa9a6ca19f5c9, 'A.5.2', 'Daň 1', '34.537', b'1'),
-(1092, 0xbecdf77a7eca42b680eccaf915bcb73c, '104', 'Rozdíl mezi příjmy a výdaji (ř. 101 – ř. 102) nebo výsledek hospodaření (zisk, ztráta)', '795030.000', b'1'),
-(1091, 0xbecdf77a7eca42b680eccaf915bcb73c, '102', 'Výdaje související s příjmy podle § 7 zákona', '1192545.000', b'1'),
-(1090, 0xbecdf77a7eca42b680eccaf915bcb73c, '101', 'Příjmy podle § 7 zákona', '1987575.000', b'1'),
+(1330, 0xbecdf77a7eca42b680eccaf915bcb73c, '54', 'Úhrn nezdanitelných částí základu daně a položek odčitatelných od základu daně (ř. 46 + ř. 47 + ř. 48 + ř. 49 + ř. 50 + ř. 51 + ř. 52 + ř. 52a + ř. 53)', '24000.000', b'1'),
+(1331, 0xbecdf77a7eca42b680eccaf915bcb73c, '55', 'Základ daně snížený o nezdanitelné části základu daně a položky odčitatelné od základu daně (ř. 45 – ř. 54)', '771030.000', b'1'),
 (1131, 0x27a4377cafe44df182aeef818e388683, '14', 'Vyměřovací základ', '397515.000', b'1'),
 (1130, 0x27a4377cafe44df182aeef818e388683, '12', 'Řádek 1 - Řádek 2', '795030.000', b'1'),
 (1129, 0x27a4377cafe44df182aeef818e388683, '9', '16 349,50 Kč x Řádek 6', '0.000', b'1'),
@@ -2730,30 +2644,28 @@ INSERT INTO `FormRow` (`Id`, `FormUuid`, `Name`, `Label`, `Value`, `Generated`) 
 (1126, 0x27a4377cafe44df182aeef818e388683, '4', 'Pojistné OSVČ', '12.000', b'1'),
 (1125, 0x27a4377cafe44df182aeef818e388683, '2', 'Výdaje', '1192545.000', b'1'),
 (1124, 0x27a4377cafe44df182aeef818e388683, '1', 'Příjmy', '1987575.000', b'1'),
-(1114, 0x2a892940a2f04f049987c0f3d5e6e3dc, '32', 'Minimální vyměřovací základ', '397515.000', b'1'),
-(1113, 0x2a892940a2f04f049987c0f3d5e6e3dc, '30', 'Vypočtený vyměřovací základ', '397515.000', b'1'),
-(1112, 0x2a892940a2f04f049987c0f3d5e6e3dc, '28', 'Průměrný měsíční daňový základ', '66252.500', b'1'),
-(1111, 0x2a892940a2f04f049987c0f3d5e6e3dc, '27v', 'Počet měsíců, v nichž jsem vykonával/a SVČ aspoň po část měsíce, vedlejší', '0.000', b'1'),
-(1110, 0x2a892940a2f04f049987c0f3d5e6e3dc, '27h', 'Počet měsíců, v nichž jsem vykonával/a SVČ aspoň po část měsíce, hlavní', '12.000', b'1'),
-(1109, 0x2a892940a2f04f049987c0f3d5e6e3dc, '26v', 'Počet měsíců, v nichž je SVČ považována za vedlejší', '0.000', b'1'),
-(1108, 0x2a892940a2f04f049987c0f3d5e6e3dc, '26h', 'Počet měsíců, v nichž je SVČ považována za hlavní', '12.000', b'1'),
-(1107, 0x2a892940a2f04f049987c0f3d5e6e3dc, '25', 'Daňový základ', '795030.000', b'1'),
-(1106, 0xbecdf77a7eca42b680eccaf915bcb73c, '57', 'Daň podle § 16 zákona', '115650.000', b'1'),
-(1105, 0xbecdf77a7eca42b680eccaf915bcb73c, '56', 'Základ daně zaokrouhlený na celá sta Kč dolů', '771000.000', b'1'),
-(1104, 0xbecdf77a7eca42b680eccaf915bcb73c, '55', 'Základ daně snížený o nezdanitelné části základu daně a položky odčitatelné od základu daně (ř. 45 – ř. 54)', '771030.000', b'1'),
-(1148, 0xf4d76539d14c48729cecb2346ec110ea, '2.5', 'Roční příjem včetně odečteného DPH', '1778645.000', b'1'),
-(1147, 0xf4d76539d14c48729cecb2346ec110ea, '2.4', 'Odečtené DPH', '76460.000', b'1'),
-(1146, 0xf4d76539d14c48729cecb2346ec110ea, '2.3', 'Měsíční příjem', '141848.750', b'1'),
-(1145, 0xf4d76539d14c48729cecb2346ec110ea, '2.2', 'Roční příjem', '1702185.000', b'1'),
-(1144, 0xf4d76539d14c48729cecb2346ec110ea, '2.1', 'Roční obrat', '1987575.000', b'1'),
-(1143, 0xf4d76539d14c48729cecb2346ec110ea, '1.8', 'Měsíčně včetně odvedeného DPH', '23782.500', b'1'),
-(1142, 0xf4d76539d14c48729cecb2346ec110ea, '1.7', 'Celkem včetně odvedeného DPH', '626059.000', b'1'),
-(1141, 0xf4d76539d14c48729cecb2346ec110ea, '1.6', 'Odvedené DPH', '340669.000', b'1'),
-(1140, 0xf4d76539d14c48729cecb2346ec110ea, '1.5', 'Měsíčně', '23782.500', b'1'),
-(1139, 0xf4d76539d14c48729cecb2346ec110ea, '1.4', 'Celkem', '285390.000', b'1'),
-(1138, 0xf4d76539d14c48729cecb2346ec110ea, '1.3', 'Daň z příjmu', '115650.000', b'1'),
-(1137, 0xf4d76539d14c48729cecb2346ec110ea, '1.2', 'Sociální pojištění', '116075.000', b'1'),
-(1136, 0xf4d76539d14c48729cecb2346ec110ea, '1.1', 'Zdravotní pojištění', '53665.000', b'1'),
+(1299, 0x2a892940a2f04f049987c0f3d5e6e3dc, '28', 'Minimální vyměřovací základ', '397515.000', b'1'),
+(1113, 0x2a892940a2f04f049987c0f3d5e6e3dc, '30', 'Vypočtený vyměřovací základ', '0.000', b'0'),
+(1300, 0x2a892940a2f04f049987c0f3d5e6e3dc, '29', 'Určený vyměřovací základ', '397515.000', b'1'),
+(1301, 0x2a892940a2f04f049987c0f3d5e6e3dc, '31', 'Součet řádků 29 a 30', '397515.000', b'1'),
+(1302, 0x2a892940a2f04f049987c0f3d5e6e3dc, '32', 'Vyměřovací základ ze SVČ', '397515.000', b'1'),
+(1303, 0x2a892940a2f04f049987c0f3d5e6e3dc, '33', 'Pojistné na DP', '116075.000', b'1'),
+(1304, 0x2a892940a2f04f049987c0f3d5e6e3dc, '34', 'Částka, o kterou se snižuje pojistné na DP', '15264.000', b'1'),
+(1305, 0x2a892940a2f04f049987c0f3d5e6e3dc, '35', 'Rozdíl mezi řádky 33 a 34', '100811.000', b'1'),
+(1306, 0x2a892940a2f04f049987c0f3d5e6e3dc, '37', 'Výsledný Doplatek/Přeplatek (rozdíl mezi řádky 35 a 36)', '100811.000', b'1'),
+(1319, 0xbecdf77a7eca42b680eccaf915bcb73c, '101', 'Příjmy podle § 7 zákona', '1987575.000', b'1'),
+(1320, 0xbecdf77a7eca42b680eccaf915bcb73c, '102', 'Výdaje související s příjmy podle § 7 zákona', '1192545.000', b'1'),
+(1321, 0xbecdf77a7eca42b680eccaf915bcb73c, '104', 'Rozdíl mezi příjmy a výdaji (ř. 101 – ř. 102) nebo výsledek hospodaření (zisk, ztráta)', '795030.000', b'1'),
+(1342, 0xf4d76539d14c48729cecb2346ec110ea, '1.5', 'Měsíčně', '22510.500', b'1'),
+(1343, 0xf4d76539d14c48729cecb2346ec110ea, '1.6', 'Odvedené DPH', '340669.000', b'1'),
+(1344, 0xf4d76539d14c48729cecb2346ec110ea, '1.7', 'Celkem včetně odvedeného DPH', '610795.000', b'1'),
+(1345, 0xf4d76539d14c48729cecb2346ec110ea, '1.8', 'Měsíčně včetně odvedeného DPH', '50899.583', b'1'),
+(1346, 0xf4d76539d14c48729cecb2346ec110ea, '2.1', 'Roční obrat', '1987575.000', b'1'),
+(1347, 0xf4d76539d14c48729cecb2346ec110ea, '2.2', 'Roční příjem', '1717449.000', b'1'),
+(1348, 0xf4d76539d14c48729cecb2346ec110ea, '2.3', 'Měsíční příjem', '143120.750', b'1'),
+(1349, 0xf4d76539d14c48729cecb2346ec110ea, '2.4', 'Odečtené DPH', '76460.000', b'1'),
+(1350, 0xf4d76539d14c48729cecb2346ec110ea, '2.5', 'Roční příjem včetně odečteného DPH', '1793909.000', b'1'),
+(1351, 0xf4d76539d14c48729cecb2346ec110ea, '2.6', 'Měsíční příjem včetně odečteného DPH', '149492.417', b'1'),
 (951, 0x49b24a4f70054c6ca330a4398ad84228, '1z', 'Dodání zboží nebo poskytnutí služby s místem plnění v tuzemsku, základní: Základ daně', '389665.000', b'1'),
 (950, 0xcb091bbea8e34dc892caa9a6ca19f5c9, 'C.41', 'B.2. + B.3. celkem základy daně u první snížené a druhé snížené sazby DPH', '0.000', b'1'),
 (963, 0x49b24a4f70054c6ca330a4398ad84228, '64', 'Vlastní daň (62 – 63)', '80146.000', b'1'),
@@ -2832,24 +2744,20 @@ INSERT INTO `FormRow` (`Id`, `FormUuid`, `Name`, `Label`, `Value`, `Generated`) 
 (1177, 0x15a921f0725441bd9d886a2ab0d92f8d, '12', 'Řádek 1 - Řádek 2', '1315.000', b'1'),
 (1176, 0x15a921f0725441bd9d886a2ab0d92f8d, '9', '16 349,50 Kč x Řádek 6', '0.000', b'1'),
 (1276, 0x9b016c50247d479f9a8913f215820339, '1z', 'Dodání zboží nebo poskytnutí služby s místem plnění v tuzemsku, základní: Základ daně', '3288.000', b'1'),
-(1115, 0x2a892940a2f04f049987c0f3d5e6e3dc, '33', 'Určený vyměřovací základ', '397515.000', b'1'),
-(1116, 0x2a892940a2f04f049987c0f3d5e6e3dc, '34', 'Vyměřovací základ ze zaměstnání', '0.000', b'1'),
-(1117, 0x2a892940a2f04f049987c0f3d5e6e3dc, '35', 'Součet řádků 33 a 34', '397515.000', b'1'),
-(1118, 0x2a892940a2f04f049987c0f3d5e6e3dc, '36', 'Vyměřovací základ ze SVČ', '397515.000', b'1'),
-(1119, 0x2a892940a2f04f049987c0f3d5e6e3dc, '37', 'Pojistné na DP', '116075.000', b'1'),
-(1120, 0x2a892940a2f04f049987c0f3d5e6e3dc, '38', 'Úhrn zaplacených záloh na DP', '0.000', b'1'),
-(1121, 0x2a892940a2f04f049987c0f3d5e6e3dc, '39', 'Rozdíl mezi Pojistným a Úhrnem záloh (37 – 38)', '116075.000', b'1'),
-(1122, 0x2a892940a2f04f049987c0f3d5e6e3dc, '40', 'Měsíční vyměřovací základ DP', '33126.250', b'1'),
-(1123, 0x2a892940a2f04f049987c0f3d5e6e3dc, '41', 'Měsíční záloha na DP', '9673.000', b'1'),
+(1298, 0x2a892940a2f04f049987c0f3d5e6e3dc, '26', 'Vypočtený vyměřovací základ', '397515.000', b'1'),
+(1297, 0x2a892940a2f04f049987c0f3d5e6e3dc, '24', 'Průměrný měsíční daňový základ', '66252.500', b'1'),
+(1118, 0x2a892940a2f04f049987c0f3d5e6e3dc, '36', 'Vyměřovací základ ze SVČ', '0.000', b'0'),
+(1296, 0x2a892940a2f04f049987c0f3d5e6e3dc, '22v', 'Počet měsíců, v nichž jsem vykonával/a SVČ aspoň po část měsíce, vedlejší', '0.000', b'1'),
+(1295, 0x2a892940a2f04f049987c0f3d5e6e3dc, '22h', 'Počet měsíců, v nichž jsem vykonával/a SVČ aspoň po část měsíce, hlavní', '12.000', b'1'),
+(1294, 0x2a892940a2f04f049987c0f3d5e6e3dc, '20', 'Daňový základ', '795030.000', b'1'),
 (1132, 0x27a4377cafe44df182aeef818e388683, '16', 'Pojistné', '53665.000', b'1'),
 (1133, 0x27a4377cafe44df182aeef818e388683, '41', 'Úhrn zaplacených záloh na pojistné', '53665.000', b'1'),
 (1134, 0x27a4377cafe44df182aeef818e388683, '43', 'Přeplatek (Doplatek)', '-53665.000', b'1'),
 (1135, 0x27a4377cafe44df182aeef818e388683, '51', '0,135 x 0,5 x Řádek 12 / Řádek 4', '4472.044', b'1'),
-(1149, 0xf4d76539d14c48729cecb2346ec110ea, '2.6', 'Měsíční příjem včetně odečteného DPH', '148220.417', b'1'),
-(1150, 0xf4d76539d14c48729cecb2346ec110ea, '3.1', 'Záloha na zdravotní pojištění', '4472.044', b'1'),
-(1151, 0xf4d76539d14c48729cecb2346ec110ea, '3.2', 'Záloha na sociální pojištění', '9673.000', b'1'),
-(1152, 0xf4d76539d14c48729cecb2346ec110ea, '3.3', 'Měsíčně', '14145.044', b'1'),
-(1153, 0xf4d76539d14c48729cecb2346ec110ea, '3.4', 'Záloha na daň z příjmu', '46300.000', b'1'),
+(1341, 0xf4d76539d14c48729cecb2346ec110ea, '1.4', 'Celkem', '270126.000', b'1'),
+(1340, 0xf4d76539d14c48729cecb2346ec110ea, '1.3', 'Daň z příjmu', '115650.000', b'1'),
+(1339, 0xf4d76539d14c48729cecb2346ec110ea, '1.2', 'Sociální pojištění', '100811.000', b'1'),
+(1338, 0xf4d76539d14c48729cecb2346ec110ea, '1.1', 'Zdravotní pojištění', '53665.000', b'1'),
 (1200, 0xed13009706eb42cebc7b549a23636ee8, '41', 'Měsíční záloha na DP', '16.000', b'1'),
 (1201, 0xc5b87457c4d24624aa2f5fdf4bf954cb, '1.2', 'Sociální pojištění', '28646.000', b'1'),
 (1202, 0xc5b87457c4d24624aa2f5fdf4bf954cb, '1.3', 'Daň z příjmu', '-3390.000', b'1'),
@@ -2870,7 +2778,37 @@ INSERT INTO `FormRow` (`Id`, `FormUuid`, `Name`, `Label`, `Value`, `Generated`) 
 (1217, 0xc5b87457c4d24624aa2f5fdf4bf954cb, '3.4', 'Záloha na daň z příjmu', '-1200.000', b'1'),
 (1278, 0x9b016c50247d479f9a8913f215820339, '2z', 'Dodání zboží nebo poskytnutí služby s místem plnění v tuzemsku, snížená: Základ daně', '0.000', b'1'),
 (1277, 0x9b016c50247d479f9a8913f215820339, '1d', 'Dodání zboží nebo poskytnutí služby s místem plnění v tuzemsku, základní: Daň na výstupu', '691.000', b'1'),
-(1275, 0x6064e7c32009493cb657ac825b233b39, 'C.41', 'B.2. + B.3. celkem základy daně u první snížené a druhé snížené sazby DPH', '0.000', b'1');
+(1275, 0x6064e7c32009493cb657ac825b233b39, 'C.41', 'B.2. + B.3. celkem základy daně u první snížené a druhé snížené sazby DPH', '0.000', b'1'),
+(1290, 0x2a892940a2f04f049987c0f3d5e6e3dc, '21h', 'Počet měsíců, v nichž je SVČ považována za hlavní', '12.000', b'0'),
+(1291, 0x2a892940a2f04f049987c0f3d5e6e3dc, '21v', 'Počet měsíců, v nichž je SVČ považována za vedlejší', '0.000', b'0'),
+(1292, 0x2a892940a2f04f049987c0f3d5e6e3dc, '23h', 'Počet měsíců v období 3 – 8/2020, za které bude sníženo pojistné, hlavní', '6.000', b'0'),
+(1293, 0x2a892940a2f04f049987c0f3d5e6e3dc, '23v', 'Počet měsíců v období 3 – 8/2020, za které bude sníženo pojistné, vedlejší', '0.000', b'0'),
+(1307, 0x2a892940a2f04f049987c0f3d5e6e3dc, '38', 'Měsíční vyměřovací základ DP', '33126.250', b'1'),
+(1308, 0x2a892940a2f04f049987c0f3d5e6e3dc, '39', 'Měsíční záloha na DP', '9673.000', b'1'),
+(1309, 0xbecdf77a7eca42b680eccaf915bcb73c, '59', 'Solidární zvýšení daně podle § 16a zákona', '0.000', b'0'),
+(1310, 0xbecdf77a7eca42b680eccaf915bcb73c, '84', 'Úhrn sražených záloh na daň z příjmů ze závislé činnosti (po slevách na dani)', '0.000', b'0'),
+(1311, 0xbecdf77a7eca42b680eccaf915bcb73c, '85', 'Na zbývajících zálohách zaplaceno poplatníkem celkem', '0.000', b'0'),
+(1312, 0xbecdf77a7eca42b680eccaf915bcb73c, '86', 'Zaplacená daň stanovená paušální částkou podle § 7a zákona', '0.000', b'0'),
+(1313, 0xbecdf77a7eca42b680eccaf915bcb73c, '87', 'Sražená daň podle § 36 odst. 6 zákona (státní dluhopisy)', '0.000', b'0'),
+(1314, 0xbecdf77a7eca42b680eccaf915bcb73c, '87a', 'Sražená daň podle § 36 odst. 7 zákona', '0.000', b'0'),
+(1315, 0xbecdf77a7eca42b680eccaf915bcb73c, '87b', 'Sražená daň podle § 36 odst. 8 zákona', '0.000', b'0'),
+(1316, 0xbecdf77a7eca42b680eccaf915bcb73c, '88', 'Zajištěná daň plátcem podle § 38e zákona', '0.000', b'0'),
+(1317, 0xbecdf77a7eca42b680eccaf915bcb73c, '89', 'Sražená daň podle § 38f odst. 12 zákona', '0.000', b'0'),
+(1318, 0xbecdf77a7eca42b680eccaf915bcb73c, '90', 'Zaplacená daňová povinnost (záloha) podle § 38gb odst. 2 zákona', '0.000', b'0'),
+(1332, 0xbecdf77a7eca42b680eccaf915bcb73c, '56', 'Základ daně zaokrouhlený na celá sta Kč dolů', '771000.000', b'1'),
+(1333, 0xbecdf77a7eca42b680eccaf915bcb73c, '57', 'Daň podle § 16 zákona', '115650.000', b'1'),
+(1334, 0xbecdf77a7eca42b680eccaf915bcb73c, '58', 'Daň podle § 16 zákona (ř. 57) nebo částka z ř. 330 přílohy č. 3 DAP', '115650.000', b'1'),
+(1335, 0xbecdf77a7eca42b680eccaf915bcb73c, '60', 'Daň celkem zaokrouhlená na celé Kč nahoru (ř. 58 + ř. 59)', '115650.000', b'1'),
+(1336, 0xbecdf77a7eca42b680eccaf915bcb73c, '71', 'Daň po uplatnění slev podle § 35, § 35a, § 35b a § 35ba zákona (ř. 60 – ř. 70)', '115650.000', b'1'),
+(1337, 0xbecdf77a7eca42b680eccaf915bcb73c, '91', 'Zbývá doplatit (ř. 74 – ř. 77 – ř. 84 – ř. 85 – ř. 86 – ř. 87 – ř. 87a – ř. 87b – ř. 88 – ř. 89 – ř. 90) : (+) zbývá doplatit, (–) zaplaceno více', '115650.000', b'1'),
+(1352, 0xf4d76539d14c48729cecb2346ec110ea, '3.1', 'Záloha na zdravotní pojištění', '4472.044', b'1'),
+(1353, 0xf4d76539d14c48729cecb2346ec110ea, '3.2', 'Záloha na sociální pojištění', '9673.000', b'1'),
+(1354, 0xf4d76539d14c48729cecb2346ec110ea, '3.3', 'Měsíčně', '14145.044', b'1'),
+(1355, 0xf4d76539d14c48729cecb2346ec110ea, '3.4', 'Záloha na daň z příjmu', '46300.000', b'1'),
+(1356, 0xf4d76539d14c48729cecb2346ec110ea, '4.1', 'Zdravotní pojištění', '53665.000', b'1'),
+(1357, 0xf4d76539d14c48729cecb2346ec110ea, '4.2', 'Sociální pojištění', '100811.000', b'1'),
+(1358, 0xf4d76539d14c48729cecb2346ec110ea, '4.3', 'Daň z příjmu', '115650.000', b'1'),
+(1359, 0xf4d76539d14c48729cecb2346ec110ea, '4.4', 'Celkem', '270126.000', b'1');
 
 -- --------------------------------------------------------
 
@@ -3029,8 +2967,6 @@ INSERT INTO `Html` (`Id`, `Name`, `LanguageId`, `Content`) VALUES
 (218, 'InfoContactChanged', NULL, '{% if request.lang == \'en\' %}\nBilling information has been successsfully changed{% else %}\nKontaktní informace byly úspěšně změněny{% endif %}'),
 (119, 'OlderEvents', 2, 'Older Events'),
 (120, 'OlderEvents', 1, 'Starší události'),
-(121, 'OlderEventsLink', 2, 'Older events...'),
-(122, 'OlderEventsLink', 1, 'Starší události...'),
 (123, 'OrderCancel', 2, 'Cancel'),
 (124, 'OrderCancel', 1, 'Zrušit'),
 (125, 'AdminImportSites', 2, 'Import Websites'),
@@ -3078,12 +3014,6 @@ INSERT INTO `Html` (`Id`, `Name`, `LanguageId`, `Content`) VALUES
 (174, 'Subscription3', 1, 'čtvrtletní předplatné'),
 (175, 'Subscription1', 2, '1 month subscription'),
 (176, 'Subscription1', 1, 'měsíční předplatné'),
-(177, 'Validity', 2, 'License validity: %VALIDITY%'),
-(178, 'Validity', 1, 'Platnost licence: %VALIDITY%'),
-(179, 'Updates', 2, 'Updates: %UPDATES%'),
-(180, 'Updates', 1, 'Aktualizace: %UPDATES%'),
-(181, 'Months', 2, '%MONTHS% months'),
-(182, 'Months', 1, '%MONTHS% měsíců'),
 (183, 'ActivationKey', 2, 'activation key'),
 (184, 'ActivationKey', 1, 'aktivační klíč'),
 (185, 'ShareIt', 1, '<p>Po přidání zboží do košíku a zadání fakturačních údajů obdržíte na svůj e-mail proforma fakturu s platebními údaji. Po uhrazení proforma faktury a připsání částky na náš bankovní účet bude vygenerována výsledná faktura (daňový doklad) a zakoupené předplatné, popř. aktivační klíč.</p>\r\n<p>Chcete-li pro platbu použít platební kartu, PayPal, atd. použijte prosím online obchod provozovaný společností Digital River: <a href=\"http://www.shareit.com/product.html?cart=1&amp;productid=300337380\">zakoupit ActivityMon online</a>.</p>\r\n<p><center><a href=\"http://www.shareit.com/product.html?cart=1&amp;productid=300337380\"><img src=\"https://static.activitymon.com/img/creditcards.png\" /></a></center></p>'),
@@ -3296,7 +3226,8 @@ INSERT INTO `Invoice` (`Uuid`, `OrderUuid`, `Type`, `Id`, `VariableSymbol`, `Sub
 (0xea105dcd2c77479fab0efe0e74f4fe1d, NULL, 3, '102102439', '79138323', 0xb6d7bc6fcead4b4b8d0780c1b2200dc6, 0x3be655488c7f4a89948497bf78630d67, '2021-02-16', '2021-02-16', '2021-02-16', '2021-02-16', b'0', 1, 1),
 (0x72d8e9f82b774f21ad206934fd785032, NULL, 3, '1303789344', '48078981', 0xb6d7bc6fcead4b4b8d0780c1b2200dc6, 0x3c304ea9c838407390d92349bca4dcd7, '2021-02-15', '2021-02-15', '2021-02-15', '2021-03-05', b'0', 1, 1),
 (0x1b2b623244bd4b7f8fe05c2bc5a0f8dc, NULL, 3, '773669177', NULL, 0xb6d7bc6fcead4b4b8d0780c1b2200dc6, 0x9d539773df334fe3957c3da21b6bb56e, '2021-02-10', '2021-02-10', '2021-02-10', '2021-02-28', b'0', 1, 1),
-(0xf3247497019f4e1bb6ac4c2270377125, 0x22b0ba7cb1b4463bbbed06f98dd09349, 1, '2000005', '2000005', 0xb6d7bc6fcead4b4b8d0780c1b2200dc6, 0xc5a293a588ec480d9ece9e4a39797bad, '2021-03-11', '2021-03-11', NULL, '2021-03-25', b'0', 1, 1);
+(0xf3247497019f4e1bb6ac4c2270377125, 0x22b0ba7cb1b4463bbbed06f98dd09349, 1, '2000005', '2000005', 0xb6d7bc6fcead4b4b8d0780c1b2200dc6, 0xc5a293a588ec480d9ece9e4a39797bad, '2021-03-11', '2021-03-11', NULL, '2021-03-25', b'0', 1, 1),
+(0xf5b89b1e22c2447296c1b6eb8fd84664, 0x5b52374c19fd49bb8fddceb84ca389a7, 1, '2000006', '2000006', 0xb6d7bc6fcead4b4b8d0780c1b2200dc6, 0x563015d06bc745cebd584d508c565f12, '2021-03-14', '2021-03-14', NULL, '2021-03-28', b'0', 1, 1);
 
 -- --------------------------------------------------------
 
@@ -3450,7 +3381,8 @@ INSERT INTO `InvoiceFile` (`Uuid`, `InvoiceUuid`, `FileNamedId`, `Order`, `Gener
 (0xe73933e6042b4d5bb96bb3b5bb870244, 0xea105dcd2c77479fab0efe0e74f4fe1d, 193, 1, b'0'),
 (0x0bad43c41eef49f3adf5c9bcc5565cb9, 0x72d8e9f82b774f21ad206934fd785032, 194, 1, b'0'),
 (0x0dd51266a48647bab2db5d4c932bcbcd, 0x1b2b623244bd4b7f8fe05c2bc5a0f8dc, 195, 1, b'0'),
-(0xb2c746cd8775437cbda23affffd10536, 0xf3247497019f4e1bb6ac4c2270377125, 196, 1, b'1');
+(0xb2c746cd8775437cbda23affffd10536, 0xf3247497019f4e1bb6ac4c2270377125, 196, 1, b'1'),
+(0x8b170b7e0a954240847d067730922473, 0xf5b89b1e22c2447296c1b6eb8fd84664, 197, 1, b'1');
 
 -- --------------------------------------------------------
 
@@ -3685,7 +3617,8 @@ INSERT INTO `InvoiceItem` (`Id`, `InvoiceUuid`, `Label`, `Quantity`, `Price`, `V
 (213, 0x1b2b623244bd4b7f8fe05c2bc5a0f8dc, '602 686 074', '1.00', '495.250', '0.210', 2),
 (214, 0x1b2b623244bd4b7f8fe05c2bc5a0f8dc, '702 016 039', '1.00', '31.620', '0.210', 3),
 (215, 0x1b2b623244bd4b7f8fe05c2bc5a0f8dc, '725 365 757', '1.00', '30.370', '0.210', 4),
-(216, 0xf3247497019f4e1bb6ac4c2270377125, 'ActivityMon Workstation, aktivační klíč', '1.00', '1569.420', '0.210', 1);
+(216, 0xf3247497019f4e1bb6ac4c2270377125, 'ActivityMon Workstation, aktivační klíč', '1.00', '1569.420', '0.210', 1),
+(217, 0xf5b89b1e22c2447296c1b6eb8fd84664, 'ActivityMon Parental Control, aktivační klíč', '1.00', '1238.840', '0.210', 1);
 
 -- --------------------------------------------------------
 
@@ -3888,7 +3821,12 @@ INSERT INTO `MailSent` (`Id`, `Timestamp`, `Subject`, `Html`) VALUES
 (99, '2021-03-11 14:25:57', 'Account.ActivityMon.com - potvrzení vytvoření uživatelského účtu', '<!doctype html>\r\n<html>\r\n<head>\r\n  <meta charset=\"UTF-8\" />\r\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"https://static.activitymon.com/mails/styles.css\">\r\n</head>\r\n\r\n<body>\r\n\r\n  <p>Vážený uživateli,</p>\r\n\r\n  <p>obdrželi jsme žádost o vytvoření uživatelského účtu na našem online obchodě\r\n  <a href=\"https://Account.ActivityMon.com/shop.php?session=896bfec0c82b486183077b9a8ce9dcb1\">Account.ActivityMon.com</a> pro tuto mailovou adresu.\r\n  Pokud jste tuto žádost zaslal(a) Vy klepněte pro potvrzení na tento odkaz:</p>\r\n\r\n  <p><a href=\"https://www.activitymon.com/cs/potvrzeni/02a9c0b8da714597988154e9402addde\">https://www.activitymon.com/cs/potvrzeni/02a9c0b8da714597988154e9402addde</a></p>\r\n\r\n  <table><tr>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/parental/150.png\" alt=\"ActivityMon Parental Control\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/workstation/150.png\" alt=\"ActivityMon Workstation\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/server/150.png\" alt=\"ActivityMon Server\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/terminal/150.png\" alt=\"ActivityMon Terminal Server\" /></td>\r\n  </tr></table>\r\n\r\n  <p>V případě, že jste o vytvoření uživatelského účtu nezažádali, se omlouváme za nevyžádanou poštu. Tento\r\n  e-mail prostě ignorujte a smažte jej, žádná další akce z Vaší strany není potřeba - účet nebude vytvořen.</p>\r\n\r\n  <p>S pozdravem a přáním hezkého dne<br />\r\n  ActivityMon Software tým</p>\r\n\r\n</body>\r\n</html>\r\n'),
 (100, '2021-03-11 14:29:49', 'Objednávka v obchodě www.activitymon.com', '<!doctype html>\r\n<html>\r\n<head>\r\n  <meta charset=\"UTF-8\" />\r\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"https://static.activitymon.com/mails/styles.css\">\r\n</head>\r\n\r\n<body>\r\n\r\n  <p>Vážený zákazníku,</p>\r\n\r\n  <p>děkujeme Vám za objednávku na našem online obchodě <a href=\"https://www.activitymon.com\">www.activitymon.com</a> a zasíláme Vám\r\n  platební údaje pro úhradu zmíněné objednávky:</p>\r\n\r\n  <p>Bankovní spojení<br />\r\n    pro platby v rámci České republiky: 2300390425/2010<br />\r\n  IBAN: CZ20 2010 0000 0023 0039 0425<br />\r\n  BIC: FIOBCZPPXXX</p>\r\n\r\n  <p>Variabilní symbol platby: 2000005<br />\r\n  Částka celkem: 1 899,00 Kč</p>\r\n\r\n  <p>V příloze tohoto mailu naleznete proforma fakturu s podrobnostmi objednávky. Po uhrazení, a připsaní částky na náš\r\n  bankovní účet, Vám bude zaslána výsledná faktura - daňový doklad, a k Vašemu účtu budou přiřazeny zakoupené produkty.</p>\r\n\r\n  <table><tr>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/parental/150.png\" alt=\"ActivityMon Parental Control\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/workstation/150.png\" alt=\"ActivityMon Workstation\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/server/150.png\" alt=\"ActivityMon Server\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/terminal/150.png\" alt=\"ActivityMon Terminal Server\" /></td>\r\n  </tr></table>\r\n\r\n  <p>S pozdravem a přáním hezkého dne<br />\r\n  ActivityMon Software tým</p>\r\n\r\n</body>\r\n</html>\r\n'),
 (101, '2021-03-11 14:49:17', 'Zrušení objednávky v obchodě ActivityMon.com', '<!doctype html>\r\n<html>\r\n<head>\r\n  <meta charset=\"UTF-8\" />\r\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"https://static.activitymon.com/mails/styles.css\">\r\n</head>\r\n\r\n<body>\r\n\r\n  <p>Vážený zákazníku,</p>\r\n\r\n  <p>vzhledem k tomu, že jsme dosud neobdrželi Vaši platbu za objednávku na našem online obchodě\r\n  <a href=\"https://Account.ActivityMon.com\">ActivityMon.com</a>, byla tato objednávka zrušena.</p>\r\n\r\n  <p>Variabilní symbol zrušené objednávky: 2000005<br />\r\n  Celková částka zrušené objednávky: 1 899,00 Kč</p>\r\n  \r\n  <p>V příloze tohoto mailu naleznete proforma fakturu zrušené objednávky.</p>\r\n\r\n  <table><tr>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/parental/150.png\" alt=\"ActivityMon Parental Control\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/workstation/150.png\" alt=\"ActivityMon Workstation\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/server/150.png\" alt=\"ActivityMon Server\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/terminal/150.png\" alt=\"ActivityMon Terminal Server\" /></td>\r\n  </tr></table>\r\n\r\n  <p>S pozdravem a přáním hezkého dne<br />\r\n  ActivityMon Software tým</p>\r\n\r\n</body>\r\n</html>\r\n'),
-(102, '2021-03-13 09:01:29', 'Account.ActivityMon.com - potvrzení vytvoření uživatelského účtu', '<!doctype html>\r\n<html>\r\n<head>\r\n  <meta charset=\"UTF-8\" />\r\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"https://static.activitymon.com/mails/styles.css\">\r\n</head>\r\n\r\n<body>\r\n\r\n  <p>Vážený uživateli,</p>\r\n\r\n  <p>obdrželi jsme žádost o vytvoření uživatelského účtu na našem online obchodě\r\n  <a href=\"https://Account.ActivityMon.com/shop.php?session=91791c80d7214195a1a12bb141d0bed5\">Account.ActivityMon.com</a> pro tuto mailovou adresu.\r\n  Pokud jste tuto žádost zaslal(a) Vy klepněte pro potvrzení na tento odkaz:</p>\r\n\r\n  <p><a href=\"https://www.activitymon.com/cs/potvrzeni/854532e36b554c57a0b90fe6921478a1\">https://www.activitymon.com/cs/potvrzeni/854532e36b554c57a0b90fe6921478a1</a></p>\r\n\r\n  <table><tr>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/parental/150.png\" alt=\"ActivityMon Parental Control\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/workstation/150.png\" alt=\"ActivityMon Workstation\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/server/150.png\" alt=\"ActivityMon Server\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/terminal/150.png\" alt=\"ActivityMon Terminal Server\" /></td>\r\n  </tr></table>\r\n\r\n  <p>V případě, že jste o vytvoření uživatelského účtu nezažádali, se omlouváme za nevyžádanou poštu. Tento\r\n  e-mail prostě ignorujte a smažte jej, žádná další akce z Vaší strany není potřeba - účet nebude vytvořen.</p>\r\n\r\n  <p>S pozdravem a přáním hezkého dne<br />\r\n  ActivityMon Software tým</p>\r\n\r\n</body>\r\n</html>\r\n');
+(102, '2021-03-13 09:01:29', 'Account.ActivityMon.com - potvrzení vytvoření uživatelského účtu', '<!doctype html>\r\n<html>\r\n<head>\r\n  <meta charset=\"UTF-8\" />\r\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"https://static.activitymon.com/mails/styles.css\">\r\n</head>\r\n\r\n<body>\r\n\r\n  <p>Vážený uživateli,</p>\r\n\r\n  <p>obdrželi jsme žádost o vytvoření uživatelského účtu na našem online obchodě\r\n  <a href=\"https://Account.ActivityMon.com/shop.php?session=91791c80d7214195a1a12bb141d0bed5\">Account.ActivityMon.com</a> pro tuto mailovou adresu.\r\n  Pokud jste tuto žádost zaslal(a) Vy klepněte pro potvrzení na tento odkaz:</p>\r\n\r\n  <p><a href=\"https://www.activitymon.com/cs/potvrzeni/854532e36b554c57a0b90fe6921478a1\">https://www.activitymon.com/cs/potvrzeni/854532e36b554c57a0b90fe6921478a1</a></p>\r\n\r\n  <table><tr>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/parental/150.png\" alt=\"ActivityMon Parental Control\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/workstation/150.png\" alt=\"ActivityMon Workstation\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/server/150.png\" alt=\"ActivityMon Server\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/terminal/150.png\" alt=\"ActivityMon Terminal Server\" /></td>\r\n  </tr></table>\r\n\r\n  <p>V případě, že jste o vytvoření uživatelského účtu nezažádali, se omlouváme za nevyžádanou poštu. Tento\r\n  e-mail prostě ignorujte a smažte jej, žádná další akce z Vaší strany není potřeba - účet nebude vytvořen.</p>\r\n\r\n  <p>S pozdravem a přáním hezkého dne<br />\r\n  ActivityMon Software tým</p>\r\n\r\n</body>\r\n</html>\r\n'),
+(103, '2021-03-14 19:21:21', 'Potvrzení zřízení účtu www.activitymon.com', '<!doctype html>\r\n<html>\r\n<head>\r\n  <meta charset=\"UTF-8\" />\r\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"https://static.activitymon.com/mails/styles.css\">\r\n</head>\r\n\r\n<body>\r\n\r\n  <p>Vážený uživateli,</p>\r\n\r\n  <p>obdrželi jsme žádost o vytvoření uživatelského účtu na portálu\r\n  <a href=\"https://www.activitymon.com\">www.activitymon.com</a> pro tuto mailovou adresu.\r\n  Pokud jste tuto žádost zaslal(a) Vy klepněte pro potvrzení na tento odkaz:</p>\r\n\r\n  <p><a href=\"https://www.activitymon.com/cs/potvrzeni/2e4c659a0db34dadb858a8478c476ace\">https://www.activitymon.com/cs/potvrzeni/2e4c659a0db34dadb858a8478c476ace</a></p>\r\n\r\n  <table><tr>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/parental/150.png\" alt=\"ActivityMon Parental Control\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/workstation/150.png\" alt=\"ActivityMon Workstation\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/server/150.png\" alt=\"ActivityMon Server\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/terminal/150.png\" alt=\"ActivityMon Terminal Server\" /></td>\r\n  </tr></table>\r\n\r\n  <p>V případě, že jste o vytvoření uživatelského účtu nezažádali, se omlouváme za nevyžádanou poštu. Tento\r\n  e-mail prostě ignorujte a smažte jej, žádná další akce z Vaší strany není potřeba - účet nebude vytvořen.</p>\r\n\r\n  <p>S pozdravem a přáním hezkého dne<br />\r\n  ActivityMon Software tým</p>\r\n\r\n</body>\r\n</html>\r\n'),
+(104, '2021-03-14 19:48:00', 'Objednávka v obchodě www.activitymon.com', '<!doctype html>\r\n<html>\r\n<head>\r\n  <meta charset=\"UTF-8\" />\r\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"https://static.activitymon.com/mails/styles.css\">\r\n</head>\r\n\r\n<body>\r\n\r\n  <p>Vážený zákazníku,</p>\r\n\r\n  <p>děkujeme Vám za objednávku na našem online obchodě <a href=\"https://www.activitymon.com\">www.activitymon.com</a> a zasíláme Vám\r\n  platební údaje pro úhradu zmíněné objednávky:</p>\r\n\r\n  <p>Bankovní spojení<br />\r\n    pro platby v rámci České republiky: 2300390425/2010<br />\r\n  IBAN: CZ20 2010 0000 0023 0039 0425<br />\r\n  BIC: FIOBCZPPXXX</p>\r\n\r\n  <p>Variabilní symbol platby: 2000006<br />\r\n  Částka celkem: 1 499,00 Kč</p>\r\n\r\n  <p>V příloze tohoto mailu naleznete proforma fakturu s podrobnostmi objednávky. Po uhrazení, a připsaní částky na náš\r\n  bankovní účet, Vám bude zaslána výsledná faktura - daňový doklad, a k Vašemu účtu budou přiřazeny zakoupené produkty.</p>\r\n\r\n  <table><tr>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/parental/150.png\" alt=\"ActivityMon Parental Control\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/workstation/150.png\" alt=\"ActivityMon Workstation\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/server/150.png\" alt=\"ActivityMon Server\" /></td>\r\n    <td><img src=\"https://static.activitymon.com/img/boxes/terminal/150.png\" alt=\"ActivityMon Terminal Server\" /></td>\r\n  </tr></table>\r\n\r\n  <p>S pozdravem a přáním hezkého dne<br />\r\n  ActivityMon Software tým</p>\r\n\r\n</body>\r\n</html>\r\n');
+INSERT INTO `MailSent` (`Id`, `Timestamp`, `Subject`, `Html`) VALUES
+(105, '2021-03-14 20:06:21', 'Neexistující nebo expirované předplatné', '<!doctype html>\n<html>\n<head>\n  <meta charset=\"UTF-8\" />\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"https://static.activitymon.com/mails/styles.css\">\n</head>\n\n<body>\n\n  <p>Vážený uživateli,</p>\n\n  <p>Zaznamenali jsme pokus o aktivaci předplatného pro Váš účet a vážíme si Vašeho zájmu o náš produkt. Bohužel\n  aktuálně nemáte žádné platné předplatné. Pro zakoupení předplatného některého z našich produktů navštivte náš\n  online obchod <a href=\"https://Account.ActivityMon.com/cs/obchod\">Account.ActivityMon.com</a>.</p>\n\n  <table><tr>\n    <td><img src=\"https://static.activitymon.com/img/boxes/parental/150.png\" alt=\"ActivityMon Parental Control\" /></td>\n    <td><img src=\"https://static.activitymon.com/img/boxes/workstation/150.png\" alt=\"ActivityMon Workstation\" /></td>\n    <td><img src=\"https://static.activitymon.com/img/boxes/server/150.png\" alt=\"ActivityMon Server\" /></td>\n    <td><img src=\"https://static.activitymon.com/img/boxes/terminal/150.png\" alt=\"ActivityMon Terminal Server\" /></td>\n  </tr></table>\n\n  <p>S pozdravem a přáním hezkého dne<br />\n  ActivityMon Software tým</p>\n\n</body>\n</html>'),
+(106, '2021-03-14 22:08:39', 'Neexistující nebo expirované předplatné', '<!doctype html>\n<html>\n<head>\n  <meta charset=\"UTF-8\" />\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"https://static.activitymon.com/mails/styles.css\">\n</head>\n\n<body>\n\n  <p>Vážený uživateli,</p>\n\n  <p>Zaznamenali jsme pokus o aktivaci předplatného pro Váš účet a vážíme si Vašeho zájmu o náš produkt. Bohužel\n  aktuálně nemáte žádné platné předplatné. Pro zakoupení předplatného některého z našich produktů navštivte náš\n  online obchod <a href=\"https://Account.ActivityMon.com/cs/obchod\">Account.ActivityMon.com</a>.</p>\n\n  <table><tr>\n    <td><img src=\"https://static.activitymon.com/img/boxes/parental/150.png\" alt=\"ActivityMon Parental Control\" /></td>\n    <td><img src=\"https://static.activitymon.com/img/boxes/workstation/150.png\" alt=\"ActivityMon Workstation\" /></td>\n    <td><img src=\"https://static.activitymon.com/img/boxes/server/150.png\" alt=\"ActivityMon Server\" /></td>\n    <td><img src=\"https://static.activitymon.com/img/boxes/terminal/150.png\" alt=\"ActivityMon Terminal Server\" /></td>\n  </tr></table>\n\n  <p>S pozdravem a přáním hezkého dne<br />\n  ActivityMon Software tým</p>\n\n</body>\n</html>');
 
 -- --------------------------------------------------------
 
@@ -3978,7 +3916,8 @@ INSERT INTO `MailSentAttachment` (`Id`, `MailSentId`, `FileNamedId`) VALUES
 (70, 97, 192),
 (71, 98, 192),
 (72, 100, 196),
-(73, 101, 196);
+(73, 101, 196),
+(74, 104, 197);
 
 -- --------------------------------------------------------
 
@@ -4098,7 +4037,11 @@ INSERT INTO `MailSentTo` (`Id`, `MailSentId`, `Name`, `Email`) VALUES
 (99, 99, 'sulgan@fin-consult.sk', 'sulgan@fin-consult.sk'),
 (100, 100, 'Marián Šulgan', 'sulgan@fin-consult.sk'),
 (101, 101, 'Marián Šulgan', 'sulgan@fin-consult.sk'),
-(102, 102, 'mr.slim11@gmail.com', 'mr.slim11@gmail.com');
+(102, 102, 'mr.slim11@gmail.com', 'mr.slim11@gmail.com'),
+(103, 103, 'safr.jan@centrum.cz', 'safr.jan@centrum.cz'),
+(104, 104, 'Jan Šafr', 'safr.jan@centrum.cz'),
+(105, 105, 'safr.jan@centrum.cz', 'safr.jan@centrum.cz'),
+(106, 106, 'safr.jan@centrum.cz', 'safr.jan@centrum.cz');
 
 -- --------------------------------------------------------
 
@@ -4523,7 +4466,9 @@ INSERT INTO `Purchase` (`Guid`, `Timestamp`, `RemoteAddrId`, `AccountId`, `Sourc
 (0xf69bf1ce75aa4efe99984343661f090e, '2021-02-11 16:20:49', 10746, 25, 2, NULL, '2021-02-26 01:00:03', 0),
 (0x22b0ba7cb1b4463bbbed06f98dd09349, '2021-03-11 14:29:48', 12697, 27, 2, NULL, '2021-03-11 14:49:17', 0),
 (0x36b0c04853d94ddf93c1cde2e57f6317, '2021-03-11 14:46:13', 843, 27, 1, NULL, NULL, 0),
-(0x586488b299764b43a17050ce6cb62ac2, '2021-03-13 09:05:46', 843, 28, 1, NULL, NULL, 0);
+(0x586488b299764b43a17050ce6cb62ac2, '2021-03-13 09:05:46', 843, 28, 1, NULL, NULL, 0),
+(0x5b52374c19fd49bb8fddceb84ca389a7, '2021-03-14 19:47:59', 178, 29, 2, NULL, NULL, 0),
+(0x043da6694928401e97a788fe1a472dd0, '2021-03-14 19:51:51', 843, 29, 1, NULL, NULL, 0);
 
 -- --------------------------------------------------------
 
@@ -4560,7 +4505,8 @@ INSERT INTO `PurchaseItem` (`Id`, `PurchaseGuid`, `Quantity`, `ProductShopGuid`)
 (15, 0xff9cd4012b074a8a96c262febe1d5473, 2, 0x6ea884bebf5e4b69912dd642f4b58d66),
 (16, 0xe3e4c76e0f8340639b0d046535d5b835, 1, 0xe01ce33eed0d4fc1867681a32520874c),
 (17, 0xf69bf1ce75aa4efe99984343661f090e, 1, 0x8db4f56f92ed4b1a9cd426668cd42e8a),
-(18, 0x22b0ba7cb1b4463bbbed06f98dd09349, 1, 0x6ea884bebf5e4b69912dd642f4b58d66);
+(18, 0x22b0ba7cb1b4463bbbed06f98dd09349, 1, 0x6ea884bebf5e4b69912dd642f4b58d66),
+(19, 0x5b52374c19fd49bb8fddceb84ca389a7, 1, 0xc111b4f7aa9343429e5f7220cc63dbd7);
 
 -- --------------------------------------------------------
 
@@ -4616,7 +4562,8 @@ INSERT INTO `PurchaseShareIt` (`PurchaseGuid`, `IS_TEST`, `PURCHASE_ID`, `PURCHA
 (0xb3adef59974a4995a3f65386b3bf11e6, NULL, 655589123, '2020-05-19', 'ActivityMon Workstation', 300337388, 10, 'Владимир Башмаков', NULL, NULL, NULL, 'Башмаков', 'Владимир', NULL, 'mo3ulla@hotmail.com', NULL, NULL, '', '', '141420', NULL, 'Russian Federation', NULL, 12, NULL, NULL, 'NO'),
 (0xebc15bb6f0ae4945866c5f1d82b97c15, NULL, 661961583, '2020-06-19', 'ActivityMon Workstation', 300337388, 21, 'Владимир Башмаков', NULL, NULL, NULL, 'Башмаков', 'Владимир', NULL, 'mo3ulla@hotmail.com', NULL, NULL, '', '', '141420', NULL, 'Russian Federation', NULL, 12, NULL, NULL, 'NO'),
 (0x36b0c04853d94ddf93c1cde2e57f6317, NULL, 709483813, '2021-03-11', 'ActivityMon Workstation', 300337388, 1, 'FIN-CONSULT, s.r.o.', NULL, NULL, NULL, 'Šulgan', 'Marián', 'FIN-CONSULT, s.r.o.', 'sulgan@fin-consult.sk', NULL, NULL, 'Štefánikova 103', 'Piešťany', '92101', NULL, 'Slovakia', NULL, 18, NULL, NULL, 'NO'),
-(0x586488b299764b43a17050ce6cb62ac2, NULL, 709969713, '2021-03-13', 'ActivityMon Parental Control', 300323950, 2, 'Jan Ocenasek', NULL, NULL, NULL, 'Ocenasek', 'Jan', NULL, 'mr.slim11@gmail.com', NULL, NULL, '', '', '', NULL, 'Slovakia', NULL, 18, NULL, NULL, 'NO');
+(0x586488b299764b43a17050ce6cb62ac2, NULL, 709969713, '2021-03-13', 'ActivityMon Parental Control', 300323950, 2, 'Jan Ocenasek', NULL, NULL, NULL, 'Ocenasek', 'Jan', NULL, 'mr.slim11@gmail.com', NULL, NULL, '', '', '', NULL, 'Slovakia', NULL, 18, NULL, NULL, 'NO'),
+(0x043da6694928401e97a788fe1a472dd0, NULL, 710314383, '2021-03-14', 'ActivityMon Parental Control', 300323950, 1, 'Jan Šafr', NULL, NULL, NULL, 'Šafr', 'Jan', NULL, 'safr.jan@centrum.cz', NULL, NULL, '', '', '', NULL, 'Czech Republic', NULL, 18, NULL, NULL, 'NO');
 
 -- --------------------------------------------------------
 
@@ -16125,46 +16072,93 @@ INSERT INTO `RemoteAddr` (`Id`, `IpAddress`, `Blacklisted`, `Hacker`, `BannedUnt
 (12843, '142.4.215.29', 0, b'0', NULL),
 (12844, '104.155.101.3', 0, b'0', NULL),
 (12845, '116.213.41.92', 0, b'0', NULL),
-(12846, '93.186.199.154', 0, b'0', NULL);
-
--- --------------------------------------------------------
-
---
--- Table structure for table `ScriptText`
---
-
-CREATE TABLE `ScriptText` (
-  `Id` int(11) NOT NULL,
-  `LanguageId` int(11) DEFAULT NULL,
-  `Variable` varchar(30) CHARACTER SET ascii NOT NULL,
-  `Text` text COLLATE utf8_czech_ci NOT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_czech_ci;
-
---
--- Dumping data for table `ScriptText`
---
-
-INSERT INTO `ScriptText` (`Id`, `LanguageId`, `Variable`, `Text`) VALUES
-(39, 2, 'NeverExpires', 'forever'),
-(40, 1, 'NeverExpires', 'navždy'),
-(43, 2, 'News', 'News'),
-(44, 1, 'News', 'Novinky'),
-(61, 2, 'WithoutVat', 'without VAT'),
-(62, 1, 'WithoutVat', 'bez DPH'),
-(63, 2, 'WithVat', 'including VAT'),
-(64, 1, 'WithVat', 'včetně DPH'),
-(167, 2, 'Computer1', 'computer'),
-(168, 1, 'Computer1', 'počítač'),
-(169, 2, 'Computer2', 'computers'),
-(170, 1, 'Computer2', 'počítače'),
-(171, 2, 'Computer5', 'computers'),
-(172, 1, 'Computer5', 'počítačů'),
-(173, 2, 'User1', 'user'),
-(174, 1, 'User1', 'uživatel'),
-(175, 2, 'User2', 'users'),
-(176, 1, 'User2', 'uživatelé'),
-(177, 2, 'User5', 'users'),
-(178, 1, 'User5', 'uživatelů');
+(12846, '93.186.199.154', 0, b'0', NULL),
+(12847, '114.119.157.196', 0, b'0', NULL),
+(12848, '45.133.31.216', 0, b'0', NULL),
+(12849, '2.56.138.232', 0, b'0', NULL),
+(12850, '3.138.192.2', 0, b'0', NULL),
+(12851, '13.66.139.154', 0, b'0', NULL),
+(12852, '45.95.28.247', 0, b'0', NULL),
+(12853, '194.156.105.15', 0, b'0', NULL),
+(12854, '46.150.246.65', 0, b'0', NULL),
+(12855, '52.125.140.0', 0, b'0', NULL),
+(12856, '2001:41d0:2:6154::', 0, b'1', '2021-03-14 14:58:54'),
+(12857, '46.150.246.64', 0, b'0', NULL),
+(12858, '45.148.242.92', 0, b'0', NULL),
+(12859, '46.150.244.116', 0, b'0', NULL),
+(12860, '45.139.52.81', 0, b'0', NULL),
+(12861, '45.131.47.234', 0, b'0', NULL),
+(12862, '45.132.129.115', 0, b'0', NULL),
+(12863, '45.152.116.66', 0, b'0', NULL),
+(12864, '45.138.147.8', 0, b'0', NULL),
+(12865, '46.150.244.53', 0, b'0', NULL),
+(12866, '46.150.244.195', 0, b'0', NULL),
+(12867, '92.249.12.101', 0, b'0', NULL),
+(12868, '46.150.244.28', 0, b'0', NULL),
+(12869, '134.195.196.152', 0, b'0', NULL),
+(12870, '54.68.254.132', 0, b'0', NULL),
+(12871, '34.213.48.179', 0, b'0', NULL),
+(12872, '185.253.42.196', 0, b'0', NULL),
+(12873, '114.119.140.196', 0, b'0', NULL),
+(12874, '91.199.112.169', 0, b'0', NULL),
+(12875, '91.188.231.114', 0, b'0', NULL),
+(12876, '91.239.85.12', 0, b'0', NULL),
+(12877, '45.129.79.249', 0, b'0', NULL),
+(12878, '149.202.89.158', 0, b'1', '2021-03-14 16:29:32'),
+(12879, '2a03:2880:11ff:13::face:b00c', 0, b'0', NULL),
+(12880, '104.131.163.71', 0, b'0', NULL),
+(12881, '198.54.114.38', 0, b'0', NULL),
+(12882, '2607:f298:5:102f::4f9:9fd2', 0, b'1', '2021-03-14 18:27:26'),
+(12883, '95.168.222.68', 0, b'0', NULL),
+(12884, '178.255.168.60', 0, b'0', NULL),
+(12885, '78.108.156.189', 0, b'0', NULL),
+(12886, '195.74.76.222', 0, b'0', NULL),
+(12887, '3.238.176.205', 0, b'0', NULL),
+(12888, '95.163.255.238', 0, b'0', NULL),
+(12889, '2a01:4f8:190:442a::2', 0, b'0', NULL),
+(12890, '34.216.21.102', 0, b'0', NULL),
+(12891, '5.255.253.187', 0, b'0', NULL),
+(12892, '5.45.207.166', 0, b'0', NULL),
+(12893, '5.255.231.2', 0, b'0', NULL),
+(12894, '5.45.207.103', 0, b'0', NULL),
+(12895, '5.255.253.106', 0, b'0', NULL),
+(12896, '34.217.11.28', 0, b'0', NULL),
+(12897, '34.213.242.97', 0, b'0', NULL),
+(12898, '5.255.253.65', 0, b'0', NULL),
+(12899, '114.119.149.169', 0, b'0', NULL),
+(12900, '185.5.68.152', 0, b'0', NULL),
+(12901, '116.203.73.108', 0, b'0', NULL),
+(12902, '52.137.86.90', 0, b'0', NULL),
+(12903, '2001:41d0:1:a34a::1', 0, b'1', '2021-03-15 01:01:22'),
+(12904, '2a03:2880:11ff:10::face:b00c', 0, b'0', NULL),
+(12905, '8.210.137.232', 0, b'0', NULL),
+(12906, '8.210.154.107', 0, b'0', NULL),
+(12907, '42.115.195.65', 0, b'1', '2021-03-15 01:29:34'),
+(12908, '5.255.231.180', 0, b'0', NULL),
+(12909, '13.66.139.156', 0, b'0', NULL),
+(12910, '114.119.135.202', 0, b'0', NULL),
+(12911, '17.58.100.29', 0, b'0', NULL),
+(12912, '35.188.199.249', 0, b'1', '2021-03-15 03:48:55'),
+(12913, '45.146.55.96', 0, b'0', NULL),
+(12914, '2409:8a02:4834:91d0:d52:2028:b5af:790f', 0, b'0', NULL),
+(12915, '51.81.111.187', 0, b'0', NULL),
+(12916, '173.208.206.50', 0, b'0', NULL),
+(12917, '114.119.151.84', 0, b'0', NULL),
+(12918, '35.165.193.165', 0, b'0', NULL),
+(12919, '223.235.27.221', 0, b'0', NULL),
+(12920, '64.140.170.243', 0, b'0', NULL),
+(12921, '54.74.58.51', 0, b'0', NULL),
+(12922, '13.66.139.78', 0, b'0', NULL),
+(12923, '122.177.126.248', 0, b'0', NULL),
+(12924, '114.119.136.196', 0, b'0', NULL),
+(12925, '158.51.121.30', 0, b'0', NULL),
+(12926, '54.154.10.166', 0, b'0', NULL),
+(12927, '187.86.129.132', 0, b'0', NULL),
+(12928, '198.23.242.155', 0, b'0', NULL),
+(12929, '122.177.126.253', 0, b'0', NULL),
+(12930, '178.255.168.248', 0, b'0', NULL),
+(12931, '54.78.148.134', 0, b'0', NULL),
+(12932, '120.26.4.177', 0, b'0', NULL);
 
 -- --------------------------------------------------------
 
@@ -16183,7 +16177,7 @@ CREATE TABLE `Sequence` (
 
 INSERT INTO `Sequence` (`Uuid`, `Counter`) VALUES
 (0x3b04f845b6c1415588cf25055c0c340c, 10037),
-(0x09752a88a23a41e29781848cd0746997, 2000006);
+(0x09752a88a23a41e29781848cd0746997, 2000007);
 
 -- --------------------------------------------------------
 
@@ -17392,7 +17386,13 @@ INSERT INTO `SetupResult` (`Id`, `Timestamp`, `RemoteAddrId`, `Product`, `Operat
 (984, '2021-03-13 15:23:18', 12807, 'parental', 'install', 'cancel:activation', 'current', 0x54034a53db7064fde98b235dc003a3bf9e4b0291, 0x9798ac5922ae4c17a6b09ebf87a8fb7a, 31, 50, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 1),
 (985, '2021-03-13 15:26:57', 12807, 'parental', 'install', 'success', 'hidden', 0x54034a53db7064fde98b235dc003a3bf9e4b0291, 0x42f13c599cfe4014b49338cc7936b248, 31, 50, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 1),
 (986, '2021-03-13 15:31:51', 12803, 'parental', 'uninstall', 'success', 'current', 0x6b5ade529c2fcb06cbbc252923c323bee08f0a5f, 0x65034ded2c444b97b1597a68ee183fbd, 40, 46, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, NULL, 0),
-(987, '2021-03-13 15:32:49', 12807, 'parental', 'uninstall', 'success', 'hidden', 0x54034a53db7064fde98b235dc003a3bf9e4b0291, 0x42f13c599cfe4014b49338cc7936b248, 31, 50, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 1);
+(987, '2021-03-13 15:32:49', 12807, 'parental', 'uninstall', 'success', 'hidden', 0x54034a53db7064fde98b235dc003a3bf9e4b0291, 0x42f13c599cfe4014b49338cc7936b248, 31, 50, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 1),
+(988, '2021-03-14 18:19:29', 12884, 'parental', 'install', 'success', 'current', 0x8e00696171f12e2482079f72fcaab9e44766afbd, 0x5c4e519bc3cf427295bb6958ca7a20cb, 27, 46, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 0),
+(989, '2021-03-14 19:14:00', 12886, 'parental', 'install', 'interr', 'current', NULL, 0x0821f4bb7af24dd0b9b3060fc050e182, 11, 50, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 0),
+(990, '2021-03-14 19:19:03', 12885, 'parental', 'install', 'success', 'hidden', 0x04f3f282f75cf8e271589c244541a19bcac8858a, 0x3e340d7a40364176ae68ab578c4ce00e, 45, 50, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, NULL, 0),
+(991, '2021-03-14 20:04:15', 178, 'parental', 'update', 'notadmin', 'hidden', NULL, 0x86f2e7e4812c429390b93b82424ddfdc, 31, 50, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, NULL, 0),
+(992, '2021-03-14 22:08:44', 178, 'parental', 'update', 'cancel:activation', 'hidden', 0xe649f1e91fd98bbdaaae5fd0703199de253cfcf5, 0x86f2e7e4812c429390b93b82424ddfdc, 31, 50, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, NULL, 0),
+(993, '2021-03-14 22:10:53', 178, 'parental', 'update', 'cancel:update', 'hidden', 0xe649f1e91fd98bbdaaae5fd0703199de253cfcf5, 0x86f2e7e4812c429390b93b82424ddfdc, 31, 50, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, NULL, 0);
 
 -- --------------------------------------------------------
 
@@ -17538,7 +17538,7 @@ INSERT INTO `ShopActivationKey` (`Id`, `Full`, `Type`, `CustomerNo`, `Licenses`,
 (69, 'ACSFU-HLY1D-5SXSY-YDYDS-J54BX', 'C', 10053, 4, NULL, '2022-04-01', 31581976443, '2021-04-01'),
 (70, 'ACSFU-1LY1D-5SXFY-YDYYE-N45YC', 'C', 10057, 8, NULL, '2022-04-01', 15157520807, '2021-04-01'),
 (72, 'ACSFU-VLY1D-5SXAY-YDYJ3-AML4P', 'C', 10058, 9, NULL, '2022-04-01', 5025062589, '2021-04-01'),
-(157, 'WHSFK-TLY1D-5SXZY-YDYB1-B7S3V', 'H', 10130, 1, NULL, '2022-04-01', 26099757451, '2021-04-01'),
+(220, 'WHSFR-9LY5D-5SXZY-YDYWN-1RHZ7', 'H', 10193, 1, NULL, '2022-03-14', 18775642674, '2021-04-01'),
 (158, 'WHSFK-YLY1D-5SXZY-YDYPZ-L9TAZ', 'H', 10132, 1, NULL, '2022-04-01', 6726340393, '2021-04-01'),
 (219, 'WHSFR-8LYXD-5SXWY-YDYYZ-2ELWW', 'H', 10192, 2, NULL, '2022-03-13', 15316737610, '2021-04-01'),
 (88, 'WHSFU-9LY1D-5SXVY-YDYRF-AP575', 'H', 10065, 3, NULL, '2022-04-01', 7575791962, '2021-04-01'),
@@ -17730,7 +17730,9 @@ INSERT INTO `ShopList` (`Uuid`, `Items`, `Total`, `TotalVat`) VALUES
 (0x5fbbcb63229442498234eb5de7dc13eb, 1, '1569.420', '1898.998'),
 (0x00d24124789c4472a68011191ee01067, 0, '0.000', '0.000'),
 (0xc27db3201a8f4ee1b239077468d887db, 1, '2477.680', '2997.993'),
-(0x17eeda7e238a4feca6986f775ffdcbec, 1, '2477.680', '2997.993');
+(0x17eeda7e238a4feca6986f775ffdcbec, 1, '2477.680', '2997.993'),
+(0x8312ab9b47f848d4a4f1649c7df2d016, 1, '1238.840', '1498.996'),
+(0x85bc961f03ed46fbaadb7984332932e5, 0, '0.000', '0.000');
 
 -- --------------------------------------------------------
 
@@ -17785,7 +17787,8 @@ INSERT INTO `ShopListItem` (`Uuid`, `ShopListUuid`, `ProductShopGuid`, `Quantity
 (0x1a73caca75ec4724bbd307a1b297f930, 0x66e63f26eb6448d38cb2a7b07cd8d11e, 0x6ea884bebf5e4b69912dd642f4b58d66, 2),
 (0x70b5e6da6a064d208177b5c4a18acf77, 0x5fbbcb63229442498234eb5de7dc13eb, 0x6ea884bebf5e4b69912dd642f4b58d66, 1),
 (0x47f2983e385a4228b99b9ab2bdb4eb55, 0x17eeda7e238a4feca6986f775ffdcbec, 0xc111b4f7aa9343429e5f7220cc63dbd7, 2),
-(0xc7b899554fc94df59ac0d96d30eabdda, 0xc27db3201a8f4ee1b239077468d887db, 0xc111b4f7aa9343429e5f7220cc63dbd7, 2);
+(0xc7b899554fc94df59ac0d96d30eabdda, 0xc27db3201a8f4ee1b239077468d887db, 0xc111b4f7aa9343429e5f7220cc63dbd7, 2),
+(0x56845c30fa6f458296282ce99f27ce5f, 0x8312ab9b47f848d4a4f1649c7df2d016, 0xc111b4f7aa9343429e5f7220cc63dbd7, 1);
 
 -- --------------------------------------------------------
 
@@ -19802,9 +19805,9 @@ INSERT INTO `SiteFrontendCategory` (`Id`, `SiteId`, `Priority`, `CategoryId`) VA
 (23, 406, 20, 10),
 (24, 406, 30, 5),
 (25, 406, 40, 7),
-(26, 406, 50, 3),
-(27, 406, 60, 9),
-(28, 406, 70, 4),
+(26, 406, 80, 3),
+(27, 406, 90, 9),
+(28, 406, 100, 4),
 (29, 1001, 10, 2),
 (30, 1001, 70, 4),
 (31, 1109, 10, 1),
@@ -19822,7 +19825,10 @@ INSERT INTO `SiteFrontendCategory` (`Id`, `SiteId`, `Priority`, `CategoryId`) VA
 (43, 1162, 100, 4),
 (44, 45, 10, 12),
 (45, 406, 15, 12),
-(46, 1109, 15, 12);
+(46, 1109, 15, 12),
+(47, 42, 15, 12),
+(48, 1105, 0, 13),
+(49, 1105, 100, 4);
 
 -- --------------------------------------------------------
 
@@ -19931,7 +19937,8 @@ INSERT INTO `Subject` (`Uuid`, `AccountId`, `Type`, `Name`, `Comment`, `Deleted`
 (0x88c7a4dfa0824cdabca1692a1412284e, 24, 0, NULL, NULL, b'0'),
 (0xce3a95268a32434397b83553d17d6211, 22, 0, NULL, NULL, b'0'),
 (0xa6e4a5f058ad4989942461867ff1603c, 25, 0, NULL, NULL, b'0'),
-(0xaf74df40d0e84edd80d4e214b4e2ac20, 27, 0, NULL, NULL, b'0');
+(0xaf74df40d0e84edd80d4e214b4e2ac20, 27, 0, NULL, NULL, b'0'),
+(0x1400fe59d7f943e3a6c7f7e0297514c6, 29, 0, NULL, NULL, b'0');
 
 -- --------------------------------------------------------
 
@@ -19996,7 +20003,8 @@ INSERT INTO `SubjectBilling` (`Uuid`, `SubjectUuid`, `Invalidated`, `Email`, `Ph
 (0xf80c9a111f964903a9de2230357be66a, 0x88c7a4dfa0824cdabca1692a1412284e, NULL, 'info@encora.cz', '737218251', 'Petr', 'Svoboda', 'Encora s.r.o.', 'Oskol', 'Kroměříž', '767 01', '29249562', 'Česko', '29249562', 'CZ29249562'),
 (0xcb62c0129a7f4ec48ba79df1a86f5994, 0xce3a95268a32434397b83553d17d6211, NULL, 'obchod@sofe.cz', '+420606757496', 'Marek', 'Maršál', 'Marek Maršál', 'Fibichova 2570/15', 'Chomutov', '43003', NULL, 'Česká republika', '63738121', 'CZ7603152447'),
 (0x036aaa1f2f4e4ea3a603ab4909dd907b, 0xa6e4a5f058ad4989942461867ff1603c, NULL, 'gm1122@seznam.cz', NULL, 'Tomáš', 'Kchýr', NULL, 'Ludíkov 10', 'Ludíkov', '68001', 'Česká republika', 'Česká Republika', NULL, NULL),
-(0xc5a293a588ec480d9ece9e4a39797bad, 0xaf74df40d0e84edd80d4e214b4e2ac20, NULL, 'sulgan@fin-consult.sk', '+421903758774', 'Marián', 'Šulgan', 'FIN-CONSULT, s.r.o.', 'Štefánikova 101', 'Piešťany', '92101', 'Slovensko', 'SK', '36248428', 'SK2020171967');
+(0xc5a293a588ec480d9ece9e4a39797bad, 0xaf74df40d0e84edd80d4e214b4e2ac20, NULL, 'sulgan@fin-consult.sk', '+421903758774', 'Marián', 'Šulgan', 'FIN-CONSULT, s.r.o.', 'Štefánikova 101', 'Piešťany', '92101', 'Slovensko', 'SK', '36248428', 'SK2020171967'),
+(0x563015d06bc745cebd584d508c565f12, 0x1400fe59d7f943e3a6c7f7e0297514c6, NULL, 'safr.jan@centrum.cz', '+420602340340', 'Jan', 'Šafr', 'Jan Šafr', 'Na Navsi 705', 'Bakov nad Jizerou', '29401', NULL, 'Česko', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -22078,7 +22086,14 @@ INSERT INTO `UpdateRequest` (`Id`, `Timestamp`, `RemoteAddrId`, `SetupReleaseFil
 (2137, '2021-03-13 15:24:15', 12807, 70, 0x54034a53db7064fde98b235dc003a3bf9e4b0291, 0x42f13c599cfe4014b49338cc7936b248, 31, 50, 'setup', NULL, NULL, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 1),
 (2138, '2021-03-14 03:06:20', 12833, 69, 0x6e2de99c509d8c106942ffba1401f225930ad2ee, 0x93a47ee284304ab380800bd658094aa6, 32, 46, 'setup', NULL, NULL, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 0),
 (2139, '2021-03-14 08:56:23', 12842, 69, NULL, 0x00000000000000000000000000000000, NULL, 37, 'setup', NULL, NULL, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 0),
-(2140, '2021-03-14 08:56:28', 12842, 69, 0x6e2de99c509d8c106942ffba1401f225930ad2ee, 0x8556eedb2fa64ed4b75123466349b38a, 32, 50, 'setup', NULL, NULL, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 0);
+(2140, '2021-03-14 08:56:28', 12842, 69, 0x6e2de99c509d8c106942ffba1401f225930ad2ee, 0x8556eedb2fa64ed4b75123466349b38a, 32, 50, 'setup', NULL, NULL, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 0),
+(2141, '2021-03-14 18:14:43', 12884, 70, 0x8e00696171f12e2482079f72fcaab9e44766afbd, 0x5c4e519bc3cf427295bb6958ca7a20cb, 27, 46, 'setup', NULL, NULL, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 0),
+(2142, '2021-03-14 19:12:43', 12885, 70, NULL, 0x8ae1eaafb9cf43eba5008e022d47e06b, 45, 50, 'setup', NULL, NULL, NULL, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, NULL, 0),
+(2143, '2021-03-14 19:13:32', 12885, 70, NULL, 0xf9ce3f1000184131853788635eabad39, 45, 50, 'setup', NULL, NULL, NULL, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, NULL, 0),
+(2144, '2021-03-14 19:13:46', 12886, 69, NULL, 0x00000000000000000000000000000000, NULL, 37, 'setup', NULL, NULL, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 0),
+(2145, '2021-03-14 19:14:04', 12885, 70, 0x04f3f282f75cf8e271589c244541a19bcac8858a, 0x3e340d7a40364176ae68ab578c4ce00e, 45, 50, 'setup', NULL, NULL, NULL, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, NULL, 0),
+(2146, '2021-03-14 20:05:12', 178, 70, 0xe649f1e91fd98bbdaaae5fd0703199de253cfcf5, 0x86f2e7e4812c429390b93b82424ddfdc, 31, 50, 'setup', NULL, NULL, NULL, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, NULL, 0),
+(2147, '2021-03-15 07:44:21', 12886, 69, NULL, 0x00000000000000000000000000000000, NULL, 37, 'setup', NULL, NULL, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -27562,7 +27577,12 @@ INSERT INTO `UserAgent` (`Id`, `HashSha1`, `Name`, `Bot`) VALUES
 (3444, 0x90225c9411fdc64a992ee605b20126073498064a, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.149 Safari/537.36, Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.1; Trident/4.0; SV1; QQDownload 732; .NET4.0C; .NET4.0E; 360SE)', 0),
 (3445, 0xdc61208468aa74c2aa23144382f18de9262b3f91, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.149 Safari/537.36, Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.1 (KHTML, like Gecko) Chrome/21.0.1180.71 Safari/537.1 LBBROWSER', 0),
 (3446, 0x940ee9d585126567355f211399527446a09e40a0, 'Mozilla 5/0', 0),
-(3447, 0x3cf5ee3c5cc488ab8304a3c30b78606b093099ff, 'Mozilla/5.0 (compatible; MSIE 10.0; Windows NT 6.2)', 0);
+(3447, 0x3cf5ee3c5cc488ab8304a3c30b78606b093099ff, 'Mozilla/5.0 (compatible; MSIE 10.0; Windows NT 6.2)', 0),
+(3448, 0x1914f02003aa9498e69eea325b821761338fe871, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/89.0.4389.90 Safari/537.36 Edg/89.0.774.54', 0),
+(3449, 0xbaf0714a4b250ed3fa787d73a63e6e72547c12fa, 'Mozilla/5.0 (Windows NT 6.1; WOW64; rv:51.0) Gecko/20100101 Firefox/51.0', 0),
+(3450, 0xc46dd5d62092a7a5715f69e26bf6aa44fa801c80, 'Mozilla/5.0 (Linux; Android 7.0; FRD-L09) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.81 Mobile Safari/537.36', 0),
+(3451, 0xa9538f0cddee75d3036be746d6ebe6eeb51bf423, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/86.0.4240.198 Safari/A0DC6A', 0),
+(3452, 0xf00d398e972b52536a29f75afb8198f5c561ed11, 'Mozilla/5.0 (iPhone; CPU iPhone OS 13_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 SP-engine/2.28.0 main%2F1.0 baiduboxapp/12.9.1.10 (Baidu; P2 13.7) NABar/1.0 themeUA=Theme/default', 0);
 
 --
 -- Indexes for dumped tables
@@ -27777,7 +27797,8 @@ ALTER TABLE `FormListInvoice`
 -- Indexes for table `FormRow`
 --
 ALTER TABLE `FormRow`
-  ADD PRIMARY KEY (`Id`);
+  ADD PRIMARY KEY (`Id`),
+  ADD UNIQUE KEY `FormRow_FormUuid_IDX` (`FormUuid`,`Name`) USING BTREE;
 
 --
 -- Indexes for table `FormSubject`
@@ -27964,12 +27985,6 @@ ALTER TABLE `RemoteAddr`
   ADD UNIQUE KEY `IpAddress` (`IpAddress`);
 
 --
--- Indexes for table `ScriptText`
---
-ALTER TABLE `ScriptText`
-  ADD PRIMARY KEY (`Id`);
-
---
 -- Indexes for table `Sequence`
 --
 ALTER TABLE `Sequence`
@@ -28132,13 +28147,13 @@ ALTER TABLE `UserAgent`
 -- AUTO_INCREMENT for table `Account`
 --
 ALTER TABLE `Account`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT for table `AccountUser`
 --
 ALTER TABLE `AccountUser`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT for table `ActivityDatabase`
@@ -28180,19 +28195,19 @@ ALTER TABLE `ConfirmationType`
 -- AUTO_INCREMENT for table `Content`
 --
 ALTER TABLE `Content`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=154;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=155;
 
 --
 -- AUTO_INCREMENT for table `ContentCategory`
 --
 ALTER TABLE `ContentCategory`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `ContentCategoryPath`
 --
 ALTER TABLE `ContentCategoryPath`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=385;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=387;
 
 --
 -- AUTO_INCREMENT for table `ContentCategoryPathType`
@@ -28210,7 +28225,7 @@ ALTER TABLE `ContentRedirect`
 -- AUTO_INCREMENT for table `ContentTemplate`
 --
 ALTER TABLE `ContentTemplate`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=116;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=118;
 
 --
 -- AUTO_INCREMENT for table `ContentType`
@@ -28240,13 +28255,13 @@ ALTER TABLE `DownloadServer`
 -- AUTO_INCREMENT for table `File`
 --
 ALTER TABLE `File`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=181;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=182;
 
 --
 -- AUTO_INCREMENT for table `FileNamed`
 --
 ALTER TABLE `FileNamed`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=197;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=198;
 
 --
 -- AUTO_INCREMENT for table `FormList`
@@ -28264,7 +28279,7 @@ ALTER TABLE `FormListInvoice`
 -- AUTO_INCREMENT for table `FormRow`
 --
 ALTER TABLE `FormRow`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1290;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1360;
 
 --
 -- AUTO_INCREMENT for table `FormSubject`
@@ -28282,7 +28297,7 @@ ALTER TABLE `Html`
 -- AUTO_INCREMENT for table `InvoiceItem`
 --
 ALTER TABLE `InvoiceItem`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=217;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=218;
 
 --
 -- AUTO_INCREMENT for table `InvoiceType`
@@ -28300,19 +28315,19 @@ ALTER TABLE `Log`
 -- AUTO_INCREMENT for table `MailSent`
 --
 ALTER TABLE `MailSent`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=103;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=107;
 
 --
 -- AUTO_INCREMENT for table `MailSentAttachment`
 --
 ALTER TABLE `MailSentAttachment`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=74;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=75;
 
 --
 -- AUTO_INCREMENT for table `MailSentTo`
 --
 ALTER TABLE `MailSentTo`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=103;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=107;
 
 --
 -- AUTO_INCREMENT for table `OSVersion`
@@ -28354,7 +28369,7 @@ ALTER TABLE `ProductUnit`
 -- AUTO_INCREMENT for table `PurchaseItem`
 --
 ALTER TABLE `PurchaseItem`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `PurchaseSource`
@@ -28366,13 +28381,7 @@ ALTER TABLE `PurchaseSource`
 -- AUTO_INCREMENT for table `RemoteAddr`
 --
 ALTER TABLE `RemoteAddr`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12847;
-
---
--- AUTO_INCREMENT for table `ScriptText`
---
-ALTER TABLE `ScriptText`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=277;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12933;
 
 --
 -- AUTO_INCREMENT for table `SetupProduct`
@@ -28396,7 +28405,7 @@ ALTER TABLE `SetupReleaseFile`
 -- AUTO_INCREMENT for table `SetupResult`
 --
 ALTER TABLE `SetupResult`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=988;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=994;
 
 --
 -- AUTO_INCREMENT for table `SetupVersion`
@@ -28408,7 +28417,7 @@ ALTER TABLE `SetupVersion`
 -- AUTO_INCREMENT for table `ShopActivationKey`
 --
 ALTER TABLE `ShopActivationKey`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=220;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=221;
 
 --
 -- AUTO_INCREMENT for table `Site`
@@ -28426,7 +28435,7 @@ ALTER TABLE `SiteCategory`
 -- AUTO_INCREMENT for table `SiteFrontendCategory`
 --
 ALTER TABLE `SiteFrontendCategory`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=47;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=50;
 
 --
 -- AUTO_INCREMENT for table `SiteRequest`
@@ -28450,13 +28459,13 @@ ALTER TABLE `SurveyUninstall`
 -- AUTO_INCREMENT for table `UpdateRequest`
 --
 ALTER TABLE `UpdateRequest`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2141;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2148;
 
 --
 -- AUTO_INCREMENT for table `UserAgent`
 --
 ALTER TABLE `UserAgent`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3448;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3453;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

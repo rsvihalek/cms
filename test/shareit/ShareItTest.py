@@ -20,6 +20,12 @@ class ShareItTest(PhpTest):
             activationKeyUuid = '6832a494bed643278e7f01f715e137c0',
             email =             'info@activitymon.com'
         )
+        self.ActivateKey(
+            '9064a0a046b147c4b27fa6ff5f18357d',
+            10131,
+            21529209867,
+            'parental-control-activation'
+        )
 
         # ActivityMon Terminal Server
         userEmail = 'lojza@company.cz'
@@ -36,6 +42,13 @@ class ShareItTest(PhpTest):
             activationKeyUuid = 'f1441e0a2e314676a2ca1546d8a13328',
             email =             userEmail
         )
+        self.ActivateKey(
+            'e05bca2955ae4e8e804be08c0c291cfd',
+            10137,
+            21295501632,
+            'terminal-server-activation'
+        )
+
         # TODO: add tests for other products
 
         # test if activation key will be assigned to the new account

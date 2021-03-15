@@ -196,8 +196,8 @@ class ShopTest(PhpTest):
             dateTime=dateTime,
             productUuid=self.productUuid['parentalkey'], # ActivityMon Parental Control
             quantity=1,
-            customerNumber=10130,
-            activationKeyHash=26099757451,
+            customerNumber=10131,
+            activationKeyHash=21529209867,
             cartItemUuid='8dd4531b98334a8ebe3b09b1db30de21', # generated
             purchaseUuid=parentalKeyPurchaseUuid,
             proformaUuid='847b6bdb402448929180e24ed4da99af', # generated
@@ -399,10 +399,7 @@ class ShopTest(PhpTest):
             activationKeyUuid, # activation key
         ])
         self.MarkPurchaseAsPayed(purchaseUuid, 'admin_{}payed'.format(subDirectoryPrefix))
-        self.PrepareUuids([
-            activationUuid, # activation
-        ])
-        self.ActivateKey(customerNumber, activationKeyHash, subDirectoryPrefix + 'activation')
+        self.ActivateKey(activationUuid, customerNumber, activationKeyHash, subDirectoryPrefix + 'activation')
         self.Logout()
 
     def Account(self, subDirectory):
