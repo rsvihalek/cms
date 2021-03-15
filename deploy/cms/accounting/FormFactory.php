@@ -2,7 +2,7 @@
 /*
  *  Form factory
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -22,6 +22,13 @@ function formInvalidate($dateString): void
   $update = sprintf("UPDATE Form SET Dirty=1 WHERE Saved IS NULL AND MinDate<='%s' AND MaxDate>'%s'",
                     $dateString,
                     $dateString);
+  sqlExecute($update);
+}
+
+function formInvalidateAnnualReport(int $year): void
+{
+  $update = sprintf("UPDATE Form SET Dirty=1 WHERE Saved IS NULL AND Type=7 AND Year=%d",
+                    $year);
   sqlExecute($update);
 }
 

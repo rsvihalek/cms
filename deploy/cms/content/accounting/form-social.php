@@ -2,7 +2,7 @@
 /*
  *  Social insurance report form page
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -27,6 +27,15 @@ class PageAccountingSocialReport extends PageAccountingForm
     global $account;
     
     return formSocialReport($account['id'], $this->year);
+  }
+
+  protected function actionNewValues(): void
+  {
+    // call parent implementation
+    parent::actionNewValues();
+
+    // invalidate annual report
+    formInvalidateAnnualReport($this->year);
   }
 }
 $page = new PageAccountingSocialReport($parameters);

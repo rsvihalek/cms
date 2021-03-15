@@ -40,22 +40,13 @@ class PageAccountingForm extends PageAccounting
 
     if ($action == 'newvalues')
     {
-      foreach($form->getRowsDefinition() as $rowDefinition)
-      {
-        if (array_key_exists('user', $rowDefinition))
-        {
-          $name =   $rowDefinition['name'];
-          $amount = $environment->getParam($name);
-
-          if (isset($amount))
-          {
-            $amount = floatval($amount);
-            $form->storeResultUserFloat($name, $amount);
-          }
-        }
-      }
-  
-      $form->invalidate();
+      $this->actionNewValues();
+      return true;
+    }
+    
+    if ($action == 'recalc')
+    {
+      $this->actionRecalculate();
       return true;
     }
     
@@ -104,6 +95,36 @@ class PageAccountingForm extends PageAccounting
     return parent::handleAdminAction($action);
   }
   
+  protected function actionNewValues(): void
+  {
+    global $environment;
+
+    $form = $this->ensureForm();
+
+    foreach($form->getRowsDefinition() as $rowDefinition)
+    {
+      if (array_key_exists('user', $rowDefinition))
+      {
+        $name =   $rowDefinition['name'];
+        $amount = $environment->getParam($name);
+
+        if (isset($amount))
+        {
+          $amount = floatval($amount);
+          $form->storeResultUserFloat($name, $amount);
+        }
+      }
+    }
+
+    $form->invalidate();
+  }
+
+  protected function actionRecalculate(): void
+  {
+    $form = $this->ensureForm();
+    $form->invalidate();
+  }
+
   private function ensureForm()
   {
     if (empty($this->form))

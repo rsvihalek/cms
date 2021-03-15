@@ -4,6 +4,7 @@
 {%   set AddFile = 'Add File(s)' %}
 {%   set Delete = 'Delete' %}
 {%   set Save = 'Save' %}
+{%   set Recalculate = 'Recalculate' %}
 {%   set NewValues = 'New Values' %}
 {% else %}
 {%   set DownloadPdf = 'Stáhnout PDF' %}
@@ -11,6 +12,7 @@
 {%   set AddFile = 'Přidat soubor(y)' %}
 {%   set Delete = 'Odstranit' %}
 {%   set Save = 'Uložit' %}
+{%   set Recalculate = 'Přepočítat' %}
 {%   set NewValues = 'Nové hodnoty' %}
 {% endif %}
 {% if is_saved %}
@@ -33,7 +35,10 @@
 {% endif %}
 {% if not is_saved %}
 <form method='post'>
-  <input type='hidden' id='uuid' name='uuid' value='{{ file.uuid|lower }}' />
+  <input type='hidden' id='action' name='action' value='recalc' />
+  <input type='submit' value='{{ Recalculate }}' />
+</form>
+<form method='post'>
   <input type='hidden' id='action' name='action' value='save' />
   <input type='text' id='name' name='name' value='{{ name }}' />
   <input type='submit' value='{{ Save }}' />
