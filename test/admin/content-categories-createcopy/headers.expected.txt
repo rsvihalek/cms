@@ -1,0 +1,3 @@
+303
+Location: /cs/administrace/obsah/kategorie/1001
+Set-Cookie: session=bbb30104c51b4d08a8904a1edb460dc6

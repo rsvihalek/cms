@@ -123,7 +123,7 @@
 {%   set Type = TypeUnknown %}
 {% endif %}
     <td>{{ Type }}</td>
-    <td>{{ path.category }}</td>
+    <td><a href='{{ path('AdminContentCategory') }}/{{ path.categoryid }}'>{{ path.category }}</a></td>
     <td>
       <form method='post'><input type='hidden' id='action' name='action' value='delpath' /><input type='hidden' id='path' name='path' value='{{ path.id }}' /><input type='submit' value='{{ Delete }}' /></form>
     </td>
@@ -140,7 +140,7 @@
   <label for='category'>{{ Category }}:</label>
   <select id='category' name='category'>
 {% for category in categories %}
-    <option value='{{ category.id }} '>{{ category.name }}</option>
+    <option value='{{ category.id }}'>{{ category.name }}</option>
 {% endfor %}
   </select>
 

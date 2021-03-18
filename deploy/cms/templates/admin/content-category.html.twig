@@ -1,0 +1,26 @@
+{% if session.lang == 'en' %}
+{%   set PageTitle = 'Content Category' %}
+{%   set Neutral = '<neutral>' %}
+{% else %}
+{%   set PageTitle = 'Kategorie obsahu' %}
+{%   set Neutral = '<neutrální>' %}
+{% endif %}
+{{ page_title(PageTitle ~ " " ~ name) }}<table>
+  <caption>URIs</caption>
+{% for path in paths %}
+  <tr>
+{% if path.languageid == 0 %}
+{%   set lang = Neutral %}
+{% elseif path.languageid == 1 %}
+{%   set lang = 'cs' %}
+{% elseif path.languageid == 2 %}
+{%   set lang = 'en' %}
+{% endif %}
+    <td>{{ path.id }}</td>
+    <td>{{ path.published }}</td>
+    <td>{{ lang }}</td>
+    <td>{{ path.uri }}</td>
+    <td><a href='{{ path('AdminContentNode') }}/{{ path.contentid }}'>{{ path.contentname }}</a></td>
+  </tr>
+{% endfor %}
+</table>

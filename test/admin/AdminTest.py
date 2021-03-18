@@ -244,16 +244,17 @@ class AdminTest(PhpTest):
 
         # content categories
         self.Page(
-            resource='/cs/administrace/obsah/kategorie',
+            resource='/cs/administrace/obsah/seznam-kategorii',
             subDirectory='content-categories'
         )
 
         # create new content category
         post = [
-            'name=new category'
+            'name=new category',
+            'from='
         ]
         self.Page(
-            resource='/cs/administrace/obsah/kategorie',
+            resource='/cs/administrace/obsah/seznam-kategorii',
             subDirectory='content-categories-create',
             action='create',
             post=post
@@ -264,7 +265,36 @@ class AdminTest(PhpTest):
             'category=1000'
         ]
         self.Page(
-            resource='/cs/administrace/obsah/kategorie',
+            resource='/cs/administrace/obsah/seznam-kategorii',
+            subDirectory='content-categories-delete',
+            action='delete',
+            post=post
+        )
+
+        # create new content category
+        post = [
+            'name=new category',
+            'from=1'
+        ]
+        self.Page(
+            resource='/cs/administrace/obsah/seznam-kategorii',
+            subDirectory='content-categories-createcopy',
+            action='create',
+            post=post
+        )
+
+        # view details of new category
+        self.Page(
+            resource='/cs/administrace/obsah/kategorie/1001',
+            subDirectory='content-category',
+        )
+
+        # delete content category
+        post = [
+            'category=1001'
+        ]
+        self.Page(
+            resource='/cs/administrace/obsah/seznam-kategorii',
             subDirectory='content-categories-delete',
             action='delete',
             post=post

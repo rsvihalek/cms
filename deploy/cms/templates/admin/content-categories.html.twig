@@ -1,17 +1,19 @@
 {% if session.lang == 'en' %}
 {%   set PageTitle = 'Content Categories' %}
+{%   set NoCategory = '<none>' %}
 {%   set Create = 'Create' %}
 {%   set Delete = 'Delete' %}
 {% else %}
 {%   set PageTitle = 'Kategorie obsahu' %}
+{%   set NoCategory = '<žádná>' %}
 {%   set Create = 'Vytvořit' %}
 {%   set Delete = 'Odstranit' %}
 {% endif %}
 {{ page_title(PageTitle) }}<table>
 {% for category in categories %}
   <tr>
-    <td>{{ category.id }}</td>
-    <td>{{ category.name }}</td>
+    <td><a href='{{ path('AdminContentCategory') }}/{{ category.id }}'>{{ category.id }}</a></td>
+    <td><a href='{{ path('AdminContentCategory') }}/{{ category.id }}'>{{ category.name }}</a></td>
     <td>
       <form method='post'>
         <input type='hidden' id='action' name='action' value='delete' />
@@ -27,6 +29,12 @@
 <form method='post'>
   <input type='hidden' id='action' name='action' value='create' />
   <input type='text' id='name' name='name' />
+  <select id='from' name='from'>
+    <option value=''>{{ NoCategory }}</option>
+{% for category in categories %}
+    <option value='{{ category.id }}'>{{ category.name }}</option>
+{% endfor %}
+  </select>
 
   <input type='submit' value='{{ Create }}' />
 </form>

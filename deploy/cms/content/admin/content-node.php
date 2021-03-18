@@ -196,7 +196,8 @@ class PageAdminContentPage extends PageAdmin
     sqlFreeResult($result);
 
     $paths = [];
-    $select = sprintf("SELECT ccp.Id, ccp.Path, l.Name AS Language, ccp.LanguageId, ccp.Published, cc.Name AS Category, ccp.PathType " .
+    $select = sprintf("SELECT ccp.Id, ccp.Path, l.Name AS Language, ccp.LanguageId, ccp.Published, cc.Name AS Category, " .
+                      "ccp.CategoryId, ccp.PathType " .
                       "FROM ContentCategoryPath ccp LEFT OUTER JOIN Language l ON ccp.LanguageId=l.Id " .
                       "LEFT OUTER JOIN ContentCategory cc ON ccp.CategoryId=cc.Id " .
                       "WHERE ContentId=%d " .
@@ -205,20 +206,22 @@ class PageAdminContentPage extends PageAdmin
     $result = sqlSelect($select);
     while ($row = sqlFetchRow($result))
     {
-      $id =        $row['Id'];
-      $uri =       $row['Path'];
-      $uritype =   $row['PathType'];
-      $language =  $row['Language'];
-      $published = $row['Published'];
-      $category =  $row['Category'];
+      $id =         $row['Id'];
+      $uri =        $row['Path'];
+      $uritype =    $row['PathType'];
+      $language =   $row['Language'];
+      $published =  $row['Published'];
+      $category =   $row['Category'];
+      $categoryid = $row['CategoryId'];
 
       $path = [
-        'id' =>        $id,
-        'uri' =>       $uri,
-        'uritype' =>   $uritype,
-        'language' =>  $language,
-        'published' => $published,
-        'category' =>  $category,
+        'id' =>         $id,
+        'uri' =>        $uri,
+        'uritype' =>    $uritype,
+        'language' =>   $language,
+        'published' =>  $published,
+        'category' =>   $category,
+        'categoryid' => $categoryid,
       ];
       array_push($paths, $path);
     }

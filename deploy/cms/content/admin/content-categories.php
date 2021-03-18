@@ -2,7 +2,7 @@
 /*
  *  Content categories page
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -23,14 +23,28 @@ class PageAdminContentCategories extends PageAdmin
 
     if ($action == 'create')
     {
-      $name = $environment->getParam('name');
+      $name =     $environment->getParam('name');
+      $copyfrom = $environment->getParam('from');
 
+      // create new content category record
       $insert = sprintf("INSERT INTO ContentCategory (Name) " .
                         "VALUES ('%s')",
                         sqlEscapeString($name));
       sqlExecute($insert);
+      $categoryid = sqlInsertId();
 
-      return true;
+      // copy paths from existing content category
+      if (!empty($copyfrom))
+      {
+        $insert = sprintf("INSERT INTO ContentCategoryPath (CategoryId, Path, ContentId, LanguageId, Published, PathType, Http) " .
+                          "SELECT %d, Path, ContentId, LanguageId, Published, PathType, Http FROM ContentCategoryPath WHERE CategoryId=%d",
+                          $categoryid,
+                          $copyfrom);
+        sqlExecute($insert);
+      }
+
+      $uri = path('AdminContentCategory') . "/" . $categoryid;
+      throw new RedirectException($uri);
     }
 
     if ($action == 'delete')
