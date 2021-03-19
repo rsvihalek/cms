@@ -1,13 +1,13 @@
-Date: Fri, 11 Dec 2020 22:28:14 +0100
+Date: Fri, 19 Mar 2021 18:16:54 +0100
 From: ActivityMon Software <info@ActivityMon.com>
 Bcc: svihalek@activitymon.com
-Message-ID: <8N7Hrktl1SZbicfYsj35GOpmVvqy34ibOl6glYQ0@Ubuntu2004>
+Message-ID: <coomolKypeB3m0GSgNBPfQmw90WpER5IkUSJN0qlk@Ubuntu2004>
 X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
 MIME-Version: 1.0
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 To: "xyz@domain.org" <xyz@domain.org>
-Subject: =?UTF-8?Q?Resetov=C3=A1n=C3=AD_hesla_=C3=BA=C4=8Dtu_port?=
+Subject: =?UTF-8?Q?Resetov=C3=A1n=C3=AD_hesla_=C3=BA=C4=8Dtu_na_port?=
  =?UTF-8?Q?=C3=A1lu_www.activitymon.com?=
 
 <!doctype html>
@@ -21,11 +21,11 @@ Subject: =?UTF-8?Q?Resetov=C3=A1n=C3=AD_hesla_=C3=BA=C4=8Dtu_port?=
 
   <p>Vážený uživateli,</p>
 
-  <p>obdrželi jsme žádost o resetování hesla pro uživatelský účet <a href="mailto:xyz@domain.org">xyz@domain.org</a>
-    na portálu <a href="https://www.activitymon.com">www.activitymon.com</a>. Pokud jste tuto žádost zaslal(a)
+  <p>obdrželi jsme žádost o resetování hesla pro uživatelský účet <a href='mailto:xyz@domain.org'>xyz@domain.org</a>
+    na portálu <a href='https://www.activitymon.com'>www.activitymon.com</a>. Pokud jste tuto žádost zaslal(a)
     Vy klepněte pro potvrzení změny hesla na tento odkaz:</p>
 
-  <p><a href="https://www.activitymon.com/cs/potvrzeni/38cd5ad687fa4fe98015870b6e877df3">https://www.activitymon.com/cs/potvrzeni/38cd5ad687fa4fe98015870b6e877df3</a></p>
+  <p><a href='https://www.activitymon.com/cs/potvrzeni/38cd5ad687fa4fe98015870b6e877df3'>https://www.activitymon.com/cs/potvrzeni/38cd5ad687fa4fe98015870b6e877df3</a></p>
 
   <p>V případě, že jste o resetování hesla k účtu nezažádali, se omlouváme za nevyžádanou poštu. Tento
     e-mail prostě ignorujte a smažte jej, žádná další akce z Vaší strany není potřeba - heslo k Vašemu účtu zůstane nezměněno.</p>

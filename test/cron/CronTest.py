@@ -17,9 +17,14 @@ class CronTest(PhpTest):
         self.Daily('invalid-key', 'invalid')
 
         # before the proforma invoices expire, no e-mail should be sent
-        dateTime = datetime.datetime(2019, 8, 10, 16, 0, 25)
+        dateTime = datetime.datetime(2019, 8, 9, 16, 0, 25)
         self.SetCurrentTime(dateTime)
         self.Daily('daily-pre')
+
+        # send notification about the proforma invoice has not been payed yet
+        dateTime = datetime.datetime(2019, 8, 10, 2, 0, 0)
+        self.SetCurrentTime(dateTime)
+        self.Daily('daily-notpayed')
 
         # two orders should be canceled
         dateTime = datetime.datetime(2019, 8, 21, 4, 0, 0)
@@ -31,6 +36,36 @@ class CronTest(PhpTest):
         dateTime = datetime.datetime(2019, 8, 22, 4, 0, 0)
         self.SetCurrentTime(dateTime)
         self.Daily('daily-post')
+        
+        # send notification about the near end of subscription
+        dateTime = datetime.datetime(2021, 1, 15, 2, 0, 0)
+        self.SetCurrentTime(dateTime)
+        self.Daily('daily-endsubscriptionnear')
+        
+        # send notification about the end of subscription
+        dateTime = datetime.datetime(2021, 1, 30, 2, 0, 0)
+        self.SetCurrentTime(dateTime)
+        self.Daily('daily-endsubscription')
+        
+        # send notification about the near end of update period
+        dateTime = datetime.datetime(2021, 3, 18, 2, 0, 0)
+        self.SetCurrentTime(dateTime)
+        self.Daily('daily-endkeyupdatenear')
+        
+        # send notification about the end of update period
+        dateTime = datetime.datetime(2021, 4, 1, 2, 0, 0)
+        self.SetCurrentTime(dateTime)
+        self.Daily('daily-endkeyupdate')
+        
+        # send notification about the near end of update period (ShareIt)
+        dateTime = datetime.datetime(2021, 4, 17, 2, 0, 0)
+        self.SetCurrentTime(dateTime)
+        self.Daily('daily-endkeyupdate2near')
+        
+        # send notification about the end of update period (ShareIt)
+        dateTime = datetime.datetime(2021, 5, 1, 2, 0, 0)
+        self.SetCurrentTime(dateTime)
+        self.Daily('daily-endkeyupdate2')
         
         # summary report should be sent
         dateTime = datetime.datetime(2020, 6, 11, 2, 0, 0)

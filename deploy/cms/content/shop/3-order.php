@@ -151,8 +151,8 @@ class PageShopOrder extends PageShopBase
 
     // send e-mail to the customer
     $to[$email] = $firstname . " " . $lastname;
-    $params['%SYMBOL%'] = $orderId;
-    $params['%PRICE%'] = frontendMoney($pricetotalvat);
+    $params['symbol'] = $orderId;
+    $params['price'] =  frontendMoney($pricetotalvat);
     $attachments[$pdf['name']] = $pdf['content'];
     mailSendTemplate($to, 'MailOrder', $session['langid'], $params, $attachments);
 

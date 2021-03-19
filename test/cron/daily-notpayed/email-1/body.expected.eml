@@ -1,0 +1,42 @@
+Date: Fri, 19 Mar 2021 19:26:40 +0100
+From: ActivityMon Software <info@ActivityMon.com>
+Bcc: svihalek@activitymon.com
+Message-ID: <ua9DyAsXkIDe7xENbssK1msCOpr7es4FzgGVxDMtQ@Ubuntu2004>
+X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+To: =?UTF-8?Q?Petr_Michal=C4=8D=C3=ADk?= <phetronius@seznam.cz>
+Subject: =?UTF-8?Q?Platba_za_objedn=C3=A1vku_na_api.activitymon.com?=
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený zákazníku,</p>
+
+  <p>dosud jsme neobdrželi platbu za Vaši objednávku na našem online obchodě
+  <a href='https://Account.ActivityMon.com'>ActivityMon.com</a>:</p>
+
+  <p>Variabilní symbol zrušené objednávky: 10009<br />
+  Celková částka zrušené objednávky: 3 418,20 Kč</p>
+  
+  <p>V příloze tohoto mailu naleznete proforma fakturu dosud neuhrazené objednávky.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>

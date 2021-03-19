@@ -1,0 +1,42 @@
+Date: Fri, 19 Mar 2021 22:46:42 +0100
+From: ActivityMon Software <info@ActivityMon.com>
+Bcc: svihalek@activitymon.com
+Message-ID: <BwhDl994xi66tFX98PDNzRCiAWG4GZ595Ljzi4j8@Ubuntu2004>
+X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+To: "tomasmanak@centrum.cz" <tomasmanak@centrum.cz>
+Subject: =?UTF-8?Q?Aktualiza=C4=8Dn=C3=AD_obdob=C3=AD_Va=C5=A1eho_akt?=
+ =?UTF-8?Q?iva=C4=8Dn=C3=ADho_kl=C3=AD=C4=8De_skon=C4=8Dilo?=
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený zákazníku,</p>
+
+  <p>věříme, že jste s naším produktem byli spokojeni. Dnes skončilo aktualizační období Vámi zakoupeného
+  aktivačního klíče a proto Vám nabízíme jeho prodloužení v našem online obchodě
+  <a href='https://api.activitymon.com'>https://api.activitymon.com</a>.</p>
+
+  <p>Samozřejmě Vám náš produkt bude fungovat i nadále jako dosud i bez zakoupení aktualizací, ale nebudete
+  moci stahovat jeho aktualizace a používat tak nové funkce, opravy a vylepšení.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>

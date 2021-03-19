@@ -1,0 +1,40 @@
+Date: Sat, 20 Mar 2021 00:05:50 +0100
+From: ActivityMon Software <info@ActivityMon.com>
+Bcc: svihalek@activitymon.com
+Message-ID: <3DfLBzv25JXTFpFba6saSnNQu8WRGE7weyIJdgyLCQ@Ubuntu2004>
+X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+To: "mo3ulla@hotmail.com" <mo3ulla@hotmail.com>
+Subject: Activation key update period expired
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Dear customer,</p>
+
+  <p>we believe you are satisfied with our product. We have to inform you update period of activation key
+  has expired today and we would like to offer you to purchase the update of it in our online shop
+  <a href='https://api.activitymon.com'>https://api.activitymon.com</a>.</p>
+
+  <p>Ofcourse our product will continue to work with no limitation in the future without the updates purchase
+  but you will not be able to download updates with fixes, new functions and improvements.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>Sincerely<br />
+  ActivityMon Software team</p>
+
+</body>
+</html>

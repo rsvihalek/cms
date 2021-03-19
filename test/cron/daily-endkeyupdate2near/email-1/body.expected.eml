@@ -1,0 +1,42 @@
+Date: Sat, 20 Mar 2021 00:08:30 +0100
+From: ActivityMon Software <info@ActivityMon.com>
+Bcc: svihalek@activitymon.com
+Message-ID: <X6f8AP4x8SVMJMIRHQ9M7ygmm6w7OOkwgUO0FfRHQR0@Ubuntu2004>
+X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+To: "mo3ulla@hotmail.com" <mo3ulla@hotmail.com>
+Subject: =?UTF-8?Q?Bl=C3=AD=C5=BE=C3=AD_se_konec_aktualiza=C4=8Dn?=
+ =?UTF-8?Q?=C3=ADho_obdob=C3=AD_aktiva=C4=8Dn=C3=ADho_kl?=
+ =?UTF-8?Q?=C3=AD=C4=8De?=
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Dear customer,</p>
+
+  <p>we believe you are satisfied with our product. We would like to inform you update period of activation key
+  will expire in 14 todays. We would like to offer you to purchase the update of it in our online shop
+  <a href='https://api.activitymon.com'>https://api.activitymon.com</a>.</p>
+
+  <p>Ofcourse our product will continue to work with no limitation in the future without the updates purchase
+  but you will not be able to download updates with fixes, new functions and improvements.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>Sincerely<br />
+  ActivityMon Software team</p>
+
+</body>
+</html>

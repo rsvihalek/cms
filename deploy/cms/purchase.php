@@ -2,7 +2,7 @@
 /*
  *  Purchase encapsulation
  *
- *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *  (c) Copyright 2018 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -88,9 +88,9 @@ function purchasePayed($purchaseguid)
     $invoicepdf = new invoice($invoiceguid);
     $email = $invoicepdf->receiver['Email'];
     $to[$email] = $invoicepdf->receiver['FirstName'] . " " . $invoicepdf->receiver['LastName'];
-    $params['%EMAIL%'] = $email;
-    $params['%SYMBOL%'] = $invoicepdf->variablesymbol;
-    $params['%PRICE%'] = frontendMoney($invoicepdf->pricetotalvat);
+    $params['email'] = $email;
+    $params['symbol'] = $invoicepdf->variablesymbol;
+    $params['price'] = frontendMoney($invoicepdf->pricetotalvat);
 
     // generate invoice PDF
     $pdf = $invoicepdf->updatePdf();
@@ -105,9 +105,8 @@ function purchasePayed($purchaseguid)
             "WHERE PurchaseGuid=UNHEX('" . $purchaseguid . "')";
   $result = sqlSelect($select);
 
-  $row = sqlFetchRow($result);
   $actkey = 1;
-  while (!empty($row))
+  while ($row = sqlFetchRow($result))
   {
     // obtain purchase item information
     $accountid =    $row['AccountId'];
@@ -184,8 +183,6 @@ function purchasePayed($purchaseguid)
       $attachments['aktivacni-klic-' . $actkey . '.pdf'] = $actkeypdf->generatePdf(); // TODO: make the file name localizable
       $actkey += 1;
     }
-
-    $row = sqlFetchRow($result);
   }
   sqlFreeResult($result);
 
@@ -201,7 +198,7 @@ function purchasePayed($purchaseguid)
   }
 }
 
-function purchaseCancel($purchaseguid, $sendmail)
+function purchaseCancel(string $purchaseguid, bool $sendmail): void
 {
   global $environment;
 
@@ -216,20 +213,20 @@ function purchaseCancel($purchaseguid, $sendmail)
 
   // TODO: cancel purchase subscriptions
 
-  $select = "SELECT ps.Name, ps.Url " .
-            "FROM Purchase p LEFT OUTER JOIN PurchaseSource ps ON p.SourceId=ps.Id " .
-            "WHERE p.Guid=0x" . $purchaseguid;
-  $result = sqlSelect($select);
-  $row = sqlFetchRow($result);
-  sqlFreeResult($result);
-  $params = [
-    '%SHOPNAME%' => $row['Name'],
-    '%SHOPURL%' =>  $row['Url']
-  ];
-
   // send e-mail to the customer if requested
   if ($sendmail)
   {
+    $select = "SELECT ps.Name, ps.Url " .
+              "FROM Purchase p LEFT OUTER JOIN PurchaseSource ps ON p.SourceId=ps.Id " .
+              "WHERE p.Guid=0x" . $purchaseguid;
+    $result = sqlSelect($select);
+    $row = sqlFetchRow($result);
+    sqlFreeResult($result);
+    $args = [
+      'shopname' => $row['Name'],
+      'shopurl' =>  $row['Url']
+    ];
+
     $select = sprintf("SELECT HEX(Uuid) AS Uuid " .
                       "FROM Invoice WHERE OrderUuid=0x%s AND Type=1",
                       $purchaseguid);
@@ -248,11 +245,51 @@ function purchaseCancel($purchaseguid, $sendmail)
 
       $email = $invoice->receiver['Email'];
       $to[$email] = $invoice->receiver['FirstName'] . " " . $invoice->receiver['LastName'];
-      $params['%EMAIL%'] = $email;
-      $params['%SYMBOL%'] = $invoice->id;
-      $params['%PRICE%'] = frontendMoney($invoice->pricetotalvat, $invoice->langid);
-      mailSendTemplate($to, 'MailOrderCancel', $invoice->langid, $params, $attachments);
+
+      $args['email'] =  $email;
+      $args['symbol'] = $invoice->id;
+      $args['price'] =  frontendMoney($invoice->pricetotalvat, $invoice->langid);
+      mailSendTemplate($to, 'MailOrderCancel', $invoice->langid, $args, $attachments);
     }
   }
+}
+
+function purchaseNotifyNotPayed(string $purchaseguid): void
+{
+  $select = sprintf("SELECT HEX(Uuid) AS Uuid " .
+                    "FROM Invoice WHERE OrderUuid=0x%s AND Type=1",
+                    $purchaseguid);
+  $result = sqlSelect($select);
+  $row = sqlFetchRow($result);
+  sqlFreeResult($result);
+
+  if (empty($row))
+  {
+    return;
+  }
+
+  $invoiceguid = $row['Uuid'];
+
+  $select = "SELECT ps.Name, ps.Url " .
+            "FROM Purchase p LEFT OUTER JOIN PurchaseSource ps ON p.SourceId=ps.Id " .
+            "WHERE p.Guid=0x" . $purchaseguid;
+  $result = sqlSelect($select);
+  $row = sqlFetchRow($result);
+  sqlFreeResult($result);
+  $args = [
+    'shopname' => $row['Name'],
+    'shopurl' =>  $row['Url']
+  ];
+
+  // load invoice
+  $invoice = new invoice($invoiceguid);
+  $attachments = $invoice->filesAsAttachments();
+
+  $email = $invoice->receiver['Email'];
+  $to[$email] = $invoice->receiver['FirstName'] . " " . $invoice->receiver['LastName'];
+  $args['email'] =  $email;
+  $args['symbol'] = $invoice->id;
+  $args['price'] =  frontendMoney($invoice->pricetotalvat, $invoice->langid);
+  mailSendTemplate($to, 'MailOrderNotPayed', $invoice->langid, $args, $attachments);
 }
 ?>

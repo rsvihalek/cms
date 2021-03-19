@@ -2,7 +2,7 @@
 /*
  *  Daily cron task
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -24,6 +24,9 @@ class ScriptCronDaily extends ScriptCron
     $this->cleanupLogs();
     $this->cleanupShopLists();
   
+    $this->notifyNotPayedOrders();
+    $this->notifyActivationKeyUpdate();
+    $this->notifyEndSubscriptions();
     $this->cancelOrders();
   
     $this->mailYesterdayIssues();
@@ -77,6 +80,146 @@ class ScriptCronDaily extends ScriptCron
     sqlCommitTransaction();
   }
 
+  private function notifyActivationKeyUpdate(): void
+  {
+    // near end of activation key update period
+    $select = sprintf("SELECT HEX(ak.Guid) AS Uuid, au.Login AS Email, au.LanguageId, " .
+                      "psi.EMAIL AS EmailShareIt, psi.LANGUAGE_ID " .
+                      "FROM ActivationKey ak LEFT OUTER JOIN AccountUser au ON ak.AccountId=au.AccountId " .
+                      "LEFT OUTER JOIN PurchaseShareIt psi ON ak.PurchaseGuid=psi.PurchaseGuid " .
+                      "WHERE SUBDATE(ak.UpdateUntil, INTERVAL 14 DAY)='%s' AND NOT Blacklisted",
+                      $this->nowDateString);
+    $result = sqlSelect($select);
+
+    while ($row = sqlFetchRow($result))
+    {
+      $uuid =       $row['Uuid'];
+      $email =      $row['Email'];
+      $languageid = $row['LanguageId'];
+
+      if (empty($email))
+      {
+        $email = $row['EmailShareIt'];
+      }
+      if (empty($languageid))
+      {
+        $languageid = ($row['LANGUAGE_ID'] == 18) ? 1 : 2;
+      }
+
+      if (!empty($email))
+      {
+        logInformation("Notify near end of $uuid activation key update period...");
+
+        $to = [
+          $email => $email
+        ];
+        mailSendTemplate($to, 'MailEndActivationKeyNear', $languageid);
+      }
+    }
+    sqlFreeResult($result);
+
+    // just expired activation key update period
+    $select = sprintf("SELECT HEX(ak.Guid) AS Uuid, au.Login AS Email, au.LanguageId, " .
+                      "psi.EMAIL AS EmailShareIt, psi.LANGUAGE_ID " .
+                      "FROM ActivationKey ak LEFT OUTER JOIN AccountUser au ON ak.AccountId=au.AccountId " .
+                      "LEFT OUTER JOIN PurchaseShareIt psi ON ak.PurchaseGuid=psi.PurchaseGuid " .
+                      "WHERE ak.UpdateUntil='%s' AND NOT Blacklisted",
+                      $this->nowDateString);
+    $result = sqlSelect($select);
+
+    while ($row = sqlFetchRow($result))
+    {
+      $uuid =       $row['Uuid'];
+      $email =      $row['Email'];
+      $languageid = $row['LanguageId'];
+
+      if (empty($email))
+      {
+        $email = $row['EmailShareIt'];
+      }
+      if (empty($languageid))
+      {
+        $languageid = ($row['LANGUAGE_ID'] == 18) ? 1 : 2;
+      }
+
+      if (!empty($email))
+      {
+        logInformation("Notify end of $uuid activation key update period...");
+
+        $to = [
+          $email => $email
+        ];
+        mailSendTemplate($to, 'MailEndActivationKey', $languageid);
+      }
+    }
+    sqlFreeResult($result);
+  }
+
+  private function notifyEndSubscriptions(): void
+  {
+    // near end of subscription
+    $select = sprintf("SELECT HEX(s.Guid) AS Uuid, au.Login AS Email, au.LanguageId " .
+                      "FROM Subscription s LEFT OUTER JOIN AccountUser au ON s.AccountId=au.AccountId " .
+                      "WHERE SUBDATE(s.ValidUntil, INTERVAL 14 DAY)='%s'",
+                      $this->nowDateString);
+    $result = sqlSelect($select);
+
+    while ($row = sqlFetchRow($result))
+    {
+      $uuid =       $row['Uuid'];
+      $email =      $row['Email'];
+      $languageid = $row['LanguageId'];
+
+      logInformation("Notify near end of $uuid subscription...");
+
+      $to = [
+        $email => $email
+      ];
+      mailSendTemplate($to, 'MailEndSubscriptionNear', $languageid);
+    }
+    sqlFreeResult($result);
+
+    // just expired subscription
+    $select = sprintf("SELECT HEX(s.Guid) AS Uuid, au.Login AS Email, au.LanguageId " .
+                      "FROM Subscription s LEFT OUTER JOIN AccountUser au ON s.AccountId=au.AccountId " .
+                      "WHERE ADDDATE(s.ValidUntil, INTERVAL 1 DAY)='%s'",
+                      $this->nowDateString);
+    $result = sqlSelect($select);
+
+    while ($row = sqlFetchRow($result))
+    {
+      $uuid =       $row['Uuid'];
+      $email =      $row['Email'];
+      $languageid = $row['LanguageId'];
+
+      logInformation("Notify end of $uuid subscription...");
+
+      $to = [
+        $email => $email
+      ];
+      mailSendTemplate($to, 'MailEndSubscription', $languageid);
+    }
+    sqlFreeResult($result);
+  }
+
+  private function notifyNotPayedOrders(): void
+  {
+    $select = sprintf("SELECT HEX(i.OrderUuid) AS OrderUuid " .
+                      "FROM Invoice i LEFT OUTER JOIN Purchase p ON i.OrderUuid=p.Guid " .
+                      "WHERE (i.Type=1) AND (p.Payed IS NULL) AND (p.Canceled IS NULL) AND (DATE(p.Timestamp) = '%s')",
+                      $this->weekAgoDateString);
+    $result = sqlSelect($select);
+
+    while ($row = sqlFetchRow($result))
+    {
+      $orderUuid = $row['OrderUuid'];
+
+      logInformation("Notify not payed $orderUuid order...");
+      purchaseNotifyNotPayed($orderUuid);
+    }
+    sqlFreeResult($result);
+  }
+
   private function cancelOrders(): void
   {
     $select = sprintf("SELECT HEX(i.OrderUuid) AS OrderUuid " .
@@ -85,15 +228,12 @@ class ScriptCronDaily extends ScriptCron
                       $this->nowDateString);
     $result = sqlSelect($select);
 
-    $row = sqlFetchRow($result);
-    while (!empty($row))
+    while ($row = sqlFetchRow($result))
     {
       $orderUuid = $row['OrderUuid'];
 
-      logInformation('Canceling ' . $orderUuid . ' purchase...');
+      logInformation("Canceling $orderUuid order...");
       purchaseCancel($orderUuid, true);
-
-      $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
   }

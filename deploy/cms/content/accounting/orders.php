@@ -129,8 +129,8 @@ class PageAccountingOrders extends PageAccounting
 
       // send e-mail to the customer
       $to[$email] = (empty($firstname) && empty($lastname)) ? '' : $firstname . ' ' . $lastname;
-      $params['%SYMBOL%'] = $invoiceId;
-      $params['%PRICE%'] = frontendMoney($pricetotalvat);
+      $params['symbol'] = $invoiceId;
+      $params['price'] = frontendMoney($pricetotalvat);
       $attachments[$pdf['name']] = $pdf['content'];
       mailSendTemplate($to, 'MailCustomInvoice', $session['langid'], $params, $attachments);
   

@@ -1,12 +1,24 @@
 {% if session.lang == 'en' %}
-{%   set PageTitle = 'E-mails' %}
-{%   set Caption = 'Sent E-mails' %}
+{%   set PageTitle = 'Sent E-mails' %}
+{%   set To = 'To' %}
+{%   set Sent = 'Sent' %}
+{%   set Subject = 'Subject' %}
+{%   set Attachments = 'Attachments' %}
 {% else %}
-{%   set PageTitle = 'E-maily' %}
-{%   set Caption = 'Odeslané e-maily' %}
+{%   set PageTitle = 'Odeslané e-maily' %}
+{%   set To = 'Adresát' %}
+{%   set Sent = 'Odesláno' %}
+{%   set Subject = 'Předmět' %}
+{%   set Attachments = 'Přílohy' %}
 {% endif %}
 {{ page_title(PageTitle) }}<table>
-  <caption>{{ Caption }}</caption>
+  <tr>
+    <th>Id</th>
+    <th>{{ To }}</th>
+    <th>{{ Sent }}</th>
+    <th>{{ Subject }}</th>
+    <th>{{ Attachments }}</th>
+  </tr>
 {% for mail in mails %}
   <tr>
     <td>{{ mail.id }}</td>

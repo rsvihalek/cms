@@ -35,6 +35,6 @@ ALTER TABLE SiteFrontendCategory
 UPDATE Content SET Name='ShopBilling', Script=NULL, Parameters=0
   WHERE Id=36;
 
-DELETE FROM MailSent WHERE Id>73;
-DELETE FROM MailSentTo WHERE MailSentId>73;
-DELETE FROM MailSentAttachment WHERE MailSentId>73;
+DELETE FROM MailSent WHERE Id>106;
+DELETE FROM MailSentTo WHERE MailSentId>106;
+DELETE FROM MailSentAttachment WHERE MailSentId>106;

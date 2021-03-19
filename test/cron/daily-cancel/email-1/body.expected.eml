@@ -1,7 +1,7 @@
-Date: Wed, 26 Feb 2020 21:53:01 +0000
+Date: Fri, 19 Mar 2021 19:17:36 +0100
 From: ActivityMon Software <info@ActivityMon.com>
 Bcc: svihalek@activitymon.com
-Message-ID: <piJ6qwltcdWlOJGxuinY9h0QaR4cQBHg1oI21HCPxnw@Win10Develop>
+Message-ID: <gioik0aKCCC15ZDigMTUSZzXIVeqlelPZcdpi3Ne1U0@Ubuntu2004>
 X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
 MIME-Version: 1.0
 Content-Type: text/html; charset=UTF-8
@@ -22,7 +22,7 @@ Subject: =?UTF-8?Q?Zru=C5=A1en=C3=AD_objedn=C3=A1vky_v_obchod=C4=9B_A?=
   <p>Vážený zákazníku,</p>
 
   <p>vzhledem k tomu, že jsme dosud neobdrželi Vaši platbu za objednávku na našem online obchodě
-  <a href="https://Account.ActivityMon.com">ActivityMon.com</a>, byla tato objednávka zrušena.</p>
+  <a href='https://Account.ActivityMon.com'>ActivityMon.com</a>, byla tato objednávka zrušena.</p>
 
   <p>Variabilní symbol zrušené objednávky: 10009<br />
   Celková částka zrušené objednávky: 3 418,20 Kč</p>

@@ -2,7 +2,7 @@
 /*
  *  Mailing helper
  *
- *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *  (c) Copyright 2018 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -11,62 +11,81 @@
 include_once(__DIR__ . '/File.php');
 include_once(__DIR__ . '/constants.php');
 
-function mailSendTemplate($to, $template, $langid, $params=[], $attachments=null)
+function mailSendTemplate(array $to, string $template, int $langid, array $args=[], array $attachments=[]): int
 {
   global $environment;
+  global $twig;
 
   // obtain HTML template
-  $select = "SELECT Title, Content FROM ContentTemplate ct LEFT OUTER JOIN Content c ON ct.ContentId=c.Id " .
-            "WHERE c.Name='" . $template . "' AND ct.LanguageId=" . $langid;
+  $select = sprintf("SELECT ct.Title, ct.Content " .
+                    "FROM ContentTemplate ct LEFT OUTER JOIN Content c ON ct.ContentId=c.Id " .
+                    "WHERE c.Name='%s' AND ct.LanguageId=%d",
+                    $template,
+                    $langid);
   $result = sqlSelect($select);
 
   $row = sqlFetchRow($result);
-  if (!empty($row))
-  {
-    $subject = $row['Title'];
-    $html = $row['Content'];
-  }
   sqlFreeResult($result);
 
   // check for non-existing template
-  if (empty($html))
+  if (empty($row))
   {
     // TODO: send warning e-mail
+    logWarning("No content available for $template mail template");
+    return 0;
   }
 
+  $subject = $row['Title'];
+  $body =    $row['Content'];
+
   // add generic parameters
-  $params['%SITE%'] = $environment->getHttpHost();
-  $params['%ACCOUNTCZ%'] = ACCOUNT_CZ;
-//  $params['%ACCOUNTSK%'] = ACCOUNT_SK;
-  $params['%IBAN%'] =      IBAN;
-  $params['%BIC%'] =       BIC;
+  $args['site'] =       $environment->getHttpHost();
+  $args['iban'] =       IBAN;
+  $args['bic'] =        BIC;
+  $args['account_cs'] = ACCOUNT_CZ;
+//  $args['%ACCOUNTSK%'] = ACCOUNT_SK;
+
+  $destination = [];
+  foreach ($to as $email => $name)
+  {
+    $recipient = [
+      'name' =>  $name,
+      'email' => $email
+    ];
+    array_push($destination, $recipient);
+  }
+  $args['to'] = $destination;
 
   // replace parameters in the obtained HTML template
-  actmonReplace($html, $params);
-  actmonReplace($subject, $params);
+  $twigTemplate = $twig->createTemplate($body);
+  $body = $twigTemplate->render($args);
+
+  $twigTemplate = $twig->createTemplate($subject);
+  $subject = $twigTemplate->render($args);
 
   $mail = $environment->createMailer();
   $mail->SetFrom('info@ActivityMon.com', 'ActivityMon Software');
   $mail->Subject = $subject;
-  $mail->Body = $html;
+  $mail->Body = $body;
 
   // create record for the e-mail to be sent
   $datetime = $environment->getCurrentDateTime();
   $insert = sprintf("INSERT INTO MailSent (Timestamp, Subject, Html) " .
                     "VALUES ('%s', '%s', '%s')",
                     $datetime->format('Y-m-d H:i:s'),
-                    $subject,
-                    $html);
+                    sqlEscapeString($subject),
+                    sqlEscapeString($body));
   sqlExecute($insert);
   $sentmailid = sqlInsertId();
 
   // add destination addresses
   foreach ($to as $email => $name)
   {
-    $insert = "INSERT INTO MailSentTo (MailSentId, Name, Email) VALUES (" .
-              $sentmailid . ", " .
-              "'" . $name . "', " .
-              "'" . $email . "')";
+    $insert = sprintf("INSERT INTO MailSentTo (MailSentId, Name, Email) " .
+                      "VALUES (%d, '%s', '%s')",
+                      $sentmailid,
+                      sqlEscapeString($name),
+                      sqlEscapeString($email));
     sqlExecute($insert);
 
     $mail->AddAddress($email, $name);
@@ -74,21 +93,18 @@ function mailSendTemplate($to, $template, $langid, $params=[], $attachments=null
   $mail->AddBCC('svihalek@activitymon.com');
 
   // add attachments
-  if (!empty($attachments))
+  foreach ($attachments as $name => $attachment)
   {
-    foreach ($attachments as $name => $attachment)
-    {
-      $file = new FileContent($name, $attachment, FILE_TYPE_FROMEXTENSION);
+    $file = new FileContent($name, $attachment, FILE_TYPE_FROMEXTENSION);
 
-      $insert = sprintf("INSERT INTO MailSentAttachment (MailSentId, FileNamedId) " .
-                        "VALUES (%d, %d)",
-                        $sentmailid,
-                        $file->getFileNamedId());
-      sqlExecute($insert);
-  
-      $mail->AddStringAttachment($attachment, $name);
-    } 
-  }
+    $insert = sprintf("INSERT INTO MailSentAttachment (MailSentId, FileNamedId) " .
+                      "VALUES (%d, %d)",
+                      $sentmailid,
+                      $file->getFileNamedId());
+    sqlExecute($insert);
+
+    $mail->AddStringAttachment($attachment, $name);
+  } 
 
   // send e-mail
   $mail->Send();

@@ -5,7 +5,7 @@
 
 --INSERT INTO Announcement(CategoryId, Visible, Created, LanguageId, Text)
 --VALUES(8, 1, '2021-02-01', 1, 'Stránky Rodicovska-kontrola.cz byly zprovozněny');
---INSERT INTO test.Announcement(CategoryId, Visible, Created, LanguageId, Text)
+--INSERT INTO Announcement(CategoryId, Visible, Created, LanguageId, Text)
 --VALUES(8, 1, '2021-02-01', 2, 'Site Rodicovska-kontrola.cz has been created');
 
 UPDATE ContentCategoryPath SET `Path`='administration/content/categories-list'
@@ -13,9 +13,483 @@ UPDATE ContentCategoryPath SET `Path`='administration/content/categories-list'
 UPDATE ContentCategoryPath SET `Path`='administrace/obsah/seznam-kategorii'
 	WHERE Id=102;
 
-INSERT INTO Content (Name,Script,Parameters)
+INSERT INTO Content (Name, Script, Parameters)
 	VALUES ('AdminContentCategory', 'admin/content-category.php', 1);
 INSERT INTO ContentCategoryPath (CategoryId,`Path`,ContentId,LanguageId,Published,PathType,Http)
 	VALUES (3, 'administration/content/category', 155, 2, 1, 1, 0);
 INSERT INTO ContentCategoryPath (CategoryId,`Path`,ContentId,LanguageId,Published,PathType,Http)
 	VALUES (3, 'administrace/obsah/kategorie', 155, 1, 1, 1, 0);
+
+-- MailOrderNotPayed
+INSERT INTO Content (Name, Script, Parameters)
+	VALUES ('MailOrderNotPayed', NULL, 0);
+INSERT INTO ContentTemplate (ContentId, LanguageId, Created, Changed, Title, Content)
+	VALUES (156, 1, '2020-03-19 15:34:00', '2020-03-19 15:34:00', 'Platba za objednávku na {{ site }}','<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený zákazníku,</p>
+
+  <p>dosud jsme neobdrželi platbu za Vaši objednávku na našem online obchodě
+  <a href=''{{ shopurl }}''>{{ shopname }}</a>:</p>
+
+  <p>Variabilní symbol zrušené objednávky: {{ symbol }}<br />
+  Celková částka zrušené objednávky: {{ price }}</p>
+  
+  <p>V příloze tohoto mailu naleznete proforma fakturu dosud neuhrazené objednávky.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>');
+
+-- MailAccount
+UPDATE ContentTemplate SET Title='Potvrzení zřízení účtu na {{ site }}', Content='<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený uživateli,</p>
+
+  <p>obdrželi jsme žádost o vytvoření uživatelského účtu na portálu
+  <a href="https://{{ site }}">{{ site }}</a> pro tuto mailovou adresu.
+  Pokud jste tuto žádost zaslal(a) Vy klepněte pro potvrzení na tento odkaz:</p>
+
+  <p><a href="https://{{ site }}/cs/potvrzeni/{{ confirmationuuid }}">https://{{ site }}/cs/potvrzeni/{{ confirmationuuid }}</a></p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>V případě, že jste o vytvoření uživatelského účtu nezažádali, se omlouváme za nevyžádanou poštu. Tento
+  e-mail prostě ignorujte a smažte jej, žádná další akce z Vaší strany není potřeba - účet nebude vytvořen.</p>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>
+'
+	WHERE Id=10;
+
+-- MailAccountReset
+UPDATE ContentTemplate SET Title='Resetování hesla účtu na portálu {{ site }}', Content='<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený uživateli,</p>
+
+  <p>obdrželi jsme žádost o resetování hesla pro uživatelský účet <a href=''mailto:{{ email }}''>{{ email }}</a>
+    na portálu <a href=''https://{{ site }}''>{{ site }}</a>. Pokud jste tuto žádost zaslal(a)
+    Vy klepněte pro potvrzení změny hesla na tento odkaz:</p>
+
+  <p><a href=''https://{{ site }}/cs/potvrzeni/{{ confirmationuuid }}''>https://{{ site }}/cs/potvrzeni/{{ confirmationuuid }}</a></p>
+
+  <p>V případě, že jste o resetování hesla k účtu nezažádali, se omlouváme za nevyžádanou poštu. Tento
+    e-mail prostě ignorujte a smažte jej, žádná další akce z Vaší strany není potřeba - heslo k Vašemu účtu zůstane nezměněno.</p>
+    
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>
+'
+	WHERE Id=14;
+
+-- MailCustomInvoice
+UPDATE ContentTemplate SET Content='<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený zákazníku,</p>
+
+  <p>děkujeme Vám za objednávku našich služeb a zasíláme Vám platební údaje pro jejich úhradu:</p>
+
+  <p>Bankovní spojení<br />
+    pro platby v rámci České republiky: {{ account_cs }}<br />
+  IBAN: {{ iban }}<br />
+  BIC: {{ bic }}</p>
+
+  <p>Variabilní symbol platby: {{ symbol }}<br />
+  Částka celkem: {{ price }}</p>
+
+  <p>V příloze tohoto mailu naleznete fakturu/daňový doklad.</p>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>
+'
+	WHERE Id=23;
+
+-- MailOrderCancel
+UPDATE ContentTemplate SET Title='Zrušení objednávky v obchodě {{ shopname }}', Content='<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený zákazníku,</p>
+
+  <p>vzhledem k tomu, že jsme dosud neobdrželi Vaši platbu za objednávku na našem online obchodě
+  <a href=''{{ shopurl }}''>{{ shopname }}</a>, byla tato objednávka zrušena.</p>
+
+  <p>Variabilní symbol zrušené objednávky: {{ symbol }}<br />
+  Celková částka zrušené objednávky: {{ price }}</p>
+  
+  <p>V příloze tohoto mailu naleznete proforma fakturu zrušené objednávky.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>
+'
+	WHERE Id=19;
+
+-- MailAccountShop
+UPDATE ContentTemplate SET Title='{{ site }} - potvrzení vytvoření uživatelského účtu', Content='<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený uživateli,</p>
+
+  <p>obdrželi jsme žádost o vytvoření uživatelského účtu na našem online obchodě
+  <a href=''https://{{ site }}/shop.php?session={{ sessionuuid }}''>{{ site }}</a> pro tuto mailovou adresu.
+  Pokud jste tuto žádost zaslal(a) Vy klepněte pro potvrzení na tento odkaz:</p>
+
+  <p><a href=''https://{{ site }}/cs/potvrzeni/{{ confirmationuuid }}''>https://{{ site }}/cs/potvrzeni/{{ confirmationuuid }}</a></p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>V případě, že jste o vytvoření uživatelského účtu nezažádali, se omlouváme za nevyžádanou poštu. Tento
+  e-mail prostě ignorujte a smažte jej, žádná další akce z Vaší strany není potřeba - účet nebude vytvořen.</p>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>'
+	WHERE Id=12;
+
+-- MailOrder
+UPDATE ContentTemplate SET Title='Objednávka v obchodě {{ site }}', Content='<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený zákazníku,</p>
+
+  <p>děkujeme Vám za objednávku na našem online obchodě <a href="https://{{ site }}">{{ site }}</a> a zasíláme Vám
+  platební údaje pro úhradu zmíněné objednávky:</p>
+
+  <p>Bankovní spojení<br />
+    pro platby v rámci České republiky: {{ account_cs }}<br />
+  IBAN: {{ iban }}<br />
+  BIC: {{ bic }}</p>
+
+  <p>Variabilní symbol platby: {{ symbol }}<br />
+  Částka celkem: {{ price }}</p>
+
+  <p>V příloze tohoto mailu naleznete proforma fakturu s podrobnostmi objednávky. Po uhrazení, a připsaní částky na náš
+  bankovní účet, Vám bude zaslána výsledná faktura - daňový doklad, a k Vašemu účtu budou přiřazeny zakoupené produkty.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>'
+	WHERE Id=17;
+
+-- MailPayment
+UPDATE ContentTemplate SET Title='Zakoupené produkty z obchodu {{ site }}', Content='<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený zákazníku,</p>
+
+  <p>děkujeme Vám ještě jednou za nákup na našem online obchodě <a href="https://{{ site }}">{{ site }}</a>. Vaše platba
+  byla v pořádku připsána na náš účet.</p>
+
+  <p>Zakoupené produkty byly přiřazeny k Vašemu účtu <a href="mailto:{{ email }}">{{ email }}</a> a budou Vám zobrazeny
+  hned na úvodní stránce po přihlášení do Vašeho účtu <a href="https://{{ site }}">{{ site }}</a>.</p>
+
+  <p>Pokud mezi zakoupenými produkty byl(y) i aktivační klíč(e) pak je naleznete v příloze.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>
+'
+	WHERE Id=21;
+
+-- MailEndSubscriptionNear
+INSERT INTO Content (Name, Script, Parameters) VALUES ('MailEndSubscriptionNear', NULL, 0);
+INSERT INTO ContentTemplate (ContentId, LanguageId, Created, Changed, Title, Content)
+	VALUES (157, 1, '2020-03-19 20:03:00', '2020-03-19 20:03:00', 'Blíží se konec předplatného', '<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený zákazníku,</p>
+
+  <p>věříme, že jste s naším produktem spokojeni. Blíží se však konec Vašeho předplatného a proto Vám nabízíme jeho prodloužení
+  v našem online obchodě <a href=''https://{{ site }}''>https://{{ site }}</a>.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>');
+
+-- MailEndSubscription
+INSERT INTO Content (Name, Script, Parameters) VALUES ('MailEndSubscription', NULL, 0);
+INSERT INTO ContentTemplate (ContentId, LanguageId, Created, Changed, Title, Content)
+	VALUES (158, 1, '2020-03-19 20:42:00', '2020-03-19 20:42:00', 'Vaše předplatné včera skončilo', '<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený zákazníku,</p>
+
+  <p>věříme, že jste s naším produktem byli spokojeni. Dnes Vámi zakoupené předplatné skončilo a proto Vám nabízíme jeho prodloužení
+  v našem online obchodě <a href=''https://{{ site }}''>https://{{ site }}</a>.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>');
+
+-- MailEndActivationKeyNear
+INSERT INTO Content (Name, Script, Parameters) VALUES ('MailEndActivationKeyNear', NULL, 0);
+INSERT INTO ContentTemplate (ContentId, LanguageId, Created, Changed, Title, Content)
+	VALUES (159, 1, '2020-03-19 20:54:00', '2020-03-19 20:54:00', 'Blíží se konec aktualizačního období aktivačního klíče', '<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený zákazníku,</p>
+
+  <p>věříme, že jste s naším produktem spokojeni. Blíží se však konec aktualizačního období Vámi zakoupeného
+  aktivačního klíče a proto Vám nabízíme zakoupení jeho prodloužení v našem online obchodě <a href=''https://{{ site }}''>https://{{ site }}</a>.</p>
+
+  <p>Samozřejmě Vám náš produkt bude fungovat i nadále jako dosud i bez zakoupení aktualizací, ale nebudete
+  moci stahovat jeho aktualizace a používat tak nové funkce, opravy a vylepšení.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>');
+INSERT INTO ContentTemplate (ContentId, LanguageId, Created, Changed, Title, Content)
+	VALUES (159, 2, '2020-03-19 20:54:00', '2020-03-19 20:54:00', 'Blíží se konec aktualizačního období aktivačního klíče', '<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Dear customer,</p>
+
+  <p>we believe you are satisfied with our product. We would like to inform you update period of activation key
+  will expire in 14 todays. We would like to offer you to purchase the update of it in our online shop
+  <a href=''https://{{ site }}''>https://{{ site }}</a>.</p>
+
+  <p>Ofcourse our product will continue to work with no limitation in the future without the updates purchase
+  but you will not be able to download updates with fixes, new functions and improvements.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>Sincerely<br />
+  ActivityMon Software team</p>
+
+</body>
+</html>');
+
+-- MailEndActivationKey
+INSERT INTO Content (Name, Script, Parameters) VALUES ('MailEndActivationKey', NULL, 0);
+INSERT INTO ContentTemplate (ContentId, LanguageId, Created, Changed, Title, Content)
+	VALUES (160, 1, '2020-03-19 21:01:00', '2020-03-19 21:01:00', 'Aktualizační období Vašeho aktivačního klíče skončilo', '<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený zákazníku,</p>
+
+  <p>věříme, že jste s naším produktem byli spokojeni. Dnes skončilo aktualizační období Vámi zakoupeného
+  aktivačního klíče a proto Vám nabízíme jeho prodloužení v našem online obchodě
+  <a href=''https://{{ site }}''>https://{{ site }}</a>.</p>
+
+  <p>Samozřejmě Vám náš produkt bude fungovat i nadále jako dosud i bez zakoupení aktualizací, ale nebudete
+  moci stahovat jeho aktualizace a používat tak nové funkce, opravy a vylepšení.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>');
+INSERT INTO ContentTemplate (ContentId, LanguageId, Created, Changed, Title, Content)
+	VALUES (160, 2, '2020-03-19 21:01:00', '2020-03-19 21:01:00', 'Activation key update period expired', '<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Dear customer,</p>
+
+  <p>we believe you are satisfied with our product. We have to inform you update period of activation key
+  has expired today and we would like to offer you to purchase the update of it in our online shop
+  <a href=''https://{{ site }}''>https://{{ site }}</a>.</p>
+
+  <p>Ofcourse our product will continue to work with no limitation in the future without the updates purchase
+  but you will not be able to download updates with fixes, new functions and improvements.</p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>Sincerely<br />
+  ActivityMon Software team</p>
+
+</body>
+</html>');

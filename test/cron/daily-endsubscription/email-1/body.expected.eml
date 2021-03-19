@@ -1,3 +1,15 @@
+Date: Fri, 19 Mar 2021 20:49:42 +0100
+From: ActivityMon Software <info@ActivityMon.com>
+Bcc: svihalek@activitymon.com
+Message-ID: <8eqJ1ToYzIqUxV6iTO7PXrpwvlfTRH1LcHVyKRFhw@Ubuntu2004>
+X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+To: "larysch@seznam.cz" <larysch@seznam.cz>
+Subject: =?UTF-8?Q?Va=C5=A1e_p=C5=99edplatn=C3=A9_v=C4=8Dera_skon?=
+ =?UTF-8?Q?=C4=8Dilo?=
+
 <!doctype html>
 <html>
 <head>
@@ -7,17 +19,10 @@
 
 <body>
 
-  <h1>Zrušení objednávky v obchodě %SITE%</h1>
-
   <p>Vážený zákazníku,</p>
 
-  <p>vzhledem k tomu, že jsme dosud neobdrželi Vaši platbu za objednávku na našem online obchodě
-  <a href="https://%SITE%">%SITE%</a>, byla tato objednávka zrušena.</p>
-
-  <p>Variabilní symbol zrušené objednávky: %SYMBOL%<br />
-  Celková částka zrušené objednávky: %PRICE%</p>
-  
-  <p>V příloze tohoto mailu naleznete proforma fakturu zrušené objednávky.</p>
+  <p>věříme, že jste s naším produktem byli spokojeni. Dnes Vámi zakoupené předplatné skončilo a proto Vám nabízíme jeho prodloužení
+  v našem online obchodě <a href='https://api.activitymon.com'>https://api.activitymon.com</a>.</p>
 
   <table><tr>
     <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
