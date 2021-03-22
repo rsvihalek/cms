@@ -9,6 +9,8 @@ class NetworicaTest(PhpTest):
 
     def _Invoke(self, context):
 
+        self.RobotsTxt()
+
         # test redirect from the root to the home page
         self.Page(
             resource='/',

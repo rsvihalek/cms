@@ -12,6 +12,8 @@ class RodicovskaKontrolaTest(PhpTest):
         dateTime = datetime.datetime(2020, 12, 29, 23, 0, 24)
         self.SetCurrentTime(dateTime)
 
+        self.RobotsTxt()
+
         sessionUuid = 'ec50ba86779a4f858dd1ffece55e8314'
         self.PrepareSessionUuid(sessionUuid)
         self.Host('rodicovska-kontrola.cz')

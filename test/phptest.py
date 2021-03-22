@@ -215,6 +215,14 @@ class PhpTest(object):
 
         return definition
 
+    def RobotsTxt(self, subDirectory='robots-txt'):
+        self.Page(
+            scheme='http',
+            resource='/robots.txt',
+            subDirectory=subDirectory,
+            extension='txt'
+        )
+
     def Home(self, subDirectory='home', post=None):
         self.Page(
             resource='/cs/uvod',

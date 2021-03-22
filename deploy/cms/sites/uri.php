@@ -170,7 +170,7 @@ function scriptByUri($uri, $https=true)
     throw new RedirectException($url);
   }
 
-  // if HTTP cannot be used and it is used by thic connection generate just redirect
+  // if HTTP cannot be used and it is used by this connection generate just redirect
   if (!$http && !$https)
   {
     $url = "https://" . $environment->getHttpHost() . $originalpath;
@@ -191,8 +191,8 @@ function scriptByUri($uri, $https=true)
 
   case 1:
     // obtain page title and template
-    $select = sprintf("SELECT ct.Title, ct.Content, ABS(ct.LanguageId-%d) AS LangDiff " .
-                      "FROM ContentTemplate ct " .
+    $select = sprintf("SELECT ct.Title, ct.Content, ABS(ct.LanguageId-%d) AS LangDiff, ft.Mime " .
+                      "FROM ContentTemplate ct LEFT OUTER JOIN FileType ft ON ct.MimeTypeId=ft.Id " .
                       "WHERE ct.ContentId=%d " .
                       "ORDER BY LangDiff ASC LIMIT 1",
                       $langid,
@@ -201,17 +201,34 @@ function scriptByUri($uri, $https=true)
     $row = sqlFetchRow($result);
     sqlFreeResult($result);
 
-    if (empty($page))
-    {
-      $page = new Page();
-    }
-
     if ($row)
     {
       $title =    $row['Title'];
       $template = $row['Content'];
+      $mime =     $row['Mime'];
 
-      $page->setTitleTemplate($title, $template);
+      if (empty($mime))
+      {
+        if (empty($page))
+        {
+          $page = new Page();
+        }
+    
+        $page->setTitleTemplate($title, $template);
+      }
+      else
+      {
+        $page = new ScriptOutput();
+        $page->appendToOutput($template);
+        $page->setHttpHeader("Content-type: $mime");
+      }
+    }
+    else
+    {
+      if (empty($page))
+      {
+        $page = new Page();
+      }
     }
     break;
 

@@ -2,7 +2,7 @@
 /*
  *  TWIG based script base class
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -59,7 +59,7 @@ class ScriptOutput
     return $this->output;
   }
 
-  protected function appendToOutput($output)
+  public function appendToOutput($output)
   {
     $this->output .= $output;
   }

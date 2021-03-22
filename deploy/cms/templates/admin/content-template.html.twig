@@ -1,10 +1,14 @@
 {% if session.lang == 'en' %}
 {%   set Title = 'Title' %}
+{%   set MimeType = 'MIME Type' %}
+{%   set NotSpecified = '<not specified>' %}
 {%   set TemplatePlaceholder = 'enter page content template' %}
 {%   set Neutral = '<neutral>' %}
 {%   set Save = 'Save' %}
 {% else %}
 {%   set Title = 'Titulek' %}
+{%   set MimeType = 'MIME typ' %}
+{%   set NotSpecified = '<neuveden>' %}
 {%   set TemplatePlaceholder = 'vložte šablonu stránky' %}
 {%   set Neutral = '<neutrální>' %}
 {%   set Save = 'Uložit' %}
@@ -17,10 +21,22 @@
 {{ page_title(template.content ~ ' - ' ~ Language) }}<form method='post'>
   <input type='hidden' id='action' name='action' value='save' />
 
-  <label for="title">{{ Title }}</label>
+  <label for="title">{{ Title }}:</label>
   <input type="text" id="title" name="title" value="{{ template.title }}" /><br />
 
   <textarea id="template" name="template" rows="30" cols="100" placeholder="{{ TemplatePlaceholder }}">{{ template.template }}</textarea><br />
+
+  <label for="mime">{{ MimeType }}:</label>
+  <select id='mime' name='mime' >
+{% for mimetype in mimetypes %}
+{% if mimetype.id == 0 %}
+{%   set label = NotSpecified %}
+{% else %}
+{%   set label = mimetype.mime %}
+{% endif %}
+    <option value='{{ mimetype.id }}'{% if template.mimetypeid == mimetype.id %} selected{% endif %}>{{ label }}</option>
+{% endfor %}
+  </select>
   <input type='submit' value='{{ Save }}' />
 </form>
 

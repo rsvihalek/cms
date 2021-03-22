@@ -9,6 +9,8 @@ class EmulatoricaTest(PhpTest):
 
     def _Invoke(self, context):
 
+        self.RobotsTxt()
+
         # test page not found (404)
         sessionUuid = 'b723da9da3f142a889ade1811d810706'
         self.PrepareSessionUuid(sessionUuid)

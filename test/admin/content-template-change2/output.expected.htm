@@ -75,10 +75,23 @@
 <form method='post'>
   <input type='hidden' id='action' name='action' value='save' />
 
-  <label for="title">Titulek</label>
+  <label for="title">Titulek:</label>
   <input type="text" id="title" name="title" value="neutral title" /><br />
 
   <textarea id="template" name="template" rows="30" cols="100" placeholder="vložte šablonu stránky">language neutral</textarea><br />
+
+  <label for="mime">MIME typ:</label>
+  <select id='mime' name='mime' >
+    <option value='0' selected>&lt;neuveden&gt;</option>
+    <option value='7'>application/p7s</option>
+    <option value='1'>application/pdf</option>
+    <option value='5'>application/vnd.ms-outlook</option>
+    <option value='3'>application/xml</option>
+    <option value='6'>application/zip</option>
+    <option value='2'>image/jpeg</option>
+    <option value='8'>text/html</option>
+    <option value='4'>text/plain</option>
+  </select>
   <input type='submit' value='Uložit' />
 </form>
 

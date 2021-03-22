@@ -37,7 +37,7 @@ class PageAdminContentCategory extends PageAdmin
                       "ccp.PathType, ccp.LanguageId " .
                       "FROM ContentCategoryPath ccp LEFT OUTER JOIN Content c ON ccp.ContentId=c.Id " .
                       "WHERE CategoryId=%d " .
-                      "ORDER BY Path ASC",
+                      "ORDER BY Path ASC, ContentName ASC",
                       $this->categoryid);
     $result = sqlSelect($select);
 

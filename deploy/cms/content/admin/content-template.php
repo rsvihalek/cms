@@ -2,7 +2,7 @@
 /*
  *  Content template page
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -26,26 +26,30 @@ class PageAdminContentPage extends PageAdmin
 
     if ($action == 'save')
     {
-      $title =    $environment->getParam('title');
-      $template = $environment->getParam('template');
+      $title =      $environment->getParam('title');
+      $template =   $environment->getParam('template');
+      $mimetypeid = $environment->getParam('mime');
 
       $currentdatetime = $environment->getCurrentDateTime();
       $timestamp = $currentdatetime->format('Y-m-d H:i:s');
 
       $escapedTitle = sqlNullString(sqlEscapeString($title));
       $escapedContent = sqlEscapeString($template);
-      $insert = sprintf("INSERT INTO ContentTemplate(ContentId, LanguageId, Title, Content, Created, Changed) " .
-                        "VALUES (%d, %d, %s, '%s', '%s', '%s') " .
-                        "ON DUPLICATE KEY UPDATE Title=%s, Content='%s', Changed='%s'",
+      $mimetypeid = sqlNull($mimetypeid);
+      $insert = sprintf("INSERT INTO ContentTemplate(ContentId, LanguageId, Title, Content, Created, Changed, MimeTypeId) " .
+                        "VALUES (%d, %d, %s, '%s', '%s', '%s', %s) " .
+                        "ON DUPLICATE KEY UPDATE Title=%s, Content='%s', Changed='%s', MimeTypeId=%s",
                         $this->contentid,
                         $this->languageid,
                         $escapedTitle,
                         $escapedContent,
                         $timestamp,
                         $timestamp,
+                        $mimetypeid,
                         $escapedTitle,
                         $escapedContent,
-                        $timestamp);
+                        $timestamp,
+                        $mimetypeid);
       sqlExecute($insert);
 
       // make sure the cache will be rebuilt
@@ -59,7 +63,7 @@ class PageAdminContentPage extends PageAdmin
   
   protected function generateAdminBody(): string
   {
-    $select = sprintf("SELECT ct.Title, ct.Content AS Template, c.Name AS Content, l.Name AS Language " .
+    $select = sprintf("SELECT ct.Title, ct.Content AS Template, c.Name AS Content, l.Name AS Language, ct.MimeTypeId " .
                       "FROM ContentTemplate ct LEFT OUTER JOIN Content c ON ct.ContentId=c.Id " .
                       "LEFT OUTER JOIN Language l ON ct.LanguageId=l.Id " .
                       "WHERE ct.ContentId=%d AND ct.LanguageId=%d",
@@ -75,19 +79,23 @@ class PageAdminContentPage extends PageAdmin
       $template =    $row['Template'];
       $contentname = $row['Content'];
       $language =    $row['Language'];
+      $mimetypeid =  $row['MimeTypeId'];
 
       $template = [
-        'id' =>       $this->contentid,
-        'langid' =>   $this->languageid,
-        'lang' =>     $language,
-        'content' =>  $contentname,
-        'title' =>    $title,
-        'template' => $template,
+        'id' =>         $this->contentid,
+        'langid' =>     $this->languageid,
+        'lang' =>       $language,
+        'content' =>    $contentname,
+        'title' =>      $title,
+        'template' =>   $template,
+        'mimetypeid' => (empty($mimetypeid) ? 0 : $mimetypeid),
       ];
     }
     else
     {
-      $template = [];
+      $template = [
+        'mimetypeid' => 0
+      ];
 
       $select = sprintf("SELECT Name FROM Content c WHERE c.Id=%d",
                         $this->contentid);
@@ -113,56 +121,34 @@ class PageAdminContentPage extends PageAdmin
       }
     }
 
-/*    $contents = [];
-    $select = "SELECT Id, Name FROM Content ORDER BY Name ASC";
+    $mimetypes = [];
+    $mimetype = [
+      'id' =>   0,
+      'name' => null,
+      'mime' => null,
+    ];
+    array_push($mimetypes, $mimetype);
+
+    $select = sprintf("SELECT Id, Name, Mime FROM FileType ORDER BY Mime ASC");
     $result = sqlSelect($select);
     while ($row = sqlFetchRow($result))
     {
       $id =   $row['Id'];
-      $name = $row ['Name'];
+      $name = $row['Name'];
+      $mime = $row['Mime'];
 
-      $content = [
+      $mimetype = [
         'id' =>   $id,
-        'name' => $name
+        'name' => $name,
+        'mime' => $mime,
       ];
-      array_push($contents, $content);
+      array_push($mimetypes, $mimetype);
     }
     sqlFreeResult($result);
-
-    $categories = [];
-    $select = "SELECT Id, Name FROM ContentCategory ORDER BY Name ASC";
-    $result = sqlSelect($select);
-    while ($row = sqlFetchRow($result))
-    {
-      $id =   $row['Id'];
-      $name = $row ['Name'];
-
-      $category = [
-        'id' =>   $id,
-        'name' => $name
-      ];
-      array_push($categories, $category);
-    }
-    sqlFreeResult($result);
-
-    $languages = [];
-    $select = "SELECT Id, Name FROM Language ORDER BY Name ASC";
-    $result = sqlSelect($select);
-    while ($row = sqlFetchRow($result))
-    {
-      $id =   $row['Id'];
-      $name = $row ['Name'];
-
-      $language = [
-        'id' =>   $id,
-        'name' => $name
-      ];
-      array_push($languages, $language);
-    }
-    sqlFreeResult($result);*/
 
     $args = [
-      'template' => $template
+      'template' =>  $template,
+      'mimetypes' => $mimetypes
     ];
     return $this->renderTemplate('admin/content-template.html.twig', $args);
   }

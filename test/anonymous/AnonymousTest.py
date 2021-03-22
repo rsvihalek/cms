@@ -88,6 +88,8 @@ class AnonymousTest(PhpTest):
             method="HEAD"
         )
 
+        self.RobotsTxt()
+
         self.Page(
             resource='/cs/uvod',
             subDirectory='cs-home-http',

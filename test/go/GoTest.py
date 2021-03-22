@@ -9,6 +9,7 @@ class GoTest(PhpTest):
             'redirect.activitymon.com',
         ]
         self.groupDefinition['host'] = self.sites[0]
+        self.groupDefinition['hostpath'] = 'deploy/cms/sites/activitymon.com/go/'
 
         self.languages = [
             ['cz', 'cs'],
@@ -17,6 +18,8 @@ class GoTest(PhpTest):
         ]
 
     def _Invoke(self, context):
+
+        self.RobotsTxt()
 
         redirects = {
             'facebook':

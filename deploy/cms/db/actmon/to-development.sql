@@ -493,3 +493,27 @@ INSERT INTO ContentTemplate (ContentId, LanguageId, Created, Changed, Title, Con
 
 </body>
 </html>');
+
+INSERT INTO FileType (Id, Name, Mime, Extension) VALUES (8, 'HyperText Markup Language', 'text/html', 'html');
+ALTER TABLE ContentTemplate ADD MimeTypeId INT DEFAULT NULL;
+
+INSERT INTO Content (Name, Script, Parameters) VALUES ('baseRobotsTxt', NULL, 0);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http)
+	VALUES (4, 'robots.txt', 161, 0, 1, 1, 1);
+INSERT INTO ContentTemplate (ContentId, LanguageId, Created, Changed, Content, MimeTypeId)
+	VALUES (161, 0, '2021-03-22 18:04:34.000','2021-03-22 18:04:34.000','User-agent: *
+Disallow: /',4);
+
+INSERT INTO Content (Name, Script, Parameters) VALUES ('actRobotsTxt', NULL, 0);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http)
+	VALUES (1, 'robots.txt', 162, 0, 1, 1, 1);
+INSERT INTO ContentTemplate (ContentId, LanguageId, Created, Changed, Content, MimeTypeId)
+	VALUES (162, 0, '2021-03-22 18:04:34.000','2021-03-22 18:04:34.000','User-agent: *
+Disallow:',4);
+
+INSERT INTO Content (Name, Script, Parameters) VALUES ('emulRobotsTxt', NULL, 0);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http)
+	VALUES (2, 'robots.txt', 163, 0, 1, 1, 1);
+INSERT INTO ContentTemplate (ContentId, LanguageId, Created, Changed, Content, MimeTypeId)
+	VALUES (163, 0, '2021-03-22 18:04:34.000','2021-03-22 18:04:34.000','User-agent: *
+Disallow:',4);
