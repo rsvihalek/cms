@@ -428,10 +428,11 @@ class ApiScript extends ScriptOutput
                 sqlNull($bitd) . ", " .
                 sqlNull($wdf) . ")";
       sqlExecute($insert);
+      $resultid = sqlInsertId();
 
       if (($operation == 'uninstall') && !empty($ureason))
       {
-        actmonUninstallSurvey($product, $ureason, $uemail, $ucomment);
+        actmonUninstallSurvey($product, $ureason, $uemail, $ucomment, $resultid);
       }
 
       $this->unhandledAction = false;

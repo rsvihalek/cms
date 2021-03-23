@@ -2,7 +2,7 @@
 /*
  *  ActivityMon CMS specific functions
  *
- *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *  (c) Copyright 2018 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -513,21 +513,24 @@ function actmonIsEmail(string $email): bool
   return filter_var($email, FILTER_VALIDATE_EMAIL);
 }
 
-function actmonUninstallSurvey($product, $reason, $email, $comment)
+function actmonUninstallSurvey($product, $reason, $email, $comment, $resultid=null): void
 {
   global $environment;
   global $request;
 
   $currentdatetime = $environment->getCurrentDateTime();
 
-  $insert = sprintf("INSERT INTO SurveyUninstall(Timestamp, RemoteAddrId, Product, Reason, Email, Comment) " .
-                    "VALUES('%s', %d, '%s', '%s', '%s', '%s')",
+  $escapedEmail = sqlEscapeString($email);
+  $escapedComment = sqlEscapeString($comment);
+  $insert = sprintf("INSERT INTO SurveyUninstall(Timestamp, RemoteAddrId, Product, Reason, Email, Comment, SetupResultId) " .
+                    "VALUES('%s', %d, '%s', '%s', %s, %s, %s)",
                     $currentdatetime->format('Y-m-d H:i:s'),
                     $request['remoteaddrid'],
                     sqlEscapeString($product),
                     sqlEscapeString($reason),
-                    sqlEscapeString($email),
-                    sqlEscapeString($comment));
+                    sqlNullString($escapedEmail),
+                    sqlNullString($escapedComment),
+                    sqlNull($resultid));
   sqlExecute($insert);
 
   // send e-mail notification when e-mail provided during the uninstall
