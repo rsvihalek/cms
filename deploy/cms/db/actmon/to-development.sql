@@ -889,3 +889,5 @@ INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Publ
 	VALUES (3, 'administrace/webovy-zdroj', 173, 1, 1, 1, 0);
 
 ALTER TABLE Resource ADD CONSTRAINT Resource_UN UNIQUE KEY (Name);
+
+INSERT INTO HttpMethod (Id, `Method`) VALUES (5, 'OPTIONS');

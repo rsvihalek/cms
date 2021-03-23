@@ -85,7 +85,14 @@ class AnonymousTest(PhpTest):
         self.Page(
             resource='/cs/uvod',
             subDirectory='method-HEAD',
-            method="HEAD"
+            method='HEAD'
+        )
+
+        # test OPTIONS method
+        self.Page(
+            resource='/cs/uvod',
+            subDirectory='method-OPTIONS',
+            method='OPTIONS'
         )
 
         self.RobotsTxt()

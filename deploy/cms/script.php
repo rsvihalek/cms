@@ -132,11 +132,12 @@ class Script extends ScriptOutput
       // obtain method
       $method = $environment->getRequestMethod();
       switch ($method) {
-      case 'GET':  $methodid = 3;    break;
-      case 'POST': $methodid = 1;    break;
-      case 'HEAD': $methodid = 2;    break;
-      case 'PUT':  $methodid = 4;    break;
-      default:     $methodid = null; break;
+      case 'GET':     $methodid = 3;    break;
+      case 'POST':    $methodid = 1;    break;
+      case 'HEAD':    $methodid = 2;    break;
+      case 'PUT':     $methodid = 4;    break;
+      case 'OPTIONS': $methodid = 5;    break;
+      default:        $methodid = null; break;
       }
   
       // obtain id of the user-agent
@@ -217,7 +218,7 @@ class Script extends ScriptOutput
         $environment->exitScript(403);
       }
 
-      if (is_null($methodid) || ($methodid >= 4))
+      if (is_null($methodid) || ($methodid == 4))
       {
         logWarning("Unknown method: $method");
         $environment->exitScript(405);
