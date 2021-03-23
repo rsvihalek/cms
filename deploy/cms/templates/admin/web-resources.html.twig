@@ -1,0 +1,32 @@
+{% if session.lang == 'en' %}
+{%   set PageTitle = 'Web Resources' %}
+{%   set Create = 'Create' %}
+{%   set Delete = 'Delete' %}
+{% else %}
+{%   set PageTitle = 'Webové zdroje' %}
+{%   set Create = 'Vytvořit' %}
+{%   set Delete = 'Odstranit' %}
+{% endif %}
+{{ page_title(PageTitle) }}<table>
+{% for resource in resources %}
+  <tr>
+    <td><a href='{{ path('AdminWebResource') }}/{{ resource.id }}'>{{ resource.id }}</a></td>
+    <td><a href='{{ path('AdminWebResource') }}/{{ resource.id }}'>{{ resource.name }}</a></td>
+    <td>
+      <form method='post'>
+        <input type='hidden' id='action' name='action' value='delete' />
+        <input type='hidden' id='resource' name='resource' value='{{ resource.id }}' />
+
+        <input type='submit' value='{{ Delete }}' />
+      </form>
+    </td>
+  </tr>
+{% endfor %}
+</table>
+
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='create' />
+  <input type='text' id='name' name='name' />
+
+  <input type='submit' value='{{ Create }}' />
+</form>

@@ -2,15 +2,15 @@
 /*
  *  Cron script base class
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
  */
 
-include_once(__DIR__ . '/../script.php');
+include_once(__DIR__ . '/../../scriptoutput.php');
 
-class ScriptCron extends Script
+class ScriptCron extends ScriptOutput
 {
   protected $now = null;
   protected $nowDateString = '';

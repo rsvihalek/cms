@@ -44,6 +44,10 @@ class ScriptOutput
   private $httpStatus = 200;
   private $httpHeaders = array();
   private $output = '';
+
+  public function __construct()
+  {
+  }
   
   public function handleAction($action)
   {

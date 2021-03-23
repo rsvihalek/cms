@@ -2,16 +2,21 @@
 /*
  *  Backend script
  *
- *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *  (c) Copyright 2019 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
  */
 
-include_once(__DIR__ . '/../../../script.php');
+include_once(__DIR__ . '/../../script.php');
 
-class BackEndScript extends Script
+class BackEndScript extends ScriptOutput
 {
+  public function __construct()
+  {
+    parent::__construct();
+  }
+
   public function handleAction($action)
   {
     global $environment;
@@ -103,10 +108,5 @@ class BackEndScript extends Script
     parent::handleAction($action);
   }
 }
-function scriptCreate()
-{
-  return new BackEndScript();
-}
-
-scriptProcess();
+$page = new BackEndScript();
 ?>

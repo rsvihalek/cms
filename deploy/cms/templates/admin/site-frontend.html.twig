@@ -26,9 +26,9 @@
 {% for category in website.categories %}
   <tr>
     <td>{{ category.priority }}</td>
-    <td>{{ category.name }}</td>
+    <td><a href='{{ path('AdminContentCategory') }}/{{ category.id }}'>{{ category.name }}</a></td>
     <td>
-      <form method='post'><input type='hidden' id='action' name='action' value='delcategory' /><input type='hidden' id='category' name='category' value='{{ category.id }}' /><input type='submit' value='{{ Remove }}' /></form>
+      <form method='post'><input type='hidden' id='action' name='action' value='delcategory' /><input type='hidden' id='category' name='category' value='{{ category.sitecatid }}' /><input type='submit' value='{{ Remove }}' /></form>
     </td>
   </tr>
 {% endfor %}

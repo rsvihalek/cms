@@ -58,6 +58,8 @@ class Script extends ScriptOutput
 {
   public function __construct()
   {
+    parent::__construct();
+
     $this->start();
   }
 

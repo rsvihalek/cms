@@ -2,7 +2,7 @@
 /*
  *  Frontend helper functions
  *
- *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *  (c) Copyright 2018 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -170,6 +170,14 @@ function frontendDate($date, $langid = null): string
     return $month . '/' . $day . '/' . $year;
 
   }
+}
+
+function frontendDateTime($datetime, $langid = null): string
+{
+  $date = strtok($datetime, ' ');
+  $time = strtok(' ');
+
+  return frontendDate($date, $langid) . ' ' . $time;
 }
 
 function frontendUnits($quantity, $unit): string

@@ -269,7 +269,8 @@ class PhpTest(object):
     def ApiTest(self, action, subDirectory, definition, userAgent='ActivityMon'):
         definition['hostpath'] =  'deploy/cms/sites/activitymon.com/api/'
         definition['host'] =      'api.activitymon.com'
-        definition['uri'] =       'index.php'
+        definition['uri'] =       '/'
+        definition['script'] =    'index.php'
         definition['extension'] = 'xml'
         definition['useragent'] = userAgent
         definition['directory'] = subDirectory

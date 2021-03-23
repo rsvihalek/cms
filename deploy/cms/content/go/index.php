@@ -2,7 +2,7 @@
 /*
  *  Redirect script
  *
- *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *  (c) Copyright 2018 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -12,6 +12,11 @@ include_once(__DIR__ . '/../../scriptoutput.php');
 
 class RedirectScript extends ScriptOutput
 {
+  public function __construct()
+  {
+    parent::__construct();
+  }
+
   public function invoke()
   {
     global $environment;

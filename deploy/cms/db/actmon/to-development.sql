@@ -517,3 +517,375 @@ INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Publ
 INSERT INTO ContentTemplate (ContentId, LanguageId, Created, Changed, Content, MimeTypeId)
 	VALUES (163, 0, '2021-03-22 18:04:34.000','2021-03-22 18:04:34.000','User-agent: *
 Disallow:',4);
+
+UPDATE SiteFrontend SET DefaultLanguageId=2 WHERE SiteId=1105;
+INSERT INTO Content (Name,Script) VALUES ('apiIndex','api/index.php');
+INSERT INTO ContentCategoryPath (Path, CategoryId, ContentId, LanguageId, Published, PathType, Http)
+	VALUES ('', 13, 164, 0, 1, 1, 0);
+
+INSERT INTO Content (Name,Script) VALUES ('apiBackend','api/backend.php');
+INSERT INTO ContentCategoryPath (Path, CategoryId, ContentId, LanguageId, Published, PathType, Http)
+	VALUES ('backend.php', 13, 165, 0, 1, 1, 0);
+
+INSERT INTO Content (Name,Script) VALUES ('apiResource','api/resource.php');
+INSERT INTO ContentCategoryPath (Path, CategoryId, ContentId, LanguageId, Published, PathType, Http)
+	VALUES ('resource.php', 13, 166, 0, 1, 1, 1);
+
+INSERT INTO Content (Name,Script) VALUES ('apiCronDaily','cron/daily.php');
+INSERT INTO ContentCategoryPath (Path, CategoryId, ContentId, LanguageId, Published, PathType, Http)
+	VALUES ('cron/daily', 13, 167, 0, 1, 1, 0);
+
+INSERT INTO Content (Name,Script) VALUES ('apiCronHourly','cron/hourly.php');
+INSERT INTO ContentCategoryPath (Path, CategoryId, ContentId, LanguageId, Published, PathType, Http)
+	VALUES ('cron/hourly', 13, 168, 0, 1, 1, 0);
+
+INSERT INTO Content (Name,Script) VALUES ('apiCronWeekly','cron/weekly.php');
+INSERT INTO ContentCategoryPath (Path, CategoryId, ContentId, LanguageId, Published, PathType, Http)
+	VALUES ('cron/weekly', 13, 169, 0, 1, 1, 0);
+
+CREATE TABLE Resource (
+	Id INT auto_increment NOT NULL,
+	Name varchar(50) NOT NULL,
+	CONSTRAINT Resource_PK PRIMARY KEY (Id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+INSERT INTO Resource (Name) VALUES ('cloud-parental');         -- 1
+INSERT INTO Resource (Name) VALUES ('cloud-parental-moncore'); -- 2
+INSERT INTO Resource (Name) VALUES ('mssql32');                -- 3
+INSERT INTO Resource (Name) VALUES ('mssql64');                -- 4
+INSERT INTO Resource (Name) VALUES ('MsSql2012x86');           -- 5
+INSERT INTO Resource (Name) VALUES ('MsSql2012x64');           -- 6
+INSERT INTO Resource (Name) VALUES ('MsSql2019x64');           -- 7
+
+UPDATE SetupVersion SET Label='0.0.0.0' WHERE Id=37;
+INSERT INTO SetupVersion (Label,Serialized) VALUES ('2.2.0.177',570425521);
+
+CREATE TABLE ResourceFile (
+	Id INT auto_increment NOT NULL,
+	ResourceId INT NOT NULL,
+	Released DATETIME NOT NULL,
+	VersionId INT NOT NULL,
+	Size BIGINT NOT NULL,
+	Url varchar(200) NOT NULL,
+	Published BIT NOT NULL,
+	CONSTRAINT ResourceFile_PK PRIMARY KEY (Id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+INSERT INTO ResourceFile (ResourceId, Released, VersionId, `Size`, Url, Published)
+	VALUES (3, '2010-01-01 00:00:00.000', 37, 115763632, 'https://downloads.activitymon.com/mssql/SQLEXPR2008_x86_ENU.exe', 1);
+INSERT INTO ResourceFile (ResourceId, Released, VersionId, `Size`, Url, Published)
+	VALUES (4, '2010-01-01 00:00:00.000', 37, 128331696, 'https://downloads.activitymon.com/mssql/SQLEXPR2008_x64_ENU.exe', 1);
+INSERT INTO ResourceFile (ResourceId, Released, VersionId, `Size`, Url, Published)
+	VALUES (5, '2010-01-01 00:00:00.000', 37, 263173304, 'https://downloads.activitymon.com/mssql/en_sql_server_2012_express_with_service_pack_4_x86_100066349.exe', 1);
+INSERT INTO ResourceFile (ResourceId, Released, VersionId, `Size`, Url, Published)
+	VALUES (6, '2010-01-01 00:00:00.000', 37, 312128848, 'https://downloads.activitymon.com/mssql/en_sql_server_2012_express_with_service_pack_4_x64_100066349.exe', 1);
+INSERT INTO ResourceFile (ResourceId, Released, VersionId, `Size`, Url, Published)
+	VALUES (7, '2010-01-01 00:00:00.000', 37, 268090448, 'https://downloads.activitymon.com/mssql/SQL2019-SSEI-Expr.exe', 1);
+INSERT INTO ResourceFile (ResourceId, Released, VersionId, `Size`, Url, Published)
+	VALUES (1, '2021-03-22 13:38:00.000', 52, 12527400, 'https://downloads.activitymon.com/2-2/RodicovskaKontrolaCz-2-2-0-177.exe', 1);
+INSERT INTO ResourceFile (ResourceId, Released, VersionId, `Size`, Url, Published)
+	VALUES (2, '2021-03-22 13:38:00.000', 52, 7127176, 'https://downloads.activitymon.com/2-2/MonCoreSetup-2-2-0-177.exe', 1);
+
+UPDATE ContentCategoryPath SET CategoryId=1 WHERE Id=356;
+UPDATE ContentCategory SET Name='site base' WHERE Id=4;
+UPDATE Content SET Name='baseBanIp' WHERE Id=58;
+
+INSERT INTO Content (Name, Script, Parameters) VALUES ('apiHeurekaXml', NULL, 0);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http)
+	VALUES (13, 'heureka.xml', 170, 0, 1, 1, 1);
+INSERT INTO ContentTemplate (ContentId, LanguageId, Created, Changed, Content, MimeTypeId)
+	VALUES (170,0,'2021-03-22 20:56:49.000','2021-03-22 20:56:49.000','<?xml version="1.0" encoding="utf-8" ?>
+<SHOP>
+<!-- http://sluzby.heureka.cz/napoveda/import/ -->
+  
+  <!-- ActivityMon Parental Control -->
+  <SHOPITEM>  
+    <PRODUCT>ActivityMon Parental Control</PRODUCT>
+    <DESCRIPTION>
+      ActivityMon Parental Control umožňuje sledovat činnost uživatelů na jednom
+      domácím počítači a následně získaná data prohlížet a analyzovat.
+      Umožní vám tak zjistit co např. dělají děti na počítači
+      (parental control).
+
+      ActivityMon umí sledovat spouštěné a běžící procesy, jejich
+      používání uživatelem, snímat obrazovku nebo aktivní okno podle
+      zadaných kritérií, snímat stisknuté klávesy, připojená/odpojená
+      zařízení atd. Samozřejmostí je komfortní a uživatelsky přívětivý
+      prohlížeč událostí, ve kterém je možné prohlédnout, analyzovat,
+      exportovat získaná data a screenshoty. Součástí je i přehledný
+      pohled na data ve formě kalendáře jak ho znáte z aplikace
+      MS Outlook.
+
+      Zakoupená licence může být provozována navždy. Součástí licence
+      je i 12 měsíců bezplatných aktualizací!
+
+      Získaná data aplikace uchovává po určenou dobu, data jsou chráněna
+      přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
+    </DESCRIPTION>
+    <URL>http://www.activitymon.com/cs/produkty/home-family</URL>
+    <IMGURL>https://static.activitymon.com/img/boxes/parental/300.png</IMGURL>
+    <PRICE>832,50</PRICE>
+    <PRICE_VAT>999</PRICE_VAT>
+    <VAT>21</VAT>
+    <MANUFACTURER>Roman Švihálek, ActivityMon Software</MANUFACTURER>
+    <DELIVERY_DATE>0</DELIVERY_DATE>
+    <CATEGORYTEXT>Počítače a kancelář - Software - Kancelářské aplikace</CATEGORYTEXT>
+  </SHOPITEM>
+
+  <!-- ActivityMon Family -->
+  <SHOPITEM>
+    <PRODUCT>ActivityMon Family (5 domácích počítačů)</PRODUCT>
+    <DESCRIPTION>
+      ActivityMon Family umožňuje sledovat činnost uživatelů až na
+      pěti domácích počítačích v rámci jedné rodiny, používaných pro
+      nevýdělečné účely. Získaná data je možné následně prohlížet a
+      analyzovat. Umožní vám tak zjistit co např. dělají děti na
+      počítači (parental control).
+
+      ActivityMon umí sledovat spouštěné a běžící procesy, jejich
+      používání uživatelem, snímat obrazovku nebo aktivní okno podle
+      zadaných kritérií, snímat stisknuté klávesy, připojená/odpojená
+      zařízení atd. Samozřejmostí je komfortní a uživatelsky přívětivý
+      prohlížeč událostí, ve kterém je možné prohlédnout, analyzovat,
+      exportovat získaná data a screenshoty. Součástí je i přehledný
+      pohled na data ve formě kalendáře jak ho znáte z aplikace
+      MS Outlook.
+
+      Zakoupená licence může být provozována navždy. Součástí licence
+      je i 12 měsíců bezplatných aktualizací!
+
+      Získaná data aplikace uchovává po určenou dobu, data jsou chráněna
+      přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
+    </DESCRIPTION>
+    <URL>http://www.activitymon.com/cs/produkty/family</URL>
+    <IMGURL>https://static.activitymon.com/img/boxes/parental/300.png</IMGURL>
+    <PRICE>2165,83</PRICE>
+    <PRICE_VAT>2599</PRICE_VAT>
+    <VAT>21</VAT>
+    <MANUFACTURER>Roman Švihálek, ActivityMon Software</MANUFACTURER>
+    <DELIVERY_DATE>0</DELIVERY_DATE>
+    <CATEGORYTEXT>Počítače a kancelář - Software - Kancelářské aplikace</CATEGORYTEXT>
+  </SHOPITEM>
+
+  <!-- ActivityMon Workstation - 1 licence -->
+  <SHOPITEM>
+    <PRODUCT>ActivityMon Workstation (sledování zaměstnanců) - 1 licence navždy, 12 měsíců bezplatných aktualizací</PRODUCT>
+    <DESCRIPTION>
+      ActivityMon umožňuje sledovat činnost zaměstnanců na počítači
+      a následně získaná data prohlížet a analyzovat. Umožní vám tak
+      zjistit co dělají Vaši zaměstnanci v pracovní době, zda dělají
+      to co jim bylo zadáno a zda např. nevynášejí firemní data.
+
+      ActivityMon umí sledovat spouštěné a běžící procesy, jejich
+      používání uživatelem, snímat obrazovku nebo aktivní okno podle
+      zadaných kritérií, detekovat čas nečinnosti uživatele, snímat
+      stisknuté klávesy, připojená/odpojená zařízení, atd. Samozřejmostí
+      je komfortní a uživatelsky přívětivý prohlížeč událostí, ve kterém
+      je možné prohlédnout, analyzovat, exportovat získaná data a
+      screenshoty. Součástí je i přehledný pohled na data ve formě
+      kalendáře.
+      
+      Data ze sledovaných počítačů je možné nechat distribuovat po síti
+      LAN nebo pomocí FTP i na vzdálené servery. Následně si tak můžete
+      prohlédnout činnost zaměstnanců na jednom místě bez fyzického
+      přístupu ke sledovaným počítačům. Sledované počítače samozřejmě v
+      takovou chvíli nemusí ani běžet.
+      
+      Zakoupená licence může být provozována navždy (narozdíl od mnoha
+      konkurenčních produktů). Součástí licence je i 12 měsíců bezplatných
+      aktualizací!
+
+      Získaná data aplikace uchovává po určenou dobu, data jsou chráněna
+      přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
+    </DESCRIPTION>
+    <URL>http://www.activitymon.com/cs/produkty/corporate</URL>
+    <IMGURL>https://static.activitymon.com/img/boxes/workstation/300.png</IMGURL>
+    <PRICE>1165,83</PRICE>
+    <PRICE_VAT>1399</PRICE_VAT>
+    <VAT>21</VAT>
+    <MANUFACTURER>Roman Švihálek, ActivityMon Software</MANUFACTURER>
+    <DELIVERY_DATE>0</DELIVERY_DATE>
+    <CATEGORYTEXT>Počítače a kancelář - Software - Kancelářské aplikace</CATEGORYTEXT>
+  </SHOPITEM>
+
+  <!-- ActivityMon Corporate - 5 licenci -->
+  <SHOPITEM>
+    <PRODUCT>ActivityMon Corporate (sledování zaměstnanců) - 5 licencí navždy, 12 měsíců bezplatných aktualizací</PRODUCT>
+    <DESCRIPTION>
+      ActivityMon umožňuje sledovat činnost zaměstnanců na počítači
+      a následně získaná data prohlížet a analyzovat. Umožní vám tak
+      zjistit co dělají Vaši zaměstnanci v pracovní době, zda dělají
+      to co jim bylo zadáno a zda např. nevynášejí firemní data.
+
+      ActivityMon umí sledovat spouštěné a běžící procesy, jejich
+      používání uživatelem, snímat obrazovku nebo aktivní okno podle
+      zadaných kritérií, detekovat čas nečinnosti uživatele, snímat
+      stisknuté klávesy, připojená/odpojená zařízení, atd. Samozřejmostí
+      je komfortní a uživatelsky přívětivý prohlížeč událostí, ve kterém
+      je možné prohlédnout, analyzovat, exportovat získaná data a
+      screenshoty. Součástí je i přehledný pohled na data ve formě
+      kalendáře.
+
+      Data ze sledovaných počítačů je možné nechat distribuovat po síti
+      LAN nebo pomocí FTP i na vzdálené servery. Následně si tak můžete
+      prohlédnout činnost zaměstnanců na jednom místě bez fyzického
+      přístupu ke sledovaným počítačům. Sledované počítače samozřejmě v
+      takovou chvíli nemusí ani běžet.
+
+      Zakoupená licence může být provozována navždy (narozdíl od mnoha
+      konkurenčních produktů). Součástí licence je i 12 měsíců bezplatných
+      aktualizací!
+
+      Získaná data aplikace uchovává po určenou dobu, data jsou chráněna
+      přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
+    </DESCRIPTION>
+    <URL>http://www.activitymon.com/cs/produkty/corporate-5-licenci</URL>
+    <IMGURL>https://static.activitymon.com/img/boxes/workstation/300.png</IMGURL>
+    <PRICE>4879</PRICE>
+    <PRICE_VAT>5854,8</PRICE_VAT>
+    <VAT>21</VAT>
+    <MANUFACTURER>Roman Švihálek, ActivityMon Software</MANUFACTURER>
+    <DELIVERY_DATE>0</DELIVERY_DATE>
+    <CATEGORYTEXT>Počítače a kancelář - Software - Kancelářské aplikace</CATEGORYTEXT>
+  </SHOPITEM>
+
+  <!-- ActivityMon Workstation - 10 licenci -->
+  <SHOPITEM>
+    <PRODUCT>ActivityMon Workstation (sledování zaměstnanců) - 10 licencí navždy, 12 měsíců bezplatných aktualizací</PRODUCT>
+    <DESCRIPTION>
+      ActivityMon umožňuje sledovat činnost zaměstnanců na počítači
+      a následně získaná data prohlížet a analyzovat. Umožní vám tak
+      zjistit co dělají Vaši zaměstnanci v pracovní době, zda dělají
+      to co jim bylo zadáno a zda např. nevynášejí firemní data.
+
+      ActivityMon umí sledovat spouštěné a běžící procesy, jejich
+      používání uživatelem, snímat obrazovku nebo aktivní okno podle
+      zadaných kritérií, detekovat čas nečinnosti uživatele, snímat
+      stisknuté klávesy, připojená/odpojená zařízení, atd. Samozřejmostí
+      je komfortní a uživatelsky přívětivý prohlížeč událostí, ve kterém
+      je možné prohlédnout, analyzovat, exportovat získaná data a
+      screenshoty. Součástí je i přehledný pohled na data ve formě
+      kalendáře.
+
+      Data ze sledovaných počítačů je možné nechat distribuovat po síti
+      LAN nebo pomocí FTP i na vzdálené servery. Následně si tak můžete
+      prohlédnout činnost zaměstnanců na jednom místě bez fyzického
+      přístupu ke sledovaným počítačům. Sledované počítače samozřejmě v
+      takovou chvíli nemusí ani běžet.
+
+      Zakoupená licence může být provozována navždy (narozdíl od mnoha
+      konkurenčních produktů). Součástí licence je i 12 měsíců bezplatných
+      aktualizací!
+
+      Získaná data aplikace uchovává po určenou dobu, data jsou chráněna
+      přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
+    </DESCRIPTION>
+    <URL>http://www.activitymon.com/cs/produkty/corporate-10-licenci</URL>
+    <IMGURL>https://static.activitymon.com/img/boxes/workstation/300.png</IMGURL>
+    <PRICE>7278,7</PRICE>
+    <PRICE_VAT>6065,6</PRICE_VAT>
+    <VAT>21</VAT>
+    <MANUFACTURER>Roman Švihálek, ActivityMon Software</MANUFACTURER>
+    <DELIVERY_DATE>0</DELIVERY_DATE>
+    <CATEGORYTEXT>Počítače a kancelář - Software - Kancelářské aplikace</CATEGORYTEXT>
+  </SHOPITEM>
+
+  <!-- ActivityMon Workstation - 20 licenci -->
+  <SHOPITEM>
+    <PRODUCT>ActivityMon Workstation (sledování zaměstnanců) - 20 licencí navždy, 12 měsíců bezplatných aktualizací</PRODUCT>
+    <DESCRIPTION>
+      ActivityMon umožňuje sledovat činnost zaměstnanců na počítači
+      a následně získaná data prohlížet a analyzovat. Umožní vám tak
+      zjistit co dělají Vaši zaměstnanci v pracovní době, zda dělají
+      to co jim bylo zadáno a zda např. nevynášejí firemní data.
+
+      ActivityMon umí sledovat spouštěné a běžící procesy, jejich
+      používání uživatelem, snímat obrazovku nebo aktivní okno podle
+      zadaných kritérií, detekovat čas nečinnosti uživatele, snímat
+      stisknuté klávesy, připojená/odpojená zařízení, atd. Samozřejmostí
+      je komfortní a uživatelsky přívětivý prohlížeč událostí, ve kterém
+      je možné prohlédnout, analyzovat, exportovat získaná data a
+      screenshoty. Součástí je i přehledný pohled na data ve formě
+      kalendáře.
+
+      Data ze sledovaných počítačů je možné nechat distribuovat po síti
+      LAN nebo pomocí FTP i na vzdálené servery. Následně si tak můžete
+      prohlédnout činnost zaměstnanců na jednom místě bez fyzického
+      přístupu ke sledovaným počítačům. Sledované počítače samozřejmě v
+      takovou chvíli nemusí ani běžet.
+
+      Zakoupená licence může být provozována navždy (narozdíl od mnoha
+      konkurenčních produktů). Součástí licence je i 12 měsíců bezplatných
+      aktualizací!
+
+      Získaná data aplikace uchovává po určenou dobu, data jsou chráněna
+      přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
+    </DESCRIPTION>
+    <URL>http://www.activitymon.com/cs/produkty/corporate-20-licenci</URL>
+    <IMGURL>https://static.activitymon.com/img/boxes/workstation/300.png</IMGURL>
+    <PRICE>8855,8</PRICE>
+    <PRICE_VAT>10627</PRICE_VAT>
+    <VAT>21</VAT>
+    <MANUFACTURER>Roman Švihálek, ActivityMon Software</MANUFACTURER>
+    <DELIVERY_DATE>0</DELIVERY_DATE>
+    <CATEGORYTEXT>Počítače a kancelář - Software - Kancelářské aplikace</CATEGORYTEXT>
+  </SHOPITEM>
+
+  <!-- ActivityMon Server -->
+  <SHOPITEM>
+    <PRODUCT>ActivityMon Server (sledování zaměstnanců)</PRODUCT>
+    <DESCRIPTION>
+      ActivityMon umožňuje sledovat činnost zaměstnanců na firemním
+      serveru a následně získaná data prohlížet a analyzovat. Umožní
+      vám tak zjistit co dělají Vaši zaměstnanci v pracovní době, zda
+      dělají to co jim bylo zadáno a zda např. nevynášejí firemní data.
+
+      ActivityMon umí sledovat spouštěné a běžící procesy, jejich
+      používání uživatelem, snímat obrazovku nebo aktivní okno podle
+      zadaných kritérií, detekovat čas nečinnosti uživatele, snímat
+      stisknuté klávesy, připojená/odpojená zařízení, atd. Samozřejmostí
+      je komfortní a uživatelsky přívětivý prohlížeč událostí, ve kterém
+      je možné prohlédnout, analyzovat, exportovat získaná data a
+      screenshoty. Součástí je i přehledný pohled na data ve formě
+      kalendáře.
+
+      Data ze sledovaných počítačů je možné nechat distribuovat po síti
+      LAN nebo pomocí FTP i na vzdálené servery. Následně si tak můžete
+      prohlédnout činnost zaměstnanců na jednom místě bez fyzického
+      přístupu ke sledovaným počítačům. Sledované počítače samozřejmě v
+      takovou chvíli nemusí ani běžet.
+
+      Zakoupená licence může být provozována navždy (narozdíl od mnoha
+      konkurenčních produktů). Součástí licence je i 12 měsíců bezplatných
+      aktualizací!
+
+      Získaná data aplikace uchovává po určenou dobu, data jsou chráněna
+      přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
+    </DESCRIPTION>
+    <URL>http://www.activitymon.com/cs/produkty/server</URL>
+    <IMGURL>https://static.activitymon.com/img/boxes/server/300.png</IMGURL>
+    <PRICE>2249,17</PRICE>
+    <PRICE_VAT>2699</PRICE_VAT>
+    <VAT>21</VAT>
+    <MANUFACTURER>Roman Švihálek, ActivityMon Software</MANUFACTURER>
+    <DELIVERY_DATE>0</DELIVERY_DATE>
+    <CATEGORYTEXT>Počítače a kancelář - Software - Kancelářské aplikace</CATEGORYTEXT>
+  </SHOPITEM>
+</SHOP>
+',3);
+
+INSERT INTO Content (Name, Script, Parameters) VALUES ('apiError', 'api/error.php', 0);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http)
+	VALUES (13, 'error', 171, 0, 1, 1, 1);
+
+INSERT INTO Content (Name, Script, Parameters) VALUES ('AdminWebResources', 'admin/web-resources.php', 0);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http)
+	VALUES (3, 'administration/web-resources', 172, 2, 1, 1, 0);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http)
+	VALUES (3, 'administrace/webove-zdroje', 172, 1, 1, 1, 0);
+
+INSERT INTO Content (Name, Script, Parameters) VALUES ('AdminWebResource', 'admin/web-resource.php', 1);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http)
+	VALUES (3, 'administration/web-resource', 173, 2, 1, 1, 0);
+INSERT INTO ContentCategoryPath (CategoryId, `Path`, ContentId, LanguageId, Published, PathType, Http)
+	VALUES (3, 'administrace/webovy-zdroj', 173, 1, 1, 1, 0);
+
+ALTER TABLE Resource ADD CONSTRAINT Resource_UN UNIQUE KEY (Name);

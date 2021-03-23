@@ -2,7 +2,7 @@
 /*
  *  Weekly cron task
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -24,4 +24,5 @@ class ScriptCronWeekly extends ScriptCron
     logInformation('Weekly cron actions successfully finished...');
   }
 }
+$page = new ScriptCronWeekly();
 ?>

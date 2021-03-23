@@ -9,9 +9,9 @@
  */
 
 include_once(__DIR__ . '/cron.php');
-include_once(__DIR__ . '/../purchase.php');
-include_once(__DIR__ . '/../mail.php');
-include_once(__DIR__ . '/../notification.php');
+include_once(__DIR__ . '/../../purchase.php');
+include_once(__DIR__ . '/../../mail.php');
+include_once(__DIR__ . '/../../notification.php');
 
 class ScriptCronDaily extends ScriptCron
 {
@@ -359,4 +359,5 @@ class ScriptCronDaily extends ScriptCron
     }
   }
 }
+$page = new ScriptCronDaily();
 ?>

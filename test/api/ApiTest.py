@@ -7,6 +7,8 @@ class ApiTest(PhpTest):
 
         self.groupDefinition['hostpath'] = 'deploy/cms/sites/activitymon.com/api/'
         self.groupDefinition['host'] = 'api.activitymon.com'
+        self.groupDefinition['uri'] = '/'
+        self.groupDefinition['script'] = 'index.php'
 
     def _Invoke(self, context):
 
@@ -25,7 +27,24 @@ class ApiTest(PhpTest):
             definition=emptyDefinition,
             userAgent='Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
         )
+
+        self.RobotsTxt()
         
+        self.Page(
+            resource='/heureka.xml',
+            subDirectory='heureka-xml',
+            extension='xml'
+        )
+
+        post = [
+            'msg=testing message',
+        ]
+        self.Page(
+            resource='/error',
+            subDirectory='error',
+            post=post
+        )
+
         self.PrepareUuids([
             'e8af243ef7c44fa9b19be7d3c58bf6b8', # activation
         ])
@@ -60,12 +79,17 @@ class ApiTest(PhpTest):
         self.SetupResult('uninstall', 'success', 'setup-uninstall',
             ureason='troubles', uemail='honza@troubles.cz', ucomment='je to parada!')
 
+        self.Backend()
+
+        self.Resources()
+
+    def Backend(self):
         # test no more activation key to update
         dateTime = datetime.datetime(2020, 4, 16)
         self.SetCurrentTime(dateTime)
         testBackend = {
             'directory':  'backend-end',
-            'uri':        'backend.php',
+            'uri':        '/backend.php',
             'remoteaddr': '89.176.135.51',
             'get':        [
                 'action=updatekeys',
@@ -79,7 +103,7 @@ class ApiTest(PhpTest):
         self.SetCurrentTime(dateTime)
         testBackend = {
             'directory':  'backend-updatekeys',
-            'uri':        'backend.php',
+            'uri':        '/backend.php',
             'remoteaddr': '89.176.135.51',
             'get':        [
                 'action=updatekeys',
@@ -87,6 +111,8 @@ class ApiTest(PhpTest):
             'extension': 'xml',
         }
         self.InvokePhpTest(testBackend)
+
+    def Resources(self):
 
         # test resources queries
         resources = [
@@ -101,7 +127,7 @@ class ApiTest(PhpTest):
             #'MsSql2014x64',
             'MsSql2019x64',
         ]
-        for  resource in resources:
+        for resource in resources:
             testResource = {
                 'directory':     'resource-{}'.format(resource),
                 'uri':           'resource.php',

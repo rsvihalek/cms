@@ -8,6 +8,7 @@ class CronTest(PhpTest):
 
         self.groupDefinition['hostpath'] = 'deploy/cms/sites/activitymon.com/api/'
         self.groupDefinition['host'] = 'api.activitymon.com'
+        self.groupDefinition['script'] = 'index.php'
 
     def _Invoke(self, context):
 
@@ -121,7 +122,7 @@ class CronTest(PhpTest):
     def Hourly(self, subDirectory, key='8963hdqIH99js'):
         definition = {
             'directory': subDirectory,
-            'uri':       'cron/hourly.php',
+            'uri':       '/cron/hourly',
             'get':       [
                 'key=' + key,
             ],
@@ -131,7 +132,7 @@ class CronTest(PhpTest):
     def Daily(self, subDirectory, key='8963hdqIH99js'):
         definition = {
             'directory': subDirectory,
-            'uri':       'cron/daily.php',
+            'uri':       '/cron/daily',
             'get':       [
                 'key=' + key,
             ],
@@ -141,7 +142,7 @@ class CronTest(PhpTest):
     def Weekly(self, subDirectory, key='8963hdqIH99js'):
         definition = {
             'directory': subDirectory,
-            'uri':       'cron/weekly.php',
+            'uri':       '/cron/weekly',
             'get':       [
                 'key=' + key,
             ],

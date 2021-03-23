@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <SHOP>
 <!-- http://sluzby.heureka.cz/napoveda/import/ -->
   
@@ -27,7 +27,7 @@
       přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
     </DESCRIPTION>
     <URL>http://www.activitymon.com/cs/produkty/home-family</URL>
-    <IMGURL>http://images.activitymon.com/pkg_home.png</IMGURL>
+    <IMGURL>https://static.activitymon.com/img/boxes/parental/300.png</IMGURL>
     <PRICE>832,50</PRICE>
     <PRICE_VAT>999</PRICE_VAT>
     <VAT>21</VAT>
@@ -62,7 +62,7 @@
       přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
     </DESCRIPTION>
     <URL>http://www.activitymon.com/cs/produkty/family</URL>
-    <IMGURL>http://images.activitymon.com/pkg_home.png</IMGURL>
+    <IMGURL>https://static.activitymon.com/img/boxes/parental/300.png</IMGURL>
     <PRICE>2165,83</PRICE>
     <PRICE_VAT>2599</PRICE_VAT>
     <VAT>21</VAT>
@@ -103,7 +103,7 @@
       přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
     </DESCRIPTION>
     <URL>http://www.activitymon.com/cs/produkty/corporate</URL>
-    <IMGURL>http://images.activitymon.com/pkg_corporate.png</IMGURL>
+    <IMGURL>https://static.activitymon.com/img/boxes/workstation/300.png</IMGURL>
     <PRICE>1165,83</PRICE>
     <PRICE_VAT>1399</PRICE_VAT>
     <VAT>21</VAT>
@@ -144,7 +144,7 @@
       přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
     </DESCRIPTION>
     <URL>http://www.activitymon.com/cs/produkty/corporate-5-licenci</URL>
-    <IMGURL>http://images.activitymon.com/pkg_corporate.png</IMGURL>
+    <IMGURL>https://static.activitymon.com/img/boxes/workstation/300.png</IMGURL>
     <PRICE>4879</PRICE>
     <PRICE_VAT>5854,8</PRICE_VAT>
     <VAT>21</VAT>
@@ -185,7 +185,7 @@
       přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
     </DESCRIPTION>
     <URL>http://www.activitymon.com/cs/produkty/corporate-10-licenci</URL>
-    <IMGURL>http://images.activitymon.com/pkg_corporate.png</IMGURL>
+    <IMGURL>https://static.activitymon.com/img/boxes/workstation/300.png</IMGURL>
     <PRICE>7278,7</PRICE>
     <PRICE_VAT>6065,6</PRICE_VAT>
     <VAT>21</VAT>
@@ -226,7 +226,7 @@
       přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
     </DESCRIPTION>
     <URL>http://www.activitymon.com/cs/produkty/corporate-20-licenci</URL>
-    <IMGURL>http://images.activitymon.com/pkg_corporate.png</IMGURL>
+    <IMGURL>https://static.activitymon.com/img/boxes/workstation/300.png</IMGURL>
     <PRICE>8855,8</PRICE>
     <PRICE_VAT>10627</PRICE_VAT>
     <VAT>21</VAT>
@@ -267,7 +267,7 @@
       přístupovým heslem a 256ti bitovým AES algoritmem proti zneužití.
     </DESCRIPTION>
     <URL>http://www.activitymon.com/cs/produkty/server</URL>
-    <IMGURL>http://images.activitymon.com/pkg_server.png</IMGURL>
+    <IMGURL>https://static.activitymon.com/img/boxes/server/300.png</IMGURL>
     <PRICE>2249,17</PRICE>
     <PRICE_VAT>2699</PRICE_VAT>
     <VAT>21</VAT>

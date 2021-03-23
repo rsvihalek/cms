@@ -2,7 +2,7 @@
 /*
  *  Redirect content script
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -19,7 +19,7 @@ class ScriptGo extends ScriptOutput
 
   public function __construct(string $site, bool $content, string $resource, $languageid)
   {
-    //parent::__construct();
+    parent::__construct();
 
     $this->site =       $site;
     $this->content =    $content;

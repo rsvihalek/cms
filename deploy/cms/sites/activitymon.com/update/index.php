@@ -2,7 +2,7 @@
 /*
  *  Update check script
  *
- *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *  (c) Copyright 2018 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -165,7 +165,7 @@ class ScriptUpdate extends Script
                 $setupreleaseid . ", " .
                 (empty($fingerprint) ? "NULL" : "UNHEX('" . $fingerprint . "')") . ", " .
                 "UNHEX(REPLACE('" . $guid . "', '-', '')), " .
-                actmonAppVersionId($appver) . ", " . 
+                (empty($appver) ? "NULL" : actmonAppVersionId($appver)) . ", " . 
                 sqlNullString($src) . ", " .
                 (empty($act) ? "NULL" : ("UNHEX(REPLACE('" . $act . "', '-', ''))")) . ", " .
                 sqlNull($cn) . ", " .

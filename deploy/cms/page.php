@@ -97,6 +97,8 @@ class Page extends ScriptOutput
 
   public function __construct($title='', $template='')
   {
+    parent::__construct();
+
     sessionHandle();
 
     $this->setTitleTemplate($title, $template);

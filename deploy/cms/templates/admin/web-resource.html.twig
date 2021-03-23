@@ -1,0 +1,56 @@
+{% if session.lang == 'en' %}
+{%   set PageTitle = 'Web Resource' %}
+{%   set Versions = 'Versions' %}
+{%   set Published = 'Published' %}
+{%   set Version = 'Version' %}
+{%   set Released = 'Released' %}
+{%   set Size = 'Size' %}
+{%   set Publish = 'Publish' %}
+{% else %}
+{%   set PageTitle = 'Webový zdroj' %}
+{%   set Versions = 'Verze' %}
+{%   set Published = 'Publikováno' %}
+{%   set Version = 'Verze' %}
+{%   set Released = 'Uvolněno' %}
+{%   set Size = 'Velikost' %}
+{%   set Publish = 'Publikovat' %}
+{% endif %}
+{{ page_title(PageTitle ~ " " ~ name) }}<table>
+  <caption>{{ Versions }}</caption>
+  <tr>
+    <th>Id</th>
+    <th>{{ Published }}</th>
+    <th>{{ Version }}</th>
+    <th>{{ Released }}</th>
+    <th>{{ Size }}</th>
+    <th>URL</th>
+  </tr>
+{% for file in files %}
+  <tr>
+    <td>{{ file.id }}</td>
+    <td>{{ file.published }}</td>
+    <td>{{ file.version }}</td>
+    <td>{{ file.released }}</td>
+    <td>{{ file.size }}</td>
+    <td><a href='{{ file.url }}'>{{ file.url }}</a></td>
+  </tr>
+{% endfor %}
+</table>
+
+<form method='post'>
+  <input type='hidden' id='action' name='action' value='publish' />
+
+  <label for='version'>{{ Version }}:</label>
+  <input type='text' id='version' name='version' />
+
+  <label for='released'>{{ Released }}:</label>
+  <input type='text' id='released' name='released' /><br />
+
+  <label for='size'>{{ Size }}:</label>
+  <input type='text' id='size' name='size' /><br />
+
+  <label for='url'>URL:</label>
+  <input type='text' id='url' name='url' />
+
+  <input type='submit' value='{{ Publish }}' />
+</form>

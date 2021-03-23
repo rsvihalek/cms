@@ -38,3 +38,10 @@ UPDATE Content SET Name='ShopBilling', Script=NULL, Parameters=0
 DELETE FROM MailSent WHERE Id>106;
 DELETE FROM MailSentTo WHERE MailSentId>106;
 DELETE FROM MailSentAttachment WHERE MailSentId>106;
+
+DELETE FROM Resource WHERE Name='new-resource';
+DELETE FROM ResourceFile WHERE NOT ResourceId IN (SELECT Id FROM Resource);
+ALTER TABLE Resource
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=100;
+ALTER TABLE ResourceFile
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1000;

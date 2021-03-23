@@ -1,6 +1,7 @@
 {% if session.lang == 'en' %}
 {%   set Heading = 'Administration' %}
 {%   set Summary = 'Summary' %}
+{%   set WebResources = 'Web Resources' %}
 {%   set Content = 'Content' %}
 {%   set Categories = 'Categories' %}
 {%   set Emails = 'E-mails' %}
@@ -13,6 +14,7 @@
 {% else %}
 {%   set Heading = 'Administrace' %}
 {%   set Summary = 'Souhrn' %}
+{%   set WebResources = 'Webové zdroje' %}
 {%   set Content = 'Obsah' %}
 {%   set Categories = 'Kategorie' %}
 {%   set Emails = 'E-maily' %}
@@ -27,6 +29,7 @@
 <h2>{{ Heading }}</h2>
 <div class='content'>
   <a href='{{ path('AdminSummary') }}'>{{ Summary }}</a><br />
+  <a href='{{ path('AdminWebResources') }}'>{{ WebResources }}</a><br />
   <a href='{{ path('AdminContent') }}'>{{ Content }}</a><br />
   &nbsp;&nbsp;<a href='{{ path('AdminContentSites') }}'>{{ Sites }}</a><br />
   &nbsp;&nbsp;<a href='{{ path('AdminContentCategories') }}'>{{ Categories }}</a><br />

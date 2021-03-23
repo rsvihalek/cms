@@ -92,7 +92,7 @@ class PageAdminContentSite extends PageAdmin
     else
     {
       $categories = [];
-      $select = sprintf("SELECT sfc.Id, cc.Name, sfc.Priority " .
+      $select = sprintf("SELECT cc.Id, sfc.Id AS SiteCategoryId, cc.Name, sfc.Priority " .
                         "FROM SiteFrontendCategory sfc LEFT OUTER JOIN ContentCategory cc ON sfc.CategoryId=cc.Id " .
                         "WHERE sfc.SiteId=%d " .
                         "ORDER BY Priority ASC",
@@ -100,14 +100,16 @@ class PageAdminContentSite extends PageAdmin
       $catresult = sqlSelect($select);
       while ($catrow = sqlFetchRow($catresult))
       {
-        $catid =    $catrow['Id'];
-        $name =     $catrow['Name'];
-        $priority = $catrow['Priority'];
+        $catid =     $catrow['Id'];
+        $sitecatid = $catrow['SiteCategoryId'];
+        $name =      $catrow['Name'];
+        $priority =  $catrow['Priority'];
 
         $category = [
-          'id' =>       $catid,
-          'name' =>     $name,
-          'priority' => $priority,
+          'id' =>        $catid,
+          'sitecatid' => $sitecatid,
+          'name' =>      $name,
+          'priority' =>  $priority,
         ];
         array_push($categories, $category);
       }

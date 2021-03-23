@@ -44,26 +44,9 @@ class AdminTest(PhpTest):
 
         self.Page('/cs/administrace', 'summary')
 
-        # content
-        self.Page('/cs/administrace/obsah', 'content')
+        self.Logs()
 
-        # logs
-        self.Page(
-            resource='cs/administrace/logy',
-            subDirectory='logs'
-        )
-
-        post = [
-            'debug=on',
-            'error=on',
-            'critical=on',
-        ]
-        self.Page(
-            resource='cs/administrace/logy',
-            subDirectory='logs-filter',
-            action='filter',
-            post=post
-        )
+        self.WebResources()
 
         # create new content
         post = [
@@ -358,6 +341,79 @@ class AdminTest(PhpTest):
         )
 
         self.Logout()
+
+    def WebResources(self):
+
+        self.Page(
+            resource='/cs/administrace/webove-zdroje',
+            subDirectory='web-resources'
+        )
+
+        post = [
+            'name=new-resource'
+        ]
+        self.Page(
+            resource='/cs/administrace/webove-zdroje',
+            subDirectory='web-resources-create',
+            action='create',
+            post=post
+        )
+
+        self.Page(
+            resource='/cs/administrace/webove-zdroje',
+            subDirectory='web-resources2'
+        )
+
+        self.Page(
+            resource='/cs/administrace/webovy-zdroj/100',
+            subDirectory='web-resource1'
+        )
+
+        post = [
+            'version=2.2.0.176',
+            'released=2021-03-23 17:58:17',
+            'size=1234567',
+            'url=https://downloads.activitymon.com/2-2/MonCoreSetup-2-2-0-176.exe',
+        ]
+        self.Page(
+            resource='/cs/administrace/webovy-zdroj/100',
+            subDirectory='web-resource2',
+            action='publish',
+            post=post
+        )
+
+        post = [
+            'resource=100'
+        ]
+        self.Page(
+            resource='/cs/administrace/webove-zdroje',
+            subDirectory='web-resources',
+            action='delete',
+            post=post
+        )
+
+    def Logs(self):
+
+        # content
+        self.Page('/cs/administrace/obsah', 'content')
+
+        # logs
+        self.Page(
+            resource='cs/administrace/logy',
+            subDirectory='logs'
+        )
+
+        post = [
+            'debug=on',
+            'error=on',
+            'critical=on',
+        ]
+        self.Page(
+            resource='cs/administrace/logy',
+            subDirectory='logs-filter',
+            action='filter',
+            post=post
+        )
 
     def DownloadInvoicePdf(self, invoiceUuid, subDirectory):
         self.Page(

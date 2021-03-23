@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Resources>
-  <Resource name="MsSql2019x64" version="0.0.0.0" size="7340032">http://downloads.activitymon.com/mssql/SQL2019-SSEI-Expr.exe</Resource>
-</Resources>
+  <Resource name='MsSql2019x64' version='0.0.0.0' size='268090448'>https://downloads.activitymon.com/mssql/SQL2019-SSEI-Expr.exe</Resource>
+</Resources>  

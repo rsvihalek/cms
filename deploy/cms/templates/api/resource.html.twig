@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Resources>
+{% for resource in resources %}
+  <Resource name='{{ resource.name }}' version='{{ resource.version }}' size='{{ resource.size }}'>{{ resource.url }}</Resource>
+{% endfor %}
+</Resources>  

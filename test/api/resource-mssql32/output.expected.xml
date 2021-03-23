@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Resources>
-  <Resource name="mssql32" version="0.0.0.0" size="115763632">http://downloads.activitymon.com/mssql/SQLEXPR2008_x86_ENU.exe</Resource>
-</Resources>
+  <Resource name='mssql32' version='0.0.0.0' size='115763632'>https://downloads.activitymon.com/mssql/SQLEXPR2008_x86_ENU.exe</Resource>
+</Resources>  
