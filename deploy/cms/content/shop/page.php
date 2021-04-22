@@ -26,7 +26,6 @@ class PageShopBase extends PageContact
               "ORDER BY ValidFrom DESC LIMIT 1";
     $this->pricelistid = sqlSelectId($select);
 
-    $this->texts['ShareIt'] = '';
     $this->texts['ActivationKey'] = '';
     $this->texts['Subscription1'] = '';
     $this->texts['Subscription3'] = '';

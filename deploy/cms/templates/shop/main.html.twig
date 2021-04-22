@@ -21,8 +21,11 @@
 {%   set WithoutVat = 'bez DPH' %}
 {%   set Units = {'Computer1': 'počítač', 'Computer2': 'počítače', 'Computer5': 'počítačů', 'User1': 'uživatel', 'User2': 'uživatelé', 'User5': 'uživatelů' } %}
 {% endif %}
-{{ texts.ShareIt|raw }}
-{{ page_title(PageTitle) }}
+{{ page_title(PageTitle) }}{% if session.lang == 'en' %}
+<p>After the selected items are added into the shopping cart and billing information is entered you will receive e-mail with the payment information. When the payment is received purchased products are generated and sent with  the invoice via the e-mail to you.</p>
+{% else %}
+<p>Po přidání zboží do košíku a zadání fakturačních údajů obdržíte na svůj e-mail proforma fakturu s platebními údaji. Po uhrazení proforma faktury a připsání částky na náš bankovní účet bude vygenerována výsledná faktura (daňový doklad) a zakoupené předplatné, popř. aktivační klíč.</p>
+{% endif %}
 {% for category in categories %}
 <table class="invisible">
 {% for row in category.rows %}
