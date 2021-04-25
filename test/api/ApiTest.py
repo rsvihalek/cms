@@ -75,6 +75,24 @@ class ApiTest(PhpTest):
 
         self.Deactivate(keyActivationUuid, 'deactivate-key')
 
+        self.PrepareUuids([
+            '3f74f63233994173997f815747d9e15c', # activation
+            '4dda80d8756c4e958a027d117557ed3b', # AES256 user key
+            '1ac168c5fc23442e9b1f32a3aeab47fd',
+        ])
+        self.ActivateSubscription(
+            user='info@activitymon.com',
+            password='info@activitymon.com',
+            product='cloud-parental',
+            subDirectory='cloudparental_activation'
+        )
+        self.ActivateSubscription(
+            user='info@activitymon.com',
+            password='info@activitymon.com',
+            product='cloud-parental',
+            subDirectory='cloudparental_activation'
+        )
+
         self.SetupResult('install', 'success', 'setup-install')
         self.SetupResult('uninstall', 'success', 'setup-uninstall',
             ureason='troubles', uemail='honza@troubles.cz', ucomment='je to parada!')

@@ -12,6 +12,7 @@ include_once(__DIR__ . '/../../scriptoutput.php');
 include_once(__DIR__ . '/../../xml.php');
 include_once(__DIR__ . '/../../notification.php');
 include_once(__DIR__ . '/../../mail.php');
+include_once(__DIR__ . '/../../Activation.php');
 
 class ApiScript extends ScriptOutput
 {
@@ -46,85 +47,21 @@ class ApiScript extends ScriptOutput
     // handle activation request
     else if ($action == 'activate')
     {
-      $activationkeyguid = null;
-      $trialvaliduntil = null;
-
       // obtain activation parameters
       $type =        $environment->getParam('type');
       $fingerprint = $environment->getParam('fp');
       $comp =        $environment->getParam('comp');
-      $guid =        $environment->getParam('guid');
+      $installuuid = $environment->getParam('guid');
       $user =        $environment->getParam('user');
       $product =     $environment->getParam('product');
       $appver =      $environment->getParam('appver');
       $lang =        $environment->getParam('lang');
 
-      // obtain remote address id
-      $remoteaddrid = $request['remoteaddrid'];
-
-      // prepare stuff for the activation XML
-      $domtree = new DOMDocument('1.0', 'UTF-8');
-      $activationtag = $domtree->createElement('Activation');
-      $activationtag = $domtree->appendChild($activationtag);
-
-      $fingerprinttag = $domtree->createElement('Fingerprint', $fingerprint);
-      $activationtag->appendChild($fingerprinttag);
-
       // handle trial activation request
+      $activation = null;
       if ($type == "trial")
       {
-        // generate trial valid until timestamp
-        $trialvaliduntil = clone $currentdatetime;
-        $trialvaliduntil->add(DateInterval::createFromDateString('8 day'));
-        $lastinvalid = clone $currentdatetime;
-        $lastinvalid->sub(DateInterval::createFromDateString('6 month'));
-
-        // check for previous activations from the computer with same fingerprint
-        $select = "SELECT Guid, TrialValidUntil, ActivationXml, ('" . $currentdatetime->format('Y-m-d') . "' < TrialValidUntil) AS Valid FROM Activation WHERE " .
-                  "ComputerFingerprint=UNHEX('" . $fingerprint . "') AND (TrialValidUntil > '" . $lastinvalid->format('Y-m-d') . "') " .
-                  "ORDER BY Activated DESC LIMIT 1";
-        $result = sqlSelect($select);
-        $row = sqlFetchRow($result);
-        if (!empty($row))
-        {
-          // obtain last activation info
-          $activationguid =  $row['Guid'];
-          $trialvaliduntil = $row['TrialValidUntil'];
-          $valid =           $row['Valid'];
-
-          if (!$valid)
-          {
-            logInformation("Trial activation rejected for computer " . $fingerprint);
-            $environment->exitScript(400);
-          }
-
-          // reuse previously generated activation XML
-          $xml = $row['ActivationXml'];
-        }
-        sqlFreeResult($result);
-
-        if (empty($xml))
-        {
-          // generate activation guid
-          $activationguid = $environment->generateUuid();
-
-          // generate activation XML
-          $guidtag = $domtree->createElement('Guid', actmonBin2Guid($activationguid));
-          $activationtag->appendChild($guidtag);
-
-          $validuntiltag = $domtree->createElement('ValidUntil', $trialvaliduntil->format('Y-m-d'));
-          $activationtag->appendChild($validuntiltag);
-
-          $typetag = $domtree->createElement('Type', 'trial');
-          $activationtag->appendChild($typetag);
-
-          // TODO: value must depend on the product sent from the client
-          $typetag = $domtree->createElement('ProductType', 'parental');
-          $activationtag->appendChild($typetag);
-
-          $tag = $domtree->createElement('Licenses', '1');
-          $activationtag->appendChild($tag);
-        }
+        $activation = new ActivationTrial($comp, $user, $product, $fingerprint, $installuuid);
       }
 
       // handle activation key request
@@ -134,178 +71,19 @@ class ApiScript extends ScriptOutput
         $customerno = $environment->getParam('cn');
         $hash = $environment->getParam('akh');
 
-        // find the activation key in the database
-        $blacklisted = 0;
-        $select = "SELECT HEX(Guid) AS Guid, Blacklisted, Licenses, ValidUntil, UpdateUntil FROM ActivationKey WHERE " .
-                  "(CustomerNo=" . $customerno . ") AND (Hash=" . $hash . ")";
-        $result = sqlSelect($select);
-        $row = sqlFetchRow($result);
-        if (!empty($row))
-        {
-          $activationkeyguid = $row['Guid'];
-          $blacklisted =       $row['Blacklisted'];
-          $licenses =          $row['Licenses'];
-          $validuntil =        $row['ValidUntil'];
-          $updateuntil =       $row['UpdateUntil'];
-        }
-        sqlFreeResult($result);
-
-        // TODO: validate activation key product with the client product sent
-
-        if ($blacklisted)
-        {
-          // TODO: send warning e-mail
-          logInformation("Activation key blacklisted: " . $customerno . ", " . $hash);
-          $environment->exitScript(400);
-        }
-
-        if (empty($activationkeyguid))
-        {
-          logWarning("Activation key not found: " . $customerno . ", " . $hash);
-          $environment->exitScript(400);
-        }
-
-        // TODO: check for existing activation for the same computer and reuse it when exists
-
-        // generate activation guid
-        $activationguid = $environment->generateUuid();
-
-        // deactivate activations over the license count
-        $select = "SELECT HEX(Guid) AS Guid FROM Activation WHERE (ActivationKeyGuid=UNHEX('" . $activationkeyguid . "')) AND (Deactivated IS NULL) " .
-                  "ORDER BY Activated DESC LIMIT 1000 OFFSET " . ($licenses - 1); // - 1 because new record is not inserted yet
-        $result = sqlSelect($select);
-        $row = sqlFetchRow($result);
-        while (!empty($row))
-        {
-          $deactivateguid = $row['Guid'];
-
-          logInformation("Licenses count exceeded for " . $activationkeyguid . " activation key, deactivating " . $deactivateguid);
-          $update = "UPDATE Activation SET Deactivated='" . $currentdatetime->format('Y-m-d') . "' WHERE Guid=UNHEX('" . $deactivateguid . "')";
-          sqlExecute($update);
-
-          $row = sqlFetchRow($result);
-        }
-        sqlFreeResult($result);
-
-        // generate activation XML
-        $guidtag = $domtree->createElement('Guid', actmonBin2Guid($activationguid));
-        $activationtag->appendChild($guidtag);
-
-        $typetag = $domtree->createElement('Type', 'key');
-        $activationtag->appendChild($typetag);
-
-        // TODO: value must depend on the product sent from the client
-        $typetag = $domtree->createElement('ProductType', 'parental');
-        $activationtag->appendChild($typetag);
-
-        $licensestag = $domtree->createElement('Licenses', $licenses);
-        $activationtag->appendChild($licensestag);
-
-        if (isset($validuntil))
-        {
-          $validuntiltag = $domtree->createElement('ValidUntil', $validuntil);
-          $activationtag->appendChild($validuntiltag);
-        }
-
-        $updateuntiltag = $domtree->createElement('UpdateUntil', $updateuntil);
-        $activationtag->appendChild($updateuntiltag);
+        $activation = new ActivationKey($comp, $user, $product, $fingerprint, $installuuid,
+                                        $customerno, $hash);
       }
 
       // handle subscription activation request
       else if ($type == "subscription")
       {
-        //logDebug("Activate subscription");
-
-        // obtain activation key parameters
+        // obtain subscription activation parameters
         $login =   $environment->getParam('login');
         $pswdmd5 = $environment->getParam('pswdmd5');
 
-        // obtain account and user information
-        $select = sprintf("SELECT HEX(au.PasswordMd5) AS PasswordMd5, au.AccountId, au.LanguageId " .
-                          "FROM AccountUser au WHERE Login='%s'",
-                          sqlEscapeString($login));
-        $result = sqlSelect($select);
-        $row = sqlFetchRow($result);
-        sqlFreeResult($result);
-        if (empty($row))
-        {
-          logWarning("Unknown account: $login account");
-          $environment->exitScript(400);
-        }
-        if (strtolower($pswdmd5) != strtolower($row['PasswordMd5']))
-        {
-          logWarning("Invalid password for '$login ' account");
-          $environment->exitScript(400);
-        }
-        $accountid = $row['AccountId'];
-        $langid = $row['LanguageId'];
-
-        // find subscription
-        // TODO: check the product
-        $select = sprintf("SELECT HEX(Guid) AS Uuid, Licenses, ValidUntil FROM Subscription " .
-                          "WHERE AccountId=%d AND ValidUntil>='%s'",
-                          $accountid,
-                          $currentdatetime->format('Y-m-d'));
-        $result = sqlSelect($select);
-        $row = sqlFetchRow($result);
-        sqlFreeResult($result);
-        if (empty($row))
-        {
-          logWarning("No subscription for '$login', account $accountid");
-
-          // send e-mail to the account owner
-          $to = [
-            $login => $login
-          ];
-          $params = [];
-          $attachments = [];
-          mailSendTemplate($to, 'MailNoSubscription', $langid, $params, $attachments);
-
-          $environment->exitScript(404);
-        }
-        $subscriptionguid = $row['Uuid'];
-        $licenses =         $row['Licenses'];
-        $validuntil =       $row['ValidUntil'];
-
-        // check for the already existing activation
-        $select = sprintf("SELECT HEX(Guid) AS Uuid, ActivationXml FROM Activation " .
-                          "WHERE SubscriptionGuid=0x%s AND ComputerFingerPrint=0x%s",
-                          $subscriptionguid,
-                          $fingerprint);
-        $result = sqlSelect($select);
-        $row = sqlFetchRow($result);
-        sqlFreeResult($result);
-        if (empty($row))
-        {
-          //logDebug("No existing activation");
-
-          // generate activation uuid
-          $activationguid = $environment->generateUuid();
-
-          // TODO: deactivate activations over the license count
-
-          // generate activation XML
-          $tag = $domtree->createElement('Guid', actmonBin2Guid($activationguid));
-          $activationtag->appendChild($tag);
-
-          $tag = $domtree->createElement('Type', 'subscription');
-          $activationtag->appendChild($tag);
-
-          // TODO: value must depend on the subscription and the product sent from the client
-          $tag = $domtree->createElement('ProductType', 'parental');
-          $activationtag->appendChild($tag);
-
-          $tag = $domtree->createElement('Licenses', $licenses);
-          $activationtag->appendChild($tag);
-
-          $tag = $domtree->createElement('ValidUntil', $validuntil);
-          $activationtag->appendChild($tag);
-        }
-        else
-        {
-          //logDebug("Activation found");
-          $xml = $row['ActivationXml'];
-        }
+        $activation = new ActivationSubscription($comp, $user, $product, $fingerprint, $installuuid,
+                                                 $login, $pswdmd5);
       }
 
       else
@@ -314,34 +92,13 @@ class ApiScript extends ScriptOutput
         $environment->exitScript(400);
       }
 
-      if (empty($xml))
-      {
-        // sign the XML
-        xmlSign($domtree, $activationtag);
-
-        // generate XML from the DOM definition
-        $xml = $domtree->saveXML();
-
-        // create activation record
-        $insert = "INSERT INTO Activation (Guid, RemoteAddrId, ComputerFingerprint, ComputerName, UserName, Product, " .
-                  "InstallationGuid, TrialValidUntil, ActivationKeyGuid, SubscriptionGuid, ActivationXML) VALUES (" .
-                  "UNHEX(REPLACE('" . $activationguid . "', '-', '')), " .
-                  $remoteaddrid . ", " .
-                  "UNHEX('" . $fingerprint . "'), " .
-                  "'" . sqlEscapeString($comp) . "', " .
-                  "'" . sqlEscapeString($user) . "', " .
-                  "'" . sqlEscapeString($product) . "', " .
-                  "UNHEX(REPLACE('" . $guid . "', '-', '')), " .
-                  (($trialvaliduntil == null) ? "NULL" : ("'" . $trialvaliduntil->format('Y-m-d')) . "'") . ", " .
-                  (empty($activationkeyguid) ? "NULL" : ("UNHEX('" . $activationkeyguid . "')")) . ", " .
-                  (empty($subscriptionguid) ? "NULL" : ("UNHEX('" . $subscriptionguid . "')")) . ", " .
-                  "'" . sqlEscapeString($xml) . "')";
-        sqlExecute($insert);
-      }
+      // process activation details
+      $activation->activate();
 
       // generate output for the client
       $this->setHttpHeader('Content-type: application/xml');
-      $this->appendToOutput($xml);
+      $this->appendToOutput($activation->xml());
+      //$this->appendToOutput($xml);
 
       $this->unhandledAction = false;
       return true;

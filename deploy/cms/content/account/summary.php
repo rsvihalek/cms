@@ -104,26 +104,33 @@ class PageAccountSummary extends PageAccount
     sqlFreeResult($result);
 
     // generate account subscriptions
-    $select = "SELECT ValidUntil FROM Subscription " .
+    $select = "SELECT s.Licenses, s.ValidUntil, p.Name AS ProductType, p.BoxUrl, p.SetupProductId " .
+              "FROM Subscription s LEFT OUTER JOIN Product p ON s.ProductId=p.Id " .
               "WHERE AccountId=" . $account['id'] . ' ' .
               'ORDER BY ValidUntil DESC';
     $result = sqlSelect($select);
 
     $subscriptions = [];
-    $row = sqlFetchRow($result);
-    if (!empty($row))
+    while ($row = sqlFetchRow($result))
     {
-      do {
-        // obtain subscription information
-        $validuntil = $row['ValidUntil'];
+      // obtain subscription information
+      $licenses =       $row['Licenses'];
+      $validuntil =     $row['ValidUntil'];
+      $producttype =    $row['ProductType'];
+      $boxurl =         $row['BoxUrl'];
+      $setupproductid = $row['SetupProductId'];
 
-        $subscription = [
-          'validuntil' => frontendDate($validuntil)
-        ];
-        array_push($subscriptions, $subscription);
+      // obtain setup packages
+      $setups = $this->productSetups($setupproductid, $validuntil);
 
-        $row = sqlFetchRow($result);
-      } while (!empty($row));
+      $subscription = [
+        'licenses' =>    $licenses,
+        'validuntil' =>  frontendDate($validuntil),
+        'producttype' => $producttype,
+        'boxurl' =>      $boxurl,
+        'setups' =>      $setups
+      ];
+      array_push($subscriptions, $subscription);
     }
     sqlFreeResult($result);
 
@@ -196,6 +203,63 @@ class PageAccountSummary extends PageAccount
       'actkeys' =>       $actkeys,
     ];
     return $this->renderTemplate('account/summary.html.twig', $args);
+  }
+
+  private function productSetups($setupproductid, $updateuntil)
+  {
+    global $session;
+
+    $setups = [];
+
+    // find out setup packages for the resource
+    $select = sprintf("SELECT sv.Label AS Build, DATE(rf.Released) AS Released, rf.Url " .
+                      "FROM ResourceFile rf LEFT OUTER JOIN Resource r ON rf.ResourceId=r.Id " .
+                      "LEFT OUTER JOIN SetupVersion sv ON rf.VersionId=sv.Id " .
+                      "WHERE rf.Published AND rf.ResourceId=%d " . //AND srf.LanguageId=%d " .
+                      "ORDER BY rf.Released DESC LIMIT 5",
+                      $setupproductid);
+    $result = sqlSelect($select);
+    while ($row = sqlFetchRow($result))
+    {
+      $build =    $row['Build'];
+      $released = $row['Released'];
+      $url =      $row['Url'];
+
+      $setup = [
+        'build' =>    $build,
+        'released' => frontendDate($released),
+        'url' =>      $url
+      ];
+      array_push($setups, $setup);
+    }
+    sqlFreeResult($result);
+
+    // find out setup packages from the legacy setup table
+    $select = sprintf("SELECT sv.Label AS Build, DATE(sr.Released) AS Released, srf.SetupUrl " .
+                      "FROM SetupReleaseFile srf LEFT OUTER JOIN SetupRelease sr ON srf.SetupReleaseId=sr.Id " .
+                      "LEFT OUTER JOIN SetupVersion sv ON sr.SetupVersionId=sv.Id " .
+                      "WHERE sr.Released<='%s' AND sr.Published AND sr.SetupProductId=%d AND srf.LanguageId=%d " .
+                      "ORDER BY sr.Released DESC LIMIT 5",
+                      $updateuntil,
+                      $setupproductid,
+                      $session['langid']);
+    $result = sqlSelect($select);
+    while ($row = sqlFetchRow($result))
+    {
+      $build =    $row['Build'];
+      $released = $row['Released'];
+      $url =      $row['SetupUrl'];
+
+      $setup = [
+        'build' =>    $build,
+        'released' => frontendDate($released),
+        'url' =>      $url
+      ];
+      array_push($setups, $setup);
+    }
+    sqlFreeResult($result);
+
+    return $setups;
   }
 }
 $page = new PageAccountSummary();

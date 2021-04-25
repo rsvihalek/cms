@@ -304,7 +304,7 @@ class PhpTest(object):
             ])
         self.ApiTest('activate', subDirectory, definition)
 
-    def ActivateSubscription(self, user, password, subDirectory):
+    def ActivateSubscription(self, user, password, product, subDirectory):
 
         m = hashlib.md5()
         m.update(password.encode('utf-8'))
@@ -313,7 +313,7 @@ class PhpTest(object):
         definition = {
             'get':       [
                 'type=subscription',
-                'product=parental',
+                'product=' + product,
                 'fp=77771a14206e37d1be2164018a92c86356eb2caf',
                 'appver=2.0.0.0',
                 'comp=WORKGROUP\\COMPUTER',

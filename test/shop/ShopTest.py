@@ -242,14 +242,14 @@ class ShopTest(PhpTest):
         self.PrepareUuids([
             'ffe0e83600744aacacab8175b7d726ee', # activation
         ])
-        self.ActivateSubscription(self._user, self._password, 'parental1month_activation')
-        self.ActivateSubscription(self._user, self._password, 'parental1month_activation')
+        self.ActivateSubscription(self._user, self._password, 'parental', 'parental1month_activation')
+        self.ActivateSubscription(self._user, self._password, 'parental', 'parental1month_activation')
 
         # test subscription activation after its expiration
         # script should return 404 status code
         dateTime = datetime.datetime(2021, 4, 11, 16, 6, 52)
         self.SetCurrentTime(dateTime)
-        self.ActivateSubscription(self._user, self._password, 'parental1month-expired')
+        self.ActivateSubscription(self._user, self._password, 'parental', 'parental1month-expired')
 
         # test successfull ActivityMon Workstation activation key purchase
         workstationKeyPurchaseUuid='ba1f73f0c10d4cfca0dd40cf5a312c4c'

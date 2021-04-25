@@ -56,12 +56,15 @@ function cancelOrder(orderguid)
   }
 }
 </script>
-<table><caption>{{ OrdersNoPayment }}</caption>
-  <tr><th width="8">{{ Details }}</th>
-  <th width="7">{{ Ordered }}</th>
-  <th width="70">{{ Products }}</th>
-  <th width="10">{{ Price }}</th>
-  <th width="5">{# frontendEchoText('Ordered'); #}</th></tr>
+<table>
+  <caption>{{ OrdersNoPayment }}</caption>
+  <tr>
+    <th width="8">{{ Details }}</th>
+    <th width="7">{{ Ordered }}</th>
+    <th width="70">{{ Products }}</th>
+    <th width="10">{{ Price }}</th>
+    <th width="5">{# frontendEchoText('Ordered'); #}</th>
+  </tr>
 {% for order in orders %}
   <tr>
     <td><a href='{{ path('DownloadInvoice') }}/{{ order.proforma.pdfuuid|lower }}'><img src='https://static.activitymon.com/img/pdf/64.png' width='32' />{{ order.proforma.id }}</a></td>
@@ -74,17 +77,31 @@ function cancelOrder(orderguid)
 </table>
 {% endif %}
 {% if subscriptions|length > 0 %}
-<table><caption>{{ AvailableSubscriptions }}</caption>
+<table>
+  <caption>{{ AvailableSubscriptions }}</caption>
+  <tr>
+    <th>{{ Product }}</th>
+    <th>{{ Details }}</th>
+    <th>{{ Setups }}</th>
+  </tr>
 {% for subscription in subscriptions %}
   <tr>
-    <td><img src='https://static.activitymon.com/img/boxes/subscription.png' /></td>
-    <td>{{ subscription.validuntil }}</td>
+    <td>
+      <center><img src='{{ subscription.boxurl }}' width='80' /><br />
+      {{ subscription.producttype }}</center>
+    </td>
+    <td>
+      {{ Licenses }}: {{ subscription.licenses }}<br />
+      {{ Validity }}: {{ subscription.validuntil }}
+    </td>
+    <td>{% for setup in subscription.setups %}<a href='{{ setup.url }}'>{{ setup.build }} ({{ setup.released }})</a><br />{% endfor %}</td>
   </tr>
 {% endfor %}
 </table>
 {% endif %}
 {% if actkeys|length > 0 %}
-<table><caption>{{ AvailableActKeys }}</caption>
+<table>
+  <caption>{{ AvailableActKeys }}</caption>
   <tr>
     <th>{{ Product }}</th>
     <th>{{ Details }}</th>
@@ -105,7 +122,8 @@ function cancelOrder(orderguid)
 {% else %}
 {%   set ActKeyValidity = Forever %}
 {% endif %}
-      {{ Validity }}: {{ ActKeyValidity }}</td>
+      {{ Validity }}: {{ ActKeyValidity }}
+    </td>
     <td><a href='{{ path('DownloadActKey') }}/{{ actkey.uuid|lower }}'>{{ actkey.full }}</a></td>
     <td>{% for setup in actkey.setups %}<a href='{{ setup.url }}'>{{ setup.build }} ({{ setup.released }})</a><br />{% endfor %}</td>
   </tr>
