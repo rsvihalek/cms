@@ -160,7 +160,7 @@ class ShareItScript extends Script
       sqlFreeResult($result);
       if (empty($row))
       {
-        logError('No activation key is available for purchase for product '. $name . ' (' . $PRODUCT_ID . ')');
+        logError("No activation key is available for purchase for product $name ($PRODUCT_ID)");
         $environment->exitScript(400);
       }
 

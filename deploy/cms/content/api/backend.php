@@ -75,7 +75,8 @@ class BackEndScript extends ScriptOutput
       // check for another expired activation key
       $currentdatetime = $environment->getCurrentDateTime();
       $select = "SELECT Id AS KeyId, Full FROM ShopActivationKey WHERE " .
-                "(DATE(Expiration) <= '" . $currentdatetime->format('Y-m-d') . "') OR (Expiration IS NULL) LIMIT 1";
+                "(DATE(Expiration) <= '" . $currentdatetime->format('Y-m-d') . "') OR (Expiration IS NULL) " .
+                "ORDER BY Id ASC LIMIT 1";
       $result = sqlSelect($select);
 
       $row = sqlFetchRow($result);
