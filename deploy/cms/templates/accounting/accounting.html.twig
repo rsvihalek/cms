@@ -49,7 +49,7 @@
   <h3>{{ quarter.number }}. {{ Quarter }}</h3>
 {% for form in quarter.forms %}
 {% if form.type == 1 %}
-    {{ form.month }}. {{ SummaryReport }}:&nbsp;<a href='{{ path('AccountingSummaryReport') }}/{{ year.number }}-{{ month.number }}'>{{ Actual }}</a>
+    {{ form.month }}. {{ SummaryReport }}:&nbsp;<a href='{{ path('AccountingSummaryReport') }}/{{ year.number }}-{{ form.month }}'>{{ Actual }}</a>
 {% elseif form.type == 2 %}
     {{ ControlReport }}:&nbsp;<a href='{{ path('AccountingControlReport') }}/{{ year.number }}-{{ quarter.label }}'>{{ Actual }}</a>
 {% elseif form.type == 3 %}
