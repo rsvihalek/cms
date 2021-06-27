@@ -38,6 +38,7 @@ class PageAccountSummary extends PageAccount
   protected function generateAccountBody(): string
   {
     global $account;
+    global $environment;
     global $session;
 
     // generate list of orders with no payment
@@ -104,9 +105,12 @@ class PageAccountSummary extends PageAccount
     sqlFreeResult($result);
 
     // generate account subscriptions
+    $accountid = $account['id'];
+    $today = $environment->getCurrentDateTime();
+    $today = $today->format('Y-m-d');
     $select = "SELECT s.Licenses, s.ValidUntil, p.Name AS ProductType, p.BoxUrl, p.SetupProductId " .
               "FROM Subscription s LEFT OUTER JOIN Product p ON s.ProductId=p.Id " .
-              "WHERE AccountId=" . $account['id'] . ' ' .
+              "WHERE AccountId=$accountid AND s.ValidUntil>='$today' " .
               'ORDER BY ValidUntil DESC';
     $result = sqlSelect($select);
 

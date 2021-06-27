@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<Activities version="0">
+ <Device fp="D79BA4FB9CC83CD5213F1ECCDE95ADBEB814F7AE" type="computer">
+  <Cpu number="1">
+   <Name>Intel(R) Core(TM) i7-10875H CPU @ 2.30GHz</Name>
+   <Identifier>Intel64 Family 6 Model 165 Stepping 2</Identifier>
+  </Cpu>
+  <Cpu number="2">
+   <Name>Intel(R) Core(TM) i7-10875H CPU @ 2.30GHz</Name>
+   <Identifier>Intel64 Family 6 Model 165 Stepping 2</Identifier>
+  </Cpu>
+ </Device>
+ <Service computer="DESKTOP-M0V8HS9" domain="WORKGROUP" fp="D79BA4FB9CC83CD5213F1ECCDE95ADBEB814F7AE" guid="c50a205f16cc45538086deef6962d39e" installation="96f1c5404bb24ae78f268d23167d98dd" os="win,x64,wrk,10,0,19042" version="2.2.0.177" />
+ <ServiceBlock guid="fb6fc9b9a7164ea99b710840a9040ed1" service="c50a205f16cc45538086deef6962d39e" started="2021-05-04 10:48:36.531" startevnt="1" stopevnt="0" stopped="2021-05-04 11:28:41.546" />
+ <Session domain="DESKTOP-M0V8HS9" guid="2f1c57c174724c568d2da14a678a76ae" id="2" service="c50a205f16cc45538086deef6962d39e" user="sviha" />
+ <SessionBlock guid="e433c052cce1473bbe1a0d42b7d34dfa" session="2f1c57c174724c568d2da14a678a76ae" started="2021-05-04 10:48:36.531" startevnt="1" stopevnt="0" stopped="2021-05-04 11:28:41.546" />
+ <Module filever="10.0.10.0" guid="00000000000000000300000000000000" prodver="10.0.19041.1" size="165888">
+  <Path>C:\Windows\System32\notepad.exe</Path>
+  <Description>Notepad</Description>
+ </Module>
+ <Process guid="484a9fb2cc0b44a780178bffcf48c8ac" id="6980" module="00000000000000000300000000000000" service="c50a205f16cc45538086deef6962d39e" session="2f1c57c174724c568d2da14a678a76ae" started="2021-05-04 11:05:09.233" startevnt="1" stopevnt="0" stopped="2021-05-04 11:28:41.546" />
+ <Window guid="70bef30d8c0e4fa588eceacd7f67bff3" process="484a9fb2cc0b44a780178bffcf48c8ac" started="2021-05-04 11:05:09.233" startevnt="0" stopevnt="0" stopped="2021-05-04 11:28:41.546" />
+ <Focus guid="cc9380f5fa334c769464849847894718" started="2021-05-04 11:05:09.233" stopped="2021-05-04 11:28:41.546" window="70bef30d8c0e4fa588eceacd7f67bff3" />
+</Activities>

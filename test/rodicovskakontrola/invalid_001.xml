@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<Activities version="0">
+ <Device fp="D6D57AD288863EC8E89E97F003F111D2A6BA2FAA" type="computer">
+  <Cpu number="0">
+   <Name>Intel(R) Core(TM) i3-4010U CPU @ 1.70GHz</Name>
+   <Identifier>Intel64 Family 6 Model 69 Stepping 1</Identifier>
+  </Cpu>
+  <Cpu number="1">
+   <Name>Intel(R) Core(TM) i3-4010U CPU @ 1.70GHz</Name>
+   <Identifier>Intel64 Family 6 Model 69 Stepping 1</Identifier>
+  </Cpu>
+  <Cpu number="2">
+   <Name>Intel(R) Core(TM) i3-4010U CPU @ 1.70GHz</Name>
+   <Identifier>Intel64 Family 6 Model 69 Stepping 1</Identifier>
+  </Cpu>
+  <Cpu number="3">
+   <Name>Intel(R) Core(TM) i3-4010U CPU @ 1.70GHz</Name>
+   <Identifier>Intel64 Family 6 Model 69 Stepping 1</Identifier>
+  </Cpu>
+ </Device>
+ <Service computer="LENOVO-PC" domain="WORKGROUP" fp="D6D57AD288863EC8E89E97F003F111D2A6BA2FAA" guid="4866f079eaa14093962b56b93b0349e3" installation="8d505a9b8b0443efb96dfda0b6bcfe00" os="win,x64,wrk,10,0,18363" version="2.1.0.174" />
+ <ServiceBlock guid="6a37a3b58ea8435fb6d0f5d13d23f575" service="4866f079eaa14093962b56b93b0349e3" started="2021-03-28 17:10:24.006" startevnt="7" stopevnt="6" stopped="2021-03-28 17:30:00.027" />
+ <ServiceBlock guid="b64d15773b8d477eaaeb1caa69d803ca" service="4866f079eaa14093962b56b93b0349e3" started="2021-03-29 08:02:04.934" startevnt="7" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Session domain="LENOVO-PC" guid="acc7c08f44ba44bfa912df32f09313a5" id="1" service="4866f079eaa14093962b56b93b0349e3" user="Zdenka" />
+ <SessionBlock guid="873a0b26252c4671addff9c78bc807fd" session="acc7c08f44ba44bfa912df32f09313a5" started="2021-03-28 17:10:46.817" startevnt="12" stopevnt="6" stopped="2021-03-28 17:30:00.027" />
+ <Module guid="00000000000000003e00000000000000" size="3649424">
+  <Path>C:\Program Files (x86)\iVMS-4200 VS\iVMS-4200 VS Client\Server\iVMS-4200.DeviceManagement.S\iVMS-4200.DeviceManagement.S.exe</Path>
+  <Description />
+ </Module>
+ <Process guid="51f21cd42d7b4f5591f11de68a42c282" id="7260" module="00000000000000003e00000000000000" service="4866f079eaa14093962b56b93b0349e3" session="acc7c08f44ba44bfa912df32f09313a5" started="2021-03-28 17:15:00.193" startevnt="1" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Window guid="1b177346430342a7ae7a71be577bfd1f" hwnd="197596" process="51f21cd42d7b4f5591f11de68a42c282" started="2021-03-28 17:16:33.394" startevnt="0" stopevnt="2" stopped="2021-03-28 17:29:54.258" />
+ <Caption timestamp="2021-03-28 17:29:54.057" window="1b177346430342a7ae7a71be577bfd1f" />
+ <Caption timestamp="2021-03-28 17:29:54.258" window="1b177346430342a7ae7a71be577bfd1f" />
+ <Module filever="10.0.10.0" guid="00000000000000001b00000000000000" prodver="10.0.18362.1411" size="4683064">
+  <Path>C:\Windows\explorer.exe</Path>
+  <Description>Prieskumník</Description>
+ </Module>
+ <Process guid="0c7cc94668f04adc933259a0b4c49b91" id="2972" module="00000000000000001b00000000000000" service="4866f079eaa14093962b56b93b0349e3" session="acc7c08f44ba44bfa912df32f09313a5" started="2021-03-28 17:10:52.141" startevnt="1" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Window guid="3a26bd0aad7c4a82ab370fd218b132a4" hwnd="131546" process="0c7cc94668f04adc933259a0b4c49b91" started="2021-03-28 17:29:56.266" startevnt="0" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Caption timestamp="2021-03-28 17:29:56.266" window="3a26bd0aad7c4a82ab370fd218b132a4" />
+ <Caption timestamp="2021-03-29 08:02:06.844" window="3a26bd0aad7c4a82ab370fd218b132a4" />
+ <Window guid="95265a2944374e01a3c9084ed66e4797" hwnd="65802" process="0c7cc94668f04adc933259a0b4c49b91" started="2021-03-28 17:14:58.242" startevnt="0" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Caption timestamp="2021-03-29 08:02:30.639" window="95265a2944374e01a3c9084ed66e4797" />
+ <Window guid="f10da0c64df64704a0f579feeab2f08a" hwnd="0" process="3321fff736ef469b98d6554d43346fd1" started="2021-03-28 17:11:06.060" startevnt="0" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Caption timestamp="2021-03-29 08:02:31.746" window="f10da0c64df64704a0f579feeab2f08a" />
+ <Module filever="10.0.10.0" guid="00000000000000004d00000000000000" prodver="10.0.18362.1350" size="11279184">
+  <Path>C:\Windows\SystemApps\Microsoft.Windows.Cortana_cw5n1h2txyewy\SearchUI.exe</Path>
+  <Description>Search and Cortana application</Description>
+ </Module>
+ <Process guid="c8288d9e5d02415ab01bad49f28701b9" id="5500" module="00000000000000004d00000000000000" service="4866f079eaa14093962b56b93b0349e3" session="acc7c08f44ba44bfa912df32f09313a5" started="2021-03-28 17:11:22.519" startevnt="1" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Window guid="7d1695b7c97a4769b994fe92889dadd9" hwnd="131170" process="c8288d9e5d02415ab01bad49f28701b9" started="2021-03-29 08:02:32.753" startevnt="0" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Caption timestamp="2021-03-29 08:02:32.753" window="7d1695b7c97a4769b994fe92889dadd9">Vyhľadávanie</Caption>
+ <Module guid="00000000000000002100000000000000" size="947512">
+  <Path>C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe</Path>
+  <Description />
+ </Module>
+ <Process guid="c8316dff84fa4d689cb28baeb8124d34" id="7868" module="00000000000000002100000000000000" service="4866f079eaa14093962b56b93b0349e3" session="acc7c08f44ba44bfa912df32f09313a5" started="2021-03-28 17:11:17.450" startevnt="1" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Window guid="f9997927e7e84caba1d8ff6a43099fde" hwnd="131552" process="c8316dff84fa4d689cb28baeb8124d34" started="2021-03-29 08:02:57.762" startevnt="0" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Caption timestamp="2021-03-29 08:02:57.762" window="f9997927e7e84caba1d8ff6a43099fde">Štart</Caption>
+ <Window guid="6c8937aea30d439d80c102da78ac3ebb" hwnd="65976" process="0c7cc94668f04adc933259a0b4c49b91" started="2021-03-28 17:12:37.270" startevnt="0" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Caption timestamp="2021-03-29 08:02:57.870" window="6c8937aea30d439d80c102da78ac3ebb" />
+ <Module filever="2.1.2.1" guid="00000000000000005f00000000000000" prodver="2.1.0.171" size="2210248">
+  <Path>C:\Program Files\ActivityMon Software\ActivityMon\Viewer32.exe</Path>
+  <Description>ActivityMon Viewer</Description>
+ </Module>
+ <Process guid="8148b20704734f449f707b073fedeba3" id="16232" module="00000000000000005f00000000000000" service="4866f079eaa14093962b56b93b0349e3" session="acc7c08f44ba44bfa912df32f09313a5" started="2021-03-29 08:02:58.085" startevnt="1" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Window guid="72505ee901484651808f2869b62b51a8" hwnd="722552" process="8148b20704734f449f707b073fedeba3" started="2021-03-29 08:03:01.607" startevnt="0" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Caption timestamp="2021-03-29 08:03:01.607" window="72505ee901484651808f2869b62b51a8">Activities.actmon - ActivityMon Viewer</Caption>
+ <Window guid="857b740d1d114055a1d8a3e80a806198" hwnd="395164" process="8148b20704734f449f707b073fedeba3" started="2021-03-29 08:03:01.607" startevnt="0" stopevnt="2" stopped="2021-03-29 08:03:09.669" />
+ <Caption timestamp="2021-03-29 08:03:01.607" window="857b740d1d114055a1d8a3e80a806198">ActivityMon Password</Caption>
+ <Window guid="69f04a984a6f47e2bf026cb8b1abf69a" hwnd="329024" process="8148b20704734f449f707b073fedeba3" started="2021-03-29 08:03:31.643" startevnt="0" stopevnt="2" stopped="2021-03-29 08:03:37.609" />
+ <Caption timestamp="2021-03-29 08:03:31.643" window="69f04a984a6f47e2bf026cb8b1abf69a">User LENOVO-PC\Zdenka Session</Caption>
+ <Window guid="60026231752849aa83c7fe158d7e6d1f" hwnd="460096" process="8148b20704734f449f707b073fedeba3" started="2021-03-29 08:03:50.496" startevnt="0" stopevnt="2" stopped="2021-03-29 08:03:56.384" />
+ <Caption timestamp="2021-03-29 08:03:50.496" window="60026231752849aa83c7fe158d7e6d1f">User LENOVO-PC\Zdenka Session</Caption>
+ <Window guid="0961e3f6907b43908ebfc76633482f31" hwnd="526236" process="8148b20704734f449f707b073fedeba3" started="2021-03-29 08:04:14.404" startevnt="0" stopevnt="2" stopped="2021-03-29 08:04:23.265" />
+ <Caption timestamp="2021-03-29 08:04:14.404" window="0961e3f6907b43908ebfc76633482f31">Uložiť ako</Caption>
+ <Module filever="10.0.10.0" guid="00000000000000002300000000000000" prodver="10.0.18362.1316" size="0">
+  <Path>C:\Windows\System32\ApplicationFrameHost.exe</Path>
+  <Description>Application Frame Host</Description>
+ </Module>
+ <Process guid="5ec0c66d491b4eaeb818b8b68956daf7" id="8668" module="00000000000000002300000000000000" service="4866f079eaa14093962b56b93b0349e3" session="acc7c08f44ba44bfa912df32f09313a5" started="2021-03-28 17:12:24.411" startevnt="1" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Window guid="343dafdf71904c0fb946d0d265de413e" hwnd="131606" process="5ec0c66d491b4eaeb818b8b68956daf7" started="2021-03-29 08:09:35.000" startevnt="0" stopevnt="2" stopped="2021-03-29 08:11:41.914" />
+ <Caption timestamp="2021-03-29 08:09:35.000" window="343dafdf71904c0fb946d0d265de413e">Microsoft Edge</Caption>
+ <Module filever="9.21.9.21" guid="00000000000000002d00000000000000" prodver="9.21.0.0" size="3514304">
+  <Path>C:\Program Files (x86)\KROS\ALFA plus\!System\ALFAplus.exe</Path>
+  <Description>ALFA plus</Description>
+ </Module>
+ <Process guid="33fb4be7e8234c51af881a0dccf575d7" id="7660" module="00000000000000002d00000000000000" service="4866f079eaa14093962b56b93b0349e3" session="acc7c08f44ba44bfa912df32f09313a5" started="2021-03-28 17:13:00.832" startevnt="1" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Window guid="e1c0520085304f0db872083f9811a829" hwnd="198126" process="33fb4be7e8234c51af881a0dccf575d7" started="2021-03-28 17:19:27.050" startevnt="0" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Focus guid="8994ac85c73548efad2f3a8928eb8829" started="2021-03-28 17:29:52.258" stopped="2021-03-28 17:29:54.057" window="e1c0520085304f0db872083f9811a829" />
+ <Focus guid="3adfb4cec0594d06b5ce4a63b450e800" started="2021-03-28 17:29:54.057" stopped="2021-03-28 17:29:54.057" window="1b177346430342a7ae7a71be577bfd1f" />
+ <Focus guid="fa7c6fb8400c4fd28646c6b8473740fe" started="2021-03-28 17:29:54.057" stopped="2021-03-28 17:29:56.266" window="e1c0520085304f0db872083f9811a829" />
+ <Focus guid="2a0d0fb00a9d443b8e3574e1be082e6a" started="2021-03-28 17:29:56.266" stopped="2021-03-29 08:02:06.833" window="3a26bd0aad7c4a82ab370fd218b132a4" />
+ <Module filever="19.0.19.0" guid="00000000000000001700000000000000" prodver="19.0.9.5" size="3944136">
+  <Path>C:\Program Files\Synaptics\SynTP\SynTPEnh.exe</Path>
+  <Description>Synaptics TouchPad 64-bit Enhancements</Description>
+ </Module>
+ <Process guid="05a798753e1e438e80afad6437367319" id="6260" module="00000000000000001700000000000000" service="4866f079eaa14093962b56b93b0349e3" session="acc7c08f44ba44bfa912df32f09313a5" started="2021-03-28 17:10:47.114" startevnt="1" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Window guid="505f3cc480984540862082320d24bcd1" hwnd="65690" process="05a798753e1e438e80afad6437367319" started="2021-03-28 17:12:27.567" startevnt="0" stopevnt="0" stopped="2021-03-29 08:11:45.440" />
+ <Focus guid="268faeab3b8e4c92b518d3968b9d6838" started="2021-03-29 08:02:06.833" stopped="2021-03-29 08:02:06.854" window="505f3cc480984540862082320d24bcd1" />
+ <Focus guid="821e750b2b00414e805f77b2f5baf88a" started="2021-03-29 08:02:06.854" stopped="2021-03-29 08:02:30.639" window="3a26bd0aad7c4a82ab370fd218b132a4" />
+ <Focus guid="accb9f41e1144085b10bf153ed201e6e" started="2021-03-29 08:02:30.639" stopped="2021-03-29 08:02:32.753" window="95265a2944374e01a3c9084ed66e4797" />
+ <Focus guid="1b97b691df814a239d7bfa113fdbe08e" started="2021-03-29 08:02:32.753" stopped="2021-03-29 08:02:57.762" window="7d1695b7c97a4769b994fe92889dadd9" />
+ <Focus guid="0b65644f8ddf4b44ac3e199a3480efaf" started="2021-03-29 08:02:57.762" stopped="2021-03-29 08:02:57.870" window="f9997927e7e84caba1d8ff6a43099fde" />
+ <Focus guid="a313c8bd1c3f4907b4fa1e7cff04c439" started="2021-03-29 08:02:57.870" stopped="2021-03-29 08:03:01.607" window="6c8937aea30d439d80c102da78ac3ebb" />
+ <Focus guid="e9644b43b27e40bca3fe80f3c60471a2" started="2021-03-29 08:03:01.607" stopped="2021-03-29 08:03:01.615" window="72505ee901484651808f2869b62b51a8" />
+ <Focus guid="aea33b4880ca4489bd9915657ed36441" started="2021-03-29 08:03:01.615" stopped="2021-03-29 08:03:09.669" window="857b740d1d114055a1d8a3e80a806198" />
+ <Focus guid="5b84daa5075541febd80f3f9ba342855" started="2021-03-29 08:03:09.669" stopped="2021-03-29 08:03:31.643" window="72505ee901484651808f2869b62b51a8" />
+ <Focus guid="652079f193ca4bbd805f869a2aa69814" started="2021-03-29 08:03:31.643" stopped="2021-03-29 08:03:37.609" window="69f04a984a6f47e2bf026cb8b1abf69a" />
+ <Focus guid="c97b8e09073d40b4a2ddc828654356a6" started="2021-03-29 08:03:37.609" stopped="2021-03-29 08:03:50.496" window="72505ee901484651808f2869b62b51a8" />
+ <Focus guid="3b53ae49fd1e4f10a76d16d2c3de7dfe" started="2021-03-29 08:03:50.496" stopped="2021-03-29 08:03:56.369" window="60026231752849aa83c7fe158d7e6d1f" />
+ <Focus guid="c98693d86afa4678989ca5ad514328e9" started="2021-03-29 08:03:56.369" stopped="2021-03-29 08:04:14.404" window="72505ee901484651808f2869b62b51a8" />
+ <Focus guid="cd0be74fb6f44c94881b54bb39b45540" started="2021-03-29 08:04:14.404" stopped="2021-03-29 08:04:23.118" window="0961e3f6907b43908ebfc76633482f31" />
+ <Focus guid="060fff6349cf4d639ad2b2758b24f768" started="2021-03-29 08:04:23.118" stopped="2021-03-29 08:09:35.000" window="72505ee901484651808f2869b62b51a8" />
+ <Focus guid="766114d870b04ffb91be8b00715e74ab" started="2021-03-29 08:09:35.000" stopped="2021-03-29 08:09:35.286" window="343dafdf71904c0fb946d0d265de413e" />
+ <Focus guid="a53c112fca23448388b1374f8a365d01" started="2021-03-29 08:09:35.286" stopped="2021-03-29 08:09:35.557" window="72505ee901484651808f2869b62b51a8" />
+ <Focus guid="11bb569579cd4d8a862e3abc9ee183eb" started="2021-03-29 08:09:35.557" stopped="2021-03-29 08:11:41.257" window="343dafdf71904c0fb946d0d265de413e" />
+ <Web guid="9fb965f9b28f498c8a572aa5610191fd" started="2021-03-29 08:09:37.639" stopped="2021-03-29 08:09:40.240" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>myaccount.google.com/</Url>
+  <Title>myaccount.google.com a ešte 1 stránka ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="bc5372c1897448eda416cf0975b08728" started="2021-03-29 08:09:40.240" stopped="2021-03-29 08:09:47.530" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://myaccount.google.com/</Url>
+  <Title>Účet Google a ešte 1 stránka ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="d6a1d35cbfcc49c2a663e44447ffc61a" started="2021-03-29 08:09:51.180" stopped="2021-03-29 08:09:51.432" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://photos.google.com/?tab=kq&amp;pageId=none</Url>
+  <Title>photos.google.com a ďalšie stránky (2) ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="7713279de14d4371a1900af40a5cd021" started="2021-03-29 08:09:51.432" stopped="2021-03-29 08:09:59.479" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://photos.google.com/?tab=kq&amp;pageId=none</Url>
+  <Title>Fotky - Fotky Google a ďalšie stránky (2) ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="da42cb2556a3451da89da684a037136b" started="2021-03-29 08:09:59.479" stopped="2021-03-29 08:10:04.073" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://photos.google.com/trash</Url>
+  <Title>Kôš - Fotky Google a ďalšie stránky (2) ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="fac4ae1f97584accaf4c5f166762a4f0" started="2021-03-29 08:10:04.073" stopped="2021-03-29 08:10:05.808" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://one.google.com/storage?hl=sk&amp;utm_source=photos&amp;utm_medium=web&amp;utm_campaign=appbar_storage_widget&amp;eft=1#upgrade</Url>
+  <Title>Kôš - Fotky Google a ďalšie stránky (2) ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="6bf4fa28d2994cc89ceea64310dc9c8d" started="2021-03-29 08:10:05.808" stopped="2021-03-29 08:10:24.520" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://one.google.com/storage?hl=sk&amp;utm_source=photos&amp;utm_medium=web&amp;utm_campaign=appbar_storage_widget&amp;eft=1#upgrade</Url>
+  <Title>Priestor Google One a ďalšie stránky (2) ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="b222c8fe66bc436ebcd25d055db5588f" started="2021-03-29 08:10:26.610" stopped="2021-03-29 08:10:30.841" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://www.google.sk/maps?hl=sk</Url>
+  <Title>google.sk a ďalšie stránky (3) ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="310c52ecdc2643779783f9b374e5930b" started="2021-03-29 08:10:30.841" stopped="2021-03-29 08:10:34.862" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://www.google.sk/maps?hl=sk</Url>
+  <Title>Mapy Google a ďalšie stránky (3) ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="912187be3db147acbfdeba54bd479572" started="2021-03-29 08:10:34.862" stopped="2021-03-29 08:10:45.576" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://www.google.sk/maps/@49.2019111,18.819883,14z?hl=sk</Url>
+  <Title>Mapy Google a ďalšie stránky (3) ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="2e91718812fb476cbe52988f3d9a5762" started="2021-03-29 08:10:49.191" stopped="2021-03-29 08:11:09.440" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://www.google.sk/maps/timeline?hl=sk&amp;authuser=0&amp;ei=fplhYNiyLpj3sAfvmL3oAQ%3A12&amp;ved=1t%3A17706&amp;pb</Url>
+  <Title>Časová os a ďalšie stránky (4) ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="dfb2d760bed34bc684322fc42cc49137" started="2021-03-29 08:11:09.440" stopped="2021-03-29 08:11:10.445" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://www.google.sk/maps/@49.2019111,18.819883,14z?hl=sk</Url>
+  <Title>Mapy Google a ďalšie stránky (3) ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="a75997d956c740709b0500b34d4b0c8c" started="2021-03-29 08:11:10.445" stopped="2021-03-29 08:11:12.631" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://www.google.sk/maps/@49.2019111,18.819883,14z?hl=sk</Url>
+  <Title>Mapy Google a ďalšie stránky (2) ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="addaff8979d74ec692a915425e5d47c9" started="2021-03-29 08:11:12.631" stopped="2021-03-29 08:11:13.460" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://one.google.com/storage?hl=sk&amp;utm_source=photos&amp;utm_medium=web&amp;utm_campaign=appbar_storage_widget&amp;eft=1#upgrade</Url>
+  <Title>Mapy Google a ešte 1 stránka ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="25a1a38a848c4fe48b4103a1043e297c" started="2021-03-29 08:11:13.460" stopped="2021-03-29 08:11:15.502" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://one.google.com/storage?hl=sk&amp;utm_source=photos&amp;utm_medium=web&amp;utm_campaign=appbar_storage_widget&amp;eft=1#upgrade</Url>
+  <Title>Priestor Google One a ešte 1 stránka ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="0794b54a295a4b4581afafef60e58fd9" started="2021-03-29 08:11:15.502" stopped="2021-03-29 08:11:21.532" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://myaccount.google.com/</Url>
+  <Title>Účet Google ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="6e7b3fd5a5f9499fba8fd1ad5e2d6fad" started="2021-03-29 08:11:21.532" stopped="2021-03-29 08:11:22.438" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://myaccount.google.com/</Url>
+  <Title>Účet Google a ešte 1 stránka ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="f1a43e920436472da5148503e0484bb4" started="2021-03-29 08:11:25.416" stopped="2021-03-29 08:11:26.888" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://drive.google.com/drive/</Url>
+  <Title>Disk Google a ešte 1 stránka ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="e3840eb191804955a5f3c70f406dbd3b" started="2021-03-29 08:11:26.888" stopped="2021-03-29 08:11:29.389" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://drive.google.com/drive/my-drive</Url>
+  <Title>Disk Google a ešte 1 stránka ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="2675330c1e6047bead146c19cd9c0618" started="2021-03-29 08:11:29.389" stopped="2021-03-29 08:11:33.101" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://drive.google.com/drive/my-drive</Url>
+  <Title>Môj disk - Disk Google a ešte 1 stránka ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="09835c3e0de545b0bf99f726b21d54a9" started="2021-03-29 08:11:33.101" stopped="2021-03-29 08:11:36.772" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://drive.google.com/drive/trash</Url>
+  <Title>Kôš - Disk Google a ešte 1 stránka ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="5abc320627ef4e22b67dc2bae1a305ac" started="2021-03-29 08:11:36.772" stopped="2021-03-29 08:11:40.448" window="343dafdf71904c0fb946d0d265de413e">
+  <Url>https://myaccount.google.com/</Url>
+  <Title>Účet Google ‎- Microsoft Edge</Title>
+ </Web>
+ <Web guid="53e3f891ed7f4b7a93a8cf48eeb6a473" started="2021-03-29 08:11:40.448" stopped="2021-03-29 08:11:41.342" window="72505ee901484651808f2869b62b51a8">
+  <Url>https://myaccount.google.com/</Url>
+  <Title>Účet Google a ďalšie stránky (-1) ‎- Microsoft Edge</Title>
+ </Web>
+ <Event additional="562954248388782" guid="71f601318a1049df8c4867c65d6a88ae" session="acc7c08f-44ba-44bf-a912-df32f09313a5" timestamp="2021-03-29 08:03:08.750" type="22" />
+</Activities>

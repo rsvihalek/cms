@@ -1,0 +1,234 @@
+{% if request.lang == 'en' %}
+{%   set Registration = 'Create Account' %}
+{%   set Login = 'Login' %}
+{%   set Logout = 'Logout' %}
+{%   set SiteDescription = 'The Ultimate Monitoring Solution' %}
+{%   set Home = 'Home' %}
+{%   set HomeDesc = 'Shows the home page of www.ActivityMon.com...' %}
+{%   set Users = 'Users' %}
+{%   set UsersDesc = 'Shows detected users...' %}
+{%   set Applications = 'Applications' %}
+{%   set ApplicationsDesc = 'Shows applications usage...' %}
+{%   set WebSites = 'Web Sites' %}
+{%   set WebSitesDesc = 'Shows viseted websites...' %}
+{%   set Shop = 'Buy Now' %}
+{%   set ShopDesc = 'Shows online shop and allows to purchase our products...' %}
+{%   set Download = 'Download' %}
+{%   set DownloadDesc = 'Allows to download installation packages of our products...' %}
+{%   set Support = 'Support' %}
+{%   set SupportDesc = 'Shows support contact information...' %}
+{%   set Accounting = 'Accounting' %}
+{%   set AccountingDesc = 'Shows the home page of www.Rodicovska-Kontrola.cz...' %}
+{%   set Administration = 'Administration' %}
+{%   set AdministrationDesc = 'CMS administration pages...' %}
+{%   set FooterRights = 'All Rights Reserved' %}
+{%   set FooterCookies = 'This web site uses cookies - by browsing this website you acknowledge cookies using and confirming it' %}
+{%   set WithVat = 'including VAT' %}
+{%   set WithoutVat = 'without VAT' %}
+{% else %}
+{%   set Registration = 'Vytvořit účet' %}
+{%   set Login = 'Přihlásit se' %}
+{%   set Logout = 'Odhlásit' %}
+{%   set SiteDescription = 'Komplexní monitorovací řešení' %}
+{%   set Home = 'Úvod' %}
+{%   set HomeDesc = 'Zobrazí domovskou stránku www.Rodicovska-Kontrola.cz...' %}
+{%   set Users = 'Uživatelé' %}
+{%   set UsersDesc = 'Zobrazí detekované uživatele...' %}
+{%   set Applications = 'Aplikace' %}
+{%   set ApplicationsDesc = 'Zobrazí používané aplikace...' %}
+{%   set WebSites = 'Weby' %}
+{%   set WebSitesDesc = 'Zobrazí navštívené weby...' %}
+{%   set Shop = 'Koupit nyní' %}
+{%   set ShopDesc = 'Zobrazí online obchod a umožní nákup našich produktů...' %}
+{%   set Download = 'Ke stažení' %}
+{%   set DownloadDesc = 'Umožní stáhnout instalační balíky našich produktů...' %}
+{%   set Support = 'Podpora' %}
+{%   set SupportDesc = 'Zobrazí informace o kontaktování naší podpory...' %}
+{%   set Accounting = 'Účetnictví' %}
+{%   set AccountingDesc = 'Personální i firemní účetnictví...' %}
+{%   set Administration = 'Administrace' %}
+{%   set AdministrationDesc = 'Stránky administrace CMS...' %}
+{%   set FooterRights = 'veškerá práva vyhrazena' %}
+{%   set FooterCookies = 'Tento webový server používá cookies a další nástroje pro sledování pohybu uživatele - používáním těchto stránek berete uvedené na vědomí a s použitím těchto nástrojů a cookies souhlasíte' %}
+{%   set WithVat = 'včetně DPH' %}
+{%   set WithoutVat = 'bez DPH' %}
+{% endif %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>{{title}} | www.Rodicovska-Kontrola.cz</title>
+  <link rel="stylesheet" type="text/css" href="{{STATIC_ROOT}}styles.css" />
+  <link rel="icon" type="image/png" href="https://static.activitymon.com/account/favicon.ico" />
+  <meta name="copyright" content="(c) Copyright 2008 - 2021 Roman Svihalek, ActivityMon Software" />
+  <meta name="author" content="Roman Svihalek, ActivityMon Software" />
+  <meta name="keywords" content="activitymon,activity monitor,keylogger,employee monitor,surveillance,parental control,big brother,user monitor,activity watch,user watch,idle time,solitaire,odposlechy,Asistent,sledovaní zaměstnanců,ActivityMon Software,výpoveď,cancellation,audit,angestellte beobachtung,Terminal Server" />
+{% for meta in metas %}
+  <meta http-equiv='{{ meta.equiv }}' content='{{ meta.content }}' />
+{% endfor %}
+{% for script in scripts %}
+  <script type='{{ script.type }}' src='{{ script.src }}'></script>
+{% endfor %}
+</head>
+
+<body class="html front not-logged-in one-sidebar sidebar-first page-node">
+
+<div id="header_wrapper">
+  <div id="inner_header_wrapper">
+
+    <header id="header" role="banner">
+      <table class="invisible"><tr class="invisible"><td class="invisible">
+      <div id="logo"><a href="{{ path('parHome') }}" title="{{ HomeDesc }}"><img src="https://static.activitymon.com/account/v1/logo.png" width="48" height="48" /></a></div>
+      <h1 id="site-title">
+        <a href='{{ path('parHome') }}' title='{{ HomeDesc }}'>{{ site.label }}</a>
+        <div id="site-description">{{ SiteDescription }}</div>
+      </h1>
+      </td><td class="headeraccount">
+{% if request.lang != 'en' %}
+        <a href="{{ path(request.content, 2) }}"><img width='12' src='https://static.activitymon.com/flags48/usa.png' />&nbsp;English</a>&nbsp;&nbsp;
+{% endif %}
+{% if request.lang != 'cs' %}
+        <a href="{{ path(request.content, 1) }}"><img width='12' src='https://static.activitymon.com/flags48/czech_republic.png' />&nbsp;Česky</a>&nbsp;&nbsp;
+{% endif %}
+{% if session.anonymous %}
+        <a href="{{ path('AccountLogin') }}">{{ Login }}</a>&nbsp;&nbsp;
+        <a href="{{ path('AccountRegistration') }}">{{ Registration }}</a>
+{% else %}
+        <a href="{{ path('Account') }}">{{ session.user }}</a>&nbsp;&nbsp;
+        <a href="{{ path('AccountLogout') }}">{{ Logout }}</a>
+{% endif %}
+    <br /><br />
+<!--      <a href='{{ path('ShopCart') }}'><img src='https://static.activitymon.com/img/cart/48.png' align='right' width='40' />
+      {{ session.carttotalvat }} {{ WithVat }}<br />
+      {{ session.carttotal }} {{ WithoutVat }}</a> -->
+      </td></tr></table>
+<!--      <div class="clear"></div> -->
+    </header>
+
+    <div class="menu_wrapper">
+      <nav id="main-menu"  role="navigation">
+        <a class="nav-toggle" href="#">Menu</a>
+        <div class="menu-navigation-container">
+          <ul class="menu">
+            <li class="first leaf"><a href="{{ path('parHome') }}" title="{{ HomeDesc }}">{{ Home }}</a></li>
+            <li class="leaf"><a href="{{ path('ActivitiesUsers') }}" title="{{ UsersDesc }}">{{ Users }}</a></li>
+            <li class="leaf"><a href="{{ path('ActivitiesApplications') }}" title="{{ ApplicationsDesc }}">{{ Applications }}</a></li>
+            <li class="leaf"><a href="{{ path('ActivitiesWebSites') }}" title="{{ WebSitesDesc }}">{{ WebSites }}</a></li>
+<!--            <li class="leaf"><a href="{{ path('Shop') }}" title="{{ ShopDesc }}">{{ Shop }}</a></li> -->
+            <li class="leaf"><a href="{{ path('DownloadResource') }}" title="{{ DownloadDesc }}">{{ Download }}</a></li>
+            <li class="leaf"><a href="{{ path('parSupport') }}" title="{{ SupportDesc }}">{{ Support }}</a></li>
+{% if session.administrator %}
+            <li class="leaf"><a href="{{ path('Accounting') }}" title="{{ AccountingDesc }}">{{ Accounting }}</a></li>
+            <li class="leaf"><a href="{{ path('AdminSummary') }}" title="{{ AdministrationDesc }}">{{ Administration }}</a></li>
+{% endif %}
+          </ul>
+          <div class="clear"></div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<div id="container">
+  <div class="content-sidebar-wrap">
+    <div id="content">
+      <section id="post-content" role="main">
+        <div class="region region-content">
+          <div id="block-system-main" class="block block-system">
+            <div class="content">
+
+              <article class="node node-page node-promoted node-teaser contextual-links-region clearfix" typeof="foaf:Document">
+
+                <!-- page content -->
+                <div class="content node-page">
+                  <div class="field field-name-body field-type-text-with-summary field-label-hidden">
+                    <div class="field-items">
+                      <div class="field-item even" property="content:encoded">
+                        <h1 class='page-title'>{{ title }}</h1>
+{{ body|raw }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ActivityMon announcements -->
+    <aside id="sidebar-first" role="complementary">
+      <div class="region region-sidebar-first">
+{% if advertisement|length > 0 %}
+        <div id="block-block-9" class="block block-block contextual-links-region">
+{{ advertisement|raw }}
+        </div>
+{% endif %}
+{% if index|length > 0 %}
+        <div id="block-block-9" class="block block-block contextual-links-region">
+{{ index|raw }}
+        </div>
+{% endif %}
+        <div id="block-block-9" class="block block-block contextual-links-region">
+{{ leftpane|raw }}
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+<!-- page footer -->
+<div id="footer">
+  <div id="footer_wrapper">
+  </div>
+  <div class="footer_credit">
+    <div class="footer_inner_credit">
+      <div id="foot">
+        <div class="region region-footer">
+          <div id="block-block-3" class="block block-block">
+            <div class="content">
+              <p></p><center><a href="http://www.rodicovska-kontrola.cz">www.Rodicovska-Kontrola.cz</a>&nbsp;&nbsp;<a href="http://www.activitymon.com">www.ActivityMon.com</a><br />
+              Copyright &copy; 2008 - 2021 ActivityMon Software, {{ FooterRights }}<br />
+              {{ FooterCookies }}</center>
+              <p align='right'>{{ version }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.gaid }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', '{{ site.gaid }}');
+</script>
+
+{% if download is defined %}
+<script type="text/javascript">
+function download(filename, text) {
+  var element = document.createElement('a');
+  element.setAttribute('href', text);
+  element.setAttribute('download', filename);
+
+  element.style.display = 'none';
+  document.body.appendChild(element);
+
+  element.click();
+
+  document.body.removeChild(element);
+}
+
+// Start file download
+download("{{ download.name }}","{{ download.url|raw }}");
+</script>
+
+{% endif %}
+</body>
+</html>

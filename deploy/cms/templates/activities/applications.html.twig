@@ -1,9 +1,12 @@
+{% extends "activities/page.html.twig" %}
 {% if session.lang == 'en' %}
 {%   set PageTitle = 'Applications' %}
 {% else %}
 {%   set PageTitle = 'Aplikace' %}
 {% endif %}
-{{ page_title(PageTitle) }}<script type="text/javascript">
+
+{% block activities %}
+{% if apps|length > 0 %}<script type="text/javascript">
 var data;
 var chart;
 
@@ -29,6 +32,20 @@ function selectHandler() {
 
 {{ chartapps.place|raw }}
 
-{% for app in apps %}
-{{ app.description }} {{ app.duration }}<br />
-{% endfor %}
+{%     for app in apps %}
+{{ app.description }} {{ (app.duration / (60*60))|number_format }}:{{ app.duration / 60 % 60 }}:{{ app.duration % 60 }}<br />
+{%     endfor %}
+{%   else %}
+{{ parent() }}
+{%   endif %}
+{% endblock %}
+
+{% block anonymous %}
+{% if session.lang == 'en' %}
+{% else %}
+<p>Na této stránce je pro uživatele naší rodičovské kontroly k dispozici seznam aplikací, používaných
+jejich dětmi za vybrané období. U používaných aplikací je k dispozici samozřejmě i délka jejich
+používání.</p>
+{% endif %}
+{{ parent() }}
+{% endblock %}

@@ -2,7 +2,7 @@
 /*
  *  Confirmation page
  *
- *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *  (c) Copyright 2019 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -10,6 +10,7 @@
 
 include_once(__DIR__ . '/page.php');
 include_once(__DIR__ . '/../../confirmation.php');
+include_once(__DIR__ . '/../../dbact.php');
 
 class PageAccountConfirmation extends PageAccount
 {
@@ -36,11 +37,17 @@ class PageAccountConfirmation extends PageAccount
 
   protected function generateBody(): string
   {
+    return $this->message;
+  }
+
+  protected function generateOutput(): void
+  {
     global $environment;
 
     // obtain type of confirmation
+    $escapedUuid = sqlEscapeString($this->uuid);
     $select = "SELECT ct.Name AS Type FROM Confirmation c LEFT OUTER JOIN ConfirmationType ct ON c.Type=ct.Id " .
-              "WHERE c.Guid=UNHEX('" . sqlEscapeString($this->uuid) . "') AND (Confirmed IS NULL)";
+              "WHERE c.Guid=0x$escapedUuid AND (Confirmed IS NULL)";
     $result = sqlSelect($select);
 
     $row = sqlFetchRow($result);
@@ -99,18 +106,72 @@ class PageAccountConfirmation extends PageAccount
         }
       }
 
+      else if ($type == 'user-child')
+      {
+        $select = "SELECT DatabaseId, HEX(UserUuid) AS UserUuid, HEX(UserMonitoredUuid) AS UserMonitoredUuid " .
+                  "FROM ConfirmationUserMonitoring " .
+                  "WHERE ConfirmationUuid=0x$escapedUuid";
+        $result = sqlSelect($select);
+        if ($row = sqlFetchRow($result))
+        {
+          $databaseid =  $row['DatabaseId'];
+          $useruuid =    $row['UserUuid'];
+          $monuseruuid = $row['UserMonitoredUuid'];
+
+          // connect to activities database
+          $dbconn = new dbact($databaseid);
+
+          // create new monitored user if needed
+          if (empty($monuseruuid))
+          {
+            $select = "SELECT Name, Domain, DisplayName FROM User WHERE Uuid=0x$useruuid";
+            $userresult = $dbconn->select($select);
+            $userrow = $dbconn->fetchrow($userresult);
+            $dbconn->freeresult($userresult);
+
+            $name =        $userrow['Name'];
+            $domain =      $userrow['Domain'];
+            $displayname = $userrow['DisplayName'];
+
+            if (empty($displayname))
+            {
+              if (!empty($domain))
+              {
+                $name = "$domain\$name";
+              }
+            }
+            else
+            {
+              $name = $displayname;
+            }
+
+            $monuseruuid = $environment->generateUuid();
+            $escapedname = sqlEscapeString($name);
+            $insert = "INSERT INTO UserMonitored (Uuid, Name) " .
+                      "VALUES(0x$monuseruuid, '$escapedname')";
+            $dbconn->execute($insert);
+          }
+
+          $update = "UPDATE User SET UserMonitoredUuid=0x$monuseruuid WHERE Uuid=0x$useruuid";
+          $dbconn->execute($update);
+
+          confirmTimestamp($this->uuid);
+        }
+        sqlFreeResult($result);
+      }
+
       // handle unknown confirmation type
       else
       {
 
       }
     }
-
-    return $this->message;
   }
 
   protected function generateArgs(array &$args): void
   {
+    $this->generateOutput();
+
     parent::generateArgs($args);
 
     if (!empty($this->url))

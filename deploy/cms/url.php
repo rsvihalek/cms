@@ -2,7 +2,7 @@
 /*
  *  URL helper functions
  *
- *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *  (c) Copyright 2019 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -58,22 +58,15 @@ function urlGetSiteHash($site)
   return $hash;
 }
 
-/*function urlUrl($fullurl)
-{
-  $url = parse_url($fullurl);
-
-  $schemeid = urlScheme($url['scheme']);
-  $siteid =   urlSite($url['host']);
-
-  return $urlid;
-}*/
-
 function urlSite($url)
 {
   // obtain host component of the URL
   $components = parse_url($url);
-  $site = $components['host'];
-  if (empty($site))
+  if (array_key_exists('host', $components))
+  {
+    $site = $components['host'];
+  }
+  else
   {
     $components = parse_url("http://" . $url);
     $site = $components['host'];
@@ -120,39 +113,13 @@ function urlSites($site)
   return $sites;
 }
 
-function urlCategorize($url)
+function urlCategorize($url): array
 {
   // obtain all sites
   $site = urlSite($url);
-  $sites = urlSites($site);
-
-  $i = 0;
-  $dns = $sites[$i++];
-  $ret['Site'] = $dns;
-  do {
-    logDebug($dns);
-    $sitehash = sha1($dns);
-    $select = "SELECT CategoryId FROM Site WHERE Hash=UNHEX('" . $sitehash . "')";
-    $result = sqlSelect($select);
-    $row = sqlFetchRow($result);
-    sqlFreeResult($result);
-
-    if (!empty($row))
-    {
-      $ret['Site'] = $dns;
-//      $row['SiteHash'] = $sitehash;
-      $ret['CategoryId'] = $row['CategoryId'];
-      break;
-    }
-
-    $dns = $sites[$i++];
-  } while (!empty($dns));
-
-  $sitehash = sha1($ret['Site']);
-  $ret['SiteHash'] = $sitehash;
-
+  return siteCategorize($site);
   // TODO: use INSERT OR UPDATE
-  $hash = sha1($url);
+/*  $hash = sha1($url);
   $select = "SELECT HEX(Hash) FROM UrlUnknown WHERE Hash=UNHEX('" . $hash . "')";
   $result = sqlSelect($select);
   $row = sqlFetchRow($result);
@@ -167,7 +134,40 @@ function urlCategorize($url)
               "UNHEX('" . $sitehash . "'), " .
               "'" . sqlEscapeString($url) . "')";
     sqlExecute($insert);
-  }
+  }*/
+}
+function siteCategorize($site): array
+{
+  $sites = urlSites($site);
+
+  $i = 0;
+  $ret['Site'] = $sites[$i];
+  $ret['CategoryId'] = null;
+  do {
+    $dns = $sites[$i++];
+    logDebug($dns);
+
+    $sitehash = sha1($dns);
+    $select = "SELECT Id, CategoryId FROM Site WHERE Hash=0x$sitehash";
+    $result = sqlSelect($select);
+    $row = sqlFetchRow($result);
+    sqlFreeResult($result);
+
+    if (!empty($row))
+    {
+      $ret['Site'] = $dns;
+     // $row['SiteHash'] = $sitehash;
+      $ret['CategoryId'] = $row['CategoryId'];
+      $ret['SiteId'] = $row['Id'];
+      break;
+    }
+
+  } while ($i < count($sites));
+
+  $sitehash = sha1($ret['Site']);
+  $ret['SiteHash'] = $sitehash;
+
+  urlGetSiteHash($sites[0]);
 
   return $ret;
 }

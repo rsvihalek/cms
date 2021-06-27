@@ -2,7 +2,7 @@
 /*
  *  Activities settings page
  *
- *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *  (c) Copyright 2019 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -10,7 +10,7 @@
 
 include_once(__DIR__ . '/page.php');
 
-class frontendActivitiesSettings extends frontendActivitiesPage
+class PageActivitiesSettings extends PageActivities
 {
   protected function generateActivitiesBody(): string
   {
@@ -34,5 +34,5 @@ class frontendActivitiesSettings extends frontendActivitiesPage
     return $this->renderTemplate('activities/settings.html.twig', $args);
   }
 }
-$page = new frontendActivitiesSettings();
+$page = new PageActivitiesSettings();
 ?>

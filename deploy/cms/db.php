@@ -2,7 +2,7 @@
 /*
  *  Database connection encapsulation
  *
- *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *  (c) Copyright 2019 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -32,6 +32,11 @@ class dbconn
     }
   }
 
+  public function isValid(): bool
+  {
+    return $this->dbconn != null;
+  }
+
   protected function createConnection($dbcredentials)
   {
     $host =     $dbcredentials['host'];
@@ -43,7 +48,7 @@ class dbconn
     $this->dbconn = mysqli_connect($host, $user, $password, $database);
     if (!$this->dbconn)
     {
-      logError('Unable to create database connection (host=' . $host . ', user=' . $user . ', password=' . $password . ', database=' . $database . ')');
+      logError("Unable to create database connection (host=$host, user=$user, password=$password, database=$database)");
       return;
     }
 
@@ -65,9 +70,11 @@ class dbconn
 
   protected function dumpError($sql)
   {
-    $error = 'Error (' . mysqli_errno($this->dbconn) . "): " . mysqli_error($this->dbconn);
-    logCritical('SQL statement execution failed: ' . $sql);
-    logCritical($error);
+    $errno = mysqli_errno($this->dbconn);
+    $error = mysqli_error($this->dbconn);
+
+    logCritical("SQL statement execution failed: $sql");
+    logCritical("Error ($errno): $error");
   }
 
   protected function errorHandler($sql)

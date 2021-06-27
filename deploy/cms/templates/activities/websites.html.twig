@@ -1,9 +1,15 @@
+{% extends "activities/page.html.twig" %}
 {% if session.lang == 'en' %}
 {%   set PageTitle = 'Websites' %}
+{%   set NoWebs = 'No web sites were visited with the supported browsers' %}
 {% else %}
 {%   set PageTitle = 'Webové stránky' %}
+{%   set NoWebs = 'Nebyly navštíveny žádné webové stránky některým z podporovaných prohlížečů' %}
 {% endif %}
-{{ page_title(PageTitle) }}<script type="text/javascript">
+
+{% block activities %}
+{%   if sites|length > 0 %}
+<script type="text/javascript">
 var data;
 var chart;
 
@@ -29,6 +35,20 @@ function selectHandler() {
 
 {{ chartsites.place|raw }}
 
-{% for site in sites %}
-<a target='_blank' href='http://{{ site.url }}'>{{ site.url }}</a> {{ site.duration }}<br />
-{% endfor %}
+{%     for site in sites %}
+<a target='_blank' href='http://{{ site.url }}'>{{ site.url }}</a> {{ (site.duration / (60*60))|number_format }}:{{ site.duration / 60 % 60 }}:{{ site.duration % 60 }}<br />
+{%     endfor %}
+{%   else %}
+{{ NoWebs }}
+{%   endif %}
+{% endblock %}
+
+{% block anonymous %}
+{% if session.lang == 'en' %}
+{% else %}
+<p>Uživatelé naší rodičovské kontroly na této stránce naleznou seznam webů, které jejich děti za
+vybrané období navštívily prostřednictvím podporovaných prohlížečů. U navštívených webů je k dispozici
+samozřejmě i délka jejich prohlížení.</p>
+{% endif %}
+{{ parent() }}
+{% endblock %}

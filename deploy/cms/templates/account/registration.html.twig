@@ -1,15 +1,7 @@
 {% if session.lang == 'en' %}
 {%   set PageTitle = 'Create Account' %}
-{%   set LoginName = 'Login Name (E-mail Address)' %}
-{%   set Password = 'Password' %}
-{%   set Password2 = 'Password again' %}
-{%   set Register = 'Register Account' %}
 {% else %}
 {%   set PageTitle = 'Vytvořit účet' %}
-{%   set LoginName = 'Přihlašovací jméno (e-mailová adresa)' %}
-{%   set Password = 'Heslo' %}
-{%   set Password2 = 'Heslo znovu' %}
-{%   set Register = 'Vytvořit účet' %}
 {% endif %}
 {{ page_title(PageTitle) }}{% if email|length > 0 %}
 {% if session.lang == 'en' %}
@@ -22,17 +14,6 @@
 <p>Doručení potvrzovacího mailu může trvat několik minut. Pokud potvrzovací e-mail nedostanete po delší dobu zkuste si také zkontrolovat složku nevyžádané pošty.</p>
 {% endif %}
 {% else %}
-<form action='{{ path('AccountRegistration') }}' method='post'>
-  <input type="hidden" name="action" id="action" value="register" />
+{% include 'form-registration.html.twig' %}
 
-  <table class="invisible">
-    <tr class="invisible"><td class="invisible"><table class="invisible">
-      <tr class="invisible"><td class="invisible">{{ LoginName }}:</td><td class="invisible"><input type="text" name="user" /></td></tr>
-      <tr class="invisible"><td class="invisible">{{ Password }}:</td><td class="invisible"><input type="password" name="password" /></td></tr>
-      <tr class="invisible"><td class="invisible">{{ Password2 }}:</td><td class="invisible"><input type="password" name="password2" /></td></tr>
-    </table></td></tr>
-
-    <tr><td class="invisible"><input type="submit" value="{{ Register }}" /></td></tr>
-  </table>
-</form>
 {% endif %}

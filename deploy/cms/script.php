@@ -116,7 +116,6 @@ class Script extends ScriptOutput
       else
       {
         $site['id'] =           $row['Id'];
-        //$site['dns'] =          $host;
         $site['hash'] =         $row['Hash'];
         $site['label'] =        $row['Label'];
         $site['deflangid'] =    $row['DefaultLanguageId'];

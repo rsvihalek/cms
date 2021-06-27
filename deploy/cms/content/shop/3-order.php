@@ -33,9 +33,11 @@ class PageShopOrder extends PageShopBase
     $this->texts['IssueDate'] = '';
 //    'VatDate'         => '',
     $this->texts['ExpireDate'] = '';
+
+    $this->templateName = 'shop/3-order.html.twig';
   }
 
-  protected function generateBody(): string
+  protected function generateArgs(array &$args): void
   {
     global $account;
     global $cart;
@@ -46,7 +48,7 @@ class PageShopOrder extends PageShopBase
     if ($cart->isEmpty())
     {
       // TODO: show some error message
-      return '';
+      return;
     }
 
     // create purchase record
@@ -189,13 +191,12 @@ class PageShopOrder extends PageShopBase
       'url' =>       $url
     ];
 
-    $args = [
-      'invoice' =>  $invoiceArg,
-      'issuer' =>   $issuer,
-      'receiver' => $invoice->receiver
-    ];
+    // call parent implementation
+    parent::generateArgs($args);
 
-    return $this->renderTemplate('shop/3-order.html.twig', $args);
+    $args['invoice'] =  $invoiceArg;
+    $args['issuer'] =   $issuer;
+    $args['receiver'] = $invoice->receiver;
   }
 
   private function subjectBilling(int $accountId): array

@@ -1,0 +1,57 @@
+{% if session.lang == 'en' %}
+{%   set NoData = 'No data available yet' %}
+{%   set NewUsers = 'New Users Found' %}
+{%   set ConfirmChild = 'Confirm Monitoring' %}
+{% else %}
+{%   set NoData = 'Zatím nejsou dostupná žádná data' %}
+{%   set NewUsers = 'Nově nalezení uživatelé' %}
+{%   set ConfirmChild = 'Potvrdit sledování aktivit' %}
+{% endif %}
+{{ page_title(PageTitle) }}{% if session.anonymous %}
+{% block anonymous %}
+{% if session.lang == 'en' %}
+{% else %}
+<p>Získané aktivity je možné zobrazit pouze po přihlášení se k danému účtu:</p>
+{% endif %}
+{% include 'form-login.html.twig' %}
+
+{% if session.lang == 'en' %}
+{% else %}
+<p>Pokud ještě nemáte účet a chtěli byste mít přehled o aktivitách vašich ratolestí na počítači, pak si účet můžete si zdarma zřídit. Stačí pouze zadat vaši platnou e-mailovou adresu a vybrat si heslo pro váš nový účet:</p>
+{% endif %}
+{% include 'form-registration.html.twig' %}
+{% endblock %}
+{% elseif status == 0 %}
+{% block nosubscription %}
+{% if session.lang == 'en' %}
+{% else %}
+<p>V tuto chvíli nemáte žádné aktivní předplatné, ale to je možné snadno napravit - pro získání
+testovacího předplatného zdarma klepněte <a href='{{ path('parSubscriptionBeta') }}'>sem</a>.</p>
+{% endif %}
+{% endblock %}
+{% elseif status == 1 %}
+{% block noactivation %}
+{% if session.lang == 'en' %}
+{% else %}
+<p>Nemáte zatím aktivované žádné monitorovací jádro na počítači, kde chcete dohlížet na aktivity dětí.
+<a href='{{ path('DownloadResource') }}'>Stáhněte si instalační balík</a>, dle instrukcí jej nainstalujte a
+pro jeho aktivaci použijte vaše přihlašovací údaje k účtu.</p>
+{% endif %}
+{% endblock %}
+{% elseif status == 2 %}
+{% block nousers %}
+<p>Zatím nemáte u žádného uživatele povoleno sledování jeho aktivit. Potvrďte u některého z uživatelů, že se jedná o vaše dítě nebo jste jeho zákonným zástupcem a aktivity daného uživatele vám budou zobrazeny.</p>
+{%   if newusers|length > 0 %}
+{%     block newusers %}
+{{ NewUsers }}<br />
+{%     for user in newusers %}
+<form action='{{ path('parUserMonitoring') }}/{{ user.uuid|lower }}' method='GET'>
+  {{ user.domain }}\{{ user.name }}<input type='submit' value='{{ ConfirmChild }}'/>
+</form><br />
+{%     endfor %}
+{%     endblock %}
+{%   endif %}
+{% endblock %}
+{% elseif status == 10 %}
+{% block activities %}{{ NoData }}{% endblock %}
+{% endif %}

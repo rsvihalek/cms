@@ -2,7 +2,7 @@
 /*
  *  Remove item from the cart action
  *
- *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *  (c) Copyright 2019 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -24,7 +24,7 @@ class PageShopCartRemove extends PageShopCart
     $this->itemuuid = $parameters[0];
   }
 
-  protected function generateBody(): string
+  protected function generateArgs(array &$args): void
   {
     global $cart;
 
@@ -32,7 +32,7 @@ class PageShopCartRemove extends PageShopCart
     $cart->removeItem($this->itemuuid);
     // TODO: generate action result
 
-    return parent::generateBody();
+    parent::generateArgs($args);
   }
 }
 $page = new PageShopCartRemove($parameters);

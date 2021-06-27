@@ -1,31 +1,10 @@
 {% if session.lang == 'en' %}
 {%   set PageTitle = 'Login' %}
-{%   set LoginName = 'Login Name (E-mail Address)' %}
-{%   set Password = 'Password' %}
-{%   set Login = 'Login' %}
 {% else %}
 {%   set PageTitle = 'Přihlášení' %}
-{%   set LoginName = 'Přihlašovací jméno (e-mailová adresa)' %}
-{%   set Password = 'Heslo' %}
-{%   set Login = 'Přihlásit se' %}
 {% endif %}
-{{ page_title(PageTitle) }}<table class="invisible">
-  <tr class="invisible">
-    <td class="invisible"><img src="{{STATIC_ROOT}}login.png" width="92" height="92" /></td>
-    <td class="invisible">
-      <form action="{{ path('AccountLogin') }}" method="post">
-        <input type="hidden" id="action" name="action" value="login" />
-        <table class="invisible">
-          <tr class="invisible"><td class="invisible"><table class="invisible">
-            <tr><td class="invisible">{{ LoginName }}:</td><td class="invisible"><input type="email" name="user" /></td></tr>
-            <tr><td class="invisible">{{ Password }}:</td><td class="invisible"><input type="password" name="password" /></td></tr>
-          </table></td></tr>
-          <tr class="invisible"><td class="invisible"><input type="submit" value="{{ Login }}" /></td></tr>
-        </table>
-      </form>
-    </td>
-  </tr>
-</table>
+{{ page_title(PageTitle) }}{% include 'form-login.html.twig' %}
+
 {% if session.lang == 'en' %}
 Do not have an account? <a href='{{ path('AccountRegistration') }}'>Create it</a>, it is free.<br />
 Forgot your password? <a href='{{ path('AccountPasswordReset') }}'>Try to reset it</a>.<br />

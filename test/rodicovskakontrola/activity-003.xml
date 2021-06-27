@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<Activities version="0">
+ <Device fp="D79BA4FB9CC83CD5213F1ECCDE95ADBEB814F7AE" type="computer">
+  <Cpu number="1">
+   <Name>CPU name</Name>
+   <Identifier>CPU identifier</Identifier>
+  </Cpu>
+  <Cpu number="2">
+   <Name>CPU name</Name>
+   <Identifier>CPU identifier</Identifier>
+  </Cpu>
+ </Device>
+ <Service computer="COMPUTER" domain="DOMAIN" fp="D79BA4FB9CC83CD5213F1ECCDE95ADBEB814F7AE" guid="8911f4e4df24401a96749200ae4a3c1f" installation="71181459189444379c35a147b22db54b" os="win,x64,wrk,10,0,19043" version="2.2.0.176" />
+ <ServiceBlock guid="837bb03717c44c41b8241c59da91779e" service="8911f4e4df24401a96749200ae4a3c1f" started="2021-05-04 23:43:14.000" startevnt="1" stopevnt="0" stopped="2021-05-05 00:05:02.000" />
+ <User domain="ACTMON" name="svihalek" uuid="302632eb29c24f919a034830afaa6e5a">
+  <SidSha1Hash>D747F63AB88267F161F0CC89EC2A8E8F51000593</SidSha1Hash>
+  <DisplayName>Roman Svihalek</DisplayName>
+ </User>
+ <Session service="8911f4e4df24401a96749200ae4a3c1f" user="302632eb29c24f919a034830afaa6e5a" uuid="5ff6504d6c034c369ac1781619adcb6d" />
+ <SessionBlock guid="7cf7ce50a3d841a7a90345ee06200de0" session="5ff6504d6c034c369ac1781619adcb6d" started="2021-05-04 23:44:14.000" startevnt="12" stopevnt="0" stopped="2021-05-05 00:05:02.000" />
+ <Module guid="00000000000000000300000000000000" size="0">
+  <Path>C:\Program Files\Google\chrome.exe</Path>
+  <Description>Google Chrome</Description>
+ </Module>
+ <UsageApp date="2021-5-4" duration="886000" module="00000000000000000300000000000000" user="302632eb29c24f919a034830afaa6e5a" />
+ <UsageApp date="2021-5-5" duration="120000" module="00000000000000000300000000000000" user="302632eb29c24f919a034830afaa6e5a" />
+ <UsageSite date="2021-5-4" duration="345000" site="idnes.cz" user="302632eb29c24f919a034830afaa6e5a" />
+ <UsageSite date="2021-5-5" duration="120000" site="idnes.cz" user="302632eb29c24f919a034830afaa6e5a" />
+</Activities>

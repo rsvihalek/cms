@@ -65,8 +65,6 @@ def Invoke(dbConnectionInfo, setupDb, tests):
         'go',
         'update',
         'rodicovskakontrola',
-        'activities',
-        'cloud',
         'networica',
         'emulatorica',
     ]

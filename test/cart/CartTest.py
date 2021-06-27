@@ -20,7 +20,7 @@ class CartTest(PhpTest):
         # try to remove unknown item from the non-existing cart
         self.RemoveFromCart(
             cartItemUuid='481959b7c7f14b8ebe03dc2e45aca287',
-            subDirectory='remove_unknown'
+            subDirectory='remove-unknown'
         )
 
         # test cart item removal

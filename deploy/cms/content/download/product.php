@@ -97,7 +97,7 @@ class PageDownloadProduct extends PageDownloadBase
     sqlFreeResult($result);
 
     $this->download = [
-      'name' => 'Setup.exe', // TODO: replace wwith real file name
+      'name' => 'Setup.exe', // TODO: replace with real file name
       'url' =>  $row['SetupUrl']
     ];
 

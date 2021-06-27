@@ -24,8 +24,7 @@ function frontendNews($visibility, $langid)
   $result = sqlSelect($select);
  
   $block = '';
-  $row = sqlFetchRow($result);
-  while (!empty($row))
+  while ($row = sqlFetchRow($result))
   {
     // retrieve announcement data
     $date = $row['Created'];
@@ -34,8 +33,6 @@ function frontendNews($visibility, $langid)
     $created = frontendDate($date, $langid);
 
     $block .= "<p>$created $text</p>" . PHP_EOL;
-
-    $row = sqlFetchRow($result);
   }
   sqlFreeResult($result);
 

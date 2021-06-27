@@ -61,4 +61,51 @@ function confirmTimestamp($confirmation)
             "WHERE Guid=UNHEX('" . $confirmation . "') AND (Confirmed IS NULL)";
   sqlExecute($update);
 }
+
+function confirmUserMonitoring($databaseid, $useruuid, $monuseruuid)
+{
+  global $account;
+  global $environment;
+  global $request;
+  global $session;
+
+  $uuid = $environment->generateUuid();
+
+  $email = $account['email'];
+  $to = [
+    $email => $email
+  ];
+
+  // prepare e-mail arguments
+  $args = [
+    'confirmationuuid' => $uuid,
+    'email' =>            $email
+  ];
+
+  // send e-mail to the user
+  $mailtemplate = 'MailConfirmUser';
+  $mailid = mailSendTemplate($to, $mailtemplate, $session['langid'], $args);
+
+  // create generic confirmation record
+  $type = 4;
+  $insert = "INSERT INTO Confirmation (Guid, Type, RemoteAddrId, MailSentId) " .
+            "VALUES (0x$uuid, $type, " .
+            $request['remoteaddrid'] . ", $mailid)";
+  sqlExecute($insert);
+
+  // create user monitoring confirmation record
+  if (empty($monuseruuid))
+  {
+    $monuseruuid = 'NULL';
+  }
+  else
+  {
+    $monuseruuid = "0x$monuserruuid";
+  }
+  $insert = "INSERT INTO ConfirmationUserMonitoring (ConfirmationUuid, DatabaseId, UserUuid, UserMonitoredUuid) " .
+            "VALUES (0x$uuid, $databaseid, 0x$useruuid, $monuseruuid)";
+  sqlExecute($insert);
+
+  return $uuid;
+}
 ?>

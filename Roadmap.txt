@@ -1,1 +1,0 @@
-DatabaseId do Account tabulky, odstranit ze Subscription

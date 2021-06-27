@@ -2,7 +2,7 @@
 /*
  *  User session
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -55,12 +55,11 @@ function sessionUpdate($sessionid)
   $sessionValidUntil = $environment->getCurrentDateTime();
   $sessionValidUntil->sub(new DateInterval('PT2H'));
   $select = sprintf("SELECT au.Id AS UserId, au.Login AS User, ra.IpAddress AS RemoteAddr, aus.LanguageId AS LanguageId, " .
-                    "l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, HEX(aus.CartUuid) AS CartUuid " .
+                    "l.Name AS Language, a.Id AS AccountId, a.Administrator, a.DatabaseId, a.Email, HEX(aus.CartUuid) AS CartUuid " .
                     "FROM AccountUserSession aus LEFT OUTER JOIN AccountUser au ON aus.AccountUserId=au.Id " .
                     "LEFT OUTER JOIN Account a ON au.AccountId=a.Id " .
                     "LEFT OUTER JOIN Language l ON aus.LanguageId=l.Id " .
                     "LEFT OUTER JOIN RemoteAddr ra ON aus.RemoteAddrId=ra.Id " .
-                    //"LEFT OUTER JOIN ShopList sl ON aus.CartUuid=sl.Uuid " .
                     "WHERE aus.Guid=0x%s AND LastAccess>='%s'",
                     $sessionid,
                     $sessionValidUntil->format('Y-m-d H:i:s'));
@@ -69,6 +68,7 @@ function sessionUpdate($sessionid)
   sqlFreeResult($result);
   if (empty($row))
   {
+    //logWarning("Session $sessionid not found");
     return false;
   }
 
@@ -80,6 +80,7 @@ function sessionUpdate($sessionid)
   $lang =          $row['Language'];
   $accountid =     $row['AccountId'];
   $administrator = $row['Administrator'];
+  $email =         $row['Email'];
   $cartuuid =      $row['CartUuid'];
   $dbid =          $row['DatabaseId'];
 
@@ -105,6 +106,7 @@ function sessionUpdate($sessionid)
     $account['id'] = null;
     $account['administrator'] = false;
     $account['dbid'] = null;
+    $account['email'] = null;
   }
   else
   {
@@ -114,6 +116,7 @@ function sessionUpdate($sessionid)
     $account['id'] = $accountid;
     $account['administrator'] = $administrator;
     $account['dbid'] = $dbid;
+    $account['email'] = $email;
   }
 
   return true;
@@ -152,7 +155,7 @@ function sessionLoginMd5($user, $pswdmd5)
       // set user id into the current session
       $sessionid = $session['id'];
       $update = "UPDATE AccountUserSession SET AccountUserId=" . $userid . ", LanguageId=" . $langid . " " .
-                "WHERE Guid=UNHEX('" . $sessionid . "')";
+                "WHERE Guid=0x$sessionid";
       sqlExecute($update);
 
       sessionUpdate($sessionid);
@@ -160,12 +163,12 @@ function sessionLoginMd5($user, $pswdmd5)
     }
     else
     {
-      logInformation('Invalid password password for user name ' . $user);
+      logInformation("Invalid password password for user name $user");
     }
   }
   else
   {
-    logInformation('Unable to login, unknown user name: ' . $user);
+    logInformation("Unable to login, unknown user name: $user");
   }
   sqlFreeResult($result);
 

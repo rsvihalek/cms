@@ -47,15 +47,10 @@ class dbact extends dbconn
     return !empty($row);
   }
 
-  public function updateApplicationUsage($accountid)
+/*  public function updateApplicationUsage($accountid)
   {
     $execute = "CALL updateApplicationUsage(" . $accountid . ")";
     $result = $this->execute($execute);
-/*    if (!empty($result))
-    {
-      $row = $this->fetchRow($result);
-      $this->freeResult($result);
-    }*/
-  }
+  }*/
 }
 ?>

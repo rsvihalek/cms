@@ -2,7 +2,7 @@
 /*
  *  Account logout page
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -24,11 +24,15 @@ class PageAccountLogout extends PageAccountLogin
     return $this->texts['LoginTitle'];
   }
 
-  protected function generateAccountBody(): string
+  protected function generateArgs(array &$args): void
   {
-    sessionLogout();
+    if (!sessionIsAnonymous())
+    {
+      sessionLogout();
+    }
 
-    return $this->loginForm();
+    // call parent implementation
+    parent::generateArgs($args);
   }
 }
 $page = new PageAccountLogout();

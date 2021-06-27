@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<Activities version="0">
+ <Device fp="D79BA4FB9CC83CD5213F1ECCDE95ADBEB814F7AE" type="computer">
+  <Cpu number="1">
+   <Name>Intel(R) Core(TM) i7-10875H CPU @ 2.30GHz</Name>
+   <Identifier>Intel64 Family 6 Model 165 Stepping 2</Identifier>
+  </Cpu>
+  <Cpu number="2">
+   <Name>Intel(R) Core(TM) i7-10875H CPU @ 2.30GHz</Name>
+   <Identifier>Intel64 Family 6 Model 165 Stepping 2</Identifier>
+  </Cpu>
+ </Device>
+ <Service computer="DESKTOP-M0V8HS9" domain="WORKGROUP" fp="D79BA4FB9CC83CD5213F1ECCDE95ADBEB814F7AE" guid="c50a205f16cc45538086deef6962d39e" installation="96f1c5404bb24ae78f268d23167d98dd" os="win,x64,wrk,10,0,19042" version="2.2.0.177" />
+ <ServiceBlock guid="fb6fc9b9a7164ea99b710840a9040ed1" service="c50a205f16cc45538086deef6962d39e" started="2021-05-04 10:48:36.531" startevnt="1" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Session domain="DESKTOP-M0V8HS9" guid="2f1c57c174724c568d2da14a678a76ae" id="2" service="c50a205f16cc45538086deef6962d39e" user="sviha" />
+ <SessionBlock guid="e433c052cce1473bbe1a0d42b7d34dfa" session="2f1c57c174724c568d2da14a678a76ae" started="2021-05-04 10:48:36.531" startevnt="1" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Module filever="90.0.90.0" guid="00000000000000000900000000000000" prodver="90.0.4430.93" size="2396264">
+  <Path>C:\Program Files\Google\Chrome\Application\chrome.exe</Path>
+  <Description>Google Chrome</Description>
+ </Module>
+ <Process guid="c24dcdb60ea445df957fdcd06b2b0c8a" id="7752" module="00000000000000000900000000000000" service="c50a205f16cc45538086deef6962d39e" session="2f1c57c174724c568d2da14a678a76ae" started="2021-05-04 10:50:41.570" startevnt="1" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Window guid="e9553f65fc39408ea9fac9b9d3877d0f" process="c24dcdb60ea445df957fdcd06b2b0c8a" started="2021-05-04 11:31:52.032" startevnt="0" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Caption timestamp="2021-05-04 11:31:52.032" window="e9553f65fc39408ea9fac9b9d3877d0f">www.google.com wants to</Caption>
+ <Module filever="10.0.10.0" guid="00000000000000000b00000000000000" prodver="10.0.19041.964" size="3347256">
+  <Path>C:\Windows\SystemApps\Microsoft.Windows.Search_cw5n1h2txyewy\SearchApp.exe</Path>
+  <Description>Search application</Description>
+ </Module>
+ <Process guid="f3783c5174fb44f8af71fb10b47898cc" id="6568" module="00000000000000000b00000000000000" service="c50a205f16cc45538086deef6962d39e" session="2f1c57c174724c568d2da14a678a76ae" started="2021-05-04 11:33:56.897" startevnt="1" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Window guid="63d3acf3450042bd818291be672b0222" process="f3783c5174fb44f8af71fb10b47898cc" started="2021-05-04 11:33:56.897" startevnt="0" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Caption timestamp="2021-05-04 11:33:56.897" window="63d3acf3450042bd818291be672b0222">Search</Caption>
+ <Module guid="00000000000000000c00000000000000" size="793416">
+  <Path>C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe</Path>
+  <Description />
+ </Module>
+ <Process guid="64d07a7e6e764aea90a8782fef2df1d7" id="3164" module="00000000000000000c00000000000000" service="c50a205f16cc45538086deef6962d39e" session="2f1c57c174724c568d2da14a678a76ae" started="2021-05-04 11:33:58.890" startevnt="1" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Window guid="fdd3c458b7cd4654babe919335e67194" process="64d07a7e6e764aea90a8782fef2df1d7" started="2021-05-04 11:33:58.890" startevnt="0" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Caption timestamp="2021-05-04 11:33:58.890" window="fdd3c458b7cd4654babe919335e67194">Start</Caption>
+ <Module filever="10.0.10.0" guid="00000000000000000a00000000000000" prodver="10.0.19041.746" size="0">
+  <Path>C:\Windows\System32\ApplicationFrameHost.exe</Path>
+  <Description>Application Frame Host</Description>
+ </Module>
+ <Process guid="21744a30a0a2403585da8e7293136816" id="7812" module="00000000000000000a00000000000000" service="c50a205f16cc45538086deef6962d39e" session="2f1c57c174724c568d2da14a678a76ae" started="2021-05-04 11:04:07.898" startevnt="1" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Window guid="7cbdfc528ff04919a028241776ff3352" process="21744a30a0a2403585da8e7293136816" started="2021-05-04 11:33:59.890" startevnt="0" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Caption timestamp="2021-05-04 11:33:59.890" window="7cbdfc528ff04919a028241776ff3352">Počasí</Caption>
+ <Module filever="4.46.4.46" guid="00000000000000000d00000000000000" prodver="4.46.2104.22001" size="20480">
+  <Path>C:\Program Files\WindowsApps\Microsoft.BingWeather_4.46.31121.0_x64__8wekyb3d8bbwe\Microsoft.Msn.Weather.exe</Path>
+  <Description />
+ </Module>
+ <Process guid="5d1e4fd91803487a9578cd0679b3bce8" id="10048" module="00000000000000000d00000000000000" service="c50a205f16cc45538086deef6962d39e" session="2f1c57c174724c568d2da14a678a76ae" started="2021-05-04 11:34:10.926" startevnt="1" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Window guid="c2db6cc7450645faa3188fce9615879f" process="5d1e4fd91803487a9578cd0679b3bce8" started="2021-05-04 11:34:10.926" startevnt="0" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Caption timestamp="2021-05-04 11:34:10.926" window="c2db6cc7450645faa3188fce9615879f">Podmínky použití</Caption>
+ <Window guid="4fe30d2b670b42c5a3f981183b93e952" process="21744a30a0a2403585da8e7293136816" started="2021-05-04 11:34:23.026" startevnt="0" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Caption timestamp="2021-05-04 11:34:23.026" window="4fe30d2b670b42c5a3f981183b93e952">Microsoft Solitaire Collection</Caption>
+ <Window guid="a4c0c28b5d084c66b4bfc0342e163ffa" process="21744a30a0a2403585da8e7293136816" started="2021-05-04 11:36:31.649" startevnt="0" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Caption timestamp="2021-05-04 11:36:31.649" window="a4c0c28b5d084c66b4bfc0342e163ffa">Microsoft Store</Caption>
+ <Module filever="10.0.10.0" guid="00000000000000000300000000000000" prodver="10.0.19041.1" size="165888">
+  <Path>C:\Windows\System32\notepad.exe</Path>
+  <Description>Notepad</Description>
+ </Module>
+ <Process guid="484a9fb2cc0b44a780178bffcf48c8ac" id="6980" module="00000000000000000300000000000000" service="c50a205f16cc45538086deef6962d39e" session="2f1c57c174724c568d2da14a678a76ae" started="2021-05-04 11:05:09.233" startevnt="1" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Window guid="70bef30d8c0e4fa588eceacd7f67bff3" process="484a9fb2cc0b44a780178bffcf48c8ac" started="2021-05-04 11:05:09.233" startevnt="0" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Focus guid="cc9380f5fa334c769464849847894718" started="2021-05-04 11:05:09.233" stopped="2021-05-04 11:30:19.442" window="70bef30d8c0e4fa588eceacd7f67bff3" />
+ <Module filever="90.0.90.0" guid="00000000000000000400000000000000" prodver="90.0.818.51" size="3323272">
+  <Path>C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe</Path>
+  <Description>Microsoft Edge</Description>
+ </Module>
+ <Process guid="290bcb76fd9c4d748ffc180a9231d32a" id="10980" module="00000000000000000400000000000000" service="c50a205f16cc45538086deef6962d39e" session="2f1c57c174724c568d2da14a678a76ae" started="2021-05-04 10:49:20.427" startevnt="1" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Window guid="15a8f83a618e49419acdf73d5dfa201c" process="290bcb76fd9c4d748ffc180a9231d32a" started="2021-05-04 10:49:20.427" startevnt="0" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Focus guid="f194afe8e1f44aae90b7690118a5883b" started="2021-05-04 11:30:19.442" stopped="2021-05-04 11:30:22.468" window="15a8f83a618e49419acdf73d5dfa201c" />
+ <Window guid="ac89b48d3918406cbd62d164a7463a77" process="c24dcdb60ea445df957fdcd06b2b0c8a" started="2021-05-04 10:50:41.570" startevnt="0" stopevnt="0" stopped="2021-05-04 11:38:41.554" />
+ <Focus guid="de7da3bcdd0d404ebc36dcc1a405621f" started="2021-05-04 11:30:22.468" stopped="2021-05-04 11:31:52.032" window="ac89b48d3918406cbd62d164a7463a77" />
+ <Focus guid="eee6e79428234c72b91df89871e26569" started="2021-05-04 11:31:52.032" stopped="2021-05-04 11:31:54.040" window="e9553f65fc39408ea9fac9b9d3877d0f" />
+ <Focus guid="8eb49ce747b1445db175255ac5664e77" started="2021-05-04 11:31:54.040" stopped="2021-05-04 11:33:54.897" window="ac89b48d3918406cbd62d164a7463a77" />
+ <Focus guid="ed545fe25496450283c708d46fa2bbc0" started="2021-05-04 11:33:54.897" stopped="2021-05-04 11:33:56.897" window="70bef30d8c0e4fa588eceacd7f67bff3" />
+ <Focus guid="4df651a90f3943188858223849df9a3c" started="2021-05-04 11:33:56.897" stopped="2021-05-04 11:33:58.890" window="63d3acf3450042bd818291be672b0222" />
+ <Focus guid="3cf4fc93f31c4b989ff618faa96f2dfe" started="2021-05-04 11:33:58.890" stopped="2021-05-04 11:33:59.890" window="fdd3c458b7cd4654babe919335e67194" />
+ <Focus guid="38bf19d6bae04b5587e511b55d651284" started="2021-05-04 11:33:59.890" stopped="2021-05-04 11:34:10.926" window="7cbdfc528ff04919a028241776ff3352" />
+ <Focus guid="dc2bbe7683de445991ee08010e205711" started="2021-05-04 11:34:10.926" stopped="2021-05-04 11:34:15.970" window="c2db6cc7450645faa3188fce9615879f" />
+ <Focus guid="550ac1da55d347f1877dd8095fe089df" started="2021-05-04 11:34:15.970" stopped="2021-05-04 11:34:23.026" window="63d3acf3450042bd818291be672b0222" />
+ <Focus guid="b46acb320a62489483da45204170d0a1" started="2021-05-04 11:34:23.026" stopped="2021-05-04 11:35:43.443" window="4fe30d2b670b42c5a3f981183b93e952" />
+ <Focus guid="11775acd7a684cb19a7450f9e2c43504" started="2021-05-04 11:35:43.443" stopped="2021-05-04 11:36:09.550" window="63d3acf3450042bd818291be672b0222" />
+ <Focus guid="c7936fb3e4ac413bb08328391e58ba3b" started="2021-05-04 11:36:09.550" stopped="2021-05-04 11:36:15.563" window="15a8f83a618e49419acdf73d5dfa201c" />
+ <Focus guid="694b7f72b04b4c55980e3e15aca76412" started="2021-05-04 11:36:15.563" stopped="2021-05-04 11:36:18.590" window="4fe30d2b670b42c5a3f981183b93e952" />
+ <Focus guid="f6d21328e0b34193a700bcb1f49770fc" started="2021-05-04 11:36:18.590" stopped="2021-05-04 11:36:30.639" window="63d3acf3450042bd818291be672b0222" />
+ <Focus guid="4fde54a0c7604d2492e6aeec2a76a6a3" started="2021-05-04 11:36:30.639" stopped="2021-05-04 11:36:31.649" window="fdd3c458b7cd4654babe919335e67194" />
+ <Focus guid="8f641c019f31489fa4c964c849614b72" started="2021-05-04 11:36:31.649" stopped="2021-05-04 11:38:41.554" window="a4c0c28b5d084c66b4bfc0342e163ffa" />
+ <Web guid="dadbf1b7b4bd4dabac2bc7766f509d8c" started="2021-05-04 11:30:19.725" stopped="2021-05-04 11:30:22.468" window="15a8f83a618e49419acdf73d5dfa201c">
+  <Url>https://www.google.com/chrome/thank-you.html?brand=CHZN&amp;statcb=1&amp;installdataindex=empty&amp;defaultbrowser=0</Url>
+  <Title>Google Chrome Web Browser and 1 more page - Personal - Microsoft​ Edge</Title>
+ </Web>
+ <Web guid="493c0271c4f942f6af5c1d608ec3edda" started="2021-05-04 11:30:22.801" stopped="2021-05-04 11:30:26.735" window="ac89b48d3918406cbd62d164a7463a77">
+  <Url>https://www.activitymon.com/cs/administrace</Url>
+  <Title>Souhrn | www.ActivityMon.com</Title>
+ </Web>
+ <Web guid="f8c0b92ed91b4942a8f472576033ef05" started="2021-05-04 11:30:26.735" stopped="2021-05-04 11:30:32.686" window="ac89b48d3918406cbd62d164a7463a77">
+  <Url>chrome://new-tab-page/</Url>
+  <Title>New Tab</Title>
+ </Web>
+ <Web guid="5cc62d2ce9464558ada9ffab9e7dd0d3" started="2021-05-04 11:30:32.686" stopped="2021-05-04 11:31:40.140" window="ac89b48d3918406cbd62d164a7463a77">
+  <Url>https://www.ncr.com/</Url>
+  <Title>NCR Global – Digital Banking, Enterprise POS Systems, Complete Payment Solutions</Title>
+ </Web>
+ <Web guid="591700b81bf247a1a3d51a06aafe11ac" started="2021-05-04 11:31:40.140" stopped="2021-05-04 11:31:48.152" window="ac89b48d3918406cbd62d164a7463a77">
+  <Url>chrome://new-tab-page/</Url>
+  <Title>New Tab</Title>
+ </Web>
+ <Web guid="e1b1499ce0f24decab0b5a8c057622d9" started="2021-05-04 11:31:48.152" stopped="2021-05-04 11:31:52.032" window="ac89b48d3918406cbd62d164a7463a77">
+  <Url>https://www.google.com/search?q=deutsche+boerse&amp;rlz=1C1CHZN_enCZ952CZ952&amp;oq=deutsche+boerse&amp;aqs=chrome..69i57j0l9.7141j0j7&amp;sourceid=chrome&amp;ie=UTF-8</Url>
+  <Title>deutsche boerse - Hledat Googlem</Title>
+ </Web>
+ <Web guid="e1e7fc7c7312470e8f7a1bc7a8f6bb33" started="2021-05-04 11:31:54.365" stopped="2021-05-04 11:31:56.611" window="ac89b48d3918406cbd62d164a7463a77">
+  <Url>https://www.google.com/search?q=deutsche+boerse&amp;rlz=1C1CHZN_enCZ952CZ952&amp;oq=deutsche+boerse&amp;aqs=chrome..69i57j0l9.7141j0j7&amp;sourceid=chrome&amp;ie=UTF-8</Url>
+  <Title>deutsche boerse - Hledat Googlem</Title>
+ </Web>
+ <Web guid="0c0f9f1bbe964ba7b0eadf83ae5c9891" started="2021-05-04 11:31:56.611" stopped="2021-05-04 11:33:54.897" window="ac89b48d3918406cbd62d164a7463a77">
+  <Url>https://deutsche-boerse.com/dbg-de/</Url>
+  <Title>Gruppe Deutsche Börse - Gruppe Deutsche Börse</Title>
+ </Web>
+ <Web guid="e3b655c6506145ea9c1020cbff790837" started="2021-05-04 11:36:09.892" stopped="2021-05-04 11:36:15.563" window="15a8f83a618e49419acdf73d5dfa201c">
+  <Url>https://www.google.com/chrome/thank-you.html?brand=CHZN&amp;statcb=1&amp;installdataindex=empty&amp;defaultbrowser=0</Url>
+  <Title>Google Chrome Web Browser and 1 more page - Personal - Microsoft​ Edge</Title>
+ </Web>
+</Activities>

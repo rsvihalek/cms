@@ -26,16 +26,14 @@ class PageDownloadBase extends Page
 
     $select = "SELECT Name, BoxUrl FROM Product WHERE SetupProductId=" . $setupproductid;
     $result = sqlSelect($select);
-    $row = sqlFetchRow($result);
-    while (!empty($row))
+    ;
+    while ($row = sqlFetchRow($result))
     {
       //$name =   $row['Name'];
       $box = [
         'url' => $row['BoxUrl']
       ];
       array_push($boxes, $box);
-
-      $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
 

@@ -128,20 +128,20 @@ class Page extends ScriptOutput
     $label .= frontendDate($version['released']);
 
     // render resulting page
-    $args = [
-      'body' =>          $body,
-      'title' =>         $this->title(),
-      'advertisement' => $advertisement,
-      'index' =>         $index,
-      'leftpane' =>      $leftpane,
-      'notifications' => $this->notifications,
-      'version' =>       $label,
-    ];
+    $args = $this->args;
+    $args['body'] =          $body;
+    $args['title'] =         $this->title();
+    $args['advertisement'] = $advertisement;
+    $args['index'] =         $index;
+    $args['leftpane'] =      $leftpane;
+    $args['notifications'] = $this->notifications;
+    $args['version'] =       $label;
     if ($this->download)
     {
       $args['download'] = $this->download;
     }
-    $this->renderTemplateToOutput($site['pagetemplate'], $args);
+    $output = parent::renderTemplate($site['pagetemplate'], $args);
+    $this->appendToOutput($output);
   }
 
   public function loadLocalizedTexts(): void
@@ -256,8 +256,7 @@ class Page extends ScriptOutput
 
   protected function generateAdvertisement(): string
   {
-    $args = [];
-    return $this->renderTemplate('advertisement/subscription.html.twig', $args);
+    return parent::renderTemplate('advertisement/subscription.html.twig', $this->args);
   }
 
   protected function generateIndex(): string

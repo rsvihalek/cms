@@ -1,0 +1,44 @@
+Date: Mon, 24 May 2021 19:59:32 +0200
+From: ActivityMon Software <info@ActivityMon.com>
+Bcc: svihalek@activitymon.com
+Message-ID: <LlN3lxw5ZWSIcdWCJEkGKFpHMi0JI4exvUkpCFehI@ContractorUbuntu>
+X-Mailer: PHPMailer 6.1.4 (https://github.com/PHPMailer/PHPMailer)
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+To: "rodic@seznam.cz" <rodic@seznam.cz>
+Subject: =?UTF-8?Q?Potvrzen=C3=AD_rodi=C4=8Dovsk=C3=A9_kontroly_u?=
+ =?UTF-8?Q?=C5=BEivatele?=
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/mails/styles.css">
+</head>
+
+<body>
+
+  <p>Vážený uživateli,</p>
+
+  <p>obdrželi jsme žádost o vytvoření uživatelského účtu na portálu
+  <a href="https://www.rodicovska-kontrola.cz">www.rodicovska-kontrola.cz</a> pro tuto mailovou adresu.
+  Pokud jste tuto žádost zaslal(a) Vy klepněte pro potvrzení na tento odkaz:</p>
+
+  <p><a href="https://www.rodicovska-kontrola.cz/cs/potvrzeni/1b2d187e5e1c475bbcd19b5b00d5761e">https://www.rodicovska-kontrola.cz/cs/potvrzeni/1b2d187e5e1c475bbcd19b5b00d5761e</a></p>
+
+  <table><tr>
+    <td><img src="https://static.activitymon.com/img/boxes/parental/150.png" alt="ActivityMon Parental Control" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/workstation/150.png" alt="ActivityMon Workstation" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/server/150.png" alt="ActivityMon Server" /></td>
+    <td><img src="https://static.activitymon.com/img/boxes/terminal/150.png" alt="ActivityMon Terminal Server" /></td>
+  </tr></table>
+
+  <p>V případě, že jste o vytvoření uživatelského účtu nezažádali, se omlouváme za nevyžádanou poštu. Tento
+  e-mail prostě ignorujte a smažte jej, žádná další akce z Vaší strany není potřeba - účet nebude vytvořen.</p>
+
+  <p>S pozdravem a přáním hezkého dne<br />
+  ActivityMon Software tým</p>
+
+</body>
+</html>

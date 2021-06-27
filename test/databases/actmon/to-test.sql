@@ -15,6 +15,7 @@ DELETE FROM ShopListItem;
 -- remove all pending confirmations
 DELETE FROM Confirmation;
 DELETE FROM ConfirmationAccount;
+DELETE FROM ConfirmationUserMonitoring;
 
 -- empty log tables
 DELETE FROM Log;
@@ -41,6 +42,10 @@ INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES
 INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (2, 2, '2019-01-01', 1, 'Starší Emulatorica událost');
 INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (2, 0, '2019-10-20', 2, 'Unpublished Emulatorica announcement');
 INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (2, 0, '2019-10-20', 1, 'Nepublikovaná Emulatorica událost');
+INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (8, 1, '2021-04-25', 2, 'English announcement of rodicovska-kontrola.cz: <a href=''{{ path(''parHome'') }}''>home</a>');
+INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (8, 1, '2021-04-25', 1, 'Česká událost na rodicovska-kontrola.cz: <a href=''{{ path(''parHome'') }}''>domů</a>');
+INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (8, 2, '2021-04-26', 2, 'Older english announcement of rodicovska-kontrola.cz');
+INSERT INTO Announcement (CategoryId, Visible, Created, LanguageId, Text) VALUES (8, 2, '2021-04-26', 1, 'Starší česká událost na rodicovska-kontrola.cz');
 
 UPDATE ActivityDatabase SET Name='testcloud', Password='actmontest' WHERE Id=1;
 

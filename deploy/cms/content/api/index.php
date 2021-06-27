@@ -108,13 +108,13 @@ class ApiScript extends ScriptOutput
     else if ($action == 'deactivate')
     {
       // obtain activation parameters
-      $activationguid = $environment->getParam('act');
+      $activationuuid = $environment->getParam('act');
 
       $update = "UPDATE Activation SET Deactivated='" . $currentdatetime->format('Y-m-d') . "' WHERE " .
-                "(Guid=UNHEX(REPLACE('" . $activationguid . "', '-', ''))) AND (TrialValidUntil IS NULL)";
+                "(Guid=UNHEX(REPLACE('" . $activationuuid . "', '-', ''))) AND (TrialValidUntil IS NULL)";
       sqlExecute($update);
 
-      logInformation("Activation " . $activationguid . " successfully deactivated");
+      logInformation("Activation " . $activationuuid . " successfully deactivated");
 
       $this->unhandledAction = false;
       return true;

@@ -108,16 +108,16 @@ class AnonymousTest(PhpTest):
             scheme="http"
         )
 
-        self.Page(
-            resource='/cs/aktivity',
-            referer='/cs/uvod',
-            subDirectory='cs-activities'
-        )
-        self.Page(
-            resource='/en/activities',
-            referer='/en/home',
-            subDirectory='en-activities'
-        )
+        #self.Page(
+        #    resource='/cs/aktivity',
+        #    referer='/cs/uvod',
+        #    subDirectory='cs-activities'
+        #)
+        #self.Page(
+        #    resource='/en/activities',
+        #    referer='/en/home',
+        #    subDirectory='en-activities'
+        #)
 
         self.Page(
             resource='/cs/starsi-udalosti',
