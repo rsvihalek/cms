@@ -105,11 +105,11 @@ class FormSocialReport extends Form
         'label' => 'Pojistné na DP',
         'type' =>  'money'
       ],
-      [
+/*      [
         'name' =>  '34',
         'label' => 'Částka, o kterou se snižuje pojistné na DP',
         'type' =>  'money'
-      ],
+      ],*/
       [
         'name' =>  '35',
         'label' => 'Rozdíl mezi řádky 33 a 34',
@@ -200,10 +200,10 @@ class FormSocialReport extends Form
     $insurance = $this->roundUp($base * 0.292);
     $this->storeResultFloat('33', $insurance);
 
-    $decrement = (2544.0 * $mothsdecmain) + (1018.0 * $mothsdecside);
-    $this->storeResultFloat('34', $decrement);
+/*    $decrement = (2544.0 * $mothsdecmain) + (1018.0 * $mothsdecside);
+    $this->storeResultFloat('34', $decrement);*/
 
-    $topay = $insurance - $decrement;
+    $topay = $insurance/* - $decrement*/;
     $this->storeResultFloat('35', $topay);
 
     $payed = $this->getResultFloat('36');
@@ -235,12 +235,5 @@ class FormSocialReport extends Form
     $this->ensureGenerated();
     return $this->getResultFloat('39');
   }
-}
-
-function formSocialReport($accountId, $year)
-{
-  $form = new FormSocialReport($accountId);
-  $form->initializeYear($year);
-  return $form;
 }
 ?>

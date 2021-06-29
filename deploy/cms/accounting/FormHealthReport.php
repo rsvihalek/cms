@@ -75,12 +75,24 @@ class FormHealthReport extends Form
         'label' => 'Přeplatek (Doplatek)',
         'type' =>  'label'
       ],
+/*      [
+        'name' =>  '40',
+        'label' => '0,135 x 0,5 x Řádek 12 / Řádek 4 (zaokr. na Kč nahoru, pro > 2352 zapíše se 2352)',
+        'type' =>  'money',
+        'user' =>  0.0
+      ],*/
       [
         'name' =>  '41',
         'label' => 'Úhrn zaplacených záloh na pojistné',
         'type' =>  'money',
         'user' =>  0.0
       ],
+/*      [
+        'name' =>  '41a',
+        'label' => 'Covid zálohy: (6a x 2352 + 6b x Řádek 40)',
+        'type' =>  'money',
+        'user' =>  0.0
+      ],*/
       [
         'name' =>  '43',
         'label' => 'Přeplatek (Doplatek)',
@@ -132,9 +144,19 @@ class FormHealthReport extends Form
     $insurance = $this->roundUp(0.135 * ($base * $months) / $months);
     $this->storeResultFloat('16', $insurance);
 
+/*    $covid = 0.135 * 0.5 * $income / $months;
+    if ($covid > 2352)
+    {
+      $covid = 2352;
+    }
+    $this->storeResultFloat('40', $covid);*/
+    
     $payed = $this->getResultFloat('41');
 
-    $return = $payed - $insurance;
+/*    $covid *= 6;
+    $this->storeResultFloat('41a', $covid);*/
+
+    $return = $payed /*+ $covid*/ - $insurance;
     $this->storeResultFloat('43', $return);
 
     $deposit = 0.135 * 0.5 * $income / $months;
@@ -158,12 +180,5 @@ class FormHealthReport extends Form
     $this->ensureGenerated();
     return $this->getResultFloat('51');
   }
-}
-
-function formHealthReport($accountId, $year)
-{
-  $form = new FormHealthReport($accountId);
-  $form->initializeYear($year);
-  return $form;
 }
 ?>

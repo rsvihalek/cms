@@ -345,6 +345,10 @@ class AccountingTest(PhpTest):
         )
         # TODO: test more invalid items
         # TODO: test no items
+
+        self.Forms2021()
+        self.Forms2020()
+
         self.Logout()
         self.SessionUuid(None)
 
@@ -422,6 +426,107 @@ class AccountingTest(PhpTest):
         self.Page('cs/ucetnictvi/bankovni-ucty', 'bank-accounts')
 
         self.Logout('logout2')
+
+    def Forms2021(self):
+
+        # test 2021 income form
+        self.PrepareUuids([
+            '71d38d5b3dc340de896a40536314d118', # form
+        ])
+        post = [
+            '47=2460',
+            '48=24000',
+            '59=0',
+            '84=0',
+            '85=47800',
+            '86=0',
+            '87=0',
+            '87a=0',
+            '87b=0',
+            '88=0',
+            '89=0',
+            '90=0',
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/priznani-k-prijmu-fyzickych-osob/2021',
+            subDirectory='form-income2021',
+            action='newvalues',
+            post=post
+        )
+
+        # prehled pro socialku
+        self.PrepareUuids([
+            '72e38d5b3dc340de896a40536325d118', # form
+        ])
+        post = [
+            '36=0',
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/prehled/socialni-pojisteni/2021',
+            subDirectory='form-socialreport2021',
+            action='newvalues',
+            post=post
+        )
+
+        # prehled pro VZP 2021
+        self.PrepareUuids([
+            '72e38d5b3dc340de896a40536314d118', # form
+        ])
+        post = [
+            '41=0',
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/prehled/zdravotni-pojisteni/2021',
+            subDirectory='form-healthreport2021',
+            action='newvalues',
+            post=post
+        )
+
+    def Forms2020(self):
+
+        # test 2020 income form
+        post = [
+            '47=2460',
+            '48=24000',
+            '59=0',
+            '84=0',
+            '85=47800',
+            '86=0',
+            '87=0',
+            '87a=0',
+            '87b=0',
+            '88=0',
+            '89=0',
+            '90=0',
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/priznani-k-prijmu-fyzickych-osob/2020',
+            subDirectory='form-income2020',
+            action='newvalues',
+            post=post
+        )
+
+        # prehled pro socialku
+        post = [
+            '36=68979',
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/prehled/socialni-pojisteni/2020',
+            subDirectory='form-socialreport2020',
+            action='newvalues',
+            post=post
+        )
+
+        # prehled pro VZP 2020
+        post = [
+            '41=37683',
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/prehled/zdravotni-pojisteni/2020',
+            subDirectory='form-healthreport2020',
+            action='newvalues',
+            post=post
+        )
 
     def FormRequests(self, formUuid, formUrl, pdfUuid, subDirectory):
         self.PrepareUuids([

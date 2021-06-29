@@ -128,14 +128,24 @@
 <h4>5. Přeplatek (Doplatek)</h4>
 <table>
   <tr>
+    <td>40</td>
+    <td>0,135 x 0,5 x Řádek 12 / Řádek 4 (zaokr. na Kč nahoru, pro &gt; 2352 zapíše se 2352)</td>
+    <td>2 352,00 Kč</td>
+  </tr>
+  <tr>
     <td>41</td>
     <td>Úhrn zaplacených záloh na pojistné</td>
     <td>0,00 Kč</td>
   </tr>
   <tr>
+    <td>41a</td>
+    <td>Covid zálohy: (6a x 2352 + 6b x Řádek 40)</td>
+    <td>14 112,00 Kč</td>
+  </tr>
+  <tr>
     <td>43</td>
     <td>Přeplatek (Doplatek)</td>
-    <td>-53 665,00 Kč</td>
+    <td>-39 553,00 Kč</td>
   </tr>
 </table>
 
@@ -154,8 +164,12 @@
   <input type='text' id='4' name='4' value='12' /><br />
   <label for='6'>6 Počet měsíců, ve kterých platil pro OSVČ minimální vyměřovací základ</label>
   <input type='text' id='6' name='6' value='0' /><br />
+  <label for='40'>40 0,135 x 0,5 x Řádek 12 / Řádek 4 (zaokr. na Kč nahoru, pro &gt; 2352 zapíše se 2352)</label>
+  <input type='text' id='40' name='40' value='2352' /><br />
   <label for='41'>41 Úhrn zaplacených záloh na pojistné</label>
   <input type='text' id='41' name='41' value='0' /><br />
+  <label for='41a'>41a Covid zálohy: (6a x 2352 + 6b x Řádek 40)</label>
+  <input type='text' id='41a' name='41a' value='14112' /><br />
   <input type='submit' value='Nové hodnoty' />
 </form>
 <form method='post'>

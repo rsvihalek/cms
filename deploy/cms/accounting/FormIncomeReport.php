@@ -122,6 +122,16 @@ class FormIncomeReport extends Form
         'type' =>  'label'
       ],
       [
+        'name' =>  '64',
+        'label' => 'písm. a) zákona (základní sleva na poplatníka)',
+        'type' =>  'money'
+      ],
+      [
+        'name' =>  '70',
+        'label' => 'úhrn slev', // TODO: use the full text from the form
+        'type' =>  'money'
+      ],
+      [
         'name' =>  '71',
         'label' => 'Daň po uplatnění slev podle § 35, § 35a, § 35b a § 35ba zákona (ř. 60 – ř. 70)',
         'type' =>  'money'
@@ -280,6 +290,12 @@ class FormIncomeReport extends Form
     $tax += $taxInc;
     $this->storeResultFloat('60', $tax);
 
+    $discount = 24840.0;
+    $this->storeResultFloat('64', $discount);
+
+    $this->storeResultFloat('70', $discount);
+
+    $tax -= $discount;
     $this->storeResultFloat('71', $tax);
 
     $row84 = $this->getResultFloat('84');
@@ -349,12 +365,5 @@ class FormIncomeReport extends Form
   {
     return $this->roundUp100($this->getTax() * 0.4);
   }
-}
-
-function formIncomeReport($accountId, $year)
-{
-  $form = new FormIncomeReport($accountId);
-  $form->initializeYear($year);
-  return $form;
 }
 ?>
