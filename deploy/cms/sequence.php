@@ -2,7 +2,7 @@
 /*
  *  Sequence implementation
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2021, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -10,6 +10,7 @@
 
 include_once(__DIR__ . '/sql.php');
 
+// TODO: create some class factory
 class Sequence
 {
   private $uuid = '';
@@ -31,7 +32,7 @@ class Sequence
   public function getCurrentAndIncrement(): string
   {
     // obtain sequence data from the database
-    $sql = "SELECT Counter FROM Sequence WHERE Uuid=0x" . $this->uuid;
+    $sql = "SELECT Counter FROM Sequence WHERE Uuid=0x$this->uuid";
     $result = sqlSelect($sql);
     $row = sqlFetchRow($result);
     sqlFreeResult($result);
@@ -63,6 +64,14 @@ class SequenceInvoice extends Sequence
   public function __construct()
   {
     parent::__construct('3b04f845b6c1415588cf25055c0c340c');
+  }
+}
+
+class SequenceBuild extends Sequence
+{
+  public function __construct()
+  {
+    parent::__construct('295fbb50f79d409c920642ba0216193d');
   }
 }
 ?>

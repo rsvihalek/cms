@@ -1,1 +1,3 @@
 DELETE FROM Activation WHERE ComputerFingerprint=0x77771a14206e37d1be2164018a92c86356eb2caf;
+
+UPDATE Sequence SET `Counter`=180 WHERE Uuid=0x295fbb50f79d409c920642ba0216193d;

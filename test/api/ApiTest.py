@@ -101,6 +101,8 @@ class ApiTest(PhpTest):
 
         self.Resources()
 
+        self.Build()
+
     def Backend(self):
         # test no more activation key to update
         dateTime = datetime.datetime(2020, 4, 16)
@@ -156,6 +158,17 @@ class ApiTest(PhpTest):
                 'reqvalidation': False
             }
             self.InvokePhpTest(testResource)
+
+    def Build(self):
+        self.Page(
+            resource='/build',
+            subDirectory='build180'
+        )
+
+        self.Page(
+            resource='/build',
+            subDirectory='build181'
+        )
 
     def ActivateTrial(self, subDirectory, year=2019, month=11, day=8, hour=16, minute=0, second=25):
         dateTime = datetime.datetime(year, month, day, hour, minute, second)

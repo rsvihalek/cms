@@ -731,3 +731,9 @@ INSERT INTO ContentCategoryPath (CategoryId,`Path`,ContentId,LanguageId,Publishe
 	VALUES (8, 'activities/users', 182, 2, 1, 1, 0);
 
 ALTER TABLE AccountUserSession MODIFY COLUMN LastAccess timestamp DEFAULT current_timestamp() NOT NULL;
+
+INSERT INTO Content (Name, Script, Type) VALUES ('apiBuild', 'api/build.php', 1);
+INSERT INTO ContentCategoryPath (CategoryId,`Path`,ContentId,LanguageId,Published,PathType,Http)
+	VALUES (13,'build',183,0,1,1,0);
+
+INSERT INTO `Sequence` (Uuid, Counter)VALUES (0x295fbb50f79d409c920642ba0216193d, 179);
