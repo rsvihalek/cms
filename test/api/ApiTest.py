@@ -110,7 +110,7 @@ class ApiTest(PhpTest):
         testBackend = {
             'directory':  'backend-end',
             'uri':        '/backend.php',
-            'remoteaddr': '89.177.117.65', # TODO: move backend IP address to single location
+            'remoteaddr': '86.49.249.35', # TODO: move backend IP address to single location
             'get':        [
                 'action=updatekeys',
             ],
@@ -124,7 +124,7 @@ class ApiTest(PhpTest):
         testBackend = {
             'directory':  'backend-updatekeys',
             'uri':        '/backend.php',
-            'remoteaddr': '89.177.117.65',
+            'remoteaddr': '86.49.249.35',
             'get':        [
                 'action=updatekeys',
             ],
