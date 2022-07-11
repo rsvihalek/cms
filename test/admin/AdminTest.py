@@ -48,6 +48,8 @@ class AdminTest(PhpTest):
 
         self.WebResources()
 
+        self.Accounts()
+
         # create new content
         post = [
             'name=TestNew',
@@ -390,6 +392,18 @@ class AdminTest(PhpTest):
             subDirectory='web-resources',
             action='delete',
             post=post
+        )
+
+    def Accounts(self):
+
+        self.Page(
+            resource='/cs/administrace/uzivatelske-ucty',
+            subDirectory='accounts'
+        )
+
+        self.Page(
+            resource='/cs/administrace/uzivatelsky-ucet/1',
+            subDirectory='account'
         )
 
     def Logs(self):

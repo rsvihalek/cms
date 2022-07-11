@@ -737,3 +737,18 @@ INSERT INTO ContentCategoryPath (CategoryId,`Path`,ContentId,LanguageId,Publishe
 	VALUES (13,'build',183,0,1,1,0);
 
 INSERT INTO `Sequence` (Uuid, Counter)VALUES (0x295fbb50f79d409c920642ba0216193d, 179);
+
+INSERT INTO Content (Name, Script, Type, Parameters) VALUES ('AdminAccounts', 'admin/accounts.php', 1, 0);
+INSERT INTO ContentCategoryPath (CategoryId,`Path`,ContentId,LanguageId,Published,PathType,Http)
+	VALUES (3, 'administrace/uzivatelske-ucty', 184, 1, 1, 1, 0);
+INSERT INTO ContentCategoryPath (CategoryId,`Path`,ContentId,LanguageId,Published,PathType,Http)
+	VALUES (3, 'administration/user-accounts', 184, 2, 1, 1, 0);
+
+INSERT INTO Content (Name, Script, Type, Parameters) VALUES ('AdminAccount', 'admin/account.php', 1, 1);
+INSERT INTO ContentCategoryPath (CategoryId,`Path`,ContentId,LanguageId,Published,PathType,Http)
+	VALUES (3, 'administrace/uzivatelsky-ucet', 185, 1, 1, 1, 0);
+INSERT INTO ContentCategoryPath (CategoryId,`Path`,ContentId,LanguageId,Published,PathType,Http)
+	VALUES (3, 'administration/user-account', 185, 2, 1, 1, 0);
+
+INSERT INTO Html(Name, LanguageId, Content)
+	VALUES ('InfoAccountDeleted', NULL, '{% if request.lang == \'en\' %}\nUser Account has been successsfully deleted{% else %}\nUživatelský účet byl úspěšně smazán{% endif %}');

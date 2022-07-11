@@ -1,0 +1,25 @@
+{% if session.lang == 'en' %}
+{%   set PageTitle = 'User Accounts' %}
+{%   set Email = 'E-mail' %}
+{%   set Created = 'Created' %}
+{%   set LastLogin = 'Last Login' %}
+{% else %}
+{%   set PageTitle = 'Uživatelské účty' %}
+{%   set Email = 'E-mail' %}
+{%   set Created = 'Vytvořen' %}
+{%   set LastLogin = 'Poslední přihlášení' %}
+{% endif %}
+{{ page_title(PageTitle) }}<table>
+  <tr>
+    <th width='10%'></th>
+    <th width='60%'>{{ Email }}</th>
+    <th width='30%'>{{ Created }}</th>
+  </tr>
+{% for account in accounts %}
+  <tr>
+    <td><a href='{{ path('AdminAccount') }}/{{ account.id }}'>{{ account.id }}</a></td>
+    <td><a href='{{ path('AdminAccount') }}/{{ account.id }}'>{{ account.email }}</a></td>
+    <td>{{ account.created }}</td>
+  </tr>
+{% endfor %}
+</table>

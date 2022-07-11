@@ -1,0 +1,88 @@
+{% if session.lang == 'en' %}
+{%   set Users = 'User Accounts' %}
+{%   set Login = 'Login' %}
+{%   set Created = 'Created' %}
+{%   set LastLogin = 'Last Login' %}
+{%   set ActivationKeys = 'Activation Keys' %}
+{%   set ActivationKey = 'Activation Key' %}
+{%   set Type = 'Type' %}
+{%   set Licenses = 'Licenses' %}
+{%   set UpdateUntil = 'Update Until' %}
+{%   set ValidUntil = 'Valid Until' %}
+{%   set Activations = 'Activations' %}
+{%   set Blacklisted = 'Blacklisted' %}
+{%   set Subscriptions = 'Subscriptions' %}
+{%   set Delete = 'Delete' %}
+{% else %}
+{%   set Users = 'Uživatelské účty' %}
+{%   set Login = 'Přihlášení' %}
+{%   set Created = 'Vytvořen' %}
+{%   set LastLogin = 'Poslední přihlášení' %}
+{%   set ActivationKeys = 'Aktivační klíče' %}
+{%   set ActivationKey = 'Aktivační klíč' %}
+{%   set Type = 'Typ' %}
+{%   set Licenses = 'Licenses' %}
+{%   set UpdateUntil = 'Aktualizace do' %}
+{%   set ValidUntil = 'Platnost do' %}
+{%   set Activations = 'Aktivace' %}
+{%   set Blacklisted = 'Neplatný' %}
+{%   set Subscriptions = 'Předplatné' %}
+{%   set Delete = 'Odstranit' %}
+{% endif %}
+{{ page_title(email) }}<table>
+  <tr>
+    <th width='10%'></th>
+    <th width='60%'>{{ Login }}</th>
+    <th width='30%'>{{ Created }}</th>
+  </tr>
+{% for user in users %}
+  <tr>
+    <td>{{ user.id }}</td>
+    <td>{{ user.login }}</td>
+    <td>{{ user.created }}</td>
+  </tr>
+{% endfor %}
+</table>
+
+<table>
+  <caption>{{ ActivationKeys }}</caption>
+  <tr>
+    <th width='40%'>{{ ActivationKey }}</th>
+    <th width='10%'>{{ Type }}</th>
+    <th width='10%'>{{ Licenses }}</th>
+    <th width='20%'>{{ UpdateUntil }}</th>
+    <th width='10%'>{{ Activations }}</th>
+    <th width='10%'>{{ Blacklisted }}</th>
+  </tr>
+{% for key in keys %}
+  <tr>
+    <td>{{ key.full }}</td>
+    <td>{{ key.type }}</td>
+    <td>{{ key.licenses }}</td>
+    <td>{{ key.updateuntil }}</td>
+    <td>{{ key.activations }}</td>
+    <td>{{ key.blacklisted }}</td>
+  </tr>
+{% endfor %}
+</table>
+
+<table>
+  <caption>{{ Subscriptions }}</caption>
+  <tr>
+    <th width='40%'>{{ Product }}</th>
+    <th width='50%'>{{ ValidUntil }}</th>
+    <th width='50%'>{{ Activations }}</th>
+  </tr>
+{% for subscription in subscriptions %}
+  <tr>
+    <td>{{ subscription.product }}</td>
+    <td>{{ subscription.validuntil }}</td>
+    <td>{{ subscription.activations }}</td>
+ </tr>
+{% endfor %}
+</table>
+<form action="{{ path('AdminAccounts') }}" method="post">
+  <input type="hidden" id="action" name="action" value="delete" />
+  <input type="hidden" id="account" name="account" value="{{ id }}" />
+  <input type="submit" value="{{ Delete }}" />
+</form>

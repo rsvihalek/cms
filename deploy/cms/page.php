@@ -2,7 +2,7 @@
 /*
  *  Page base class
  *
- *  (c) Copyright 2020 - 2021, ActivityMon Software
+ *  (c) Copyright 2020 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -348,6 +348,31 @@ class Page extends ScriptOutput
       'text' =>      $text,
     ];
     array_push($this->notifications, $notification);
+  }
+
+  protected function sqlQueryToArgs($select): array
+  {
+    $result = sqlSelect($select);
+    if ($row = sqlFetchRow($result))
+    {
+      return $row;
+    }
+
+    return [];
+  }
+
+  protected function sqlQueryToArray($select): array
+  {
+    $rows = [];
+
+    $result = sqlSelect($select);
+    while ($row = sqlFetchRow($result))
+    {
+      array_push($rows, $row);
+    }
+    sqlFreeResult($result);
+
+    return $rows;
   }
 }
 

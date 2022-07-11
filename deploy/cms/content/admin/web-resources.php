@@ -2,7 +2,7 @@
 /*
  *  Web resources page
  *
- *  (c) Copyright 2021, ActivityMon Software
+ *  (c) Copyright 2021 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -65,30 +65,12 @@ class PageAdminWebResources extends PageAdmin
 
   protected function generateAdminBody(): string
   {
-    // call parent implementation
-    $output = parent::generateAdminBody();
-
-    $resources = [];
-    $select = "SELECT Id, Name FROM Resource ORDER BY Name ASC";
-    $result = sqlSelect($select);
-    while ($row = sqlFetchRow($result))
-    {
-      $id =   $row['Id'];
-      $name = $row ['Name'];
-
-      $resource = [
-        'id' =>   $id,
-        'name' => $name
-      ];
-      array_push($resources, $resource);
-    }
-    sqlFreeResult($result);
-
+    $select = "SELECT Id AS id, Name AS name FROM Resource ORDER BY Name ASC";
     $args = [
-      'resources' => $resources
+      'resources' => $this->sqlQueryToArray($select)
     ];
-    $output .= $this->renderTemplate('admin/web-resources.html.twig', $args);
-    return $output;
+
+    return $this->renderTemplate('admin/web-resources.html.twig', $args);
   }
 }
 $page = new PageAdminWebResources();

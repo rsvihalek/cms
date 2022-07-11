@@ -10,6 +10,7 @@
 {%   set SitesCategories = 'Categories' %}
 {%   set ImportSites = 'Import Websites' %}
 {%   set SitesCoi = 'COI' %}
+{%   set Accounts = 'Accounts' %}
 {%   set Logs = 'Logs' %}
 {% else %}
 {%   set Heading = 'Administrace' %}
@@ -24,6 +25,7 @@
 {%   set SitesCategories = 'Kategorizace' %}
 {%   set ImportSites = 'Import webů' %}
 {%   set SitesCoi = 'ČOI' %}
+{%   set Accounts = 'Uživatelské účty' %}
 {%   set Logs = 'Logy' %}
 {% endif %}
 <h2>{{ Heading }}</h2>
@@ -39,5 +41,6 @@
   &nbsp;&nbsp;<a href='{{ path('AdminSitesCategories') }}'>{{ SitesCategories }}</a><br />
   &nbsp;&nbsp;<a href='{{ path('AdminSitesImport') }}'>{{ ImportSites }}</a><br />
   &nbsp;&nbsp;<a href='{{ path('AdminCoi') }}'>{{ SitesCoi }}</a><br />
+  <a href='{{ path('AdminAccounts') }}'>{{ Accounts }}</a><br />
   <a href='{{ path('AdminLogs') }}'>{{ Logs }}</a><br />
 </div>

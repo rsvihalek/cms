@@ -185,6 +185,23 @@ class AccountTest(PhpTest):
         self.Login(userEmail, newPassword, 'reset-login')
         self.Logout('reset-logout')
 
+        # delete created account
+        self.LoginAsAdmin(
+            subDirectory='admin-login'
+        )
+        post = [
+            'action=delete',
+            'account=2000'
+        ]
+        self.Page(
+            resource='/cs/administrace/uzivatelske-ucty',
+            subDirectory='admin-delete-account',
+            post=post
+        )
+        self.Logout(
+            subDirectory='admin-logout'
+        )
+
     def ChangePassword(self, subDirectory, oldPassword, newPassword1, newPassword2=None):
 
         if newPassword2 is None:
