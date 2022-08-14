@@ -2,22 +2,109 @@
 /*
  *  Administration summary page
  *
- *  (c) Copyright 2019 - 2021, ActivityMon Software
+ *  (c) Copyright 2019 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
  */
 
-include_once(__DIR__ . '/../../chart.php');
+include_once(__DIR__ . '/../../charts/ChartArea.php');
+include_once(__DIR__ . '/../../charts/ChartPie.php');
 include_once(__DIR__ . '/page.php');
 
 class PageAdminSummary extends PageAdmin
 {
+  private $monthAgo = null;
+  private $monthAgoString = '';
+
   public function __construct ()
   {
+    global $environment;
+
+    // call parent implementation
     parent::__construct();
 
-    $this->texts['OperatingSystems'] = '';
+    // create 1 month ago string
+    $currentDateTime = $environment->getCurrentDateTime();
+    $this->monthAgo = clone $currentDateTime;
+    $this->monthAgo->sub(DateInterval::createFromDateString('1 month'));
+    $this->monthAgoString = $this->monthAgo->format('Y-m-d');
+
+    $this->chartOsVersions();
+    $this->chartAppVersions();
+
+    $this->chartUpdateRequests();
+    $this->chartSiteRequests();
+  }
+
+  private function chartOsVersions(): void
+  {
+    $select = "SELECT osv.Label AS Label, COUNT(*) AS Count " .
+              "FROM UpdateRequest ur LEFT OUTER JOIN OSVersion osv ON ur.OSVersionId=osv.Id " .
+              "WHERE DATE(ur.Timestamp)>='$this->monthAgoString' " .
+              "GROUP BY ur.OSVersionId " .
+              "ORDER BY osv.Major DESC, osv.Minor DESC, osv.RoleId ASC, osv.Build DESC, osv.ArchitectureId DESC";
+
+    $data = new DataSource('OsVersions');
+    $data->setQuery($select, 'si');
+    $this->addDataSource($data);
+
+    $chart = new ChartPie('OsVersions');
+    $chart->attachDataSource($data);
+    $this->addChart($chart);
+  }
+
+  private function chartAppVersions(): void
+  {
+    $select = "SELECT sv.Label AS Label, COUNT(*) AS Count " .
+              "FROM UpdateRequest ur LEFT OUTER JOIN SetupVersion sv ON ur.AppVersionId=sv.Id " .
+              "WHERE DATE(ur.Timestamp)>='$this->monthAgoString' " .
+              "GROUP BY sv.Label " .
+              "ORDER BY sv.Label DESC";
+
+    $data = new DataSource('AppVersions');
+    $data->setQuery($select, 'si');
+    $this->addDataSource($data);
+
+    $chart = new ChartPie('AppVersions');
+    $chart->attachDataSource($data);
+    $this->addChart($chart);
+  }
+
+  private function chartUpdateRequests(): void
+  {
+    $select = "SELECT DATE(ur.Timestamp) AS Date, COUNT(*) AS Count " .
+              "FROM UpdateRequest ur " .
+              "WHERE DATE(ur.Timestamp)>='$this->monthAgoString' " .
+              "GROUP BY DATE(ur.Timestamp) " .
+              "ORDER BY DATE(ur.Timestamp) ASC";
+
+    $data = new DataSource('UpdateRequests');
+    $data->setQuery($select, 'di');
+    $this->addDataSource($data);
+
+    $chart = new ChartArea('UpdateRequests');
+    $chart->attachDataSource($data);
+    $this->addChart($chart);
+  }
+
+  private function chartSiteRequests(): void
+  {
+    $select = "SELECT Date, SUM(IF(sr.ResponseCategory=2, 1, 0)) AS Status200, " .
+              "SUM(IF(sr.ResponseCategory=3, 1, 0)) AS Status300, " .
+              "SUM(IF(sr.ResponseCategory=4, 1, 0)) AS Status400, " .
+              "SUM(IF(sr.ResponseCategory=5, 1, 0)) AS Status500 " .
+              "FROM (SELECT DATE(Timestamp) AS Date, CAST(ResponseStatus/100 AS INT) AS ResponseCategory FROM SiteRequest WHERE DATE(Timestamp)>='$this->monthAgoString') sr " .
+              "GROUP BY Date " .
+              "ORDER BY Date ASC";
+
+    $data = new DataSource('SiteRequests');
+    $data->setQuery($select, 'diiii');
+    $this->addDataSource($data);
+
+    $chart = new ChartArea('SiteRequests');
+    $chart->attachDataSource($data);
+    $this->addChart($chart);
   }
 
   public function handleAdminAction(string $action): bool
@@ -28,6 +115,7 @@ class PageAdminSummary extends PageAdmin
     {
       actmonCleanupCacheTwig();
       actmonCleanupCacheSites();
+      // TODO: show notification on the page
   
       return true;
     }
@@ -35,50 +123,10 @@ class PageAdminSummary extends PageAdmin
     return parent::handleAdminAction($action);
   }
     
-  protected function generateArgs(array &$args): void
-  {
-    parent::generateArgs($args);
-
-    $script = [
-      'type' => 'text/javascript',
-      'src' =>  'https://www.gstatic.com/charts/loader.js',
-    ];
-    array_push($args['scripts'], $script);
-  }
-
   protected function generateAdminBody(): string
   {
     global $dbcredentials;
     global $environment;
-
-    // call parent implementation
-    $output = parent::generateAdminBody();
-
-    $width = 300;
-    $height = 200;
-
-    $charts = [];
-    $select = "SELECT osv.Label AS Label, COUNT(*) AS Count FROM " .
-              "UpdateRequest ur LEFT OUTER JOIN OSVersion osv ON ur.OSVersionId=osv.Id " .
-              "GROUP BY ur.OSVersionId " .
-              "ORDER BY osv.Major DESC, osv.Minor DESC, osv.RoleId ASC, osv.Build DESC, osv.ArchitectureId DESC";
-    $chartos = 'chart_os';
-    $result = sqlSelect($select);
-    $chart1 = [
-      'draw' => chartPie($chartos, $this->texts['OperatingSystems'], $result, $width, $height),
-      'place' => chartPlace($chartos, $width, $height)
-    ];
-
-    $select = "SELECT sv.Label AS Label, COUNT(*) AS Count FROM " .
-              "UpdateRequest ur LEFT OUTER JOIN SetupVersion sv ON ur.AppVersionId=sv.Id " .
-              "GROUP BY sv.Label " .
-              "ORDER BY sv.Label DESC";
-    $chartver = 'chart_ver';
-    $result = sqlSelect($select);
-    $chart2 = [
-      'draw' => chartPie($chartver, 'Versions', $result, $width, $height),
-      'place' => chartPlace($chartver, $width, $height)
-    ];
 
 /*    $select = "SELECT up.Name AS Label, COUNT(*) AS Count FROM ".
               "UpdateRequest ur LEFT OUTER JOIN SetupRelease url ON ur.SetupReleaseId=url.Id " .
@@ -107,11 +155,8 @@ class PageAdminSummary extends PageAdmin
 
     $args = [
       'info' => $info,
-      'chartos' => $chart1,
-      'chartver' => $chart2,
     ];
-    $output .= $this->renderTemplate('admin/summary.html.twig', $args);
-    return $output;
+    return $this->renderTemplate('admin/summary.html.twig', $args);
   }
 }
 $page = new PageAdminSummary();

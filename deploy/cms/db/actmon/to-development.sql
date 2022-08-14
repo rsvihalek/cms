@@ -752,3 +752,5 @@ INSERT INTO ContentCategoryPath (CategoryId,`Path`,ContentId,LanguageId,Publishe
 
 INSERT INTO Html(Name, LanguageId, Content)
 	VALUES ('InfoAccountDeleted', NULL, '{% if request.lang == \'en\' %}\nUser Account has been successsfully deleted{% else %}\nUživatelský účet byl úspěšně smazán{% endif %}');
+
+DELETE FROM Html WHERE Name='OperatingSystems';

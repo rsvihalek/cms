@@ -9,6 +9,84 @@
   <meta name="author" content="Roman Svihalek, ActivityMon Software" />
   <meta name="keywords" content="activitymon,activity monitor,keylogger,employee monitor,surveillance,parental control,big brother,user monitor,activity watch,user watch,idle time,solitaire,odposlechy,Asistent,sledovaní zaměstnanců,ActivityMon Software,výpoveď,cancellation,audit,angestellte beobachtung,Terminal Server" />
   <script type='text/javascript' src='https://www.gstatic.com/charts/loader.js'></script>
+  <script type='text/javascript'>
+    // localization support
+    const lid = "cs";
+    function localizedText(loctext)
+    {
+      var localized;
+      try
+      {
+        var textdata = translations[loctext];
+        if (typeof textdata === "string")
+        {
+          localized = textdata;
+        }
+        else
+        {
+          localized = textdata[lid];
+        }
+      }
+      catch(err)
+      {
+        localized = loctext;
+      }
+
+      return localized;
+    }
+
+    google.charts.load('current', {'packages':['corechart']});
+    google.charts.setOnLoadCallback(drawCharts);
+
+    function drawCharts() {
+      var OsVersionsSource = google.visualization.arrayToDataTable([
+        [localizedText('OsVersionsColumn0'), localizedText('OsVersionsColumn1')],
+        ['Windows 11', 14],        ['Windows 10, build 21996 (x64)', 8],        ['Windows 10, build 19044 (x64)', 21],        ['Windows 10, build 19043 (x64)', 38],        ['Windows 10, build 19043 (x86)', 2],        ['Windows 10, build 19042 (x64)', 124],        ['Windows 10, build 19042 (x86)', 2],        ['Windows 10, build 19041 (x64)', 97],        ['Windows 10, build 19041 (x86)', 1],        ['Windows 10, build 18363 (x64)', 124],        ['Windows 10, build 18363 (x86)', 2],        ['Windows 10, build 18362 (x64)', 26],        ['Windows 10, build 18362 (x86)', 2],        ['Windows 10, build 17763 (x64)', 36],        ['Windows 10, build 17763 (x86)', 5],        ['Windows 10, build 17134 (x64)', 1],        ['Windows 10, build 17134 (x86)', 11],        ['Windows 10, build 16299 (x64)', 6],        ['Windows 10, build 16299 (x86)', 1],        ['Windows 10, build 14393 (x64)', 51],        ['Windows 10, build 10586 (x86)', 2],        ['Windows 10, build 10240 (x64)', 1],        ['Windows 10, build 9200 (x64)', 7],        ['Windows 10, build 7600 (x64)', 10],        ['Windows 10, build 0 (x64)', 132],        ['Windows 10, build 0 (x86)', 8],        ['Windows Server 2019 (x64)', 20],        ['Windows Server 2016 (x64)', 93],        ['Windows 8.1 (x64)', 48],        ['Windows Server 2012 R2 (x64)', 3],        ['Windows Server 2012 R2 (x64)', 4],        ['Windows 8 (x64)', 171],        ['Windows 8 (x86)', 2],        ['Windows 8 (x86)', 6],        ['Windows Server 2012 (x64)', 9],        ['Windows 7 (x64)', 131],        ['Windows 7 (x86)', 37],        ['Windows 7 (x64)', 6],        ['Windows 7 (x86)', 1],        ['Windows 7 (x64)', 37],        ['Windows Server 2008 R2 (x64)', 1],        ['Windows XP (x86)', 20],        ['Windows XP (x86)', 6],        ['', 210]      ]);
+      var AppVersionsSource = google.visualization.arrayToDataTable([
+        [localizedText('AppVersionsColumn0'), localizedText('AppVersionsColumn1')],
+        ['2.2.0.175', 1],        ['2.2.0.174', 3],        ['2.1.0.176', 195],        ['2.1.0.175', 130],        ['2.1.0.174', 34],        ['2.1.0.173', 190],        ['2.1.0.172', 129],        ['2.1.0.171', 2],        ['2.1.0.164', 37],        ['2.0.3.158', 6],        ['2.0.3.157', 104],        ['2.0.3.156', 85],        ['2.0.3.155', 77],        ['2.0.3.154', 3],        ['2.0.3.152', 5],        ['2.0.3.151', 41],        ['2.0.3.150', 28],        ['2.0.2.146', 34],        ['2.0.2.142', 137],        ['2.0.2.139', 16],        ['2.0.2.138', 2],        ['2.0.2.129', 25],        ['2.0.2.127', 42],        ['2.0.2.125', 1],        ['0.0.0.0', 78],        ['', 132]      ]);
+      var UpdateRequestsSource = google.visualization.arrayToDataTable([
+        [localizedText('UpdateRequestsColumn0'), localizedText('UpdateRequestsColumn1')],
+        ['08.03. 2020', 2],        ['10.03. 2020', 3],        ['11.03. 2020', 1],        ['12.03. 2020', 12],        ['13.03. 2020', 2],        ['16.03. 2020', 2],        ['19.03. 2020', 1],        ['22.03. 2020', 4],        ['23.03. 2020', 5],        ['24.03. 2020', 1],        ['25.03. 2020', 3],        ['26.03. 2020', 1],        ['27.03. 2020', 1],        ['28.03. 2020', 1],        ['29.03. 2020', 2],        ['01.04. 2020', 1],        ['02.04. 2020', 7],        ['04.04. 2020', 4],        ['05.04. 2020', 1],        ['06.04. 2020', 1],        ['07.04. 2020', 2],        ['08.04. 2020', 4],        ['10.04. 2020', 1],        ['11.04. 2020', 2],        ['12.04. 2020', 2],        ['13.04. 2020', 2],        ['14.04. 2020', 2],        ['15.04. 2020', 4],        ['16.04. 2020', 16],        ['17.04. 2020', 9],        ['20.04. 2020', 2],        ['21.04. 2020', 2],        ['22.04. 2020', 1],        ['23.04. 2020', 1],        ['25.04. 2020', 1],        ['28.04. 2020', 5],        ['29.04. 2020', 5],        ['30.04. 2020', 5],        ['01.05. 2020', 2],        ['02.05. 2020', 2],        ['05.05. 2020', 1],        ['06.05. 2020', 3],        ['11.05. 2020', 2],        ['12.05. 2020', 1],        ['13.05. 2020', 1],        ['16.05. 2020', 1],        ['17.05. 2020', 1],        ['18.05. 2020', 2],        ['19.05. 2020', 2],        ['22.05. 2020', 1],        ['25.05. 2020', 1],        ['27.05. 2020', 3],        ['29.05. 2020', 1],        ['30.05. 2020', 1],        ['02.06. 2020', 3],        ['04.06. 2020', 1],        ['05.06. 2020', 1],        ['06.06. 2020', 1],        ['08.06. 2020', 5],        ['09.06. 2020', 4],        ['10.06. 2020', 3],        ['11.06. 2020', 3],        ['12.06. 2020', 4],        ['13.06. 2020', 10],        ['14.06. 2020', 9],        ['15.06. 2020', 5],        ['19.06. 2020', 3],        ['20.06. 2020', 5],        ['21.06. 2020', 1],        ['24.06. 2020', 4],        ['25.06. 2020', 9],        ['26.06. 2020', 4],        ['27.06. 2020', 21],        ['28.06. 2020', 8],        ['30.06. 2020', 1],        ['01.07. 2020', 1],        ['02.07. 2020', 1],        ['03.07. 2020', 2],        ['08.07. 2020', 1],        ['09.07. 2020', 1],        ['10.07. 2020', 3],        ['13.07. 2020', 3],        ['14.07. 2020', 2],        ['15.07. 2020', 2],        ['17.07. 2020', 2],        ['18.07. 2020', 1],        ['19.07. 2020', 3],        ['20.07. 2020', 1],        ['23.07. 2020', 1],        ['26.07. 2020', 1],        ['27.07. 2020', 2],        ['28.07. 2020', 3],        ['29.07. 2020', 3],        ['31.07. 2020', 2],        ['01.08. 2020', 4],        ['05.08. 2020', 1],        ['08.08. 2020', 4],        ['09.08. 2020', 5],        ['10.08. 2020', 8],        ['13.08. 2020', 3],        ['14.08. 2020', 1],        ['22.08. 2020', 1],        ['27.08. 2020', 1],        ['31.08. 2020', 1],        ['01.09. 2020', 2],        ['03.09. 2020', 10],        ['04.09. 2020', 2],        ['05.09. 2020', 2],        ['07.09. 2020', 2],        ['08.09. 2020', 2],        ['09.09. 2020', 1],        ['10.09. 2020', 3],        ['16.09. 2020', 1],        ['17.09. 2020', 1],        ['19.09. 2020', 4],        ['20.09. 2020', 1],        ['21.09. 2020', 1],        ['22.09. 2020', 2],        ['28.09. 2020', 2],        ['29.09. 2020', 1],        ['30.09. 2020', 3],        ['02.10. 2020', 4],        ['03.10. 2020', 1],        ['04.10. 2020', 2],        ['06.10. 2020', 1],        ['07.10. 2020', 1],        ['08.10. 2020', 1],        ['09.10. 2020', 3],        ['10.10. 2020', 5],        ['11.10. 2020', 1],        ['12.10. 2020', 1],        ['14.10. 2020', 5],        ['17.10. 2020', 1],        ['19.10. 2020', 4],        ['20.10. 2020', 1],        ['22.10. 2020', 4],        ['23.10. 2020', 2],        ['24.10. 2020', 1],        ['25.10. 2020', 2],        ['26.10. 2020', 3],        ['28.10. 2020', 5],        ['29.10. 2020', 1],        ['30.10. 2020', 2],        ['31.10. 2020', 1],        ['01.11. 2020', 1],        ['02.11. 2020', 1],        ['03.11. 2020', 3],        ['06.11. 2020', 2],        ['07.11. 2020', 3],        ['09.11. 2020', 4],        ['10.11. 2020', 5],        ['11.11. 2020', 2],        ['12.11. 2020', 3],        ['13.11. 2020', 5],        ['14.11. 2020', 15],        ['16.11. 2020', 7],        ['17.11. 2020', 3],        ['18.11. 2020', 2],        ['19.11. 2020', 1],        ['21.11. 2020', 4],        ['22.11. 2020', 1],        ['24.11. 2020', 1],        ['26.11. 2020', 3],        ['30.11. 2020', 1],        ['07.12. 2020', 2],        ['09.12. 2020', 2],        ['14.12. 2020', 2],        ['16.12. 2020', 7],        ['17.12. 2020', 1],        ['18.12. 2020', 4],        ['19.12. 2020', 6],        ['20.12. 2020', 1],        ['21.12. 2020', 2],        ['22.12. 2020', 1],        ['25.12. 2020', 2],        ['27.12. 2020', 1],        ['29.12. 2020', 5],        ['30.12. 2020', 2],        ['03.01. 2021', 1],        ['07.01. 2021', 3],        ['08.01. 2021', 2],        ['09.01. 2021', 2],        ['10.01. 2021', 2],        ['11.01. 2021', 2],        ['14.01. 2021', 1],        ['15.01. 2021', 1],        ['17.01. 2021', 1],        ['20.01. 2021', 1],        ['21.01. 2021', 7],        ['25.01. 2021', 3],        ['26.01. 2021', 2],        ['27.01. 2021', 3],        ['28.01. 2021', 2],        ['30.01. 2021', 9],        ['01.02. 2021', 3],        ['02.02. 2021', 4],        ['03.02. 2021', 7],        ['04.02. 2021', 1],        ['05.02. 2021', 1],        ['06.02. 2021', 1],        ['08.02. 2021', 10],        ['09.02. 2021', 10],        ['10.02. 2021', 10],        ['11.02. 2021', 3],        ['12.02. 2021', 15],        ['13.02. 2021', 2],        ['15.02. 2021', 3],        ['16.02. 2021', 4],        ['17.02. 2021', 7],        ['18.02. 2021', 1],        ['19.02. 2021', 5],        ['20.02. 2021', 3],        ['21.02. 2021', 2],        ['22.02. 2021', 2],        ['23.02. 2021', 1],        ['24.02. 2021', 1],        ['25.02. 2021', 1],        ['26.02. 2021', 1],        ['01.03. 2021', 1],        ['02.03. 2021', 3],        ['03.03. 2021', 2],        ['04.03. 2021', 2],        ['05.03. 2021', 1],        ['07.03. 2021', 1],        ['09.03. 2021', 3],        ['11.03. 2021', 5],        ['13.03. 2021', 8],        ['14.03. 2021', 9],        ['15.03. 2021', 3],        ['17.03. 2021', 1],        ['18.03. 2021', 1],        ['20.03. 2021', 3],        ['21.03. 2021', 4],        ['23.03. 2021', 6],        ['24.03. 2021', 3],        ['25.03. 2021', 3],        ['27.03. 2021', 4],        ['28.03. 2021', 1],        ['30.03. 2021', 1],        ['01.04. 2021', 2],        ['02.04. 2021', 4],        ['03.04. 2021', 2],        ['04.04. 2021', 3],        ['06.04. 2021', 4],        ['07.04. 2021', 4],        ['08.04. 2021', 6],        ['09.04. 2021', 2],        ['13.04. 2021', 9],        ['14.04. 2021', 1],        ['15.04. 2021', 8],        ['19.04. 2021', 2],        ['23.04. 2021', 2],        ['24.04. 2021', 1],        ['25.04. 2021', 1],        ['26.04. 2021', 1],        ['03.05. 2021', 6],        ['04.05. 2021', 4],        ['06.05. 2021', 9],        ['07.05. 2021', 1],        ['09.05. 2021', 1],        ['11.05. 2021', 1],        ['13.05. 2021', 13],        ['14.05. 2021', 1],        ['16.05. 2021', 4],        ['17.05. 2021', 4],        ['20.05. 2021', 9],        ['21.05. 2021', 8],        ['22.05. 2021', 4],        ['23.05. 2021', 1],        ['24.05. 2021', 1],        ['25.05. 2021', 16],        ['26.05. 2021', 5],        ['28.05. 2021', 6],        ['30.05. 2021', 1],        ['01.06. 2021', 3],        ['02.06. 2021', 1],        ['03.06. 2021', 2],        ['04.06. 2021', 3],        ['05.06. 2021', 4],        ['06.06. 2021', 1],        ['07.06. 2021', 1],        ['09.06. 2021', 3],        ['11.06. 2021', 1],        ['18.06. 2021', 1],        ['24.06. 2021', 3],        ['25.06. 2021', 1],        ['26.06. 2021', 5],        ['27.06. 2021', 1],        ['28.06. 2021', 1],        ['29.06. 2021', 1],        ['03.07. 2021', 3],        ['09.07. 2021', 3],        ['10.07. 2021', 1],        ['11.07. 2021', 1],        ['12.07. 2021', 1],        ['15.07. 2021', 3],        ['17.07. 2021', 5],        ['18.07. 2021', 1],        ['22.07. 2021', 4],        ['24.07. 2021', 1],        ['25.07. 2021', 2],        ['26.07. 2021', 2],        ['28.07. 2021', 20],        ['29.07. 2021', 2],        ['30.07. 2021', 1],        ['01.08. 2021', 1],        ['04.08. 2021', 1],        ['05.08. 2021', 1],        ['06.08. 2021', 3],        ['08.08. 2021', 12],        ['11.08. 2021', 2],        ['12.08. 2021', 8],        ['13.08. 2021', 12],        ['15.08. 2021', 5],        ['17.08. 2021', 12],        ['18.08. 2021', 3],        ['19.08. 2021', 13],        ['20.08. 2021', 1],        ['21.08. 2021', 38],        ['22.08. 2021', 1],        ['24.08. 2021', 14],        ['26.08. 2021', 11],        ['27.08. 2021', 1],        ['31.08. 2021', 3],        ['02.09. 2021', 10],        ['03.09. 2021', 4],        ['04.09. 2021', 1],        ['05.09. 2021', 1],        ['06.09. 2021', 1],        ['08.09. 2021', 2],        ['10.09. 2021', 1],        ['11.09. 2021', 4],        ['12.09. 2021', 4],        ['14.09. 2021', 2],        ['19.09. 2021', 4],        ['21.09. 2021', 11],        ['23.09. 2021', 9],        ['24.09. 2021', 2],        ['26.09. 2021', 4],        ['27.09. 2021', 1],        ['28.09. 2021', 2],        ['29.09. 2021', 16],        ['02.10. 2021', 4],        ['04.10. 2021', 2],        ['05.10. 2021', 3],        ['08.10. 2021', 2],        ['10.10. 2021', 2],        ['12.10. 2021', 2],        ['14.10. 2021', 3],        ['15.10. 2021', 1],        ['18.10. 2021', 5],        ['19.10. 2021', 2],        ['20.10. 2021', 1],        ['21.10. 2021', 1],        ['23.10. 2021', 1],        ['24.10. 2021', 6],        ['25.10. 2021', 1],        ['26.10. 2021', 1],        ['27.10. 2021', 3],        ['28.10. 2021', 2],        ['03.11. 2021', 1],        ['07.11. 2021', 1],        ['08.11. 2021', 1],        ['11.11. 2021', 1],        ['12.11. 2021', 1],        ['13.11. 2021', 2],        ['14.11. 2021', 6],        ['15.11. 2021', 4],        ['16.11. 2021', 1],        ['17.11. 2021', 2],        ['23.11. 2021', 3],        ['28.11. 2021', 1],        ['29.11. 2021', 1],        ['30.11. 2021', 1],        ['01.12. 2021', 5],        ['03.12. 2021', 2],        ['06.12. 2021', 4],        ['07.12. 2021', 11],        ['08.12. 2021', 1],        ['10.12. 2021', 7],        ['11.12. 2021', 2],        ['12.12. 2021', 1],        ['13.12. 2021', 11],        ['15.12. 2021', 1],        ['16.12. 2021', 3],        ['17.12. 2021', 6],        ['19.12. 2021', 2],        ['21.12. 2021', 2],        ['22.12. 2021', 1],        ['24.12. 2021', 1],        ['26.12. 2021', 12],        ['27.12. 2021', 1],        ['29.12. 2021', 1],        ['30.12. 2021', 2],        ['01.01. 2022', 2],        ['02.01. 2022', 5],        ['03.01. 2022', 2],        ['06.01. 2022', 1],        ['08.01. 2022', 2],        ['11.01. 2022', 1],        ['13.01. 2022', 2],        ['15.01. 2022', 7],        ['16.01. 2022', 2],        ['17.01. 2022', 1],        ['18.01. 2022', 4],        ['20.01. 2022', 6],        ['21.01. 2022', 1],        ['22.01. 2022', 3],        ['23.01. 2022', 1],        ['25.01. 2022', 7],        ['26.01. 2022', 7],        ['28.01. 2022', 3],        ['30.01. 2022', 1],        ['31.01. 2022', 2],        ['02.02. 2022', 2],        ['03.02. 2022', 1],        ['04.02. 2022', 4],        ['07.02. 2022', 4],        ['08.02. 2022', 11],        ['09.02. 2022', 6],        ['10.02. 2022', 24],        ['11.02. 2022', 1],        ['12.02. 2022', 7],        ['13.02. 2022', 2],        ['14.02. 2022', 2],        ['15.02. 2022', 2],        ['17.02. 2022', 2],        ['18.02. 2022', 1],        ['19.02. 2022', 1],        ['20.02. 2022', 1],        ['21.02. 2022', 5],        ['22.02. 2022', 2],        ['23.02. 2022', 5],        ['24.02. 2022', 1],        ['25.02. 2022', 2],        ['26.02. 2022', 4],        ['27.02. 2022', 4],        ['28.02. 2022', 3],        ['01.03. 2022', 4],        ['02.03. 2022', 6],        ['03.03. 2022', 1],        ['05.03. 2022', 1],        ['06.03. 2022', 1],        ['08.03. 2022', 2],        ['09.03. 2022', 3],        ['10.03. 2022', 4],        ['11.03. 2022', 1],        ['14.03. 2022', 2],        ['16.03. 2022', 18],        ['17.03. 2022', 4],        ['18.03. 2022', 1],        ['19.03. 2022', 3],        ['21.03. 2022', 2],        ['22.03. 2022', 2],        ['24.03. 2022', 1],        ['27.03. 2022', 1],        ['28.03. 2022', 2],        ['29.03. 2022', 5],        ['30.03. 2022', 2],        ['31.03. 2022', 1],        ['01.04. 2022', 2]      ]);
+      var SiteRequestsSource = google.visualization.arrayToDataTable([
+        [localizedText('SiteRequestsColumn0'), localizedText('SiteRequestsColumn1'), localizedText('SiteRequestsColumn2'), localizedText('SiteRequestsColumn3'), localizedText('SiteRequestsColumn4')],
+        ['08.04. 2020', 2, 1, 0, 1]      ]);
+
+      var OsVersionsOptions = {
+        title: localizedText('OsVersionsTitle'),
+        is3D: true,
+        width: 350,
+        height: 300,
+      };
+      var OsVersionsChart = new google.visualization.PieChart(document.getElementById('OsVersions'));
+      OsVersionsChart.draw(OsVersionsSource, OsVersionsOptions);
+
+      var AppVersionsOptions = {
+        title: localizedText('AppVersionsTitle'),
+        is3D: true,
+        width: 350,
+        height: 300,
+      };
+      var AppVersionsChart = new google.visualization.PieChart(document.getElementById('AppVersions'));
+      AppVersionsChart.draw(AppVersionsSource, AppVersionsOptions);
+
+      var UpdateRequestsOptions = {
+        title: localizedText('UpdateRequestsTitle'),
+        hAxis: {titleTextStyle: {color: '#333'}},
+        vAxis: {minValue: 0},
+      };
+      var UpdateRequestsChart = new google.visualization.AreaChart(document.getElementById('UpdateRequests'));
+      UpdateRequestsChart.draw(UpdateRequestsSource, UpdateRequestsOptions);
+
+      var SiteRequestsOptions = {
+        title: localizedText('SiteRequestsTitle'),
+        hAxis: {titleTextStyle: {color: '#333'}},
+        vAxis: {minValue: 0},
+      };
+      var SiteRequestsChart = new google.visualization.AreaChart(document.getElementById('SiteRequests'));
+      SiteRequestsChart.draw(SiteRequestsSource, SiteRequestsOptions);
+    }
+  </script>
 </head>
 
 <body class="html front not-logged-in one-sidebar sidebar-first page-node">
@@ -82,143 +160,59 @@ PHP_INT_MAX: 9223372036854775807<br />
 PHP_INT_MIN: -9223372036854775808</p>
 
 <script type="text/javascript">
-var data;
-var chart;
+const translations = {
 
-// Load the Visualization API and the piechart package.
-google.charts.load('current', {'packages':['corechart']});
+  "OsVersionsTitle": {
+    "en": "Operating systems reported by installations",
+    "cs": "Operační systémy instalací",
+  },
 
-// Set a callback to run when the Google Visualization API is loaded.
-google.charts.setOnLoadCallback(drawChart);
+  "AppVersionsTitle": {
+    "en": "Application versiond",
+    "cs": "Verze aplikace",
+  },
 
-// Callback that creates and populates a data table,
-// instantiates the pie chart, passes in the data and
-// draws it.
-function drawChart() {
-data = new google.visualization.DataTable();
-data.addColumn('string', 'Column');
-data.addColumn('number', 'Count');
-data.addRows([
-['Windows 10, build 19042 (x64)', 8],
-['Windows 10, build 19041 (x64)', 51],
-['Windows 10, build 18363 (x64)', 116],
-['Windows 10, build 18362 (x64)', 83],
-['Windows 10, build 18362 (x86)', 2],
-['Windows 10, build 17763 (x64)', 114],
-['Windows 10, build 17763 (x86)', 52],
-['Windows 10, build 17134 (x64)', 279],
-['Windows 10, build 17134 (x86)', 51],
-['Windows 10, build 16299 (x64)', 29],
-['Windows 10, build 16299 (x86)', 2],
-['Windows 10, build 15063 (x64)', 2],
-['Windows 10, build 14393 (x64)', 8],
-['Windows 10, build 10586 (x64)', 2],
-['Windows 10, build 10586 (x86)', 1],
-['Windows 10, build 10240 (x64)', 1],
-['Windows 10, build 9200 (x64)', 24],
-['Windows 10, build 7600 (x64)', 25],
-['Windows 10, build 2600 (x64)', 1],
-['Windows 10, build 0 (x64)', 42],
-['Windows Server 2016, build 17763 (x64)', 10],
-['Windows Server 2016, build 14393 (x64)', 41],
-['Windows 8.1 (x64)', 69],
-['Windows 8.1 (x86)', 6],
-['Windows Server 2012 R2 (x64)', 3],
-['Windows 8 (x64)', 195],
-['Windows 8 (x86)', 5],
-['Windows 8 (x86)', 1],
-['Windows Server 2012 (x64)', 2],
-['Windows 7 (x64)', 256],
-['Windows 7 (x86)', 68],
-['Windows 7 (x64)', 19],
-['Windows 7 (x86)', 4],
-['Windows 7 (x64)', 20],
-['Windows Server 2008 R2 (x64)', 1],
-['Windows Vista (x86)', 8],
-['Windows XP (x86)', 47],
-['Windows XP (x86)', 9],
-['', 71]]);
-var options = {'title':'Operační systémy instalací',
-'is3D': true,
-'width': 300,
-'height': 200};
-chart = new google.visualization.PieChart(document.getElementById('chart_os'));
-google.visualization.events.addListener(chart, 'select', selectHandler);
-chart.draw(data, options);
+  "UpdateRequestsTitle": {
+    "en": "Update Requests",
+    "cs": "Dotazy aktualizací",
+  },
+  "UpdateRequestsColumn0": {
+    "en": "Date",
+    "cs": "Datum",
+  },
+  "UpdateRequestsColumn1": {
+    "en": "Requests",
+    "cs": "Dotazy",
+  },
 
-data = new google.visualization.DataTable();
-data.addColumn('string', 'Column');
-data.addColumn('number', 'Count');
-data.addRows([
-['2.2.0.175', 1],
-['2.2.0.174', 3],
-['2.1.0.174', 1],
-['2.1.0.173', 100],
-['2.1.0.172', 261],
-['2.1.0.171', 39],
-['2.1.0.170', 13],
-['2.1.0.169', 7],
-['2.1.0.168', 10],
-['2.1.0.167', 7],
-['2.1.0.166', 8],
-['2.1.0.165', 5],
-['2.1.0.164', 53],
-['2.1.0.163', 28],
-['2.1.0.162', 7],
-['2.1.0.161', 3],
-['2.1.0.160', 3],
-['2.1.0.159', 9],
-['2.1.0.158', 17],
-['2.1.0.157', 8],
-['2.1.0.154', 1],
-['2.0.3.157', 10],
-['2.0.3.156', 52],
-['2.0.3.155', 203],
-['2.0.3.154', 30],
-['2.0.3.153', 2],
-['2.0.3.152', 15],
-['2.0.3.151', 174],
-['2.0.3.150', 55],
-['2.0.3.149', 4],
-['2.0.2.148', 243],
-['2.0.2.146', 33],
-['2.0.2.142', 69],
-['2.0.2.139', 39],
-['2.0.2.138', 2],
-['2.0.2.134', 1],
-['2.0.2.133', 1],
-['2.0.2.129', 24],
-['2.0.2.127', 114],
-['2.0.2.125', 1],
-['2.0.2.123', 1],
-['0.0.0.0', 71]]);
-var options = {'title':'Versions',
-'is3D': true,
-'width': 300,
-'height': 200};
-chart = new google.visualization.PieChart(document.getElementById('chart_ver'));
-google.visualization.events.addListener(chart, 'select', selectHandler);
-chart.draw(data, options);
+  "SiteRequestsTitle": {
+    "en": "Site Requests",
+    "cs": "Dotazy webu",
+  },
+  "SiteRequestsColumn0": {
+    "en": "Date",
+    "cs": "Datum",
+  },
+  "SiteRequestsColumn1": "status 2xx",
+  "SiteRequestsColumn2": "status 3xx",
+  "SiteRequestsColumn3": "status 4xx",
+  "SiteRequestsColumn4": "status 5xx",
+};
 
-}
-
-function selectHandler() {
+/*function selectHandler() {
   var selectedItem = chart.getSelection()[0];
   var value = data.getValue(selectedItem.row, 0);
   //   alert('The user selected ' + value);
-}
+}*/
 </script>
 
 <!--Div that will hold the pie chart-->
-<table><caption>Základní statistiky</caption><tr>
-<td><div id="chart_os" style="width:300; height:200"></div>
-</td>
-<td><div id="chart_ver" style="width:300; height:200"></div>
-</td>
-</tr> <!-- <tr>
-<td><?php /*echo(chartPlace($chartproduct, $width, $height));*/ ?></td>
-<td><?php /*echo(chartPlace($chartlang, $width, $height));*/ ?></td>
-</tr> --></table>
+<table><caption>Statistika za poslední měsíc</caption><tr>
+<td><div id='OsVersions' style='max-width:350px; height:300px'></div></td>
+<td><div id='AppVersions' style='max-width:350px; height:300px'></div></td>
+</tr></table>
+<div id='UpdateRequests' style='max-width:800px; height:400px'></div>
+<div id='SiteRequests' style='max-width:800px; height:400px'></div>
 
 <form method='post'><input type='hidden' id='action' name='action' value='cleancache' /><input type='submit' value='Vyčistit cache' /></form>
                       </div>

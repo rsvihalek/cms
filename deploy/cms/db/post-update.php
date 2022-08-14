@@ -2,7 +2,7 @@
 /*
  *  Database post-update script
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -22,7 +22,7 @@ class ScriptPostUpdate extends Script
     //actmonCleanupCacheTwig();
     //actmonCleanupCacheSites();
     
-    //$this->updateOSLabels();
+    $this->updateOSLabels();
 
     // finalize database changes
     $user =     $dbcredentials['user'];
@@ -37,7 +37,7 @@ class ScriptPostUpdate extends Script
     logInformation("Post update processing finished...");
   }
 
-  /*  private function updateOSLabels(): void
+  private function updateOSLabels(): void
   {
     logInformation("Updating operating system labels...");
     $query = sprintf("SELECT osv.Id, os.Name AS OS, osa.Name As Architecture, osr.Name AS Role, Major, Minor, Build " .
@@ -62,7 +62,7 @@ class ScriptPostUpdate extends Script
       sqlExecute($update);
     }
     sqlFreeResult($result);
-  }*/
+  }
 }
 function scriptCreate()
 {

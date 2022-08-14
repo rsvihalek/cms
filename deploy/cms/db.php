@@ -2,7 +2,7 @@
 /*
  *  Database connection encapsulation
  *
- *  (c) Copyright 2019 - 2021, ActivityMon Software
+ *  (c) Copyright 2019 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -15,7 +15,7 @@ class dbconn
 {
   protected $dbconn = null;
 
-  public function __construct($database, $password)
+  public function __construct(string $database, string $password)
   {
     global $environment;
 

@@ -12,11 +12,20 @@ include_once(__DIR__ . '/script.php');
 include_once(__DIR__ . '/frontend.php'); // TODO: remove when all content ported
 include_once(__DIR__ . '/session.php');
 
-$function = new \Twig\TwigFunction('page_title', function ($title) {
-  global $script;
+$function = new \Twig\TwigFunction('page_title', function ($title)
+  {
+    global $script;
 
-  $script->getPage()->setTitle($title);
-});
+    $script->getPage()->setTitle($title);
+  });
+$twig->addFunction($function);
+
+$function = new \Twig\TwigFunction('place_chart', function(string $name, $width, $height): string
+  {
+    global $script;
+
+    return $script->getPage()->chart($name)->place($width, $height);
+  });
 $twig->addFunction($function);
 
 abstract class Verbosity
@@ -94,6 +103,9 @@ class Page extends ScriptOutput
 
   protected $texts = [];
   protected $links = [];
+
+  protected $charts = [];
+  protected $datasources = [];
 
   public function __construct($title='', $template='')
   {
@@ -225,6 +237,36 @@ class Page extends ScriptOutput
     $args['links'] =   $this->links; // TODO: subject to remove
     $args['feature'] = $feature;
     $args['request'] = $request;
+
+    $charts = [];
+    foreach($this->charts as $chartobj)
+    {
+      $chart = $chartobj->generateArgs();
+
+      array_push($charts, $chart);
+    }
+    $args['charts'] = $charts;
+
+    $datasources = [];
+    foreach($this->datasources as $source)
+    {
+      array_push($datasources, $source->generateArgs());
+    }
+    $args['datasources'] = $datasources;
+  }
+
+  public function addChart($chart): void
+  {
+    $this->charts[$chart->name()] = $chart;
+  }
+  public function chart($name)
+  {
+    return $this->charts[$name];
+  }
+
+  public function addDataSource($data): void
+  {
+    array_push($this->datasources, $data);
   }
 
   protected function generateBody(): string

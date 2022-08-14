@@ -2,13 +2,13 @@
 /*
  *  Google charts helper
  *
- *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *  (c) Copyright 2018 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
  */
 
-function chartPie($id, $caption, $result, $width, $height): string
+function chartPie($id, $caption, $result, int $width, int $height): string
 {
   $chart =  "data = new google.visualization.DataTable();\n";
   $chart .= "data.addColumn('string', 'Column');\n";
@@ -16,28 +16,25 @@ function chartPie($id, $caption, $result, $width, $height): string
   $chart .= "data.addRows([\n";
 
 //  $result = sqlSelect($select);
-  $data = NULL;
-  $row = sqlFetchRow($result);
-  while (!empty($row))
+  $comma = false;
+  while ($row = sqlFetchRow($result))
   {
     // obtain operating system statistics
     $os = $row['Label'];
     $count = $row['Count'];
 
-    if (!empty($data))
+    if ($comma)
     {
-      $data .= ",\n";
+      $chart .= ",\n";
     }
     else
     {
-      $data = "";
+      $comma = true;
     }
-    $data .= "['" . $os . "', " . $count . "]";
-
-    $row = sqlFetchRow($result);
+    $chart .= "['" . $os . "', " . $count . "]";
   }
   sqlFreeResult($result);
-  $chart .= $data . "]);\n";
+  $chart .= "]);\n";
 
   $chart .= "var options = {'title':'" . $caption . "',\n" .
             "'is3D': true,\n" .
@@ -84,6 +81,6 @@ function chartGenerate($drawchart)
 
 function chartPlace($id, $width, $height): string
 {
-  return "<div id=\"" . $id . "\" style=\"width:" . $width . "; height:" . $height . "\"></div>\n";
+  return "<div id=\"$id\" style=\"width:$width; height:$height\"></div>\n";
 }
 ?>

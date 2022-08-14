@@ -2,7 +2,7 @@
 /*
  *  ActivityMon CMS specific functions
  *
- *  (c) Copyright 2018 - 2021, ActivityMon Software
+ *  (c) Copyright 2018 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -18,13 +18,13 @@ function actmonGetProperty($property)
 {
   global $environment;
 
-  $select = "SELECT Value FROM Config WHERE Property='" . $property . "'";
+  $select = "SELECT Value FROM Config WHERE Property='$property'";
   $result = sqlSelect($select);
 
   $row = sqlFetchRow($result);
   if (empty($row))
   {
-    logError('Unknown property requested: '. $property);
+    logError("Unknown property requested: $property");
     $environment->exitScript(500);
   }
 
@@ -190,7 +190,7 @@ function actmonRedirect($url)
   header("Location: $url", TRUE, 307);
 }
 
-function actmonOSLabel($os, $architecture, $role, $major, $minor, $build)
+function actmonOSLabel($os, $architecture, $role, $major, $minor, $build): string
 {
   // obtain operating system
   switch ($os) {
@@ -219,8 +219,12 @@ function actmonOSLabel($os, $architecture, $role, $major, $minor, $build)
       break;
   
     case 10:
-      $label .= '10, build ' . $build;
-      break;
+      if ($build < 22000)
+      {
+        $label .= '10, build ' . $build;
+        break;
+      }
+      return $label . '11';
   
     }
     break;
@@ -245,18 +249,24 @@ function actmonOSLabel($os, $architecture, $role, $major, $minor, $build)
       break;
   
     case 10:
-      $label .= 'Server 2016, build ' . $build;
-      break;
-  
+      if ($build < 17763)
+      {
+        $label .= "Server 2016";
+        break;
+      }
+      if ($build < 20348)
+      {
+        $label .= "Server 2019";
+        break;
+      }
+      $label .= "Server 2022";
     }
     break;
     
   }
   
   // append architecture
-  $label .= ' (';
-  $label .= $architecture;
-  $label .= ')';
+  $label .= " ($architecture)";
 
   return $label;
 }

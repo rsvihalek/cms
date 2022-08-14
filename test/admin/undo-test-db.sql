@@ -5,7 +5,7 @@
 
 DELETE FROM Site WHERE Dns='test.activitymon.com';
 
-DELETE FROM UpdateRequest WHERE DATE(Timestamp)>'2021-02-01';
+DELETE FROM UpdateRequest WHERE DATE(Timestamp)>'2022-04-01';
 
 -- help.eset.com site from XML test
 DELETE FROM Site WHERE Hash=0x780F6FBA852B4502699D7515C6515706AFAE8565;

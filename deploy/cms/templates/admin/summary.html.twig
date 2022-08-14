@@ -5,7 +5,7 @@
 {%   set PhpVersion = 'PHP version' %}
 {%   set DbVersion = 'Database version' %}
 {%   set CmsVersion = 'CMS version' %}
-{%   set Statistics = 'Basic Statistics' %}
+{%   set MonthStatistics = 'Last Month Statistics' %}
 {%   set CleanCache = 'Clean Cache' %}
 {% else %}
 {%   set PageTitle = 'Souhrn' %}
@@ -14,7 +14,7 @@
 {%   set PhpVersion = 'Verze PHP' %}
 {%   set DbVersion = 'Verze databáze' %}
 {%   set CmsVersion = 'Verze CMS' %}
-{%   set Statistics = 'Základní statistiky' %}
+{%   set MonthStatistics = 'Statistika za poslední měsíc' %}
 {%   set CleanCache = 'Vyčistit cache' %}
 {% endif %}
 {{ page_title(PageTitle) }}<p>{{ Database }}: {{ info.database }}<br />
@@ -26,37 +26,58 @@ PHP_INT_MAX: {{ info.intmax }}<br />
 PHP_INT_MIN: {{ info.intmin }}</p>
 
 <script type="text/javascript">
-var data;
-var chart;
+const translations = {
 
-// Load the Visualization API and the piechart package.
-google.charts.load('current', {'packages':['corechart']});
+  "OsVersionsTitle": {
+    "en": "Operating systems reported by installations",
+    "cs": "Operační systémy instalací",
+  },
 
-// Set a callback to run when the Google Visualization API is loaded.
-google.charts.setOnLoadCallback(drawChart);
+  "AppVersionsTitle": {
+    "en": "Application versiond",
+    "cs": "Verze aplikace",
+  },
 
-// Callback that creates and populates a data table,
-// instantiates the pie chart, passes in the data and
-// draws it.
-function drawChart() {
-{{ chartos.draw|raw }}
-{{ chartver.draw|raw }}
-}
+  "UpdateRequestsTitle": {
+    "en": "Update Requests",
+    "cs": "Dotazy aktualizací",
+  },
+  "UpdateRequestsColumn0": {
+    "en": "Date",
+    "cs": "Datum",
+  },
+  "UpdateRequestsColumn1": {
+    "en": "Requests",
+    "cs": "Dotazy",
+  },
 
-function selectHandler() {
+  "SiteRequestsTitle": {
+    "en": "Site Requests",
+    "cs": "Dotazy webu",
+  },
+  "SiteRequestsColumn0": {
+    "en": "Date",
+    "cs": "Datum",
+  },
+  "SiteRequestsColumn1": "status 2xx",
+  "SiteRequestsColumn2": "status 3xx",
+  "SiteRequestsColumn3": "status 4xx",
+  "SiteRequestsColumn4": "status 5xx",
+};
+
+/*function selectHandler() {
   var selectedItem = chart.getSelection()[0];
   var value = data.getValue(selectedItem.row, 0);
   //   alert('The user selected ' + value);
-}
+}*/
 </script>
 
 <!--Div that will hold the pie chart-->
-<table><caption>{{ Statistics }}</caption><tr>
-<td>{{ chartos.place|raw }}</td>
-<td>{{ chartver.place|raw }}</td>
-</tr> <!-- <tr>
-<td><?php /*echo(chartPlace($chartproduct, $width, $height));*/ ?></td>
-<td><?php /*echo(chartPlace($chartlang, $width, $height));*/ ?></td>
-</tr> --></table>
+<table><caption>{{ MonthStatistics }}</caption><tr>
+<td>{{ place_chart('OsVersions', "350px", "300px")|raw }}</td>
+<td>{{ place_chart('AppVersions', "350px", "300px")|raw }}</td>
+</tr></table>
+{{ place_chart('UpdateRequests', "800px", "400px")|raw }}
+{{ place_chart('SiteRequests', "800px", "400px")|raw }}
 
 <form method='post'><input type='hidden' id='action' name='action' value='cleancache' /><input type='submit' value='{{ CleanCache }}' /></form>
