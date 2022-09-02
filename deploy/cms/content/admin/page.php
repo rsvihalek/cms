@@ -2,7 +2,7 @@
 /*
  *  Administration page base class
  *
- *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *  (c) Copyright 2018 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -96,8 +96,7 @@ class PageAdmin extends Page
                       $minType,
                       $maxType);
     $result = sqlSelect($select);
-    $row = sqlFetchRow($result);
-    while (!empty($row))
+    while ($row = sqlFetchRow($result))
     {
       $uuid = strtolower($row['Uuid']);
       $name = $row['Name'];
@@ -107,8 +106,6 @@ class PageAdmin extends Page
         'label' => $name
       ];
       array_push($subjects, $subject);
-
-      $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
 

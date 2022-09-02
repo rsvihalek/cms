@@ -41,7 +41,7 @@ class ShopTest(PhpTest):
             quantity=1,
             newCartUuid='715ec9d8f6b14378b04bfc06e1858d5e',
             cartItemUuid='880ef8355c8d4914a53e1f0120e4b927',
-            subDirectory='cancel_tocart'
+            subDirectory='cancel-tocart'
         )
         self.Account('account')
 
@@ -236,7 +236,7 @@ class ShopTest(PhpTest):
             'd7f6702579e0425ba6a3e34c194033b3', # invoice PDF file
             '0dbf0671407844769a958f1cff332c7d', # subscription
         ])
-        self.MarkPurchaseAsPayed(parentalControl1MonthPurchaseUuid, 'admin_parental1month_payed')
+        self.MarkPurchaseAsPayed(parentalControl1MonthPurchaseUuid, 'admin-parental1month-payed')
         self.Logout()
 
         self.PrepareUuids([
@@ -322,12 +322,12 @@ class ShopTest(PhpTest):
 
         # perform final cleanup, remove testing purchases
         self.LoginAsAdmin()
-        self.MarkPurchaseAsTest('c61a2cb47b0348b89f639441df4d7a62', 'admin_cancel_marktest')
-        self.MarkPurchaseAsTest(parentalKeyPurchaseUuid, 'admin_parentalkey_marktest')
-        self.MarkPurchaseAsTest(parentalControl1MonthPurchaseUuid, 'admin_parental1month_marktest')
-        self.MarkPurchaseAsTest(workstationKeyPurchaseUuid, 'admin_workstationkey_marktest')
-        self.MarkPurchaseAsTest(serverKeyPurchaseUuid, 'admin_serverkey_marktest')
-        self.MarkPurchaseAsTest(terminalKeyPurchaseUuid, 'admin_terminalkey_marktest')
+        self.MarkPurchaseAsTest('c61a2cb47b0348b89f639441df4d7a62', 'admin-cancel-marktest')
+        self.MarkPurchaseAsTest(parentalKeyPurchaseUuid, 'admin-parentalkey-marktest')
+        self.MarkPurchaseAsTest(parentalControl1MonthPurchaseUuid, 'admin-parental1month-marktest')
+        self.MarkPurchaseAsTest(workstationKeyPurchaseUuid, 'admin-workstationkey-marktest')
+        self.MarkPurchaseAsTest(serverKeyPurchaseUuid, 'admin-serverkey-marktest')
+        self.MarkPurchaseAsTest(terminalKeyPurchaseUuid, 'admin-terminalkey-marktest')
         self.DeleteTestPurchases()
         self.Logout('admin_logout')
 
@@ -355,6 +355,7 @@ class ShopTest(PhpTest):
         cartItemUuid, purchaseUuid,
         proformaUuid, proformaPdfUuid, invoiceUuid, invoicePdfUuid,
         activationKeyUuid, activationUuid, discountCoupon=None, subjectUuid=None):
+        subDirectory = subDirectoryPrefix
         subDirectoryPrefix += '_'
 
         self.SetCurrentTime(dateTime)
@@ -398,7 +399,7 @@ class ShopTest(PhpTest):
             invoicePdfUuid,    # invoice PDF file
             activationKeyUuid, # activation key
         ])
-        self.MarkPurchaseAsPayed(purchaseUuid, 'admin_{}payed'.format(subDirectoryPrefix))
+        self.MarkPurchaseAsPayed(purchaseUuid, 'admin-{}-payed'.format(subDirectory))
         self.ActivateKey(activationUuid, customerNumber, activationKeyHash, subDirectoryPrefix + 'activation')
         self.Logout()
 

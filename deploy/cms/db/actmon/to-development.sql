@@ -754,3 +754,10 @@ INSERT INTO Html(Name, LanguageId, Content)
 	VALUES ('InfoAccountDeleted', NULL, '{% if request.lang == \'en\' %}\nUser Account has been successsfully deleted{% else %}\nUživatelský účet byl úspěšně smazán{% endif %}');
 
 DELETE FROM Html WHERE Name='OperatingSystems';
+
+INSERT INTO Subject (Uuid,AccountId,`Type`,Name,Comment,Deleted) VALUES
+	 (0x69c163d82af211eda2610242ac120002,1,1,'CPL Jobs s.r.o.',NULL,0);
+INSERT INTO SubjectBilling (Uuid,SubjectUuid,Invalidated,Email,Phone,FirstName,LastName,Company,Street,City,Zip,State,Country,TaxId,VatId) VALUES
+	 (0x69c163d82af211eda2610242ac120002,0x69c163d82af211eda2610242ac120002,NULL,'lucie.matznerova@cpljobs.cz',NULL,NULL,NULL,'CPL Jobs s.r.o.','Jindřišská 16','Praha','110 00',NULL,'Česká Republika','26687036','CZ26687036');
+UPDATE Subject SET Deleted=1
+	WHERE Uuid=0xEB725D85C3FB4FF7B87FF82BDF4E9A2B;

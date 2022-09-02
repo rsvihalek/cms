@@ -347,7 +347,7 @@ class PhpTest(object):
             post=post
         )
 
-    def DeleteTestPurchases(self, subDirectory='orders_deletetests'):
+    def DeleteTestPurchases(self, subDirectory='orders-deletetests'):
         self.Page(
             resource='/cs/ucetnictvi/objednavky',
             subDirectory=subDirectory,

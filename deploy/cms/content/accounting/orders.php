@@ -2,7 +2,7 @@
 /*
  *  Orders page
  *
- *  (c) Copyright 2020 - 2021, ActivityMon Software
+ *  (c) Copyright 2020 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -110,8 +110,8 @@ class PageAccountingOrders extends PageAccounting
       sqlExecute($insert);
 
       // create hardcoded invoice item
-      $label = "Objednávka č. 10478, programování C++";
-      $price = 9500;
+      $label = "xItee, programování C++";
+      $price = 10000;
       $vat = 0.21;
       $insert = sprintf("INSERT INTO InvoiceItem (InvoiceUuid, Label, Quantity, Price, Vat) " .
                         "VALUES (0x%s, %s, %f, %f, %f)",
@@ -207,7 +207,7 @@ class PageAccountingOrders extends PageAccounting
   protected function generateAdminBody(): string
   {
     // call parent implementation
-    $output = parent::generateAdminBody();
+    parent::generateAdminBody();
 
     // obtain purchases
     $purchases = [];
@@ -216,8 +216,7 @@ class PageAccountingOrders extends PageAccounting
               "ORDER BY Timestamp DESC";
     $result = sqlSelect($select);
 
-    $row = sqlFetchRow($result);
-    while (!empty($row))
+    while ($row = sqlFetchRow($result))
     {
       // obtain purchase information
       $purchaseguid = $row['Guid'];
@@ -239,8 +238,7 @@ class PageAccountingOrders extends PageAccounting
                         "ORDER BY i.Type ASC",
                         $purchaseguid);
       $invresult = sqlSelect($select);
-      $invrow = sqlFetchRow($invresult);
-      while (!empty($invrow))
+      while ($invrow = sqlFetchRow($invresult))
       {
         $fileUuid = $invrow['Uuid'];
         $fileName = $invrow['Name'];
@@ -251,7 +249,6 @@ class PageAccountingOrders extends PageAccounting
         ];
         array_push($files, $file);
 
-        $invrow = sqlFetchRow($invresult);
         $genspaces = 1;
       }
       sqlFreeResult($invresult);
@@ -303,8 +300,6 @@ class PageAccountingOrders extends PageAccounting
         'actions' =>  $actions
       ];
       array_push($purchases, $purchase);
-
-      $row = sqlFetchRow($result);
     }
     sqlFreeResult($result);
 
@@ -312,8 +307,7 @@ class PageAccountingOrders extends PageAccounting
       'customers' => $this->subjectsList(1),
       'purchases' => $purchases
     ];
-    $output .= $this->renderTemplate('accounting/orders.html.twig', $args);
-    return $output;
+    return $this->renderTemplate('accounting/orders.html.twig', $args);
   }
 
   private function deleteTestPurchases(): void

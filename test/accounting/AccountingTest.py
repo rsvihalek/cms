@@ -79,22 +79,22 @@ class AccountingTest(PhpTest):
         ])
         post = [
             'quantity=20',
-            'customer=eb725d85c3fb4ff7b87ff82bdf4e9a2b',
+            'customer=69c163d82af211eda2610242ac120002',
         ]
         self.Page(
             resource='/cs/ucetnictvi/objednavky',
-            subDirectory='orders-coolpeople',
+            subDirectory='orders-cpljobs',
             action='purchase',
             post=post
         )
 
         self.MarkPurchaseAsPayed(
             purchaseUuid='ac4eb8cc68ad44e186b6b9992570ea22',
-            subDirectory='orders-coolpeoplepayed'
+            subDirectory='orders-cpljobspayed'
         )
         self.MarkPurchaseAsTest(
             purchaseUuid='ac4eb8cc68ad44e186b6b9992570ea22',
-            subDirectory='orders-coolpeoplemarktest'
+            subDirectory='orders-cpljobsmarktest'
         )
         self.DeleteTestPurchases()
 
@@ -103,7 +103,7 @@ class AccountingTest(PhpTest):
         ]
         self.Page(
             resource='/cs/ucetnictvi/objednavky',
-            subDirectory='orders_cancel',
+            subDirectory='orders-cancel',
             action='cancel',
             get=get
         )
