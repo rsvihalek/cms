@@ -2,10 +2,10 @@
 <html>
 <head>
   <meta charset="UTF-8" />
-  <title>Uživatelé | www.Rodicovska-Kontrola.cz</title>
+  <title>Nastavení | www.Rodicovska-Kontrola.cz</title>
   <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/account/v1/styles.css" />
   <link rel="icon" type="image/png" href="https://static.activitymon.com/account/favicon.ico" />
-  <meta name="copyright" content="(c) Copyright 2008 - 2021 Roman Svihalek, ActivityMon Software" />
+  <meta name="copyright" content="(c) Copyright 2022 Roman Svihalek, ActivityMon Software" />
   <meta name="author" content="Roman Svihalek, ActivityMon Software" />
   <meta name="keywords" content="activitymon,activity monitor,keylogger,employee monitor,surveillance,parental control,big brother,user monitor,activity watch,user watch,idle time,solitaire,odposlechy,Asistent,sledovaní zaměstnanců,ActivityMon Software,výpoveď,cancellation,audit,angestellte beobachtung,Terminal Server" />
 </head>
@@ -23,9 +23,9 @@
         <div id="site-description">Komplexní monitorovací řešení</div>
       </h1>
       </td><td class="headeraccount">
-        <a href="/en/activities/users"><img width='12' src='https://static.activitymon.com/flags48/usa.png' />&nbsp;English</a>&nbsp;&nbsp;
-        <a href="/cs/ucet/prihlaseni">Přihlásit se</a>&nbsp;&nbsp;
-        <a href="/cs/ucet/registrace">Vytvořit účet</a>
+        <a href="/en/activities/settings"><img width='12' src='https://static.activitymon.com/flags48/usa.png' />&nbsp;English</a>&nbsp;&nbsp;
+        <a href="/cs/ucet">rodic@seznam.cz</a>&nbsp;&nbsp;
+        <a href="/cs/ucet/odhlasit">Odhlásit</a>
     <br /><br />
 <!--      <a href='/cs/obchod/1-ze-3-nakupni-kosik'><img src='https://static.activitymon.com/img/cart/48.png' align='right' width='40' />
       0,00 Kč včetně DPH<br />
@@ -69,43 +69,17 @@
                   <div class="field field-name-body field-type-text-with-summary field-label-hidden">
                     <div class="field-items">
                       <div class="field-item even" property="content:encoded">
-                        <h1 class='page-title'>Uživatelé</h1>
-<p>Zde je pro uživatele naší rodičovské kontroly k dispozici seznam nalezených uživatelů počítačů,
-na kterých je nainstalováno monitorovací jádro. U těchto uživatelů je možné odsouhlasit sledování
-jejich aktivit jakožto dětí uživatele rodičovské kontroly nebo naopak vybrané uživatelské účty
-ignorovat.</p>
-<p>Získané aktivity je možné zobrazit pouze po přihlášení se k danému účtu:</p>
-<table class="invisible">
-  <tr class="invisible">
-    <td class="invisible"><img src="https://static.activitymon.com/account/v1/login.png" width="92" height="92" /></td>
-    <td class="invisible">
-      <form action="/cs/ucet/prihlaseni" method="post">
-        <input type="hidden" id="action" name="action" value="login" />
-        <table class="invisible">
-          <tr class="invisible"><td class="invisible"><table class="invisible">
-            <tr><td class="invisible">Přihlašovací jméno (e-mailová adresa):</td><td class="invisible"><input type="email" name="user" /></td></tr>
-            <tr><td class="invisible">Heslo:</td><td class="invisible"><input type="password" name="password" /></td></tr>
-          </table></td></tr>
-          <tr class="invisible"><td class="invisible"><input type="submit" value="Přihlásit se" /></td></tr>
-        </table>
-      </form>
-    </td>
-  </tr>
-</table>
-<p>Pokud ještě nemáte účet a chtěli byste mít přehled o aktivitách vašich ratolestí na počítači, pak si účet můžete si zdarma zřídit. Stačí pouze zadat vaši platnou e-mailovou adresu a vybrat si heslo pro váš nový účet:</p>
-<form action='/cs/ucet/registrace' method='post'>
-  <input type="hidden" name="action" id="action" value="register" />
-
-  <table class="invisible">
-    <tr class="invisible"><td class="invisible"><table class="invisible">
-      <tr class="invisible"><td class="invisible">Přihlašovací jméno (e-mailová adresa):</td><td class="invisible"><input type="text" name="user" /></td></tr>
-      <tr class="invisible"><td class="invisible">Heslo:</td><td class="invisible"><input type="password" name="password" /></td></tr>
-      <tr class="invisible"><td class="invisible">Heslo znovu:</td><td class="invisible"><input type="password" name="password2" /></td></tr>
-    </table></td></tr>
-
-    <tr><td class="invisible"><input type="submit" value="Vytvořit účet" /></td></tr>
-  </table>
+                        <h1 class='page-title'>Nastavení</h1>
+<form method='post'>
+  <input type='hidden' name='action' value='filter' />
+  <select name='daterange'>
+    <option value='0' selected>dnes</option>
+    <option value='1'>včera</option>
+    <option value='20'>posledních 7 dnů</option>
+  </select>
+  <input type='submit' value='Filtrovat' />
 </form>
+Roman Svihalek<br />
 
                       </div>
                     </div>
@@ -132,10 +106,10 @@ ignorovat.</p>
         <div id="block-block-9" class="block block-block contextual-links-region">
 <h2>Aktivity</h2>
 <div class='content'>
-  <li><a href='/cs/aktivity/uzivatele'>Uživatelé</a></li>
+<!--  <li><a href='/cs/aktivity/uzivatele'>Uživatelé</a></li> -->
   <li><a href='/cs/aktivity/aplikace'>Aplikace</a></li>
   <li><a href='/cs/aktivity/webove-stranky'>Webové stránky</a></li>
-<!--  <li><a href='/cs/aktivity/nastaveni'>Nastavení</a></li> -->
+  <li><a href='/cs/aktivity/nastaveni'>Nastavení</a></li>
 </div>
         </div>
         <div id="block-block-9" class="block block-block contextual-links-region">
@@ -162,7 +136,7 @@ ignorovat.</p>
           <div id="block-block-3" class="block block-block">
             <div class="content">
               <p></p><center><a href="http://www.rodicovska-kontrola.cz">www.Rodicovska-Kontrola.cz</a>&nbsp;&nbsp;<a href="http://www.activitymon.com">www.ActivityMon.com</a><br />
-              Copyright &copy; 2008 - 2021 ActivityMon Software, veškerá práva vyhrazena<br />
+              Copyright &copy; 2022 ActivityMon Software, veškerá práva vyhrazena<br />
               Tento webový server používá cookies a další nástroje pro sledování pohybu uživatele - používáním těchto stránek berete uvedené na vědomí a s použitím těchto nástrojů a cookies souhlasíte</center>
               <p align='right'>cmdline, 01.01. 2021</p>
             </div>

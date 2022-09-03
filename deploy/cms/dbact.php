@@ -2,7 +2,7 @@
 /*
  *  ActivityMon database connection
  *
- *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *  (c) Copyright 2019 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -14,8 +14,10 @@ class dbact extends dbconn
 {
   public function __construct($activitydbid = 1) // TODO: replace by real account identifier when multiple activities databases will be available
   {
+    global $environment;
+  
     // obtain login name and password of the activities database
-    $select = "SELECT Name, Password FROM ActivityDatabase WHERE Id=" . $activitydbid;
+    $select = "SELECT Name, Password FROM ActivityDatabase WHERE Id=$activitydbid";
     $result = sqlSelect($select);
     $row = sqlFetchRow($result);
     sqlFreeResult($result);
@@ -29,11 +31,21 @@ class dbact extends dbconn
     // call parent implementation
     $database = $row['Name'];
     $password = $row['Password'];
-    parent::__construct($database, $password);
-
+    $dbCredentials = $environment->createDatabaseCredentials($database, $password);
+    $this->createConnection($dbCredentials);
+    
     if (!empty($this->dbconn))
     {
-      logInformation("Activities database: " . $database);
+      logInformation("Activities database: $database");
+    }
+  }
+
+  public function __destruct()
+  {
+    // destroy database connection
+    if (isset($this->dbconn))
+    {
+      mysqli_close($this->dbconn);
     }
   }
 
@@ -41,7 +53,7 @@ class dbact extends dbconn
   {
     $select = "SELECT Guid FROM " . $entity . " WHERE Guid=UNHEX('" . $guid . "')";
     $result = $this->select($select);
-    $row = $this->fetchRow($result);
+    $row = $this->fetchAssoc($result);
     $this->freeResult($result);
 
     return !empty($row);

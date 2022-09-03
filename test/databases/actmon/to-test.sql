@@ -79,3 +79,6 @@ INSERT INTO `ShopActivationKey` (`Id`, `Full`, `Type`, `CustomerNo`, `Licenses`,
 (160, 'ASSFK-LLY1D-5SXZY-YDY5U-L92GH', 'S', 10134, 1, NULL, '2022-04-01', 1928059812, '2021-04-01'),
 (162, 'ATSFK-6LY1D-5SXSY-YDYF1-YWN5T', 'T', 10136, 4, NULL, '2022-04-01', 29306042451, '2021-04-01'),
 (213, 'ATSFK-ULY1D-5S55Y-YDY1X-4UH7F', 'T', 10137, 50, NULL, '2022-04-01', 21295501632, '2021-04-01');
+
+-- sofe.cz coupon is invalid
+UPDATE ShopCoupon SET ValidUntil='2021-01-01' WHERE Uuid=0xed05aa7ed50943e9ba6a56dc1d2fd4db;

@@ -2,7 +2,7 @@
 /*
  *  Activities settings page
  *
- *  (c) Copyright 2019 - 2021, ActivityMon Software
+ *  (c) Copyright 2019 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -10,29 +10,37 @@
 
 include_once(__DIR__ . '/page.php');
 
-class PageActivitiesSettings extends PageActivities
+class PageActivitiesUsers extends PageActivities
 {
-  protected function generateActivitiesBody(): string
+  public function __construct()
   {
-/*    $dbconn = $this->dbconn;
-    $select = "SELECT Id, Dns FROM Site";
-    $result = $dbconn->select($select);
-    $row = $dbconn->fetchRow($result);
-    while (!empty($row))
+    parent::__construct();
+
+    $this->templateName = 'activities/settings.html.twig';
+  }
+
+  protected function generateActivitiesArgs(array &$args): void
+  {
+    global $account;
+
+    // update application usage statistics for current account
+    $dbconn = $this->dbconn;
+    //$dbconn->updateApplicationUsage($account['id']);
+
+    // call parent implementation
+    parent::generateActivitiesArgs($args);
+
+    if (count($this->users) == 0)
     {
-      $id =   $row['Id'];
-      $site = $row['Dns'];
-
-      $update = "UPDATE Site SET Hash=UNHEX('" . sha1($site) . "') WHERE Id=" . $id;
-      $dbconn->execute($update);
-
-      $row = $dbconn->fetchRow($result);
+      $status = $this->getAccountStatus();
     }
-    $dbconn->freeResult($result);*/
+    else
+    {
+      $status = AccountStatus::Ready;
+    }
 
-    $args = [];
-    return $this->renderTemplate('activities/settings.html.twig', $args);
+    $args['status'] = $status;
   }
 }
-$page = new PageActivitiesSettings();
+$page = new PageActivitiesUsers();
 ?>

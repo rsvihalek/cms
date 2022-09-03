@@ -2,7 +2,7 @@
 /*
  *  Shopping cart page
  *
- *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *  (c) Copyright 2019 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -14,8 +14,6 @@ include_once(__DIR__ . '/../../confirmation.php');
 
 class PageShopCart extends PageShopBase
 {
-  private $errormsg = '';
-
   public function __construct()
   {
     parent::__construct();
@@ -44,15 +42,20 @@ class PageShopCart extends PageShopBase
       $coupon = $environment->getParam('coupon');
 
       $accountid = sessionIsAnonymous() ? 0 : $account['id'];
-      $select = "SELECT HEX(Uuid) AS Uuid FROM ShopCoupon WHERE " .
-                "(Coupon='" . sqlEscapeString($coupon) . "') AND ((AccountId=" . $accountid . ") OR (AccountId IS NULL))";
+      $currentdatetime = $environment->getCurrentDateTime();
+      $select = sprintf("SELECT HEX(Uuid) AS Uuid FROM ShopCoupon " .
+                        "WHERE (Coupon='%s') AND ((AccountId IS NULL) OR (AccountId=%d)) AND " .
+                        "((ValidUntil IS NULL) OR (ValidUntil>'%s'))",
+                        sqlEscapeString($coupon),
+                        $accountid,
+                        $currentdatetime->format('Y-m-d'));
       $result = sqlSelect($select);
       $row = sqlFetchRow($result);
       sqlFreeResult($result);
 
       if (empty($row))
       {
-        logWarning("Unknown coupon specified: $coupon");
+        logWarning("Unknown or expired coupon: $coupon");
 
         $this->notify(Verbosity::Error, 'ErrorUnknownCoupon');
       }

@@ -2,14 +2,14 @@
 /*
  *  Web sites activities page
  *
- *  (c) Copyright 2019 - 2021, ActivityMon Software
+ *  (c) Copyright 2019 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
  */
 
+include_once(__DIR__ . '/../../charts/ChartPie.php');
 include_once(__DIR__ . '/page.php');
-include_once(__DIR__ . '/../../chart.php');
 
 class PageActivitiesWebSites extends PageActivities
 {
@@ -17,56 +17,38 @@ class PageActivitiesWebSites extends PageActivities
   {
     parent::__construct();
 
-    $this->texts['ActivitiesChartSites'] = '';
-
     $this->templateName = 'activities/websites.html.twig';
+  }
+
+  private function chartWebs(): void
+  {
+    $dbconn = $this->dbconn;
+
+    $where = $this->getFilterWhere();
+    $select = "SELECT s.Dns AS url, SUM(wsu.Duration) AS duration FROM UsageSite wsu " .
+              "LEFT OUTER JOIN Site s ON wsu.SiteId=s.Id " .
+              "$where " .
+              "GROUP BY wsu.UserId, wsu.SiteId " .
+              "ORDER BY duration DESC, url ASC";
+
+    $this->datasource = new DataSource($dbconn, 'Webs');
+    $this->datasource->setQuery($select, 'si');
+    $this->addDataSource($this->datasource);
+
+    $chart = new ChartPie('Webs');
+    $chart->attachDataSource($this->datasource);
+    $this->addChart($chart);
   }
 
   protected function generateActivitiesArgs(array &$args): void
   {
-    global $account;
-
-    // update application usage statistics for current account
-    $dbconn = $this->dbconn;
-    //$dbconn->updateApplicationUsage($account['id']);
-
     // call parent implementation
     parent::generateActivitiesArgs($args);
 
-    $where = $this->getFilterWhere();
-
-    $width = 500;
-    $height = 400;
-
-    $select = "SELECT s.Dns AS Label, SUM(wsu.Duration) AS Count FROM UsageSite wsu " .
-              "LEFT OUTER JOIN Site s ON wsu.SiteId=s.Id " .
-              "$where " .
-              "GROUP BY wsu.UserId, wsu.SiteId " .
-              "ORDER BY Count DESC, Label ASC";
-    $chartapps = 'chart_sites';
-    $result = $dbconn->select($select);
-
-    $chartsites = [
-      'draw' =>  chartPie($chartapps, $this->texts['ActivitiesChartSites'], $result, $width, $height),
-      'place' => chartPlace($chartapps, $width, $height)
-    ];
-
-    $sites = [];
-    $result = $dbconn->select($select);
-    while ($row = $dbconn->fetchRow($result))
-    {
-      $url =     $row['Label'];
-      $duration = $row['Count'];
-
-      $site = [
-        'url' =>      $url,
-        'duration' => $duration
-      ];
-      array_push($sites, $site);
-    }
-    $dbconn->freeResult($result);
+    $this->chartWebs();
 
     // check account status when there are no application data
+    $sites = $this->datasource->getRows();
     if (count($sites) == 0)
     {
       $status = $this->getAccountStatus();
@@ -76,9 +58,8 @@ class PageActivitiesWebSites extends PageActivities
       $status = AccountStatus::Ready;
     }
 
-    $args['status'] =     $status;
-    $args['chartsites'] = $chartsites;
-    $args['sites'] =      $sites;
+    $args['status'] = $status;
+    $args['sites'] =  $sites;
   }
 }
 $page = new PageActivitiesWebSites();

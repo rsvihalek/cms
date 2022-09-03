@@ -2,7 +2,7 @@
 /*
  *  Confirmation page
  *
- *  (c) Copyright 2019 - 2021, ActivityMon Software
+ *  (c) Copyright 2019 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -126,8 +126,8 @@ class PageAccountConfirmation extends PageAccount
           {
             $select = "SELECT Name, Domain, DisplayName FROM User WHERE Uuid=0x$useruuid";
             $userresult = $dbconn->select($select);
-            $userrow = $dbconn->fetchrow($userresult);
-            $dbconn->freeresult($userresult);
+            $userrow = $dbconn->fetchAssoc($userresult);
+            $dbconn->freeResult($userresult);
 
             $name =        $userrow['Name'];
             $domain =      $userrow['Domain'];

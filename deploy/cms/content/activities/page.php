@@ -2,7 +2,7 @@
 /*
  *  Activities page base class
  *
- *  (c) Copyright 2019 - 2021, ActivityMon Software
+ *  (c) Copyright 2019 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -84,13 +84,13 @@ class PageActivities extends Page
 
   protected function generateArgs(array &$args): void
   {
-    // call parent implementation
-    parent::generateArgs($args);
-
     if (isset($this->dbconn))
     {
       $this->generateActivitiesArgs($args);
     }
+
+    // call parent implementation
+    parent::generateArgs($args);
   }
 
   protected function generateActivitiesArgs(array &$args): void
@@ -98,19 +98,13 @@ class PageActivities extends Page
     global $account;
     global $session;
 
-    $script = [
-      'type' => 'text/javascript',
-      'src' =>  'https://www.gstatic.com/charts/loader.js',
-    ];
-    array_push($args['scripts'], $script);
-
     // TODO: obtain computers
     $dbconn = $this->dbconn;
 
     // obtain account users
     $accountid = $account['id'];
     $select = "SELECT HEX(um.Uuid) AS Uuid, um.Name FROM (" .
-              "SELECT UserId FROM UsageApplication WHERE EnvironmentId IN (" .
+              "SELECT UserId FROM UsageModule WHERE EnvironmentId IN (" .
               "SELECT EnvironmentId FROM Service WHERE ActivationGuid IN (" .
               "SELECT Guid FROM Activation WHERE AccountId=$accountid" .
               ") GROUP BY EnvironmentId" .
@@ -118,7 +112,7 @@ class PageActivities extends Page
               "LEFT OUTER JOIN UserMonitored um ON u.UserMonitoredUuid=um.Uuid " .
               "WHERE NOT u.UserMonitoredUuid IS NULL";
     $result = $dbconn->select($select);
-    while ($row = $dbconn->fetchRow($result))
+    while ($row = $dbconn->fetchAssoc($result))
     {
       // obtain user information
       $uuid = $row['Uuid'];
@@ -139,7 +133,7 @@ class PageActivities extends Page
     $select = "SELECT HEX(u.Uuid) AS Uuid, u.Name, u.Domain FROM User u " .
               "WHERE u.UserMonitoredUuid IS NULL AND u.Ignored=0";
     $result = $dbconn->select($select);
-    while ($row = $dbconn->fetchRow($result))
+    while ($row = $dbconn->fetchAssoc($result))
     {
       // obtain user information
       $uuid =   $row['Uuid'];
@@ -162,7 +156,7 @@ class PageActivities extends Page
     $select = "SELECT DateRangeId, UserUuid FROM AccountUser " .
               "WHERE (Id=$userid) AND (AccountId=$accountid)";
     $result = $dbconn->select($select);
-    $row = $dbconn->fetchRow($result);
+    $row = $dbconn->fetchAssoc($result);
     $dbconn->freeResult($result);
 
     if (!empty($row))
@@ -176,15 +170,51 @@ class PageActivities extends Page
       $this->useruuid = $this->users[0]['uuid'];
     }
 
+    // obtain date/time ranges for the filter
+    $select = "SELECT MIN(ua.Date) AS Start, MAX(ua.Date) AS End " .
+              "FROM UsageModule ua LEFT OUTER JOIN User u ON ua.UserId=u.Id " .
+              "WHERE u.AccountId=$accountid";
+    $result = $dbconn->select($select);
+    $row = $dbconn->fetchAssoc($result);
+    $dbconn->freeResult($result);
+
+    // prepare values for the date range UI
+    $dateranges = [];
+    $start = new DateTime($row['Start']);
+    $end =   new DateTime($row['End']);
+    $today = clone $end; // TODO: fill with proper value
+    if (($end == $today) && ($start != $today)) // today
+    {
+      array_push($dateranges, 0);
+    }
+    $yesterday = clone $today;
+    $yesterday->sub(DateInterval::createFromDateString('1 day'));
+    if (($yesterday >= $start) && ($yesterday <= $end)) // yesterday
+    {
+      array_push($dateranges, 1);
+    }
+    // TODO: current week
+    $interval = $start->diff($end);
+    $days = $interval->format('%d');
+    $last7days = clone $today;
+    $last7days->sub(DateInterval::createFromDateString('7 day'));
+    if ((($end > $last7days)) && ($days > 0)) // last 7 days
+    {
+      array_push($dateranges, 20);
+    }
+    // TODO: current month
+    $args['dateranges'] = $dateranges;
+
+    // pass the filter values into template engine
+    $filter = [
+      'daterange' => $this->daterange,
+      'useruuid' =>  $this->useruuid,
+    ];
+    $args['filter'] = $filter;
+  
 /*    $pane .= "<form method='post'>\n" .
             "<input type='hidden' name='action' value='filter' />\n" .
             "<select name='daterange'>\n";
-    $pane .= $this->dateRangeOption(0, "dnes");
-    $pane .= $this->dateRangeOption(1, "včera");
-    $pane .= $this->dateRangeOption(20, "posledních 7 dnů");
-//      $pane .= $this->dateRangeOption(30, "tento týden");
-//      $pane .= $this->dateRangeOption(40, "tento měsíc");
-    $pane .= "</select>\n" .
             "<select name='devices' size='5'>\n" .
             "<option value='' selected>&lt;všechna&gt;</option>\n";
 
@@ -197,8 +227,7 @@ class PageActivities extends Page
               "LEFT OUTER JOIN Computer c ON e.ComputerId=c.Id " .
               "LEFT OUTER JOIN OSVersion os ON e.OSVersionId=os.Id";
     $result = $dbconn->select($select);
-    $row = $dbconn->fetchRow($result);
-    while (!empty($row))
+    while ($row = $dbconn->fetchAssoc($result))
     {
       // obtain computer information
       $domain =   $row['Domain'];
@@ -207,8 +236,6 @@ class PageActivities extends Page
       $envid =    $row['EnvironmentId'];
 
       $pane .= "<option value='" . $envid . "'>" . $domain . "/" . $computer . "</option>\n";
-
-      $row = $dbconn->fetchRow($result);
     }
     $dbconn->freeResult($result);
 
@@ -230,17 +257,6 @@ class PageActivities extends Page
             "<input type='submit' value='Filtrovat' />\n" .
             "</form>\n";*/
   }
-
-  /*private function dateRangeOption($id, $label)
-  {
-    $option = "<option value='" . $id . "'";
-    if ($this->daterange == $id)
-    {
-      $option .= " selected";
-    }
-    $option .= ">" . $label . "</option>\n";
-    return $option;
-  }*/
 
   protected function getFilterWhere()
   {

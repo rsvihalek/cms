@@ -5,10 +5,53 @@
   <title>Webové stránky | www.Rodicovska-Kontrola.cz</title>
   <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/account/v1/styles.css" />
   <link rel="icon" type="image/png" href="https://static.activitymon.com/account/favicon.ico" />
-  <meta name="copyright" content="(c) Copyright 2008 - 2021 Roman Svihalek, ActivityMon Software" />
+  <meta name="copyright" content="(c) Copyright 2022 Roman Svihalek, ActivityMon Software" />
   <meta name="author" content="Roman Svihalek, ActivityMon Software" />
   <meta name="keywords" content="activitymon,activity monitor,keylogger,employee monitor,surveillance,parental control,big brother,user monitor,activity watch,user watch,idle time,solitaire,odposlechy,Asistent,sledovaní zaměstnanců,ActivityMon Software,výpoveď,cancellation,audit,angestellte beobachtung,Terminal Server" />
   <script type='text/javascript' src='https://www.gstatic.com/charts/loader.js'></script>
+  <script type='text/javascript'>
+    // localization support
+    const lid = "cs";
+    function localizedText(loctext)
+    {
+      var localized;
+      try
+      {
+        var textdata = translations[loctext];
+        if (typeof textdata === "string")
+        {
+          localized = textdata;
+        }
+        else
+        {
+          localized = textdata[lid];
+        }
+      }
+      catch(err)
+      {
+        localized = loctext;
+      }
+
+      return localized;
+    }
+
+    google.charts.load('current', {'packages':['corechart']});
+    google.charts.setOnLoadCallback(drawCharts);
+
+    function drawCharts() {
+      var WebsSource = google.visualization.arrayToDataTable([
+      ]);
+
+      var WebsOptions = {
+        title: localizedText('WebsTitle'),
+        is3D: true,
+        width: 350,
+        height: 300,
+      };
+      var WebsChart = new google.visualization.PieChart(document.getElementById('Webs'));
+      WebsChart.draw(WebsSource, WebsOptions);
+    }
+  </script>
 </head>
 
 <body class="html front not-logged-in one-sidebar sidebar-first page-node">
@@ -71,6 +114,16 @@
                     <div class="field-items">
                       <div class="field-item even" property="content:encoded">
                         <h1 class='page-title'>Webové stránky</h1>
+<script type="text/javascript">
+const translations = {
+
+  "WebsTitle": {
+    "en": "Visited Web Sites",
+    "cs": "Navštívené webové stránky",
+  },
+
+};
+</script>
 Nebyly navštíveny žádné webové stránky některým z podporovaných prohlížečů
 
                       </div>
@@ -98,10 +151,10 @@ Nebyly navštíveny žádné webové stránky některým z podporovaných prohl�
         <div id="block-block-9" class="block block-block contextual-links-region">
 <h2>Aktivity</h2>
 <div class='content'>
-  <li><a href='/cs/aktivity/uzivatele'>Uživatelé</a></li>
+<!--  <li><a href='/cs/aktivity/uzivatele'>Uživatelé</a></li> -->
   <li><a href='/cs/aktivity/aplikace'>Aplikace</a></li>
   <li><a href='/cs/aktivity/webove-stranky'>Webové stránky</a></li>
-<!--  <li><a href='/cs/aktivity/nastaveni'>Nastavení</a></li> -->
+  <li><a href='/cs/aktivity/nastaveni'>Nastavení</a></li>
 </div>
         </div>
         <div id="block-block-9" class="block block-block contextual-links-region">
@@ -128,7 +181,7 @@ Nebyly navštíveny žádné webové stránky některým z podporovaných prohl�
           <div id="block-block-3" class="block block-block">
             <div class="content">
               <p></p><center><a href="http://www.rodicovska-kontrola.cz">www.Rodicovska-Kontrola.cz</a>&nbsp;&nbsp;<a href="http://www.activitymon.com">www.ActivityMon.com</a><br />
-              Copyright &copy; 2008 - 2021 ActivityMon Software, veškerá práva vyhrazena<br />
+              Copyright &copy; 2022 ActivityMon Software, veškerá práva vyhrazena<br />
               Tento webový server používá cookies a další nástroje pro sledování pohybu uživatele - používáním těchto stránek berete uvedené na vědomí a s použitím těchto nástrojů a cookies souhlasíte</center>
               <p align='right'>cmdline, 01.01. 2021</p>
             </div>

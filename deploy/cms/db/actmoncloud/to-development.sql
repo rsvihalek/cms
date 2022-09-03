@@ -34,7 +34,7 @@ ALTER TABLE AccountUser MODIFY COLUMN UserUuid BINARY(16) NOT NULL;
 -- 0 - duration recalculation needed
 -- 1 - duration valid
 
-RENAME TABLE ApplicationUsage TO UsageApplication;
+RENAME TABLE ApplicationUsage TO UsageModule;
 DROP TABLE WebSiteUsage;
 
 CREATE TABLE UsageSite (

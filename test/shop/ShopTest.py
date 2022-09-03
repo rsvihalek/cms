@@ -295,9 +295,6 @@ class ShopTest(PhpTest):
         )
         self._contact['VatId'] = ''
 
-        self._user =     'obchod@sofe.cz'
-        self._password = 'info@activitymon.com'
-
         # test successfull ActivityMon Terminal Server activation key purchase
         terminalKeyPurchaseUuid='a6fe7511c74f4c7f9fca732ff8c06b06'
         dateTime = datetime.datetime(2021, 2, 11, 17, 47, 27)
@@ -316,7 +313,7 @@ class ShopTest(PhpTest):
             invoicePdfUuid='b45b3541da3e42aeaf37739f5dca3565',
             activationKeyUuid='00f181d680604e7eaab77e946fac7e8a', # generated
             activationUuid='776905a3dde94ca6b6f6b6435a1b8f20', # generated
-            discountCoupon='SOFECZDISTRIBUTOR30',
+            # discountCoupon='SOFECZDISTRIBUTOR30',
             subjectUuid='795d951ad11b4b8cbbee26a39c42953e'
         )
 

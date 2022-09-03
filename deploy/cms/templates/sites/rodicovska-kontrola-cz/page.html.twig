@@ -60,7 +60,7 @@
   <title>{{title}} | www.Rodicovska-Kontrola.cz</title>
   <link rel="stylesheet" type="text/css" href="{{STATIC_ROOT}}styles.css" />
   <link rel="icon" type="image/png" href="https://static.activitymon.com/account/favicon.ico" />
-  <meta name="copyright" content="(c) Copyright 2008 - 2021 Roman Svihalek, ActivityMon Software" />
+  <meta name="copyright" content="(c) Copyright 2022 Roman Svihalek, ActivityMon Software" />
   <meta name="author" content="Roman Svihalek, ActivityMon Software" />
   <meta name="keywords" content="activitymon,activity monitor,keylogger,employee monitor,surveillance,parental control,big brother,user monitor,activity watch,user watch,idle time,solitaire,odposlechy,Asistent,sledovaní zaměstnanců,ActivityMon Software,výpoveď,cancellation,audit,angestellte beobachtung,Terminal Server" />
 {% for meta in metas %}
@@ -69,6 +69,61 @@
 {% for script in scripts %}
   <script type='{{ script.type }}' src='{{ script.src }}'></script>
 {% endfor %}
+{% if charts|length > 0 %}
+  <script type='text/javascript' src='https://www.gstatic.com/charts/loader.js'></script>
+  <script type='text/javascript'>
+    // localization support
+    const lid = "{{ request.lang }}";
+    function localizedText(loctext)
+    {
+      var localized;
+      try
+      {
+        var textdata = translations[loctext];
+        if (typeof textdata === "string")
+        {
+          localized = textdata;
+        }
+        else
+        {
+          localized = textdata[lid];
+        }
+      }
+      catch(err)
+      {
+        localized = loctext;
+      }
+
+      return localized;
+    }
+
+    google.charts.load('current', {'packages':['corechart']});
+    google.charts.setOnLoadCallback(drawCharts);
+
+    function drawCharts() {
+{% for datasource in datasources %}
+      var {{ datasource.name }}Source = google.visualization.arrayToDataTable([
+{% for row in datasource.rows %}
+{% if loop.first %}
+        [{% for index in 1..row|length %}localizedText('{{ datasource.name ~ 'Column' ~ (index-1) }}'){% if not loop.last %}, {% endif %}{% endfor %}],
+{% endif %}
+        [{% for index in 1..row|length %}{{ row[index-1]|raw }}{% if not loop.last %}, {% endif %}{% endfor %}]{% if not loop.last %},{% endif %}
+{% endfor %}
+      ]);
+{% endfor %}
+{% for chart in charts %}
+
+      var {{ chart.name }}Options = {
+{% for option in chart.options|keys %}
+        {{ option }}: {{ chart.options[option]|raw }},
+{% endfor %}
+      };
+      var {{ chart.name }}Chart = new google.visualization.{{ chart.class }}(document.getElementById('{{ chart.name }}'));
+      {{ chart.name }}Chart.draw({{ chart.datasource }}Source, {{ chart.name }}Options);
+{% endfor %}
+    }
+  </script>
+{% endif %}
 </head>
 
 <body class="html front not-logged-in one-sidebar sidebar-first page-node">
@@ -190,7 +245,7 @@
           <div id="block-block-3" class="block block-block">
             <div class="content">
               <p></p><center><a href="http://www.rodicovska-kontrola.cz">www.Rodicovska-Kontrola.cz</a>&nbsp;&nbsp;<a href="http://www.activitymon.com">www.ActivityMon.com</a><br />
-              Copyright &copy; 2008 - 2021 ActivityMon Software, {{ FooterRights }}<br />
+              Copyright &copy; 2022 ActivityMon Software, {{ FooterRights }}<br />
               {{ FooterCookies }}</center>
               <p align='right'>{{ version }}</p>
             </div>

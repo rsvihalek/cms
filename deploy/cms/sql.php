@@ -2,7 +2,7 @@
 /*
  *  SQL helper functions
  *
- *  (c) Copyright 2018 - 2020, ActivityMon Software
+ *  (c) Copyright 2018 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -49,8 +49,8 @@ function sqlFailed($sql)
 {
   global $environment;
   
-  $error = 'Error (' . mysqli_errno(sqlConnection()) . "): " . mysqli_error(sqlConnection());
-  logCritical('SQL statement execution failed: ' . $sql);
+  $error = "Error (" . mysqli_errno(sqlConnection()) . "): " . mysqli_error(sqlConnection());
+  logCritical("SQL statement execution failed: $sql");
   logCritical($error);
   $environment->exitScript(500);
 }

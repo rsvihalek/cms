@@ -15,21 +15,9 @@ class dbconn
 {
   protected $dbconn = null;
 
-  public function __construct(string $database, string $password)
+  public function __construct($connection=null)
   {
-    global $environment;
-
-    $dbCredentials = $environment->createDatabaseCredentials($database, $password);
-    $this->createConnection($dbCredentials);
-  }
-
-  public function __destruct()
-  {
-    // destroy database connection
-    if (isset($this->dbconn))
-    {
-      mysqli_close($this->dbconn);
-    }
+    $this->dbconn = $connection;
   }
 
   public function isValid(): bool
@@ -51,13 +39,6 @@ class dbconn
       logError("Unable to create database connection (host=$host, user=$user, password=$password, database=$database)");
       return;
     }
-
-    // select database
-/*    if (!mysqli_select_db($this->dbconn, $login))
-    {
-      logError("Unable to select " . $login . " database");
-      return;
-    }*/
   }
 
   /*
@@ -68,7 +49,7 @@ class dbconn
     return mysqli_real_escape_string($this->dbconn, $string);
   }
 
-  protected function dumpError($sql)
+  protected function dumpError($sql): void
   {
     $errno = mysqli_errno($this->dbconn);
     $error = mysqli_error($this->dbconn);
@@ -108,6 +89,15 @@ class dbconn
   }
 
   public function fetchRow($result)
+  {
+    if (empty($result))
+    {
+      logError("mysqli_fetch_row: empty result");
+    }
+    return mysqli_fetch_row($result);
+  }
+
+  public function fetchAssoc($result)
   {
     if (empty($result))
     {

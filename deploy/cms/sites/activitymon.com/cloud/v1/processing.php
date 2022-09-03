@@ -240,7 +240,7 @@ class xmlDatabase extends dbactprocessing
     $select = "SELECT HEX(Hash) AS Hash FROM Caption WHERE Hash=0x$hash";
     logDebug2($select);
     $result = $this->select($select);
-    $row = $this->fetchRow($result);
+    $row = $this->fetchAssoc($result);
     $this->freeResult($result);
 
     // store the path when not exists

@@ -22,8 +22,8 @@
   <Path>C:\Program Files\Google\chrome.exe</Path>
   <Description>Google Chrome</Description>
  </Module>
- <UsageApp date="2021-5-4" duration="886000" module="00000000000000000300000000000000" user="302632eb29c24f919a034830afaa6e5a" />
- <UsageApp date="2021-5-5" duration="120000" module="00000000000000000300000000000000" user="302632eb29c24f919a034830afaa6e5a" />
+ <UsageModule date="2021-5-4" duration="886000" module="00000000000000000300000000000000" user="302632eb29c24f919a034830afaa6e5a" />
+ <UsageModule date="2021-5-5" duration="120000" module="00000000000000000300000000000000" user="302632eb29c24f919a034830afaa6e5a" />
  <UsageSite date="2021-5-4" duration="345000" site="idnes.cz" user="302632eb29c24f919a034830afaa6e5a" />
  <UsageSite date="2021-5-5" duration="120000" site="idnes.cz" user="302632eb29c24f919a034830afaa6e5a" />
 </Activities>

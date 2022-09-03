@@ -22,11 +22,11 @@
   <Path>C:\Program Files\Google\chrome.exe</Path>
   <Description>Google Chrome</Description>
  </Module>
- <UsageApp date="2021-5-5" duration="192000" module="00000000000000000300000000000000" user="302632eb29c24f919a034830afaa6e5a" />
+ <UsageModule date="2021-5-5" duration="192000" module="00000000000000000300000000000000" user="302632eb29c24f919a034830afaa6e5a" />
  <Module filever="10.0.10.0" guid="00000000000000000200000000000000" prodver="10.0.19041.746" size="202240">
   <Path>C:\Windows\Notepad.exe</Path>
   <Description>Notepad</Description>
  </Module>
- <UsageApp date="2021-5-5" duration="61000" module="00000000000000000200000000000000" user="302632eb29c24f919a034830afaa6e5a" />
+ <UsageModule date="2021-5-5" duration="61000" module="00000000000000000200000000000000" user="302632eb29c24f919a034830afaa6e5a" />
  <UsageSite date="2021-5-5" duration="72000" site="activitymon.com" user="302632eb29c24f919a034830afaa6e5a" />
 </Activities>

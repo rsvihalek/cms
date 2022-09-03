@@ -2,7 +2,7 @@
 /*
  *  ActivityMon activities database connection
  *
- *  (c) Copyright 2019 - 2021, ActivityMon Software
+ *  (c) Copyright 2019 - 2022, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -30,7 +30,7 @@ class dbactprocessing extends dbact
 
     $sql = "SELECT Id FROM " . $entity . " WHERE Name='" . $escname . "'";
     $result = $this->select($sql);
-    $row = $this->fetchRow($result);
+    $row = $this->fetchAssoc($result);
     $this->freeResult($result);
 
     if (empty($row))
@@ -61,7 +61,7 @@ class dbactprocessing extends dbact
   {
     $select = "SELECT Id FROM User WHERE Uuid=0x$user";
     $result = $this->select($select);
-    $row = $this->fetchRow($result);
+    $row = $this->fetchAssoc($result);
     $this->freeResult($result);
 
     if (empty($row))
@@ -110,7 +110,7 @@ class dbactprocessing extends dbact
               '(Minor=' . $minor . ') AND ' .
               '(Build=' . $build . ')';
     $result = $this->select($select);
-    $row = $this->fetchRow($result);
+    $row = $this->fetchAssoc($result);
     if (!empty($row))
     {
       $osversionid = $row['Id'];
@@ -165,7 +165,7 @@ class dbactprocessing extends dbact
     // obtain device identifier
     $select = "SELECT Id FROM Device WHERE FingerPrint=0x$fp";
     $result = $this->select($select);
-    $row = $this->fetchRow($result);
+    $row = $this->fetchAssoc($result);
     $this->freeResult($result);
     if (empty($row))
     {
@@ -190,7 +190,7 @@ class dbactprocessing extends dbact
             "ComputerId=" . $computerid . " AND " .
             "DomainId=" . $domainid;
     $result = $this->select($select);
-    $row = $this->fetchRow($result);
+    $row = $this->fetchAssoc($result);
     $this->freeResult($result);
 
     if (empty($row))
@@ -293,7 +293,7 @@ class dbactprocessing extends dbact
     // obtain id of existing CPU record
     $select = "SELECT Id FROM Cpu WHERE (Name='" . $cpuname . "') AND (Identifier='" . $cpuid . "')";
     $result = $this->select($select);
-    $row = $this->fetchRow($result);
+    $row = $this->fetchAssoc($result);
     $this->freeResult($result);
     if (!empty($row))
     {
@@ -328,7 +328,7 @@ class dbactprocessing extends dbact
     $select = "SELECT Id FROM Device WHERE " .
               "FingerPrint=UNHEX('" . $fp . "') AND TypeId=" . $typeid;
     $result = $this->select($select);
-    $row = $this->fetchRow($result);
+    $row = $this->fetchAssoc($result);
     $this->freeResult($result);
     if (empty($row))
     {
@@ -536,7 +536,7 @@ class dbactprocessing extends dbact
     $select = "SELECT HEX(Hash) FROM Path WHERE Hash=UNHEX('" . $hash . "')";
     logDebug2($select);
     $result = $this->select($select);
-    $row = $this->fetchRow($result);
+    $row = $this->fetchAssoc($result);
     $this->freeResult($result);
 
     // store the path when not exists
@@ -551,12 +551,21 @@ class dbactprocessing extends dbact
     return $hash;
   }
 
-  private function synchronizeModule($moduletag)
+  private function nullStringCondition($moduletag, $property): string
+  {
+    if (array_key_exists($property, $moduletag->attributes))
+    {
+      return '=' . sqlNullString($moduletag->attributes[$property]);
+    }
+
+    return ' IS NULL';
+  }
+
+  private function synchronizeModule($moduletag): bool
   {
 //    logDebug('Module tag');
 
     // obtain module path and description
-    $result = true;
     for ($child = 0; $child < $moduletag->childCount; $child++)
     {
       $node = $moduletag->children[$child];
@@ -580,24 +589,26 @@ class dbactprocessing extends dbact
     $pathhash = $this->getPathHash($path);
 
     // check if the module exists
-    $guid =    actmonGuid2Bin($moduletag->attributes['guid']);
-    $size =    $moduletag->attributes['size'];
-    $filever = array_key_exists('filever', $moduletag->attributes) ? $moduletag->attributes['filever'] : null;
-    $prodver = array_key_exists('prodver', $moduletag->attributes) ? $moduletag->attributes['prodver'] : null;
-    $select = "SELECT Id FROM Module " .
-              "WHERE (PathHash=0x$pathhash ) AND (Size=$size) AND " .
-              "(ProductVersion=" . sqlNullString($prodver) . ") AND (FileVersion=" . sqlNullString($filever) . ")";
+    $guid =   actmonGuid2Bin($moduletag->attributes['guid']);
+    $size =   $moduletag->attributes['size'];
+    $select = sprintf("SELECT Id FROM Module " .
+                      "WHERE (PathHash=0x$pathhash) AND (Size=$size) AND " .
+                      "(ProductVersion%s) AND (FileVersion%s)",
+                      $this->nullStringCondition($moduletag, 'prodver'),
+                      $this->nullStringCondition($moduletag, 'filever'));
     logDebug2($select);
     $result = $this->select($select);
     if (!$result)
     {
       return false;
     }
-    $row = $this->fetchRow($result);
+    $row = $this->fetchAssoc($result);
     $this->freeResult($result);
 
     if (empty($row))
     {
+      $filever = array_key_exists('filever', $moduletag->attributes) ? $moduletag->attributes['filever'] : null;
+      $prodver = array_key_exists('prodver', $moduletag->attributes) ? $moduletag->attributes['prodver'] : null;
       $insert = "INSERT INTO Module (PathHash, Size, ProductVersion, FileVersion, Description) VALUES (" .
                 "UNHEX('" . $pathhash . "'), " .
                 $size . ", " .
@@ -617,10 +628,10 @@ class dbactprocessing extends dbact
     }
     $this->modules[$guid] = $moduleid;
 
-    return $result;
+    return true;
   }
 
-  private function synchronizeUsageApp($node): void
+  private function synchronizeUsageModule($node): void
   {
     $useruuid = $this->getAttributeUuidRequired($node, "user");
     $date = $this->getAttributeStringRequired($node, "date");
@@ -630,7 +641,7 @@ class dbactprocessing extends dbact
     $userid = $this->getUserId($useruuid);
     $moduleid = empty($module) ? null : $this->modules[$module];
 
-    $insert = "INSERT INTO UsageApplication(EnvironmentId, UserId, ModuleId, Date, Duration) " .
+    $insert = "INSERT INTO UsageModule(EnvironmentId, UserId, ModuleId, Date, Duration) " .
               "VALUES($this->environmentid, $userid, $moduleid, '$date', $duration) " .
               "ON DUPLICATE KEY UPDATE Duration=$duration";
     $this->execute($insert);
@@ -732,8 +743,8 @@ class dbactprocessing extends dbact
         $tagresult = $this->processEvent($node);
         break;
 
-      case 'usageapp':
-        $this->synchronizeUsageApp($node);
+      case 'usagemodule':
+        $this->synchronizeUsageModule($node);
         break;
 
       case 'usagesite':

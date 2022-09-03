@@ -8,6 +8,9 @@ class CartTest(PhpTest):
 
     def _Invoke(self, context):
 
+        dateTime = datetime.datetime(2021, 2, 11, 16, 6, 51)
+        self.SetCurrentTime(dateTime)
+
         sessionUuid = '6091d54e63934e0c9a4d2574e95d3c5e'
         self.PrepareSessionUuid(sessionUuid)
         self.Home()
@@ -35,4 +38,24 @@ class CartTest(PhpTest):
         self.RemoveFromCart(
             cartItemUuid=cartItemUuid,
             subDirectory='remove'
+        )
+
+        self.ExpiredCoupon()
+
+    def ExpiredCoupon(self):
+
+        self.Login(
+            user='obchod@sofe.cz',
+            password='info@activitymon.com',
+            subDirectory='expiredcoupon-login'
+        )
+
+        self.ApplyCoupon(
+            discountCoupon='SOFECZDISTRIBUTOR30',
+            subDirectory='expiredcoupon-apply',
+            cartItemUuid='bcfec16567cd4f3ab53477884dc3f037'
+        )
+
+        self.Logout(
+            subDirectory='expiredcoupon-logout'
         )

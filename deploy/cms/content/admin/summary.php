@@ -14,6 +14,7 @@ include_once(__DIR__ . '/page.php');
 
 class PageAdminSummary extends PageAdmin
 {
+  private $dbconn = null;
   private $monthAgo = null;
   private $monthAgoString = '';
 
@@ -23,6 +24,8 @@ class PageAdminSummary extends PageAdmin
 
     // call parent implementation
     parent::__construct();
+
+    $this->dbconn = new dbconn(sqlConnection());
 
     // create 1 month ago string
     $currentDateTime = $environment->getCurrentDateTime();
@@ -45,7 +48,7 @@ class PageAdminSummary extends PageAdmin
               "GROUP BY ur.OSVersionId " .
               "ORDER BY osv.Major DESC, osv.Minor DESC, osv.RoleId ASC, osv.Build DESC, osv.ArchitectureId DESC";
 
-    $data = new DataSource('OsVersions');
+    $data = new DataSource($this->dbconn, 'OsVersions');
     $data->setQuery($select, 'si');
     $this->addDataSource($data);
 
@@ -62,7 +65,7 @@ class PageAdminSummary extends PageAdmin
               "GROUP BY sv.Label " .
               "ORDER BY sv.Label DESC";
 
-    $data = new DataSource('AppVersions');
+    $data = new DataSource($this->dbconn, 'AppVersions');
     $data->setQuery($select, 'si');
     $this->addDataSource($data);
 
@@ -79,7 +82,7 @@ class PageAdminSummary extends PageAdmin
               "GROUP BY DATE(ur.Timestamp) " .
               "ORDER BY DATE(ur.Timestamp) ASC";
 
-    $data = new DataSource('UpdateRequests');
+    $data = new DataSource($this->dbconn, 'UpdateRequests');
     $data->setQuery($select, 'di');
     $this->addDataSource($data);
 
@@ -98,7 +101,7 @@ class PageAdminSummary extends PageAdmin
               "GROUP BY Date " .
               "ORDER BY Date ASC";
 
-    $data = new DataSource('SiteRequests');
+    $data = new DataSource($this->dbconn, 'SiteRequests');
     $data->setQuery($select, 'diiii');
     $this->addDataSource($data);
 

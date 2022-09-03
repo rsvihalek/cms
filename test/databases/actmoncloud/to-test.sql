@@ -40,7 +40,7 @@ DELETE FROM Site;
 --DELETE FROM SiteCategory;
 DELETE FROM TempApps;
 DELETE FROM Url;
-DELETE FROM UsageApplication;
+DELETE FROM UsageModule;
 DELETE FROM UsageSite;
 DELETE FROM User;
 DELETE FROM UserMonitored;

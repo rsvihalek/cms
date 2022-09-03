@@ -2,10 +2,22 @@
 {%   set NoData = 'No data available yet' %}
 {%   set NewUsers = 'New Users Found' %}
 {%   set ConfirmChild = 'Confirm Monitoring' %}
+{%   set Today = 'today' %}
+{%   set Yesterday = 'yesterday' %}
+{%   set Last7Days = 'last 7 days' %}
+{%   set CurrentWeek = 'current week' %}
+{%   set CurrentMonth = 'current month' %}
+{%   set Filter = 'Filter' %}
 {% else %}
 {%   set NoData = 'Zatím nejsou dostupná žádná data' %}
 {%   set NewUsers = 'Nově nalezení uživatelé' %}
 {%   set ConfirmChild = 'Potvrdit sledování aktivit' %}
+{%   set Today = 'dnes' %}
+{%   set Yesterday = 'včera' %}
+{%   set Last7Days = 'posledních 7 dnů' %}
+{%   set CurrentWeek = 'tento týden' %}
+{%   set CurrentMonth = 'tento měsíc' %}
+{%   set Filter = 'Filtrovat' %}
 {% endif %}
 {{ page_title(PageTitle) }}{% if session.anonymous %}
 {% block anonymous %}
@@ -52,6 +64,30 @@ pro jeho aktivaci použijte vaše přihlašovací údaje k účtu.</p>
 {%     endblock %}
 {%   endif %}
 {% endblock %}
+{% elseif status == 5 %}
+{% block nodata %}
+{{ NoData }}
+{% endblock %}
 {% elseif status == 10 %}
-{% block activities %}{{ NoData }}{% endblock %}
+{% block datafilter %}
+{% if dateranges|length > 0 %}
+<form method='post'>
+  <input type='hidden' name='action' value='filter' />
+  <select name='daterange'>
+{%   for daterange in dateranges %}
+{%     if daterange == 0 %}
+{%       set Label = Today %}
+{%     elseif daterange == 1 %}
+{%       set Label = Yesterday %}
+{%     elseif daterange == 20 %}
+{%       set Label = Last7Days %}
+{%     endif %}
+    <option value='{{ daterange }}'{% if filter.daterange == daterange %} selected{% endif %}>{{ Label }}</option>
+{%   endfor %}
+  </select>
+  <input type='submit' value='{{ Filter }}' />
+</form>
+{% endif %}
+{% endblock %}
+{% block activities %}{% endblock %}
 {% endif %}

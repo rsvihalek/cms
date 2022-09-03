@@ -26,5 +26,5 @@
   <Path>C:\Windows\Notepad.exe</Path>
   <Description>Notepad</Description>
  </Module>
- <UsageApp date="2021-5-4" duration="60000" module="00000000000000000200000000000000" user="302632eb29c24f919a034830afaa6e5a" />
+ <UsageModule date="2021-5-4" duration="60000" module="00000000000000000200000000000000" user="302632eb29c24f919a034830afaa6e5a" />
 </Activities>

@@ -5,10 +5,54 @@
   <title>Aplikace | www.Rodicovska-Kontrola.cz</title>
   <link rel="stylesheet" type="text/css" href="https://static.activitymon.com/account/v1/styles.css" />
   <link rel="icon" type="image/png" href="https://static.activitymon.com/account/favicon.ico" />
-  <meta name="copyright" content="(c) Copyright 2008 - 2021 Roman Svihalek, ActivityMon Software" />
+  <meta name="copyright" content="(c) Copyright 2022 Roman Svihalek, ActivityMon Software" />
   <meta name="author" content="Roman Svihalek, ActivityMon Software" />
   <meta name="keywords" content="activitymon,activity monitor,keylogger,employee monitor,surveillance,parental control,big brother,user monitor,activity watch,user watch,idle time,solitaire,odposlechy,Asistent,sledovaní zaměstnanců,ActivityMon Software,výpoveď,cancellation,audit,angestellte beobachtung,Terminal Server" />
   <script type='text/javascript' src='https://www.gstatic.com/charts/loader.js'></script>
+  <script type='text/javascript'>
+    // localization support
+    const lid = "cs";
+    function localizedText(loctext)
+    {
+      var localized;
+      try
+      {
+        var textdata = translations[loctext];
+        if (typeof textdata === "string")
+        {
+          localized = textdata;
+        }
+        else
+        {
+          localized = textdata[lid];
+        }
+      }
+      catch(err)
+      {
+        localized = loctext;
+      }
+
+      return localized;
+    }
+
+    google.charts.load('current', {'packages':['corechart']});
+    google.charts.setOnLoadCallback(drawCharts);
+
+    function drawCharts() {
+      var ApplicationsSource = google.visualization.arrayToDataTable([
+        [localizedText('ApplicationsColumn0'), localizedText('ApplicationsColumn1')],
+        ['Google Chrome', 192],        ['Notepad', 61]      ]);
+
+      var ApplicationsOptions = {
+        title: localizedText('ApplicationsTitle'),
+        is3D: true,
+        width: 350,
+        height: 300,
+      };
+      var ApplicationsChart = new google.visualization.PieChart(document.getElementById('Applications'));
+      ApplicationsChart.draw(ApplicationsSource, ApplicationsOptions);
+    }
+  </script>
 </head>
 
 <body class="html front not-logged-in one-sidebar sidebar-first page-node">
@@ -71,47 +115,28 @@
                     <div class="field-items">
                       <div class="field-item even" property="content:encoded">
                         <h1 class='page-title'>Aplikace</h1>
+<form method='post'>
+  <input type='hidden' name='action' value='filter' />
+  <select name='daterange'>
+    <option value='0' selected>dnes</option>
+    <option value='1'>včera</option>
+    <option value='20'>posledních 7 dnů</option>
+  </select>
+  <input type='submit' value='Filtrovat' />
+</form>
 <script type="text/javascript">
-var data;
-var chart;
+const translations = {
 
-// Load the Visualization API and the piechart package.
-google.charts.load('current', {'packages':['corechart']});
+  "ApplicationsTitle": {
+    "en": "Used Applications",
+    "cs": "Používané aplikace",
+  },
 
-// Set a callback to run when the Google Visualization API is loaded.
-google.charts.setOnLoadCallback(drawChart);
-
-// Callback that creates and populates a data table,
-// instantiates the pie chart, passes in the data and
-// draws it.
-function drawChart() {
-data = new google.visualization.DataTable();
-data.addColumn('string', 'Column');
-data.addColumn('number', 'Count');
-data.addRows([
-['Google Chrome', 312],
-['Notepad', 61]]);
-var options = {'title':'Používané aplikace',
-'is3D': true,
-'width': 500,
-'height': 400};
-chart = new google.visualization.PieChart(document.getElementById('chart_apps'));
-google.visualization.events.addListener(chart, 'select', selectHandler);
-chart.draw(data, options);
-
-}
-
-function selectHandler() {
-  var selectedItem = chart.getSelection()[0];
-  var value = data.getValue(selectedItem.row, 0);
-  //   alert('The user selected ' + value);
-}
+};
 </script>
+<div id='Applications' style='max-width:350px; height:300px'></div>
 
-<div id="chart_apps" style="width:500; height:400"></div>
-
-
-Google Chrome 0:5:12<br />
+Google Chrome 0:3:12<br />
 Notepad 0:1:1<br />
 
                       </div>
@@ -139,10 +164,10 @@ Notepad 0:1:1<br />
         <div id="block-block-9" class="block block-block contextual-links-region">
 <h2>Aktivity</h2>
 <div class='content'>
-  <li><a href='/cs/aktivity/uzivatele'>Uživatelé</a></li>
+<!--  <li><a href='/cs/aktivity/uzivatele'>Uživatelé</a></li> -->
   <li><a href='/cs/aktivity/aplikace'>Aplikace</a></li>
   <li><a href='/cs/aktivity/webove-stranky'>Webové stránky</a></li>
-<!--  <li><a href='/cs/aktivity/nastaveni'>Nastavení</a></li> -->
+  <li><a href='/cs/aktivity/nastaveni'>Nastavení</a></li>
 </div>
         </div>
         <div id="block-block-9" class="block block-block contextual-links-region">
@@ -169,7 +194,7 @@ Notepad 0:1:1<br />
           <div id="block-block-3" class="block block-block">
             <div class="content">
               <p></p><center><a href="http://www.rodicovska-kontrola.cz">www.Rodicovska-Kontrola.cz</a>&nbsp;&nbsp;<a href="http://www.activitymon.com">www.ActivityMon.com</a><br />
-              Copyright &copy; 2008 - 2021 ActivityMon Software, veškerá práva vyhrazena<br />
+              Copyright &copy; 2022 ActivityMon Software, veškerá práva vyhrazena<br />
               Tento webový server používá cookies a další nástroje pro sledování pohybu uživatele - používáním těchto stránek berete uvedené na vědomí a s použitím těchto nástrojů a cookies souhlasíte</center>
               <p align='right'>cmdline, 01.01. 2021</p>
             </div>

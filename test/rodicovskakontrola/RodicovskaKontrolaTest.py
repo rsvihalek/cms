@@ -169,7 +169,7 @@ class RodicovskaKontrolaTest(PhpTest):
 
     def ViewActivities(self, subDirectory):
         self.AccountSummary(subDirectory + '-sum')
-        self.ActivitiesUsers(subDirectory + '-users')
+        self.ActivitiesSettings(subDirectory + '-settings')
         self.ActivitiesApplications(subDirectory + '-apps')
         self.ActivitiesWebSites(subDirectory + '-webs')
         #self.Page(
@@ -200,9 +200,9 @@ class RodicovskaKontrolaTest(PhpTest):
         }
         self.InvokePhpTest(definition)
 
-    def ActivitiesUsers(self, subDirectory):
+    def ActivitiesSettings(self, subDirectory):
         self.Page(
-            resource='/cs/aktivity/uzivatele',
+            resource='/cs/aktivity/nastaveni',
             subDirectory=subDirectory
         )
 

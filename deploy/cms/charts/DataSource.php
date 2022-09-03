@@ -10,13 +10,15 @@
 
 class DataSource
 {
+  protected $dbcoonn = null;
   protected $name = '';
   protected $query = '';
   protected $columnformat = '';
   protected $dataheader = false;
 
-  public function __construct(string $name)
+  public function __construct($dbconn, string $name)
   {
+    $this->dbconn = $dbconn;
     $this->name = $name;
   }
 
@@ -36,32 +38,29 @@ class DataSource
     $this->dataheader = true;
   }
 
+  public function getRows(): array
+  {
+    $dbconn = $this->dbconn;
+
+    $rows = [];
+    $result = $dbconn->select($this->query);
+    while($row = $dbconn->fetchAssoc($result))
+    {
+      array_push($rows, $row);
+    }
+    $dbconn->freeResult($result);
+
+    return $rows;
+  }
+
   public function generateArgs(): array
   {
-    // generate query result
+    $dbconn = $this->dbconn;
+
     $rows = [];
-    $result = sqlSelect($this->query);
-    //$first = true;
-    while($row = mysqli_fetch_row($result))
+    $result = $dbconn->select($this->query);
+    while($row = $dbconn->fetchRow($result))
     {
-/*      if ($first)
-      {
-        // generate data header if requested
-        if ($this->dataheader)
-        {
-          $datarow = [];
-          $columns = array_keys($row);
-          for($index = 0; $index < count($columns); ++$index)
-          {
-
-          }
-
-          array_push($rows, $datarow);
-        }
-
-        $first = false;
-      }*/
-
       $datarow = [];
       for($index = 0; $index < count($row); ++$index)
       {
@@ -85,7 +84,7 @@ class DataSource
       }
       array_push($rows, $datarow);
     }
-    sqlFreeResult($result);
+    $dbconn->freeResult($result);
 
     $args = [
       'name' =>         $this->name,

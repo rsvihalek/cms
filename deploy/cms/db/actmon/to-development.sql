@@ -30,20 +30,20 @@ INSERT INTO Subscription (Guid, ProductId, AccountId, Licenses, ValidUntil)
 	VALUES (0x8b1f07569f334c9f96c30a6329afdaa4, 8, 1, 3, '2021-06-01');
 
 UPDATE Resource SET Id=8 WHERE Id=4;
-UPDATE ResourceFile SET ResourceId=8 WHERE Id=2;
+UPDATE ResourceFile SET ResourceId=8 WHERE ResourceId=4;
 
 UPDATE Resource SET Id=4 WHERE Id=1;
-UPDATE ResourceFile SET ResourceId=4 WHERE Id=6;
+UPDATE ResourceFile SET ResourceId=4 WHERE ResourceId=1;
 
 INSERT INTO Resource (Id,Name) VALUES (1,'parental');
 
 UPDATE Resource SET Id=9 WHERE Id=2;
-UPDATE ResourceFile SET ResourceId=9 WHERE Id=7;
+UPDATE ResourceFile SET ResourceId=9 WHERE ResourceId=2;
 
 INSERT INTO Resource (Id,Name) VALUES (2,'commercial');
 
 UPDATE Resource SET Id=10 WHERE Id=3;
-UPDATE ResourceFile SET ResourceId=10 WHERE Id=1;
+UPDATE ResourceFile SET ResourceId=10 WHERE ResourceId=3;
 
 INSERT INTO Resource (Id,Name) VALUES (3,'network');
 
@@ -662,10 +662,10 @@ INSERT INTO ContentTemplate (ContentId,LanguageId,Created,Changed,Content)
 {% endif %}
 <h2>{{ Heading }}</h2>
 <div class=''content''>
-  <li><a href=''{{ path(''ActivitiesUsers'') }}''>{{ Users }}</a></li>
+<!--  <li><a href=''{{ path(''ActivitiesUsers'') }}''>{{ Users }}</a></li> -->
   <li><a href=''{{ path(''ActivitiesApplications'') }}''>{{ Applications }}</a></li>
   <li><a href=''{{ path(''ActivitiesWebSites'') }}''>{{ WebSites }}</a></li>
-<!--  <li><a href=''{{ path(''ActivitiesSettings'') }}''>{{ Settings }}</a></li> -->
+  <li><a href=''{{ path(''ActivitiesSettings'') }}''>{{ Settings }}</a></li>
 </div>');
 
 ALTER TABLE Subscription DROP COLUMN DatabaseId;
@@ -761,3 +761,6 @@ INSERT INTO SubjectBilling (Uuid,SubjectUuid,Invalidated,Email,Phone,FirstName,L
 	 (0x69c163d82af211eda2610242ac120002,0x69c163d82af211eda2610242ac120002,NULL,'lucie.matznerova@cpljobs.cz',NULL,NULL,NULL,'CPL Jobs s.r.o.','Jindřišská 16','Praha','110 00',NULL,'Česká Republika','26687036','CZ26687036');
 UPDATE Subject SET Deleted=1
 	WHERE Uuid=0xEB725D85C3FB4FF7B87FF82BDF4E9A2B;
+
+DELETE FROM Html WHERE Name='ActivitiesChartApps';
+DELETE FROM Html WHERE Name='ActivitiesChartSites';
