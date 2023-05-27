@@ -2,7 +2,7 @@
 /*
  *  Environment base class
  *
- *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *  (c) Copyright 2019 - 2023, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -188,6 +188,11 @@ class Environment
   public function setLogLevelRequest($level): void
   {
     $this->logLevelRequest = $level;
+  }
+
+  public function getPhpVersion(): string
+  {
+    return phpversion();
   }
 }
 ?>

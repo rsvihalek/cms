@@ -2,7 +2,7 @@
 /*
  *  Health insurance report form
  *
- *  (c) Copyright 2020 - 2021, ActivityMon Software
+ *  (c) Copyright 2020 - 2023, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -52,7 +52,7 @@ class FormHealthReport extends Form
       ],
       [
         'name' =>  '9',
-        'label' => '16 349,50 Kč x Řádek 6',
+        'label' => '19 455,50 Kč x Řádek 6',
         'type' =>  'money'
       ],
       [
@@ -75,24 +75,12 @@ class FormHealthReport extends Form
         'label' => 'Přeplatek (Doplatek)',
         'type' =>  'label'
       ],
-/*      [
-        'name' =>  '40',
-        'label' => '0,135 x 0,5 x Řádek 12 / Řádek 4 (zaokr. na Kč nahoru, pro > 2352 zapíše se 2352)',
-        'type' =>  'money',
-        'user' =>  0.0
-      ],*/
       [
         'name' =>  '41',
         'label' => 'Úhrn zaplacených záloh na pojistné',
         'type' =>  'money',
         'user' =>  0.0
       ],
-/*      [
-        'name' =>  '41a',
-        'label' => 'Covid zálohy: (6a x 2352 + 6b x Řádek 40)',
-        'type' =>  'money',
-        'user' =>  0.0
-      ],*/
       [
         'name' =>  '43',
         'label' => 'Přeplatek (Doplatek)',
@@ -128,7 +116,7 @@ class FormHealthReport extends Form
     $this->storeResultFloat('5', $months);
 
     $minmonths = $this->getResultFloat('6');
-    $minimum = $minmonths * 17417.50;
+    $minimum = $minmonths * 19455.50;
     $this->storeResultFloat('9', $minimum);
 
     $income = $sales - $spent;
@@ -144,19 +132,9 @@ class FormHealthReport extends Form
     $insurance = $this->roundUp(0.135 * ($base * $months) / $months);
     $this->storeResultFloat('16', $insurance);
 
-/*    $covid = 0.135 * 0.5 * $income / $months;
-    if ($covid > 2352)
-    {
-      $covid = 2352;
-    }
-    $this->storeResultFloat('40', $covid);*/
-    
     $payed = $this->getResultFloat('41');
 
-/*    $covid *= 6;
-    $this->storeResultFloat('41a', $covid);*/
-
-    $return = $payed /*+ $covid*/ - $insurance;
+    $return = $payed - $insurance;
     $this->storeResultFloat('43', $return);
 
     $deposit = 0.135 * 0.5 * $income / $months;

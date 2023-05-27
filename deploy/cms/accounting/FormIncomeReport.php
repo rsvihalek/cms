@@ -2,7 +2,7 @@
 /*
  *  Income report form
  *
- *  (c) Copyright 2020 - 2021, ActivityMon Software
+ *  (c) Copyright 2020 - 2023, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -29,18 +29,19 @@ class FormIncomeReport extends Form
         'type' =>  'money'
       ],
       [
+        'name' =>  '39',
+        'label' => 'Dílčí základ daně nebo ztráta z najmu podle § 9 zákona',
+        'type' =>  'money',
+        'user' =>   0.0
+      ],
+      [
         'name' =>  '41',
         'label' => 'Úhrn řádků (ř. 37 + ř. 38 + ř. 39 + ř. 40).',
         'type' =>  'money'
       ],
       [
-        'name' =>  '41a',
-        'label' => 'Úhrn řádků (ř. 37 + ř. 38 + ř. 39 + ř. 40).',
-        'type' =>  'money'
-      ],
-      [
         'name' =>  '42',
-        'label' => 'Základ daně (36a + kladná hodnota z ř. 41a)',
+        'label' => 'Základ daně (36a + kladná hodnota z ř. 41)',
         'type' =>  'money'
       ],
       [
@@ -258,8 +259,10 @@ class FormIncomeReport extends Form
 
     // priznani
     $this->storeResultFloat('37', $taxBase);
+
+    $taxBase += $this->getResultFloat('39');
+
     $this->storeResultFloat('41', $taxBase);
-    $this->storeResultFloat('41a', $taxBase);
     $this->storeResultFloat('42', $taxBase);
     $this->storeResultFloat('45', $taxBase);
 

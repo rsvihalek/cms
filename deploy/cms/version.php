@@ -2,12 +2,12 @@
 /*
  *  CMS version definition
  *
- *  (c) Copyright 2019 - 2022, ActivityMon Software
+ *  (c) Copyright 2019 - 2023, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
  */
 
-$version['label'] =    'v7.5';
-$version['released'] = '2022-10-28';
+$version['label'] =    'v7.6';
+$version['released'] = '2023-06-01';
 ?>

@@ -149,7 +149,7 @@ class PageAdminSummary extends PageAdmin
     $info = [
       'database' =>   $dbcredentials['database'],
       'serverpath' => $environment->getPathOnServer(),
-      'phpversion' => phpversion(),
+      'phpversion' => $environment->getPhpVersion(),
       'dbversion' =>  $environment->getDbInfo(),
       'cmsversion' => $version['label'] . ', ' . frontendDate($version['released']),
       'intmax' =>     PHP_INT_MAX,

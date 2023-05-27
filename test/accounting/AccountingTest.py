@@ -72,31 +72,7 @@ class AccountingTest(PhpTest):
             subDirectory='orders_downloadpdf_post'
         )
 
-        self.PrepareUuids([
-            'ac4eb8cc68ad44e186b6b9992570ea22', # purchase
-            'a5a89e4f84594aabbbf7c5193f696582', # invoice
-            '9ad0493e625348e3821f0c8f465483d1', # invoice file
-        ])
-        post = [
-            'quantity=20',
-            'customer=69c163d82af211eda2610242ac120002',
-        ]
-        self.Page(
-            resource='/cs/ucetnictvi/objednavky',
-            subDirectory='orders-cpljobs',
-            action='purchase',
-            post=post
-        )
-
-        self.MarkPurchaseAsPayed(
-            purchaseUuid='ac4eb8cc68ad44e186b6b9992570ea22',
-            subDirectory='orders-cpljobspayed'
-        )
-        self.MarkPurchaseAsTest(
-            purchaseUuid='ac4eb8cc68ad44e186b6b9992570ea22',
-            subDirectory='orders-cpljobsmarktest'
-        )
-        self.DeleteTestPurchases()
+        self.coolPeopleInvoice()
 
         get = [
             'purchase=0A9A2754B5F711E992D6E353F5D54CFA',
@@ -346,6 +322,7 @@ class AccountingTest(PhpTest):
         # TODO: test more invalid items
         # TODO: test no items
 
+        self.Forms2022()
         self.Forms2021()
         self.Forms2020()
 
@@ -426,6 +403,61 @@ class AccountingTest(PhpTest):
         self.Page('cs/ucetnictvi/bankovni-ucty', 'bank-accounts')
 
         self.Logout('logout2')
+
+    def Forms2022(self):
+
+        # test 2022 income form
+        self.PrepareUuids([
+            '71d38d5b3dc340de896a40536314d138', # form
+        ])
+        post = [
+            '47=2460',
+            '48=24000',
+            '59=0',
+            '84=0',
+            '85=47800',
+            '86=0',
+            '87=0',
+            '87a=0',
+            '87b=0',
+            '88=0',
+            '89=0',
+            '90=0',
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/priznani-k-prijmu-fyzickych-osob/2022',
+            subDirectory='form-income2022',
+            action='newvalues',
+            post=post
+        )
+
+        # prehled pro socialku
+        self.PrepareUuids([
+            '72e38d5b3dc340de896a40536325d568', # form
+        ])
+        post = [
+            '36=0',
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/prehled/socialni-pojisteni/2022',
+            subDirectory='form-socialreport2022',
+            action='newvalues',
+            post=post
+        )
+
+        # prehled pro VZP
+        self.PrepareUuids([
+            '72e38d5b3dc340de896a40536314d348', # form
+        ])
+        post = [
+            '41=0',
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/prehled/zdravotni-pojisteni/2022',
+            subDirectory='form-healthreport2022',
+            action='newvalues',
+            post=post
+        )
 
     def Forms2021(self):
 
@@ -568,3 +600,57 @@ class AccountingTest(PhpTest):
             post=post,
             files=files
         )
+
+    def coolPeopleInvoice(self):
+        self.PrepareUuids([
+            'ac4eb8cc68ad44e186b6b9992570ea22', # purchase
+            'a5a89e4f84594aabbbf7c5193f696582', # invoice
+            '9ad0493e625348e3821f0c8f465483d1', # invoice file
+        ])
+        post = [
+            'quantity=20',
+            'customer=eb725d85c3fb4ff7b87ff82bdf4e9a2b',
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/objednavky',
+            subDirectory='orders-coolpeople',
+            action='purchase',
+            post=post
+        )
+
+        self.MarkPurchaseAsPayed(
+            purchaseUuid='ac4eb8cc68ad44e186b6b9992570ea22',
+            subDirectory='orders-coolpeoplepayed'
+        )
+        self.MarkPurchaseAsTest(
+            purchaseUuid='ac4eb8cc68ad44e186b6b9992570ea22',
+            subDirectory='orders-coolpeoplemarktest'
+        )
+        self.DeleteTestPurchases()
+
+    def cplJobsInvoice(self):
+        self.PrepareUuids([
+            'ac4eb8cc68ad44e186b6b9992570ea22', # purchase
+            'a5a89e4f84594aabbbf7c5193f696582', # invoice
+            '9ad0493e625348e3821f0c8f465483d1', # invoice file
+        ])
+        post = [
+            'quantity=20',
+            'customer=69c163d82af211eda2610242ac120002',
+        ]
+        self.Page(
+            resource='/cs/ucetnictvi/objednavky',
+            subDirectory='orders-cpljobs',
+            action='purchase',
+            post=post
+        )
+
+        self.MarkPurchaseAsPayed(
+            purchaseUuid='ac4eb8cc68ad44e186b6b9992570ea22',
+            subDirectory='orders-cpljobspayed'
+        )
+        self.MarkPurchaseAsTest(
+            purchaseUuid='ac4eb8cc68ad44e186b6b9992570ea22',
+            subDirectory='orders-cpljobsmarktest'
+        )
+        self.DeleteTestPurchases()

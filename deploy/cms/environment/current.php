@@ -2,7 +2,7 @@
 /*
  *  Command line environment implementation
  *
- *  (c) Copyright 2019 - 2020, ActivityMon Software
+ *  (c) Copyright 2019 - 2023, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -425,6 +425,11 @@ class CmdLineEnvironment extends Environment
   public function setSession($key, $value): void
   {
     $this->session[$key] = $value;
+  }
+
+  public function getPhpVersion(): string
+  {
+    return '7.4.3';
   }
 }
 

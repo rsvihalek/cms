@@ -2,7 +2,7 @@
 /*
  *  Social insurance report form
  *
- *  (c) Copyright 2020 - 2021, ActivityMon Software
+ *  (c) Copyright 2020 - 2023, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -105,11 +105,6 @@ class FormSocialReport extends Form
         'label' => 'Pojistné na DP',
         'type' =>  'money'
       ],
-/*      [
-        'name' =>  '34',
-        'label' => 'Částka, o kterou se snižuje pojistné na DP',
-        'type' =>  'money'
-      ],*/
       [
         'name' =>  '35',
         'label' => 'Rozdíl mezi řádky 33 a 34',
@@ -200,10 +195,7 @@ class FormSocialReport extends Form
     $insurance = $this->roundUp($base * 0.292);
     $this->storeResultFloat('33', $insurance);
 
-/*    $decrement = (2544.0 * $mothsdecmain) + (1018.0 * $mothsdecside);
-    $this->storeResultFloat('34', $decrement);*/
-
-    $topay = $insurance/* - $decrement*/;
+    $topay = $insurance;
     $this->storeResultFloat('35', $topay);
 
     $payed = $this->getResultFloat('36');

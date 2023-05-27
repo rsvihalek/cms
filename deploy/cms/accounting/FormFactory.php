@@ -2,7 +2,7 @@
 /*
  *  Form factory
  *
- *  (c) Copyright 2020 - 2021, ActivityMon Software
+ *  (c) Copyright 2020 - 2023, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -13,10 +13,13 @@ include_once(__DIR__ . '/FormSummaryReport.php');
 include_once(__DIR__ . '/FormVatReport.php');
 include_once(__DIR__ . '/FormIncomeReport.php');
 include_once(__DIR__ . '/FormIncomeReport2020.php');
+include_once(__DIR__ . '/FormIncomeReport2021.php');
 include_once(__DIR__ . '/FormHealthReport.php');
 include_once(__DIR__ . '/FormHealthReport2020.php');
+include_once(__DIR__ . '/FormHealthReport2021.php');
 include_once(__DIR__ . '/FormSocialReport.php');
 include_once(__DIR__ . '/FormSocialReport2020.php');
+include_once(__DIR__ . '/FormSocialReport2021.php');
 include_once(__DIR__ . '/FormAnnualReport.php');
 
 function formInvalidate($dateString): void
@@ -70,14 +73,14 @@ function formHealthReportInstance($accountId, $year)
 {
   switch($year) {
 
-    case 2020:
-      return new FormHealthReport2020($accountId);
+    case 2020: return new FormHealthReport2020($accountId);
+    case 2021: return new FormHealthReport2021($accountId);
+  
+    default:
+      logWarning("formHealthReportInstance: unhandled year $year");
+      // continue
 
-  default:
-    logWarning("formHealthReportInstance: unhandled year $year");
-    // continue
-
-    case 2021:
+    case 2022:
       return new FormHealthReport($accountId);
 
   }
@@ -93,14 +96,14 @@ function formSocialReportInstance($accountId, $year)
 {
   switch($year) {
 
-    case 2020:
-      return new FormSocialReport2020($accountId);
+    case 2020: return new FormSocialReport2020($accountId);
+    case 2021: return new FormSocialReport2021($accountId);
 
-  default:
-    logWarning("formSocialReportInstance: unhandled year $year");
-    // continue
+    default:
+      logWarning("formSocialReportInstance: unhandled year $year");
+      // continue
 
-    case 2021:
+    case 2022:
       return new FormSocialReport($accountId);
 
   }
@@ -116,14 +119,14 @@ function formIncomeReportInstance($accountId, $year)
 {
   switch($year) {
 
-  case 2020:
-    return new FormIncomeReport2020($accountId);
+  case 2020: return new FormIncomeReport2020($accountId);
+  case 2021: return new FormIncomeReport2021($accountId);
 
   default:
     logWarning("formIncomeReportInstance: unhandled year $year");
     // continue
 
-  case 2021:
+  case 2022:
     return new FormIncomeReport($accountId);
   
   }
