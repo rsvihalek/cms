@@ -2,7 +2,7 @@
 /*
  *  Invoices page base class
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2023, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -80,7 +80,7 @@ class PageAccountingInvoices extends PageAccounting
       $invoiceuuid = $row['Uuid'];
       $invoiceid =   $row['InvoiceId'];
       $label =       $row['Label'];
-      $quantity =    $row['Quantity'];
+      $quantity =    floatval($row['Quantity']);
       $price =       $row['Price'];
       $vat =         $row['Vat'];
       $currencyid =  $row['CurrencyId'];
@@ -149,7 +149,7 @@ class PageAccountingInvoices extends PageAccounting
 
       $item = [
         'label' =>       $label,
-        'quantity' =>    $quantity,
+        'quantity' =>    frontendQuantity($quantity),
         'rawprice' =>    $price,
         'price' =>       frontendMoney($price, null, $currencyid),
         'rawpricerow' => $pricerow,

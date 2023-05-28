@@ -82,3 +82,5 @@ INSERT INTO `ShopActivationKey` (`Id`, `Full`, `Type`, `CustomerNo`, `Licenses`,
 
 -- sofe.cz coupon is invalid
 UPDATE ShopCoupon SET ValidUntil='2021-01-01' WHERE Uuid=0xed05aa7ed50943e9ba6a56dc1d2fd4db;
+
+UPDATE Config SET Value='86.49.249.35' WHERE Property='BackEndAddr';

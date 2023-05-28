@@ -2,7 +2,7 @@
 /*
  *  Invoice encapsulation
  *
- *  (c) Copyright 2018 - 2021, ActivityMon Software
+ *  (c) Copyright 2018 - 2023, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -86,6 +86,7 @@ class invoice
       $index = 0;
       while ($row = sqlFetchRow($result))
       {
+        $row['Quantity'] = floatval($row['Quantity']);
         array_push($this->items, $row);
         //$this->items[$index++] = $row;
 

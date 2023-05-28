@@ -2,7 +2,7 @@
 /*
  *  Frontend helper functions
  *
- *  (c) Copyright 2018 - 2021, ActivityMon Software
+ *  (c) Copyright 2018 - 2023, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -78,12 +78,14 @@ function frontendQuantity($quantity, $langid = null)
     $langid = $session['langid'];
   }
 
+  $decimals = is_float($quantity) ? 2 : 0;
+
   switch ($langid) {
 
-  case 0: return number_format($quantity, 0, '.', ',');
+  case 0: return number_format($quantity, $decimals, '.', ',');
 
   default:
-  case 1: return number_format($quantity, 0, ',', ' ');
+  case 1: return number_format($quantity, $decimals, ',', ' ');
 
   }
 }

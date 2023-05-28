@@ -8,7 +8,7 @@
 		<CompanyWebSite>http://go.activitymon.com?to=company&amp;lang=cz</CompanyWebSite>
 		<RegistryRoot>Software\Advanced Software\ActivityMon</RegistryRoot>
 		<UpdateUrl>http://update.ActivityMon.com/?version=1&amp;lang=cz&amp;product=commercial</UpdateUrl>
-		<Build day="20" month="4" year="2022" version="2.0.3.158">v2.0</Build>
+		<Build day="4" month="6" year="2022" version="2.0.3.159">v2.0</Build>
 		<ServiceName>ActivityMon2</ServiceName>
 		<ServiceLabel>ActivityMon</ServiceLabel>
 		<ServiceDescription>Monitoruje a ukládá aktivity uživatele na počítači</ServiceDescription>
@@ -36,53 +36,53 @@
 			<ShortcutName>Poslat hlášení</ShortcutName>
 			<Description>Připraví report o aplikaci a vyvolá Vašeho oblíbeného e-mailového klienta</Description>
 		</Shortcut>
-		<Package name="setup" version="2.0.3.158" size="2010950" base="Setup" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_158/setup.cab</UpdateUrl>
+		<Package name="setup" version="2.0.3.159" size="2012790" base="Setup" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_159/setup.cab</UpdateUrl>
 		</Package>
-		<Package name="runtime" version="2.0.3.158" size="536952" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_158/runtime.cab</UpdateUrl>
+		<Package name="runtime" version="2.0.3.159" size="536952" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_159/runtime.cab</UpdateUrl>
 		</Package>
-		<Package name="mfc" version="2.0.3.158" size="1101607" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_158/mfc.cab</UpdateUrl>
+		<Package name="mfc" version="2.0.3.159" size="1101607" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_159/mfc.cab</UpdateUrl>
 		</Package>
-		<Package name="boost" version="2.0.3.158" size="82652" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_158/boost.cab</UpdateUrl>
+		<Package name="boost" version="2.0.3.159" size="82652" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_159/boost.cab</UpdateUrl>
 		</Package>
-		<Package name="thirdparties" version="2.0.3.158" size="1105134" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_158/thirdparties.cab</UpdateUrl>
+		<Package name="thirdparties" version="2.0.3.159" size="1105139" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_159/thirdparties.cab</UpdateUrl>
 		</Package>
-		<Package name="xtreme" version="2.0.3.158" size="4963491" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_158/xtreme.cab</UpdateUrl>
+		<Package name="xtreme" version="2.0.3.159" size="4963493" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_159/xtreme.cab</UpdateUrl>
 		</Package>
-		<Package name="shared" version="2.0.3.158" size="143330" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_158/shared.cab</UpdateUrl>
+		<Package name="shared" version="2.0.3.159" size="146043" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_159/shared.cab</UpdateUrl>
 		</Package>
-		<Package name="core" version="2.0.3.158" size="469599" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_158/core.cab</UpdateUrl>
+		<Package name="core" version="2.0.3.159" size="476112" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_159/core.cab</UpdateUrl>
 		</Package>
-		<Package name="distribution" version="2.0.3.158" size="102256" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_158/distribution.cab</UpdateUrl>
+		<Package name="distribution" version="2.0.3.159" size="102953" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_159/distribution.cab</UpdateUrl>
 		</Package>
-		<Package name="realtime" version="2.0.3.158" size="103293" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_158/realtime.cab</UpdateUrl>
+		<Package name="realtime" version="2.0.3.159" size="104010" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_159/realtime.cab</UpdateUrl>
 		</Package>
-		<Package name="userinterface" version="2.0.3.158" size="1422797" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_158/userinterface.cab</UpdateUrl>
+		<Package name="userinterface" version="2.0.3.159" size="1427198" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_159/userinterface.cab</UpdateUrl>
 		</Package>
-		<Package name="english" version="2.0.3.158" size="768859" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_158/english.cab</UpdateUrl>
+		<Package name="english" version="2.0.3.159" size="769529" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_159/english.cab</UpdateUrl>
 		</Package>
-		<Package name="czech" version="2.0.3.158" size="883708" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_158/czech.cab</UpdateUrl>
+		<Package name="czech" version="2.0.3.159" size="884566" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_159/czech.cab</UpdateUrl>
 		</Package>
-		<Package name="config_cz" version="2.0.3.158" size="1451" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_158/config_cz.cab</UpdateUrl>
+		<Package name="config_cz" version="2.0.3.159" size="1451" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_159/config_cz.cab</UpdateUrl>
 		</Package>
-		<Package name="session_ui" version="2.0.3.158" size="27723" installation="all|current" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_158/session_ui.cab</UpdateUrl>
+		<Package name="session_ui" version="2.0.3.159" size="28423" installation="all|current" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_159/session_ui.cab</UpdateUrl>
 		</Package>
-		<Package name="session_x64" version="2.0.3.158" size="54641" platform="x64" >
-			<UpdateUrl>http://update.activitymon.com/2_0_3_158/session_x64.cab</UpdateUrl>
+		<Package name="session_x64" version="2.0.3.159" size="54645" platform="x64" >
+			<UpdateUrl>http://update.activitymon.com/2_0_3_159/session_x64.cab</UpdateUrl>
 		</Package>
 		<Feature name="runtime" optional="0" visible="0">
 			<Use>runtime</Use>
