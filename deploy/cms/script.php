@@ -2,7 +2,7 @@
 /*
  *  Script base class
  *
- *  (c) Copyright 2020 - 2021, ActivityMon Software
+ *  (c) Copyright 2020 - 2023, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -90,6 +90,10 @@ class Script extends ScriptOutput
     if (!array_key_exists('dns', $site))
     {
       $host = strtolower($environment->getHttpHost());
+      if ($pos = strpos($host, ':'))
+      {
+        $host = substr($host, 0, $pos);
+      }
       if (substr($host, 0, 4) == 'www.')
       {
         $host = substr($host, 4);
@@ -194,7 +198,6 @@ class Script extends ScriptOutput
                         sqlNullString(sqlEscapeString($referer)),
                         $datetime->format('Y-m-d H:i:s'));
       sqlExecute($insert);
-//      mysqli_query(sqlConnection(), $insert);
       $requestid = sqlInsertId();
 
       $request = [

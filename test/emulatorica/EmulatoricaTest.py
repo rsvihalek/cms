@@ -5,7 +5,7 @@ class EmulatoricaTest(PhpTest):
         super(EmulatoricaTest, self).__init__('emulatorica')
 
         self.groupDefinition['hostpath'] = 'deploy/cms/sites/emulatorica.com/www/'
-        self.groupDefinition['host'] = 'www.emulatorica.com'
+        self.groupDefinition['host'] = 'www.emulatorica.com:443'
 
     def _Invoke(self, context):
 
