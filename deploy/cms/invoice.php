@@ -230,7 +230,7 @@ class invoice
       $size = $row['Size'];
       $sha1 = $row['HashSha1'];
 
-      $fileName = $environment->getPathBlobs() . strtolower($sha1);
+      $fileName = $environment->getBlobFileName($sha1);
       logDebug("$fileName, size $size");
       $file = fopen($fileName, "rb");
       $content = fread($file, $size);

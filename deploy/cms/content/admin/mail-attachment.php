@@ -2,7 +2,7 @@
 /*
  *  Mail attachment download
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2023, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -40,7 +40,7 @@ class PageAdminMailAttachment extends Page
       $mime = $row['Mime'];
       $hash = $row['Hash'];
 
-      $fileName = $environment->getPathBlobs() . strtolower($hash);
+      $fileName = $environment->getBlobFileName($hash);
 
       $file = fopen($fileName, "rb");
       $content = fread($file, filesize($fileName));

@@ -2,7 +2,7 @@
 /*
  *  Generic binary file encapsulation
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2023, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -62,7 +62,7 @@ class File
   public function getFileName(): string
   {
     global $environment;
-    return $environment->getPathBlobs() . $this->sha1;
+    return $environment->getBlobFileName($this->sha1);
   }
 }
 

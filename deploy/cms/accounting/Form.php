@@ -2,7 +2,7 @@
 /*
  *  Form base class
  *
- *  (c) Copyright 2020 - 2021, ActivityMon Software
+ *  (c) Copyright 2020 - 2023, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -474,7 +474,7 @@ class Form
       {
         // TODO: check for PDF file type
 
-        $fileName = $environment->getPathBlobs() . strtolower($file['hash']);
+        $fileName = $environment->getBlobFileName($file['hash']);
 
         $file = fopen($fileName, "rb");
         $pdf = fread($file, filesize($fileName));

@@ -2,7 +2,7 @@
 /*
  *  Invoice PDF download
  *
- *  (c) Copyright 2020, ActivityMon Software
+ *  (c) Copyright 2020 - 2023, ActivityMon Software
  *      All Rights Reserved
  *
  *  author: Roman Svihalek
@@ -48,7 +48,7 @@ class PageDownloadInvoice extends Page
     $size = $row['Size'];
     $mime = $row['Mime'];
 
-    $fileName = $environment->getPathBlobs() . $sha1;
+    $fileName = $environment->getBlobFileName($sha1);
     $fileSize = filesize($fileName);
     if ($size != $fileSize)
     {

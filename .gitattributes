@@ -1,2 +1,4 @@
 *.htm text eol=crlf
 *.sql text eol=crlf
+
+*.bin binary

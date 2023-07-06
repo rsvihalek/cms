@@ -118,6 +118,10 @@ class Environment
   {
     return $this->pathBlobs;
   }
+  public function getBlobFileName(string $sha1): string
+  {
+    return $this->getPathBlobs() . strtolower($sha1) . ".bin";
+  }
 
   public function getPathCacheTwig(): string
   {
