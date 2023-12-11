@@ -84,7 +84,8 @@ class ApiTest(PhpTest):
             user='info@activitymon.com',
             password='info@activitymon.com',
             product='cloud-parental',
-            subDirectory='cloudparental_activation'
+            subDirectory='cloudparental_activation',
+            guid='32c64e33-c2f0-4a0d-8665-4ebf9921b28e'
         )
         self.ActivateSubscription(
             user='info@activitymon.com',

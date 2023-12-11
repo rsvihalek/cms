@@ -304,7 +304,7 @@ class PhpTest(object):
             ])
         self.ApiTest('activate', subDirectory, definition)
 
-    def ActivateSubscription(self, user, password, product, subDirectory):
+    def ActivateSubscription(self, user, password, product, subDirectory, guid='32c64e33c2f04a0d86654ebf9921b28e'):
 
         m = hashlib.md5()
         m.update(password.encode('utf-8'))
@@ -317,7 +317,7 @@ class PhpTest(object):
                 'fp=77771a14206e37d1be2164018a92c86356eb2caf',
                 'appver=2.0.0.0',
                 'comp=WORKGROUP\\COMPUTER',
-                'guid=32c64e33c2f04a0d86654ebf9921b28e',
+                'guid=' + guid,
                 'user=COMPUTER\\User',
                 'login=' + user,
                 'pswdmd5=' + passwordMd5,

@@ -82,6 +82,16 @@ class Activation
     $this->xml = $domtree->saveXML();
   }
 
+  private function normalizeUuid(string $uuid): string
+  {
+    if (empty($uuid))
+    {
+      return "NULL";
+    }
+
+    return "0x" . str_replace("-", "", $uuid);
+  }
+
   protected function insertActivation(): void
   {
     global $request;
@@ -96,15 +106,16 @@ class Activation
     $escapedproduct = sqlEscapeString($this->product);
     $escapedxml = sqlEscapeString($this->xml);
 
-    $activationkeyuuid = empty($this->activationkeyuuid) ? "NULL" : "0x$this->activationkeyuuid";
-    $subscriptionuuid = empty($this->subscriptionuuid) ? "NULL" : "0x$this->subscriptionuuid";
-    $aes256userkey = empty($this->aes256userkey) ? "NULL" : "0x$this->aes256userkey";
+    $installuuid = $this->normalizeUuid($this->installuuid);
+    $activationkeyuuid = $this->normalizeUuid($this->activationkeyuuid);
+    $subscriptionuuid = $this->normalizeUuid($this->subscriptionuuid);
+    $aes256userkey = $this->normalizeUuid($this->aes256userkey);
 
     $insert = "INSERT INTO Activation (Guid, RemoteAddrId, ComputerFingerprint, ComputerName, UserName, Product, " .
               "InstallationGuid, TrialValidUntil, ActivationKeyGuid, SubscriptionGuid, ActivationXML, Aes256UserKey) " .
               "VALUES (0x$this->uuid, $remoteaddrid, " .
               "UNHEX('$this->fingerprint'), " .
-              "'$escapedcomputer', '$escapeduser', '$escapedproduct', 0x$this->installuuid, " .
+              "'$escapedcomputer', '$escapeduser', '$escapedproduct', $installuuid, " .
               (empty($this->trialvaliduntil) ? "NULL" : "'$this->trialvaliduntil'") . ", " .
               "$activationkeyuuid, $subscriptionuuid, '$escapedxml', $aes256userkey)";
     sqlExecute($insert);
